@@ -5,6 +5,12 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
+- [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
+- [Chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- [Donut chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/donut-chart.tsx): Shares of one total, with the total in the middle.
+- [Heatmap](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/heatmap.tsx): Activity per day as a calendar of weeks.
+- [Line chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/line-chart.tsx): Change over time for up to five series.
 - [Sparkline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
 - [Data table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
 - [Item](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
@@ -70,6 +76,22 @@
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
+## Motion
+
+- [Expand card](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/expand-card.tsx): A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- [Presence list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/presence-list.tsx): A list where items arrive, leave and close the gap, so a change is easy to follow.
+- [Reorder list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reorder-list.tsx): A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+- [Compare](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/compare.tsx): Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- [Scroll progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-progress.tsx): A thin line at the top that shows how much of an article is read.
+- [Tilt frame](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/tilt-frame.tsx): A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- [Confetti](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/confetti.tsx): A short handful of paper trimmings in the colours of the theme, for one real success.
+- [Reveal](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reveal.tsx): One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+- [Auto height](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/auto-height.tsx): A box that follows the height of its content smoothly when the content changes.
+- [Hold button](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/hold-button.tsx): Runs only after being held down for a second, with a fill that shows how far you are.
+- [Number roll](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/number-roll.tsx): Digits turn to a new value in the direction of the change, with fixed widths.
+- [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
+- [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+
 ## Blocks (page sections)
 
 - [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
@@ -79,6 +101,17 @@
 - [Exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/exercise.tsx): One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
 - [Lesson layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/lesson-layout.tsx): A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
 - [Table of contents](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/table-of-contents.tsx): The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
+## Pages (whole screens)
+
+- [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- [Lesson page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/lesson-page.tsx): One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+## Hooks
+
+- [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers
 
