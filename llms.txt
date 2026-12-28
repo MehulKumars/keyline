@@ -26,9 +26,19 @@
 - [Radio group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
 - [Switch](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
 - [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
+- [Alert dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
+- [Context menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
 - [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
+- [Drawer](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/drawer.tsx): A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- [Dropdown menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dropdown-menu.tsx): A list of actions or view settings under a button, with shortcuts, ticks and submenus.
+- [Popover](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/popover.tsx): A small floating panel tied to the button that opened it.
+- [Preview card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/preview-card.tsx): A peek at where a link goes, shown on hover.
+- [Sheet](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
+- [Toast](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
+- [Tooltip](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/millwork/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Millwork's own utilities.
 - [Motion presets](https://github.com/MehulKumars/millwork/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Menu styles](https://github.com/MehulKumars/millwork/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
