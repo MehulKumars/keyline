@@ -27,6 +27,11 @@ const rows = [
   ['Milk', '20'],
 ]
 
+function Sheet() {
+  const [value, setValue] = useState<GridRows>(rows)
+  return <EditGrid label="Bake" columns={columns} rows={value} onRowsChange={setValue} />
+}
+
 describe('edit grid', () => {
   it('copies and reads tab separated text, with quotes', () => {
     const all = { from: [1, 1], to: [0, 0] } as const
@@ -55,10 +60,6 @@ describe('edit grid', () => {
     ])
   })
   it('moves, types, cancels and undoes from the keyboard', async () => {
-    function Sheet() {
-      const [value, setValue] = useState<GridRows>(rows)
-      return <EditGrid label="Bake" columns={columns} rows={value} onRowsChange={setValue} />
-    }
     render(<Sheet />)
     const cell = (i: number) => screen.getAllByRole('gridcell')[i]?.textContent
     await userEvent.tab()

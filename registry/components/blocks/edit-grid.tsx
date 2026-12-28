@@ -360,6 +360,7 @@ export function EditGrid({
                     const inRange = r >= box.top && r <= box.bottom && c >= box.left && c <= box.right
                     const message = wrong.get(`${r},${c}`)
                     return (
+                      // biome-ignore lint/a11y/useKeyWithClickEvents: the box around the table listens to the keys
                       <td
                         key={column.id}
                         // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a cell of an editable grid

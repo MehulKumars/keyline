@@ -39,7 +39,7 @@ export interface SearchResult {
 }
 
 const wordsOf = (query: string) => query.toLowerCase().split(/\s+/).filter(Boolean)
-const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const literal = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** Cuts a text into pieces, so the ones that were searched for can be marked. */
 export function hits(text: string, query: string) {
@@ -48,7 +48,7 @@ export function hits(text: string, query: string) {
   // Longer words first, or "mast" would cut "masthead" short.
   const pattern = words
     .sort((a, b) => b.length - a.length)
-    .map(escape)
+    .map(literal)
     .join('|')
   return text
     .split(new RegExp(`(${pattern})`, 'gi'))
