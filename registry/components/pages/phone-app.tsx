@@ -584,7 +584,7 @@ function Phone({
                     if (id === 'dinners') setOpen(on ? undefined : open)
                   }}
                   className={cn(
-                    'pressable relative flex min-h-13 w-full flex-col items-center justify-center gap-0.5 pt-1.5 text-muted-foreground text-xs -outline-offset-4',
+                    'pressable relative flex min-h-13 w-full flex-col items-center justify-center gap-0.5 pt-2 text-muted-foreground text-xs -outline-offset-4',
                     on && 'font-semibold text-brand-text',
                   )}
                 >
@@ -618,8 +618,11 @@ export interface PhoneAppProps {
 export function PhoneApp({ content = phoneContent, state = 'ready', className }: PhoneAppProps) {
   const app = useApp(state === 'empty' ? { ...content, dinners: [], shopping: [] } : content)
   return (
-    <div className={cn('h-dvh', className)}>
-      <Phone app={app} state={state === 'empty' ? 'ready' : state} />
+    <div className={cn('h-dvh bg-sunken', className)}>
+      {/* On a tablet or a computer it stays a column that a thumb could reach. */}
+      <div className="mx-auto h-full max-w-md md:border-x">
+        <Phone app={app} state={state === 'empty' ? 'ready' : state} />
+      </div>
     </div>
   )
 }
