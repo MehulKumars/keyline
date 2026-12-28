@@ -1,3 +1,5 @@
 export * from './build-theme.ts'
 export * from './color.ts'
+export * from './export.ts'
+export * from './pairs.ts'
 export * from './themes.ts'

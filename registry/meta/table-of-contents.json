@@ -1,0 +1,15 @@
+{
+  "name": "table-of-contents",
+  "title": "Table of contents",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.",
+  "useWhen": ["A page with four or more headings that people come back to", "Articles, guides, legal texts"],
+  "avoidWhen": ["Moving between pages: use Docs layout or Sidebar", "Views of the same thing: use Tabs"],
+  "rules": [
+    "Every item needs a heading with the same id on the page",
+    "Give it lg:sticky lg:top-14 lg:self-start in a side column",
+    "Do not put it in a parent with overflow hidden, or it will not stick"
+  ],
+  "keywords": ["toc", "on this page", "scrollspy", "anchors", "sections"]
+}

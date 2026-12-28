@@ -1,0 +1,21 @@
+{
+  "name": "docs-layout",
+  "title": "Docs layout",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "Docs screen with all pages on the left, one page of text, its sections on the right and search on top.",
+  "useWhen": [
+    "Documentation, help centres, handbooks",
+    "Reference people enter from a search and leave again"
+  ],
+  "avoidWhen": [
+    "Something taken in order with progress: use Lesson layout",
+    "An app with its own tools in the sidebar: use Sidebar"
+  ],
+  "rules": [
+    "Put a Prose part inside",
+    "onSearch should open a Command palette with all pages",
+    "Group pages by when people need them, not by how the code is split"
+  ],
+  "keywords": ["documentation", "help", "manual", "sidebar", "search", "guide"]
+}
