@@ -72,11 +72,11 @@ function sentence(services: Service[]) {
   const [down, slow] = [named('down'), named('slow')]
   if (!down && !slow) return 'Everything is working'
   if (count('down') === services.length) return 'Nothing is working right now'
-  const parts = [
-    down && `${down} ${count('down') > 1 ? 'are' : 'is'} not working`,
-    slow && `${slow} ${count('slow') > 1 ? 'are' : 'is'} slow`,
-  ].filter(Boolean)
-  return `${parts.join('. ')}. The rest is fine`
+  const parts = [down && `${down} not working`, slow && `${slow} running slow`].filter(Boolean)
+  // "The rest" only when there is one.
+  return services.some((x) => x.state === 'working')
+    ? `${parts.join('. ')}. The rest is fine`
+    : parts.join('. ')
 }
 
 export function StatusPage({

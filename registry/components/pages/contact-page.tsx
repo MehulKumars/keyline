@@ -182,7 +182,7 @@ export function ContactPage({ about, onSend }: ContactPageProps) {
       </header>
       <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-x-16 gap-y-10 px-4 pt-8 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div>
-          <h1 id="need" className="type-display text-4xl sm:text-5xl">
+          <h1 id="need" className="type-display text-4xl">
             {content.title}
           </h1>
           <RadioGroup
@@ -197,7 +197,7 @@ export function ContactPage({ about, onSend }: ContactPageProps) {
           </RadioGroup>
         </div>
         {/* Level with the first choice, so the eye moves straight across. */}
-        <div aria-live="polite" className="lg:pt-24">
+        <div aria-live="polite" className="lg:pt-20">
           {need ? (
             <section key={need.id} aria-label={need.title} className="grid gap-8">
               <p className="max-w-[48ch] text-xl">{need.answer}</p>

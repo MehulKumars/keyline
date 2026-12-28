@@ -5,8 +5,7 @@ import { Link } from '@/components/ui/link'
 const content = {
   name: 'Kiln Queue',
   title: 'Terms of use',
-  intro:
-    'The full text is on the left and is what counts. The short version beside it says the same in fewer words.',
+  intro: 'Each clause has a short version in plain words. The full text is what counts.',
   valid: { date: '2026-12-01', text: '1 December 2026' },
   changes: [
     {

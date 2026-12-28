@@ -151,10 +151,10 @@ export function Invoice({
       </header>
       {actions && <div className="mt-6 flex flex-wrap gap-2 print:hidden">{actions}</div>}
 
-      <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3 print:grid-cols-3">
+      <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-10 print:grid-cols-3">
         <Party label="From" party={from} taxName={taxName} />
         <Party label="To" party={to} taxName={taxName} />
-        <dl className="grid content-start gap-3">
+        <dl className="grid content-start gap-3 max-sm:col-span-2 max-sm:grid-cols-2 max-sm:gap-x-6 print:col-span-1 print:grid-cols-1">
           <div>
             <dt className="text-muted-foreground">Date</dt>
             <dd className="mt-1">{day(issued)}</dd>
@@ -215,7 +215,7 @@ export function Invoice({
       </Table>
 
       <div className="mt-6 grid gap-x-10 gap-y-8 break-inside-avoid sm:grid-cols-2 print:grid-cols-2">
-        <dl className="grid content-start gap-2 tabular-nums sm:order-last print:order-last">
+        <dl className="grid content-start gap-2 tabular-nums sm:order-last sm:col-start-2 print:order-last print:col-start-2">
           <div className="flex justify-between gap-6">
             <dt className="text-muted-foreground">Without {taxName}</dt>
             <dd>{money(net)}</dd>

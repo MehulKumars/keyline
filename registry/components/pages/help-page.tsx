@@ -94,10 +94,11 @@ export function HelpPage({ search = '' }: { search?: string }) {
         links={content.links}
       />
       <main className="mx-auto w-full max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-20">
-        <search>
-          <label htmlFor="help-search" className="type-display block text-4xl sm:text-5xl">
-            <h1>{content.title}</h1>
-          </label>
+        {/* biome-ignore lint/a11y/useSemanticElements: the search element is still unknown to test browsers */}
+        <form role="search" onSubmit={(e) => e.preventDefault()}>
+          <h1 className="type-display text-4xl sm:text-5xl">
+            <label htmlFor="help-search">{content.title}</label>
+          </h1>
           <InputGroup className="mt-6 h-14 max-w-3xl text-lg">
             <InputGroupAddon className="[&_svg]:size-5">
               <MagnifyingGlassIcon weight="bold" />
@@ -115,7 +116,7 @@ export function HelpPage({ search = '' }: { search?: string }) {
           <p role="status" className="sr-only">
             {words && `${found.length} ${found.length === 1 ? 'page' : 'pages'} found`}
           </p>
-        </search>
+        </form>
 
         {words ? (
           <section aria-label="Results" className="mt-6 max-w-3xl">
