@@ -1,0 +1,18 @@
+{
+  "name": "input",
+  "title": "Input",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A single line of text.",
+  "useWhen": ["Names, emails, short answers"],
+  "avoidWhen": [
+    "Several lines: use Textarea",
+    "An icon, unit or button inside the box: use Input group",
+    "A number people step up and down: use Number field",
+    "Picking from a known list: use Select or Combobox",
+    "Passwords: use Password field",
+    "One-time codes: use OTP field"
+  ],
+  "rules": ["Set autoComplete and inputMode"],
+  "keywords": ["text", "email", "textbox"]
+}

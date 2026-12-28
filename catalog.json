@@ -131,6 +131,313 @@
       "packages": []
     },
     {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A tick box for yes or no, with a mixed state.",
+      "useWhen": [
+        "Picking any number of items",
+        "Agreeing to terms",
+        "A select-all row (indeterminate)"
+      ],
+      "avoidWhen": [
+        "A setting that applies at once: use Switch",
+        "Exactly one of several: use Radio group"
+      ],
+      "keywords": [
+        "tick",
+        "multi select",
+        "agree"
+      ],
+      "source": "registry/components/ui/checkbox.tsx",
+      "demo": "registry/demos/checkbox.tsx",
+      "demos": [
+        "SelectAll",
+        "States"
+      ],
+      "exports": [
+        "Checkbox"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A label, help text and error around one control, plus field sets for related ones.",
+      "useWhen": [
+        "Any control in a form that needs a visible label, help or an error",
+        "Grouping fields that answer one question, with a legend"
+      ],
+      "avoidWhen": [
+        "A lone checkbox or switch with its words beside it: use Label",
+        "A search box with an icon and no visible label: use Input group"
+      ],
+      "rules": [
+        "Every control has a label. A placeholder is not a label",
+        "The error says what to do next"
+      ],
+      "keywords": [
+        "form",
+        "label",
+        "error",
+        "validation",
+        "fieldset",
+        "legend"
+      ],
+      "source": "registry/components/ui/field.tsx",
+      "demo": "registry/demos/field.tsx",
+      "demos": [
+        "Address",
+        "States"
+      ],
+      "exports": [
+        "Field",
+        "FieldLabel",
+        "FieldDescription",
+        "FieldError",
+        "FieldGroup",
+        "FieldSet",
+        "FieldLegend"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A single line of text.",
+      "useWhen": [
+        "Names, emails, short answers"
+      ],
+      "avoidWhen": [
+        "Several lines: use Textarea",
+        "An icon, unit or button inside the box: use Input group",
+        "A number people step up and down: use Number field",
+        "Picking from a known list: use Select or Combobox",
+        "Passwords: use Password field",
+        "One-time codes: use OTP field"
+      ],
+      "rules": [
+        "Set autoComplete and inputMode"
+      ],
+      "keywords": [
+        "text",
+        "email",
+        "textbox"
+      ],
+      "source": "registry/components/ui/input.tsx",
+      "demo": "registry/demos/input.tsx",
+      "demos": [
+        "Invite",
+        "States"
+      ],
+      "exports": [
+        "controlClass",
+        "Input"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input group",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "An input with an icon, unit or button inside one outline.",
+      "useWhen": [
+        "Search boxes, prices with a currency, copy-a-link rows"
+      ],
+      "avoidWhen": [
+        "No extra content: use Input",
+        "Show and hide a password: use Password field"
+      ],
+      "rules": [
+        "Icon-only buttons need an aria-label"
+      ],
+      "keywords": [
+        "addon",
+        "prefix",
+        "suffix",
+        "search",
+        "affix"
+      ],
+      "source": "registry/components/ui/input-group.tsx",
+      "demo": "registry/demos/input-group.tsx",
+      "demos": [
+        "Kinds"
+      ],
+      "exports": [
+        "InputGroup",
+        "InputGroupInput",
+        "InputGroupAddon",
+        "InputGroupButton"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "The words that name a control outside a Field.",
+      "useWhen": [
+        "A checkbox, radio or switch with words beside it"
+      ],
+      "avoidWhen": [
+        "A control with help or an error: use Field and FieldLabel"
+      ],
+      "keywords": [
+        "caption",
+        "form"
+      ],
+      "source": "registry/components/ui/label.tsx",
+      "demo": "registry/demos/label.tsx",
+      "demos": [
+        "WithCheckbox"
+      ],
+      "exports": [
+        "Label"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio group",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "One choice out of a few, as plain radios or cards.",
+      "useWhen": [
+        "Two to five options worth seeing side by side",
+        "Plans or delivery methods that need a price or a sentence (RadioCard)"
+      ],
+      "avoidWhen": [
+        "More than about six options: use Select or Combobox",
+        "A compact switch between views: use Toggle group",
+        "Yes or no: use Checkbox"
+      ],
+      "keywords": [
+        "radio",
+        "choice",
+        "plan picker",
+        "options"
+      ],
+      "source": "registry/components/ui/radio-group.tsx",
+      "demo": "registry/demos/radio-group.tsx",
+      "demos": [
+        "Delivery",
+        "Plain"
+      ],
+      "exports": [
+        "RadioGroup",
+        "RadioGroupItem",
+        "RadioCard"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "An on or off setting that applies immediately.",
+      "useWhen": [
+        "Settings that take effect without a save button"
+      ],
+      "avoidWhen": [
+        "A choice saved with the form: use Checkbox",
+        "Two named options such as monthly and yearly: use Toggle group"
+      ],
+      "keywords": [
+        "toggle",
+        "on off",
+        "setting"
+      ],
+      "source": "registry/components/ui/switch.tsx",
+      "demo": "registry/demos/switch.tsx",
+      "demos": [
+        "Settings"
+      ],
+      "exports": [
+        "Switch"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Several lines of text in a box that grows as you type.",
+      "useWhen": [
+        "Notes, messages, descriptions"
+      ],
+      "avoidWhen": [
+        "A one-line answer: use Input"
+      ],
+      "keywords": [
+        "multiline",
+        "message",
+        "comment",
+        "autogrow"
+      ],
+      "source": "registry/components/ui/textarea.tsx",
+      "demo": "registry/demos/textarea.tsx",
+      "demos": [
+        "Review",
+        "LongText"
+      ],
+      "exports": [
+        "Textarea"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "dialog",
       "title": "Dialog",
       "kind": "ui",
