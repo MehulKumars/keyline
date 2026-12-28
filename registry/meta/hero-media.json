@@ -1,0 +1,22 @@
+{
+  "name": "hero-media",
+  "title": "Hero media",
+  "kind": "block",
+  "group": "Site",
+  "summary": "An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers \"what does it feel like?\"",
+  "useWhen": [
+    "Games, films, music, places, food: things chosen by how they feel",
+    "You have a strong still or a silent loop with room for words on one side"
+  ],
+  "avoidWhen": [
+    "The picture is a screenshot of software: use Hero demo",
+    "You have no real picture: use Hero statement"
+  ],
+  "rules": [
+    "Set calm to the side of the picture where nothing important is",
+    "Use tone=\"page\" for bright pictures and tone=\"dark\" for dark ones",
+    "Videos: autoPlay, muted, loop, playsInline and a poster, and show the poster only when reduced motion is on",
+    "Keep the title to the name or up to five words"
+  ],
+  "keywords": ["hero", "image", "video", "full bleed", "game", "film", "cover"]
+}

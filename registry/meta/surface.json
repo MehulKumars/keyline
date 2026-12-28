@@ -1,0 +1,10 @@
+{
+  "name": "surface",
+  "title": "Surface",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+  "useWhen": ["Writing your own background so it behaves like the others"],
+  "avoidWhen": ["Using a background: they already include it"],
+  "keywords": ["background", "tone", "mask", "seed", "random"]
+}
