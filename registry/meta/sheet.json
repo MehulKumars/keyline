@@ -3,7 +3,7 @@
   "title": "Sheet",
   "kind": "ui",
   "group": "Overlays",
-  "summary": "A panel from the edge of the screen for details or a longer form beside the page.",
+  "summary": "A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.",
   "useWhen": [
     "Looking at or editing one item without losing the list behind it",
     "Filters or settings with more content than a dialog holds"

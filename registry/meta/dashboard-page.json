@@ -10,7 +10,7 @@
   ],
   "avoidWhen": [
     "States that are read from across the room: use Monitor page",
-    "A public site: use a site page",
+    "Live figures for the public: use Status page",
     "Only the summary: use Overview"
   ],
   "rules": ["Best in Chalkline", "Sort by trouble first, never by name, when people open it in the morning"],

@@ -3,7 +3,7 @@
   "title": "Questions",
   "kind": "block",
   "group": "Site",
-  "summary": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+  "summary": "The FAQ of a website: questions on the right, title and a way to ask the rest on the left.",
   "useWhen": ["Four to twelve real questions people send you", "The last doubts before Closing action"],
   "avoidWhen": [
     "Two to five worries with one-line answers: use Closing action",

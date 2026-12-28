@@ -13,6 +13,10 @@
     "One choice out of three or four: use Toggle group",
     "Finding a page or a command: use Command"
   ],
-  "rules": ["Show how many are left", "When nothing matches, offer to take the filters off"],
+  "rules": [
+    "Put it above Table or a group of Items and pass the rows through filterRows. Not above Data table, which has its own search and order",
+    "Show how many are left",
+    "When nothing matches, offer to take the filters off"
+  ],
   "keywords": ["search", "filter", "facets", "sort", "saved views", "chips"]
 }

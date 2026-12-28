@@ -17,5 +17,16 @@
     "Every problem says what to do next",
     "Do not say whether an address has an account if that is private in your product: always answer password"
   ],
-  "keywords": ["login", "log in", "password", "oauth", "sso", "passkey", "auth"]
+  "keywords": [
+    "login",
+    "log in",
+    "password",
+    "oauth",
+    "sso",
+    "passkey",
+    "auth",
+    "google login",
+    "social login",
+    "magic link"
+  ]
 }

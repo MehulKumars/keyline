@@ -5,7 +5,10 @@
   "group": "App",
   "summary": "Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers \"what is this and what can I do with it?\"",
   "useWhen": ["The top of a page inside a tool", "Three or more actions on one thing"],
-  "avoidWhen": ["The top of a website: use a hero block", "The top of a dialog or panel: use its own header"],
+  "avoidWhen": [
+    "The top of a website: use Hero demo, Hero media or Hero statement",
+    "The top of a dialog or panel: use its own header"
+  ],
   "rules": ["One primary action", "Order the other actions by how often they are used"],
   "keywords": ["title", "actions", "toolbar", "overflow menu", "heading"]
 }

@@ -9,7 +9,7 @@
     "A page where date, author and reading time help someone decide"
   ],
   "avoidWhen": [
-    "The top of a product page: use a hero block",
+    "The top of a product page: use Hero demo, Hero media or Hero statement",
     "Docs and lessons, which bring their own title: use Docs layout or Lesson layout"
   ],
   "rules": [

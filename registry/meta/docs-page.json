@@ -11,7 +11,8 @@
   ],
   "rules": [
     "Drawn for the Primer theme",
-    "Feed nav from your files, so the list and the search never disagree"
+    "Feed nav from your files, so the list and the search never disagree",
+    "One page of many: keep content.nav in one file, and give every page its own title, toc and Body"
   ],
   "keywords": ["documentation", "api", "reference", "manual"],
   "looks": {

@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { themes } from '../packages/tokens/src/themes.ts'
+import { exportsOf, importsOf, packageOf } from './imports.ts'
 import { props } from './props.ts'
 
 export interface PartMeta {
@@ -39,6 +40,8 @@ const OWNER = 'MehulKumars/keyline'
 const root = join(import.meta.dirname, '..')
 const at = (...p: string[]) => join(root, ...p)
 const read = (p: string) => readFileSync(at(p), 'utf8')
+/** What this repository has installed, and so what a part may ask a project to install. */
+const installed = new Set(Object.keys(JSON.parse(read('package.json')).dependencies))
 
 const HOME: Record<PartMeta['kind'], string> = {
   ui: 'components/ui',
@@ -91,18 +94,17 @@ function scan(files: string[], self: string) {
   for (const f of files) {
     if (!/\.tsx?$/.test(f)) continue
     const code = read(`registry/${f}`)
-    for (const [, spec] of code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)) {
-      if (!spec) continue
+    for (const spec of importsOf(code)) {
       if (spec.startsWith('@/')) {
         const o = owner.get(spec.slice(2).replace(/\.tsx?$/, ''))
         if (!o) problems.push(`${f}: imports ${spec}, but no part owns that file`)
         else if (o !== self) needs.add(o)
       } else if (spec.startsWith('.')) problems.push(`${f}: use @/ imports, not ${spec}`)
       else {
-        const pkg = spec.startsWith('@')
-          ? spec.split('/').slice(0, 2).join('/')
-          : (spec.split('/')[0] as string)
-        if (!['react', 'react-dom'].includes(pkg)) packages.add(pkg)
+        const pkg = packageOf(spec)
+        if (['react', 'react-dom'].includes(pkg)) continue
+        if (!installed.has(pkg)) problems.push(`${f}: imports ${pkg}, which is not in package.json`)
+        packages.add(pkg)
       }
     }
     if (
@@ -127,17 +129,13 @@ const parts: Part[] = metas
     const demo = `demos/${m.name}.tsx`
     const hasDemo = existsSync(at('registry', demo))
     if (!hasDemo && !['lib', 'hook'].includes(m.kind)) problems.push(`${m.name}: registry/${demo} is missing`)
-    const names = (code: string) =>
-      [...code.matchAll(/^export (?:default )?(?:async )?(?:function|const|class) (\w+)/gm)].map(
-        (x) => x[1] as string,
-      )
     const files = [source, ...(m.files ?? [])]
     return {
       ...m,
       source: `registry/${source}`,
       demo: hasDemo ? `registry/${demo}` : null,
-      demos: hasDemo ? names(read(`registry/${demo}`)) : [],
-      exports: names(read(`registry/${source}`)),
+      demos: hasDemo ? exportsOf(read(`registry/${demo}`)) : [],
+      exports: exportsOf(read(`registry/${source}`)),
       props: files
         .filter((f) => f.endsWith('.tsx'))
         .flatMap((f) =>
@@ -262,13 +260,16 @@ writeFileSync(
   at('llms.txt'),
   `# Keyline
 
-> A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with \`npx shadcn@latest add ${OWNER}/<name>\`. Read DESIGN.md for the design rules first.
+> A themeable design system and React parts library (React, Tailwind 4, Base UI, Motion). Find a part below by what it does, then put its name in place of NAME.
+
+- The design rules, read them first: https://raw.githubusercontent.com/${OWNER}/main/DESIGN.md
+- When to use a part and when not: https://raw.githubusercontent.com/${OWNER}/main/registry/meta/NAME.json
+- A working example: https://raw.githubusercontent.com/${OWNER}/main/registry/demos/NAME.tsx
+- Install: \`npx shadcn@latest add ${OWNER}/NAME\`
 
 ${ORDER.map((kind) => {
   const list = parts.filter((p) => p.kind === kind)
-  return list.length
-    ? `## ${LABEL[kind]}\n\n${list.map((p) => `- [${p.title}](https://github.com/${OWNER}/blob/main/${p.source}): ${p.summary}`).join('\n')}`
-    : ''
+  return list.length ? `## ${LABEL[kind]}\n\n${list.map((p) => `- ${p.name}: ${p.summary}`).join('\n')}` : ''
 })
   .filter(Boolean)
   .join('\n\n')}

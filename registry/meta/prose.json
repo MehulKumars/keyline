@@ -11,7 +11,8 @@
   "avoidWhen": [
     "Interface text such as labels and settings: use the text sizes directly",
     "Comparing records in an app: use Table",
-    "Code people copy: put a Code block inside the prose"
+    "Code people copy: put a Code block inside the prose",
+    "People write formatted text: Keyline has no editor. Use Tiptap or Lexical, with a Toolbar above it"
   ],
   "rules": [
     "Put the text straight inside, without wrapper elements: the styles reach direct children",

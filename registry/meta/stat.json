@@ -11,5 +11,5 @@
     "A full trend: use Line chart"
   ],
   "rules": ["Use sparingly", "Set tone from whether it is good news, not from the direction"],
-  "keywords": ["metric", "kpi", "number", "figure"]
+  "keywords": ["metric", "kpi", "number", "figure", "kpi card", "kpi cards", "stat card", "stat cards"]
 }

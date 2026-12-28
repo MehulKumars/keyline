@@ -15,7 +15,7 @@ A keyline is the guide line designers align things to. Here it is ten themes, on
 
 ## Use it
 
-Set up a project once. Works with Vite, Next, Astro and plain HTML.
+Set up a project once. With React and Tailwind 4, in Vite, Next or Astro, you get all parts. Without them you get the theme and [ready classes](docs/without-react.md).
 
 ```bash
 git clone https://github.com/MehulKumars/keyline

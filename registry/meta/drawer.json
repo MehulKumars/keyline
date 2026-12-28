@@ -3,7 +3,7 @@
   "title": "Drawer",
   "kind": "ui",
   "group": "Overlays",
-  "summary": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+  "summary": "A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.",
   "useWhen": [
     "Actions or choices on a phone, within reach of the thumb",
     "A list that rests half open over a map or page"

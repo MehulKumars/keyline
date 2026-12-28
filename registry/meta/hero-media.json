@@ -9,7 +9,7 @@
     "You have a strong still or a silent loop with room for words on one side"
   ],
   "avoidWhen": [
-    "The picture is a screenshot of software: use Hero demo",
+    "You only have a screenshot of software: build one small working piece of it for Hero demo, or use Hero statement",
     "You have no real picture: use Hero statement"
   ],
   "rules": [

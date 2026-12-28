@@ -17,5 +17,14 @@
     "No scrolling band: people cannot read moving names",
     "Marks are svg in currentColor, all the same height"
   ],
-  "keywords": ["logos", "integrations", "partners", "customers", "works with"]
+  "keywords": [
+    "logos",
+    "integrations",
+    "partners",
+    "customers",
+    "works with",
+    "marquee",
+    "tech stack",
+    "logo strip"
+  ]
 }

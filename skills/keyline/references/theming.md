@@ -15,13 +15,13 @@ A theme follows from where the product is used and by whom, not from taste. `lis
 
 Import order with Tailwind: `tailwindcss`, the theme, `tailwind.css`, `base.css`.
 
-Dark mode is the class `dark` on `<html>`. To follow the system, put this in `<head>` before anything is drawn:
+## Light, dark, or only dark
 
-```html
-<script>
-  document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches)
-</script>
-```
+Dark mode is the class `dark` on `<html>`. Setup puts a script in the `<head>` that takes the saved choice, or what the system prefers, before anything is drawn. In Next.js add it yourself with the part `theme-script`. Do not write your own: Theme toggle and this script share one saved choice.
+
+**Only dark**, for a game or a film: write `<html class="dark">`, and replace everything from `<!-- keyline-theme:start -->` to `<!-- keyline-theme:end -->` with `<!-- keyline-theme: always dark -->`. Setup leaves that alone when it runs again. In Next.js write `<html className="dark">` and leave `theme-script` out. Then leave out Theme toggle as well. Without this, visitors with a light system see a light page.
+
+`data-theme` in some examples is for the Keyline website, which shows several themes on one page. A project has one theme, chosen with `setup.mjs --theme`, and needs no attribute.
 
 ## Making it your own
 

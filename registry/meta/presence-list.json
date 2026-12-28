@@ -11,7 +11,7 @@
   "avoidWhen": [
     "Filtering or searching: results should be there at once, with no animation",
     "More than about 50 rows",
-    "The order can be changed by hand: use ReorderList"
+    "The order can be changed by hand: use Reorder list"
   ],
   "rules": [
     "Every item needs a stable key, never the index",

@@ -87,6 +87,23 @@ describe('Vite with Tailwind 4', () => {
     expect(p.read('CLAUDE.md').trim()).toBe('@AGENTS.md')
     expect(p.read('.keyline/parts.md')).toContain('### dialog')
   })
+  it('names only parts that exist, and says where the example is', () => {
+    const said = p.read('AGENTS.md').split('the part is called that:')[1]?.split('Parts, by group:')[0] ?? ''
+    const names = [...said.matchAll(/`([\w-]+)`/g)].map((m) => m[1])
+    expect(names.length).toBeGreaterThan(20)
+    for (const n of names) expect(p.read('.keyline/parts.md')).toContain(`\n### ${n}\n`)
+    expect(p.read('AGENTS.md')).not.toContain('\\`')
+    // The command in AGENTS.md shows ten lines after the name. An entry has to fit.
+    const entries = p
+      .read('.keyline/parts.md')
+      .split(/^(?=### )/m)
+      .slice(1)
+    for (const e of entries) expect(e.trim().split(/\n## /)[0]?.trim().split('\n').length).toBeLessThan(12)
+    const dialog = entries.find((e) => e.startsWith('### dialog\n'))
+    expect(dialog).toMatch(/^- Example: https:.*\/registry\/demos\/dialog\.tsx$/m)
+    expect(p.read('.keyline/pages.md')).toContain('## Dashboard')
+    expect(p.read('.keyline/DESIGN.md')).not.toContain('catalog.json')
+  })
   it('passes its own checker', () => expect(p.check()).toMatchObject({ code: 0 }))
   it('changes nothing the second time, and remembers the theme', () => {
     const again = p.setup()
@@ -110,6 +127,20 @@ describe('Vite with Tailwind 4', () => {
 })
 
 describe('what is already there', () => {
+  it('stays dark, when the page says so', () => {
+    const p = vite()
+    p.setup('--theme', 'nightshift')
+    const path = join(p.dir, 'index.html')
+    const always = p
+      .read('index.html')
+      .replace(
+        /<!-- keyline-theme:start -->[\s\S]*<!-- keyline-theme:end -->/,
+        '<!-- keyline-theme: always dark -->',
+      )
+    writeFileSync(path, always)
+    p.setup()
+    expect(p.read('index.html')).toBe(always)
+  })
   it('stays: agent files, components.json, scripts', () => {
     const p = vite()
     writeFileSync(join(p.dir, 'AGENTS.md'), '# Invoices\n\nRun the tests.\n')

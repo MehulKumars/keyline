@@ -3,7 +3,7 @@
   "title": "Progress",
   "kind": "ui",
   "group": "Feedback",
-  "summary": "A bar for how far a task has got, with an unknown-length state.",
+  "summary": "A bar for a task that is running. A limit being used up: Meter.",
   "useWhen": ["Uploads, exports, imports, setup steps being run"],
   "avoidWhen": [
     "How much of a quota is used: use Meter",
