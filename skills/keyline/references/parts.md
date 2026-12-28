@@ -205,7 +205,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Compare: before, after, beforeLabel?, afterLabel?, defaultValue?
 - `cursor-preview`: A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.
   - CursorPreview: previewClassName?
-  - CursorPreviewItem: preview
+  - CursorPreviewItem: href, preview
 - `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
   - PageShared: name, as?: 'picture'|'title'
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.

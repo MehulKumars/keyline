@@ -136,12 +136,13 @@ export function CursorPreview({ previewClassName, className, children, ...props 
 }
 
 export interface CursorPreviewItemProps extends ComponentProps<'a'> {
+  href: string
   /** The picture. It only repeats what the row says, so it needs no text of its own. */
   preview: ReactNode
 }
 
 /** One row, and a link. Where nothing can hover, its picture stands in the row instead. */
-export function CursorPreviewItem({ preview, className, children, ...props }: CursorPreviewItemProps) {
+export function CursorPreviewItem({ href, preview, className, children, ...props }: CursorPreviewItemProps) {
   const layer = use(Context)
   if (!layer) throw new Error('CursorPreviewItem must be inside CursorPreview')
   const id = useId()
@@ -152,6 +153,7 @@ export function CursorPreviewItem({ preview, className, children, ...props }: Cu
   return (
     <li data-slot="cursor-preview-item">
       <a
+        href={href}
         onPointerEnter={(e) => {
           if (e.pointerType !== 'mouse') return
           const calm = matchMedia('(prefers-reduced-motion: reduce)').matches

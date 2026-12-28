@@ -3881,7 +3881,7 @@
         "CursorPreview",
         "CursorPreviewItem"
       ],
-      "props": "CursorPreview: previewClassName?\nCursorPreviewItem: preview",
+      "props": "CursorPreview: previewClassName?\nCursorPreviewItem: href, preview",
       "needs": [
         "cn",
         "motion"
