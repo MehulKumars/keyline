@@ -48,6 +48,9 @@ export interface InvoiceProps {
   className?: string
 }
 
+/** Paper has no soft fill behind the word, and the colours of dark mode are too light for it. */
+const onPaper = 'print:px-0 print:font-semibold print:text-foreground'
+
 const cents = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 
 /** Sums per line first, then tax once per rate: the way tax offices expect it. */
@@ -134,14 +137,21 @@ export function Invoice({
           <p className="mt-1 flex flex-wrap items-center gap-2 sm:justify-end print:justify-end">
             {paid ? (
               <>
-                <Badge variant="success">Paid</Badge> on {day(paid)}
+                <Badge variant="success" className={onPaper}>
+                  Paid
+                </Badge>{' '}
+                on {day(paid)}
               </>
             ) : (
               <>
                 {overdue ? (
-                  <Badge variant="destructive">Overdue</Badge>
+                  <Badge variant="destructive" className={onPaper}>
+                    Overdue
+                  </Badge>
                 ) : (
-                  <Badge variant="warning">Not paid yet</Badge>
+                  <Badge variant="warning" className={onPaper}>
+                    Not paid yet
+                  </Badge>
                 )}{' '}
                 due {day(due)}
               </>

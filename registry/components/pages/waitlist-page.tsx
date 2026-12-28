@@ -85,7 +85,7 @@ export function WaitlistPage({ onJoin }: WaitlistPageProps) {
         <div className="flex flex-col gap-12">
           <p className="font-semibold text-lg">{content.name}</p>
           <div className="my-auto">
-            <h1 className="type-display max-w-[17ch] text-balance text-4xl sm:text-6xl">{content.title}</h1>
+            <h1 className="type-display max-w-[20ch] text-balance text-4xl sm:text-6xl">{content.title}</h1>
             <p className="mt-5 max-w-[46ch] text-lg text-muted-foreground">{content.intro}</p>
 
             <div className="mt-8 min-h-24">
