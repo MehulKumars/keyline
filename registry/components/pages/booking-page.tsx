@@ -106,7 +106,11 @@ export function BookingPage() {
               <ToggleGroup
                 aria-label="How long"
                 value={[hours]}
-                onValueChange={([next]) => next && setHours(String(next))}
+                onValueChange={([next]) => {
+                  if (!next) return
+                  setHours(next)
+                  setBooked(false)
+                }}
               >
                 {content.hours.map((h) => (
                   <ToggleGroupItem key={h} value={h}>
