@@ -1,0 +1,13 @@
+{
+  "name": "link",
+  "title": "Link",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "A text link, inline or quiet, with an optional mark for leaving the site.",
+  "useWhen": ["Links in sentences, lists and footers"],
+  "avoidWhen": [
+    "The main action of a screen: use Button",
+    "A button that only looks like a link: use Button variant link"
+  ],
+  "keywords": ["anchor", "href", "external"]
+}

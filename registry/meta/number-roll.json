@@ -1,0 +1,21 @@
+{
+  "name": "number-roll",
+  "title": "Number roll",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "Digits turn to a new value in the direction of the change, with fixed widths.",
+  "useWhen": [
+    "The person changed something and the total follows: quantity, plan, slider",
+    "One key figure that updates every few minutes"
+  ],
+  "avoidWhen": [
+    "Counting up from zero when the page loads: show the real number at once",
+    "Tables and lists of numbers: change them in place",
+    "Values that update every second or faster"
+  ],
+  "rules": [
+    "One rolling number per view, two when one causes the other",
+    "Set the same format for every value so the digits keep their places"
+  ],
+  "keywords": ["counter", "odometer", "animated number", "ticker", "price"]
+}
