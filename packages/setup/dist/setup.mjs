@@ -1,42 +1,59 @@
 #!/usr/bin/env node
 // Keyline setup. Built from packages/setup by `pnpm generate`. MIT, Mehul Kumar.
 // packages/setup/src/main.ts
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname as dirname2, join as join3, resolve } from "node:path";
+import { existsSync as existsSync3, mkdirSync, readFileSync as readFileSync3, rmSync, writeFileSync } from "node:fs";
+import { dirname as dirname3, join as join3, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 // packages/setup/src/detect.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
-var SKIP = /^(node_modules|dist|build|out|coverage|public|vendor)$|^\./;
+import { dirname, join } from "node:path";
+var SKIP = /^(node_modules|dist|build|out|coverage|public|vendor|target|venv|env|_site|storybook-static|playwright-report|test-results|tests?|__tests__|fixtures|e2e)$|^\./;
+var parse = (text) => JSON.parse(text.replace(/^\uFEFF/, ""));
 var nameIn = (dir) => {
   try {
-    return JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).name;
+    return parse(readFileSync(join(dir, "package.json"), "utf8")).name;
   } catch {
     return void 0;
   }
 };
-var foreign = (dir) => existsSync(join(dir, ".git")) || nameIn(dir) === "keyline";
+var foreign = (dir) => existsSync(join(dir, ".git")) || nameIn(dir) !== void 0;
 function files(dir, test, depth = 6, under = "") {
   if (depth < 0) return [];
   return readdirSync(join(dir, under), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => {
     const path = under ? `${under}/${e.name}` : e.name;
     if (e.isDirectory())
       return SKIP.test(e.name) || foreign(join(dir, path)) ? [] : files(dir, test, depth - 1, path);
-    return test.test(e.name) ? [path] : [];
+    return e.isFile() && test.test(e.name) ? [path] : [];
   });
 }
-var TAILWIND = /@import\s+(?:url\()?["']tailwindcss["']/;
+function pagesIn(dir, kind) {
+  return files(dir, /\.html$/).filter((f) => {
+    const text = readFileSync(join(dir, f), "utf8");
+    if (!/<head\b/i.test(text) || /\{%|<%|<\?php|%sveltekit|^---\r?\n/.test(text)) return false;
+    return kind !== "vite" || f === "index.html" || /<script[^>]*type=["']?module/i.test(text);
+  });
+}
+var TAILWIND = /@import\s+(?:url\()?["']tailwindcss(?:\/[\w.-]+)?["']/;
+var hasTailwind = (css) => TAILWIND.test(css.replace(/\/\*[\s\S]*?\*\//g, ""));
 function detect(dir) {
   if (!existsSync(dir) || !statSync(dir).isDirectory()) return null;
   const read = (p) => readFileSync(join(dir, p), "utf8");
-  const pkg = existsSync(join(dir, "package.json")) ? JSON.parse(read("package.json")) : null;
+  const pkg = existsSync(join(dir, "package.json")) ? parse(read("package.json")) : null;
   const deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
-  const kind = deps.next ? "next" : deps.astro ? "astro" : deps.vite ? "vite" : files(dir, /\.html$/).length ? "html" : null;
+  const top = pkg?.workspaces || existsSync(join(dir, "pnpm-workspace.yaml"));
+  if (top && !deps.next && !deps.astro && !deps.vite) return null;
+  const kind = deps.next ? "next" : deps.astro ? "astro" : deps.vite ? "vite" : pagesIn(dir, "html").length ? "html" : null;
   if (!kind) return null;
-  const sheets = files(dir, /\.css$/).filter((f) => TAILWIND.test(read(f)));
+  const sheets = files(dir, /\.css$/).filter((f) => hasTailwind(read(f)));
   const css = sheets.find((f) => /^(src|app)\//.test(f)) ?? sheets[0] ?? null;
-  const lock = (f) => existsSync(join(dir, f));
+  const lock = (f) => {
+    for (let at = dir; ; at = dirname(at)) {
+      if (existsSync(join(at, f))) return true;
+      const end = [".git", "package-lock.json"].some((x) => existsSync(join(at, x)));
+      if (end || dirname(at) === at) return false;
+    }
+  };
   const manager = lock("pnpm-lock.yaml") ? "pnpm" : lock("yarn.lock") ? "yarn" : lock("bun.lock") || lock("bun.lockb") ? "bun" : "npm";
   return {
     dir,
@@ -54,36 +71,43 @@ function detect(dir) {
 // packages/setup/src/plan.ts
 import { createHash } from "node:crypto";
 import { existsSync as existsSync2, readFileSync as readFileSync2, realpathSync } from "node:fs";
-import { basename, dirname, join as join2, relative } from "node:path";
+import { basename, join as join2, posix, sep } from "node:path";
 var SOURCE = "MehulKumars/keyline";
+var { dirname: dirname2, relative } = posix;
 var REGISTRY = "https://mehulkumars.github.io/keyline/r/{name}.json";
 function between(text, start, end, body, insert) {
   const block = `${start}
 ${body}
 ${end}`;
-  const a = text.indexOf(start);
-  const b = text.indexOf(end, a);
+  const b = text.indexOf(end, text.indexOf(start) + 1);
+  const a = text.lastIndexOf(start, b);
   return a >= 0 && b > a ? text.slice(0, a) + block + text.slice(b + end.length) : insert(block);
 }
 var hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 12);
-var STAMP = /^\/\* From Keyline \(([\da-f]{12})\)\. .*\*\/\n/;
-var stamp = (body) => `/* From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. */
+var STAMP = /^(?:\/\*|<!--) From Keyline \(([\da-f]{12})\)\. .*(?:\*\/|-->)\n/;
+var stamp = (body, open = "/*", close = "*/") => `${open} From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. ${close}
 ${body}`;
-var untouched = (text) => {
+var unix = (text) => text.replaceAll("\r\n", "\n");
+var untouched = (raw) => {
+  const text = unix(raw);
   const m = STAMP.exec(text);
   return m !== null && hash(text.slice(m[0].length)) === m[1];
 };
 var from = (file, to) => {
-  const r = relative(dirname(file), to).replaceAll("\\", "/");
+  const r = relative(dirname2(file), to);
   return r.startsWith(".") ? r : `./${r}`;
 };
 function themeInUse(dir) {
   const file = join2(dir, "AGENTS.md");
   return existsSync2(file) ? /<!-- keyline:start -->[\s\S]*?theme `([\w-]+)`/.exec(readFileSync2(file, "utf8"))?.[1] : void 0;
 }
+var HUES = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+var PALETTE = new RegExp(
+  `(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|ring|from|via|to|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder|--color)-(?:${HUES})-\\d{2,3}\\b`
+);
 var fontFiles = (css) => {
   const files2 = [...css.matchAll(/url\(\.\/(fonts\/[^)]+)\)/g)].map((m) => m[1]);
-  return [.../* @__PURE__ */ new Set([...files2, ...files2.map((f) => `${dirname(f)}/LICENSE`)])];
+  return [.../* @__PURE__ */ new Set([...files2, ...files2.map((f) => `${dirname2(f)}/LICENSE`)])];
 };
 function plan(p, kit, themeId, replace = false, fonts) {
   const theme = kit.themes.find((t) => t.id === themeId);
@@ -93,9 +117,15 @@ function plan(p, kit, themeId, replace = false, fonts) {
   const todo = [];
   const has = (path) => existsSync2(join2(p.dir, path));
   const read = (path) => changes.find((c) => c.path === path)?.content.toString() ?? (has(path) ? readFileSync2(join2(p.dir, path), "utf8") : "");
+  const root = realpathSync(p.dir);
   const write = (path, content) => {
+    if (has(path) && !realpathSync(join2(p.dir, path)).startsWith(root + sep)) {
+      todo.push(`${path} is a link to a file outside this project, so it was left alone. Look at it yourself.`);
+      return;
+    }
     const old = has(path) ? readFileSync2(join2(p.dir, path), "utf8") : null;
-    const change = { path, content, how: old === null ? "new" : old === content ? "same" : "changed" };
+    const same = old !== null && unix(old) === unix(content);
+    const change = { path, content, how: old === null ? "new" : same ? "same" : "changed" };
     const at = changes.findIndex((c) => c.path === path);
     if (at < 0) changes.push(change);
     else changes[at] = change;
@@ -103,12 +133,17 @@ function plan(p, kit, themeId, replace = false, fonts) {
   const remove = (path) => changes.push({ path, content: "", how: "removed" });
   const tailwind = p.css !== null;
   const plainHome = p.kind === "next" ? `${p.src ? "src/" : ""}app/keyline` : p.src ? "src/keyline" : "keyline";
-  const home = tailwind ? join2(dirname(p.css), "keyline") : plainHome;
+  const home = tailwind ? posix.join(dirname2(p.css), "keyline") : plainHome;
   const faces = theme.fontFaces;
   const ownFonts = !tailwind && fonts !== void 0 && existsSync2(join2(fonts, "..", fontFiles(faces)[0] ?? "-"));
+  const painted = tailwind ? files(p.dir, /\.(css|mdx|astro|html|vue|svelte|[jt]sx?)$/).filter((f) => PALETTE.test(read(f))) : [];
+  if (painted.length)
+    notes.push(
+      `Tailwind's own colours stay switched on, because ${painted.length === 1 ? "a file uses" : `${painted.length} files use`} them: ${painted.slice(0, 3).join(", ")}${painted.length > 3 ? " and more" : ""}. Text sizes, spacing and corners do follow the theme now, so look at your pages. Run setup again once the colours are replaced.`
+    );
   const styles = tailwind ? [
     ["theme.css", theme.css],
-    ["tailwind.css", kit.tailwind],
+    ["tailwind.css", painted.length ? kit.tailwind.replace(/^ *--color-\*: initial;\n/m, "") : kit.tailwind],
     ["base.css", kit.base]
   ] : [
     ...ownFonts ? [["fonts.css", faces]] : [],
@@ -119,6 +154,11 @@ function plan(p, kit, themeId, replace = false, fonts) {
   for (const [name, body] of styles) {
     const path = `${home}/${name}`;
     if (has(path) && !replace && !untouched(read(path))) {
+      const now = themeInUse(p.dir);
+      if (name === "theme.css" && now && now !== themeId)
+        throw new Error(
+          `Kept ${path}, because it was changed by hand, so the theme is still ${now}. Use --replace to switch to ${themeId}.`
+        );
       notes.push(`Kept ${path}, because it was changed by hand. Use --replace to overwrite it.`);
       continue;
     }
@@ -133,7 +173,7 @@ function plan(p, kit, themeId, replace = false, fonts) {
     }
   const shells = p.kind === "astro" ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f))) : [];
   if (p.kind !== "next")
-    for (const file of p.kind === "astro" ? shells : files(p.dir, /\.html$/)) {
+    for (const file of p.kind === "astro" ? shells : pagesIn(p.dir, p.kind)) {
       const text = read(file);
       if (text.includes("keyline-theme") && !text.includes("<!-- keyline-theme:start -->")) continue;
       const script = `<script${p.kind === "astro" ? " is:inline" : ""}>${kit.themeScript}</script>`;
@@ -176,13 +216,13 @@ ${text.slice(spot.index)}` : text;
     const text = read(file);
     const next = between(text, "// keyline:start", "// keyline:end", lines, (block) => {
       if (!file.endsWith(".astro")) {
-        const directive = /^\s*['"]use \w+['"];?\n/.exec(text)?.[0] ?? "";
+        const directive = /^(?:\s|\/\/.*|\/\*(?:(?!\*\/)[\s\S])*\*\/)*['"]use \w+['"];?\r?\n/.exec(text)?.[0] ?? "";
         return `${directive}${block}
 ${text.slice(directive.length)}`;
       }
-      return text.startsWith("---\n") ? `---
-${block}
-${text.slice(4)}` : `---
+      const fence = /^\s*---\r?\n/.exec(text)?.[0];
+      return fence ? `${fence}${block}
+${text.slice(fence.length)}` : `---
 ${block}
 ---
 ${text}`;
@@ -194,7 +234,7 @@ ${text}`;
     const pages = files(p.dir, /\.(html|astro)$|^layout\.[jt]sx?$/);
     for (const file of pages) {
       const text2 = read(file);
-      const next = text2.replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\n?/, "").replace(/\/\/ keyline:start\n[\s\S]*?\/\/ keyline:end\n?/, "");
+      const next = text2.replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\r?\n?/, "").replace(/\/\/ keyline:start\r?\n[\s\S]*?\/\/ keyline:end\r?\n?/, "");
       if (next !== text2) write(file, next);
     }
     const old = ["theme.css", "base.css", "classes.css", "fonts.css"].map((n) => `${plainHome}/${n}`);
@@ -213,6 +253,10 @@ ${text}`;
       ...styles.map(([n]) => `@import "./keyline/${n}";`)
     ].join("\n");
     const text = read(css);
+    if (/:root\s*\{[^}]*--(?:background|primary)\s*:/.test(text))
+      notes.push(
+        `${css} sets --background and other colours of its own below the theme. Those win, so ${theme.title} only shows in part. Take out that :root block, and the .dark block with it, to switch over.`
+      );
     write(
       css,
       between(
@@ -220,12 +264,18 @@ ${text}`;
         "/* keyline:start */",
         "/* keyline:end */",
         lines,
-        (block) => text.replace(/^.*@import\s+(?:url\()?["']tailwindcss["'].*$/m, (line2) => `${line2}
-${block}`)
+        (block) => (
+          // After the last one, as Tailwind may be brought in piece by piece.
+          text.replace(
+            /^[\s\S]*@import\s+(?:url\()?["']tailwindcss(?:\/[\w.-]+)?["'].*$/m,
+            (head) => `${head}
+${block}`
+          )
+        )
       )
     );
   } else if (p.kind === "html" || p.kind === "vite") {
-    const pages = files(p.dir, /\.html$/);
+    const pages = pagesIn(p.dir, p.kind);
     for (const f of pages) linkIn(f);
     if (!pages.length) todo.push(`Bring in ${list} where the page starts, in that order.`);
   } else {
@@ -235,7 +285,7 @@ ${block}`)
   }
   if (p.pkg) {
     const text = read("package.json");
-    const pkg = JSON.parse(text);
+    const pkg = parse(text);
     pkg.scripts = {
       ...pkg.scripts,
       "check-design": pkg.scripts?.["check-design"] ?? "node .keyline/check.mjs"
@@ -288,6 +338,11 @@ ${fontNames.map(
     write("components.json", `${JSON.stringify(config, null, 2)}
 `);
     const knows = ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"].some((f) => /"@\/\*"/.test(read(f)));
+    const inVite = () => files(p.dir, /^vite\.config\.[cm]?[jt]s$/, 0).some((f) => /['"]@\/?['"]|tsconfigPaths/.test(read(f)));
+    if (knows && p.kind === "vite" && !inVite())
+      todo.push(
+        `Tell Vite about @/ as well. In vite.config: resolve: { tsconfigPaths: true } from Vite 8, or resolve: { alias: { '@': '${p.src ? "/src" : ""}' } }.`
+      );
     const target = [`./${p.src ? "src/" : ""}*`];
     let written = false;
     if (!knows && p.kind === "astro")
@@ -311,7 +366,10 @@ ${fontNames.map(
       p.oldTailwind ? "This project has Tailwind 3. The parts need Tailwind 4, so only the plain theme was added. Upgrade (npx @tailwindcss/upgrade) and run setup again." : tailwind ? "The parts are React components. This project has no React, so build from the tokens." : `The parts need ${p.react ? "" : "React and "}Tailwind 4, so only the plain theme was added. Run setup again after adding ${p.react ? "it" : "them"}.`
     );
   write(".keyline/check.mjs", kit.check);
-  write(".keyline/DESIGN.md", kit.design);
+  const rules = ".keyline/DESIGN.md";
+  if (has(rules) && !replace && !untouched(read(rules)))
+    notes.push(`Kept ${rules}, because it was changed by hand. Use --replace to overwrite it.`);
+  else write(rules, stamp(kit.design, "<!--", "-->"));
   const parts = p.react && tailwind;
   if (parts) write(".keyline/parts.md", kit.parts);
   const check = p.pkg ? p.run : "node .keyline/check.mjs";
@@ -370,11 +428,32 @@ var help = (kit) => `Sets up Keyline in a new or existing project. Safe to run a
   --theme     ${kit.themes.map((t) => t.id).join(", ")}
   --dir       the project folder, the current one when left out
   --dry-run   show what would change, and change nothing
-  --replace   also overwrite style files that were changed by hand
+  --replace   also overwrite style files and rules that were changed by hand
 
 Themes
 ${kit.themes.map((t) => `  ${t.id.padEnd(12)}${t.goodFor}`).join("\n")}`;
 function main(kit, argv, fonts) {
+  const undo = [];
+  try {
+    return run(kit, argv, undo, fonts);
+  } catch (e) {
+    const stuck = undo.reverse().filter(({ path, old }) => {
+      try {
+        if (old) writeFileSync(path, old);
+        else rmSync(path, { force: true });
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    console.error(
+      `${e.message}
+${stuck.length ? `These files could not be put back: ${stuck.map((s) => s.path).join(", ")}` : "Nothing was changed."}`
+    );
+    return 1;
+  }
+}
+function run(kit, argv, undo, fonts) {
   let values;
   try {
     values = parseArgs({
@@ -401,7 +480,7 @@ ${help(kit)}`);
   const project = detect(dir);
   if (!project) {
     console.error(
-      `No project found in ${dir}. Setup needs a package.json with Vite, Next or Astro, or an HTML file. Start one first, for example: npm create vite@latest`
+      `No project found in ${dir}. Setup needs a package.json with Vite, Next or Astro, or an HTML page. In a monorepo, point --dir at one app. To start a project: npm create vite@latest`
     );
     return 2;
   }
@@ -420,12 +499,10 @@ ${help(kit)}`
     for (const c of changes) {
       if (c.how === "same") continue;
       const path = join3(dir, c.path);
-      if (c.how === "removed") {
-        rmSync(path);
-        continue;
-      }
-      mkdirSync(dirname2(path), { recursive: true });
-      writeFileSync(path, c.content);
+      if (c.how !== "removed") mkdirSync(dirname3(path), { recursive: true });
+      undo.push({ path, old: existsSync3(path) ? readFileSync3(path) : null });
+      if (c.how === "removed") rmSync(path);
+      else writeFileSync(path, c.content);
     }
   const out = [
     `Keyline with the theme ${theme}, in ${dir} (${NAMES[project.kind]}${project.css ? ", Tailwind 4" : ""})`,
