@@ -35,6 +35,8 @@ export interface LevelSelectProps extends Omit<ComponentProps<'section'>, 'title
 /** Where the path runs, in three lanes. */
 const LANES = [1, 2, 1, 0]
 const ROW = 112
+/** Room under the last level for the panel with three lines of text. */
+const PANEL = 140
 
 export function LevelStars({ stars, className }: { stars: number; className?: string }) {
   return (
@@ -152,7 +154,11 @@ export function LevelSelect({
                   aria-hidden
                   className="relative ml-1 grid aspect-video w-24 shrink-0 place-items-center overflow-hidden bg-muted sm:w-36"
                 >
-                  {l.needs ? <LockSimpleIcon weight="bold" className="size-5!" /> : <span className="absolute inset-0">{l.picture}</span>}
+                  {l.needs ? (
+                    <LockSimpleIcon weight="bold" className="size-5!" />
+                  ) : (
+                    <span className="absolute inset-0">{l.picture}</span>
+                  )}
                 </span>
                 <span className="grid min-w-0 flex-1 gap-0.5">
                   <span className="wrap-anywhere font-semibold">{l.name}</span>
@@ -177,96 +183,106 @@ export function LevelSelect({
       className={cn('mx-auto w-full max-w-sm text-foreground', className)}
       {...props}
     >
-      <div className="relative">
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 300 ${levels.length * ROW}`}
-          preserveAspectRatio="none"
-          fill="none"
-          className="absolute inset-0 size-full"
-        >
-          <path
-            d={line(0, levels.length - 1)}
-            className="stroke-border-strong"
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeDasharray="1 14"
-            vectorEffect="non-scaling-stroke"
-          />
-          {reached > 0 && (
+      {/* The panel sticks to the lower edge, but its grid area begins under the first level, so it can never lie on it. */}
+      <div
+        className="grid grid-cols-1"
+        style={{ gridTemplateRows: `${ROW}px ${(levels.length - 1) * ROW}px ${PANEL}px` }}
+      >
+        <div className="relative" style={{ gridArea: '1 / 1 / 3 / 2' }}>
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 300 ${levels.length * ROW}`}
+            preserveAspectRatio="none"
+            fill="none"
+            className="absolute inset-0 size-full"
+          >
             <path
-              d={line(0, reached)}
-              className="stroke-brand"
+              d={line(0, levels.length - 1)}
+              className="stroke-border-strong"
               strokeWidth={6}
               strokeLinecap="round"
+              strokeDasharray="1 14"
               vectorEffect="non-scaling-stroke"
             />
-          )}
-        </svg>
-        {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: arrows move between the buttons inside */}
-        <ol className="relative" onKeyDown={key}>
-          {levels.map((l, i) => (
-            <li key={l.id} className="grid grid-cols-3 place-items-center" style={{ height: ROW }}>
-              <div
-                className="relative grid justify-items-center"
-                style={{ gridColumnStart: (LANES[i % LANES.length] ?? 1) + 1 }}
-              >
-                <Button
-                  ref={(el: HTMLElement | null) => {
-                    spots.current[i] = el
-                  }}
-                  variant={l.needs ? 'secondary' : i === found ? 'primary' : 'outline'}
-                  tabIndex={i === at ? 0 : -1}
-                  aria-disabled={Boolean(l.needs)}
-                  aria-current={i === found ? 'step' : undefined}
-                  aria-label={spoken(l, i)}
-                  onFocus={() => setAt(i)}
-                  onClick={(e) => {
-                    // A tap shows the level first. Enter, a gamepad and a double tap start it.
-                    if (e.detail === 0 || e.detail > 1) play(i)
-                    else setAt(i)
-                  }}
-                  className={cn(
-                    'h-auto rounded-xl p-0 font-semibold tabular-nums',
-                    i === found ? 'size-18 text-2xl' : 'size-14 text-xl',
-                    l.needs && 'text-muted-foreground',
-                    i === at && 'outline-3 outline-ring outline-offset-3',
-                  )}
+            {reached > 0 && (
+              <path
+                d={line(0, reached)}
+                className="stroke-brand"
+                strokeWidth={6}
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+          </svg>
+          {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: arrows move between the buttons inside */}
+          <ol className="relative" onKeyDown={key}>
+            {levels.map((l, i) => (
+              <li key={l.id} className="grid grid-cols-3 place-items-center" style={{ height: ROW }}>
+                <div
+                  className="relative grid justify-items-center"
+                  style={{ gridColumnStart: (LANES[i % LANES.length] ?? 1) + 1 }}
                 >
-                  {l.needs ? <LockSimpleIcon weight="bold" className="size-5!" /> : i + 1}
-                </Button>
-                {l.stars !== undefined && (
-                  <span className="absolute top-full mt-1.5 rounded-sm bg-background px-1" aria-hidden>
-                    <LevelStars stars={l.stars} />
-                  </span>
-                )}
-                {l.done && l.stars === undefined && (
-                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand text-brand-foreground">
-                    <CheckIcon weight="bold" className="size-3!" />
-                  </span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      {level && (
-        <div className="panel sticky bottom-3 mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4">
-          <div className="min-w-0" aria-live="polite">
-            <p className="wrap-anywhere font-semibold text-lg">{level.name}</p>
-            <p className="text-muted-foreground text-sm">
-              {level.needs ?? (level.best ? `Your best: ${level.best}` : (level.line ?? 'Not played yet'))}
-            </p>
-          </div>
-          {level.needs ? (
-            <LockSimpleIcon aria-hidden weight="bold" className="mr-2 size-5 text-muted-foreground" />
-          ) : (
-            <Button size="lg" onClick={() => play(at)}>
-              {level.done ? 'Play again' : 'Play'}
-            </Button>
-          )}
+                  <Button
+                    ref={(el: HTMLElement | null) => {
+                      spots.current[i] = el
+                    }}
+                    variant={l.needs ? 'secondary' : i === found ? 'primary' : 'outline'}
+                    tabIndex={i === at ? 0 : -1}
+                    aria-disabled={Boolean(l.needs)}
+                    aria-current={i === found ? 'step' : undefined}
+                    aria-label={spoken(l, i)}
+                    onFocus={() => setAt(i)}
+                    onClick={(e) => {
+                      // A tap shows the level first. Enter, a gamepad and a double tap start it.
+                      if (e.detail === 0 || e.detail > 1) play(i)
+                      else setAt(i)
+                    }}
+                    className={cn(
+                      // Keeps the level that has the focus clear of the panel while scrolling.
+                      'h-auto scroll-mt-6 scroll-mb-36 rounded-xl p-0 font-semibold tabular-nums',
+                      i === found ? 'size-18 text-2xl' : 'size-14 text-xl',
+                      l.needs && 'text-muted-foreground',
+                      i === at && 'outline-3 outline-ring outline-offset-3',
+                    )}
+                  >
+                    {l.needs ? <LockSimpleIcon weight="bold" className="size-5!" /> : i + 1}
+                  </Button>
+                  {l.stars !== undefined && (
+                    <span className="absolute top-full mt-1.5 rounded-sm bg-background px-1" aria-hidden>
+                      <LevelStars stars={l.stars} />
+                    </span>
+                  )}
+                  {l.done && l.stars === undefined && (
+                    <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand text-brand-foreground">
+                      <CheckIcon weight="bold" className="size-3!" />
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      )}
+        {level && (
+          <div
+            className="panel sticky bottom-3 z-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 self-end p-4"
+            style={{ gridArea: '2 / 1 / 4 / 2' }}
+          >
+            <div className="min-w-0" aria-live="polite">
+              <p className="truncate font-semibold text-lg">{level.name}</p>
+              <p className="line-clamp-3 text-muted-foreground text-sm">
+                {level.needs ?? (level.best ? `Your best: ${level.best}` : (level.line ?? 'Not played yet'))}
+              </p>
+            </div>
+            {level.needs ? (
+              <LockSimpleIcon aria-hidden weight="bold" className="mr-2 size-5 text-muted-foreground" />
+            ) : (
+              <Button size="lg" onClick={() => play(at)}>
+                {level.done ? 'Play again' : 'Play'}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

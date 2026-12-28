@@ -237,7 +237,12 @@ export function InventoryGrid({
                   // biome-ignore lint/suspicious/noArrayIndexKey: see above
                   // biome-ignore lint/a11y/useFocusableInteractive: see above
                   // biome-ignore lint/a11y/useSemanticElements: see above
-                  <div key={i} role="gridcell" aria-selected={i === at}>
+                  <div
+                    key={i}
+                    role="gridcell"
+                    aria-selected={i === at}
+                    className="flex aspect-square min-w-0"
+                  >
                     <Button
                       variant="ghost"
                       data-place={i}
@@ -258,7 +263,7 @@ export function InventoryGrid({
                         else go(i)
                       }}
                       className={cn(
-                        'relative aspect-square h-auto w-full rounded-sm bg-secondary p-0 hover:bg-secondary-hover active:scale-100 [&_svg]:size-1/2',
+                        'relative size-full min-w-0 rounded-sm bg-secondary p-0 hover:bg-secondary-hover active:scale-100 [&_svg]:size-1/2',
                         item && 'touch-none',
                         !item && 'bg-secondary/45',
                         i === at && 'outline-2 outline-foreground -outline-offset-2',
