@@ -34,19 +34,19 @@ function Drawing({
   )
 }
 
-export type Finish = 'black' | 'yellow' | 'steel'
+export type Finish = 'raw' | 'painted' | 'zinc'
 const FINISH: Record<Finish, string> = {
-  black: 'fill-foreground stroke-foreground',
-  yellow: 'fill-brand stroke-brand',
-  steel: 'fill-border-strong stroke-border-strong',
+  raw: 'fill-foreground stroke-foreground',
+  painted: 'fill-brand stroke-brand',
+  zinc: 'fill-border-strong stroke-border-strong',
 }
 
 /** One long coat hook, screwed to the wall. */
-export function CoatHook({ finish = 'black', ground }: { finish?: Finish; ground?: keyof typeof GROUND }) {
+export function CoatHook({ finish = 'raw', ground }: { finish?: Finish; ground?: keyof typeof GROUND }) {
   return (
     <Drawing
-      label={`A long coat hook in ${finish}`}
-      ground={ground ?? (finish === 'yellow' ? 'plain' : 'soft')}
+      label={`A long coat hook, ${finish}`}
+      ground={ground ?? (finish === 'painted' ? 'plain' : 'soft')}
     >
       <g className={FINISH[finish]}>
         <rect x="172" y="62" width="56" height="190" rx="28" strokeWidth="0" />
@@ -92,7 +92,7 @@ export function CoatHookSide({ height = '140 mm' }: { height?: string }) {
 /** The hook at work, holding a coat. */
 export function CoatOnHook() {
   return (
-    <Drawing label="A heavy yellow raincoat hanging on the hook" ground="soft">
+    <Drawing label="A heavy raincoat hanging on the hook" ground="soft">
       <path
         d="M200 96c-20 0-34 12-42 30l-62 40-26 168h50l14-92v132h132V242l14 92h50l-26-168-62-40c-8-18-22-30-42-30Z"
         className="fill-brand stroke-foreground"

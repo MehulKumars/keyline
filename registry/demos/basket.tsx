@@ -9,7 +9,7 @@ const start: BasketLine[] = [
   {
     id: 'hook',
     name: 'Long coat hook',
-    detail: 'Black, 140 mm',
+    detail: 'Raw iron, 140 mm',
     price: 480,
     quantity: 2,
     media: <CoatHook />,

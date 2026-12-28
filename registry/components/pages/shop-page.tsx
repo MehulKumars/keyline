@@ -44,9 +44,9 @@ const content = {
         id: 'finish',
         label: 'Finish',
         values: [
-          { value: 'black', label: 'Black', picture: 'front' },
-          { value: 'yellow', label: 'Yellow', picture: 'yellow' },
-          { value: 'steel', label: 'Bare steel', picture: 'steel', soldOut: 'Back on 12 January' },
+          { value: 'raw', label: 'Raw iron', picture: 'front' },
+          { value: 'painted', label: 'Painted', picture: 'painted' },
+          { value: 'zinc', label: 'Zinc', picture: 'zinc', soldOut: 'Back on 12 January' },
         ],
       },
       {
@@ -150,7 +150,7 @@ export function ShopPage() {
               detail: labels.map((v) => v?.label).join(', '),
               price: hook.price + extra,
               quantity,
-              media: <CoatHook finish={choice.finish === 'yellow' ? 'yellow' : 'black'} />,
+              media: <CoatHook finish={choice.finish === 'painted' ? 'yellow' : 'black'} />,
             },
           ],
     )
@@ -180,11 +180,11 @@ export function ShopPage() {
             delivery={hook.delivery}
             options={hook.options}
             pictures={[
-              { id: 'front', label: 'In black, from the front', media: <CoatHook ground="brand" /> },
+              { id: 'front', label: 'Raw iron, from the front', media: <CoatHook ground="brand" /> },
               { id: 'coat', label: 'With a raincoat on it', media: <CoatOnHook /> },
               { id: 'side', label: 'From the side, with its height', media: <CoatHookSide /> },
-              { id: 'yellow', label: 'In yellow', media: <CoatHook finish="yellow" /> },
-              { id: 'steel', label: 'In bare steel', media: <CoatHook finish="steel" /> },
+              { id: 'painted', label: 'Painted', media: <CoatHook finish="painted" /> },
+              { id: 'zinc', label: 'In zinc', media: <CoatHook finish="zinc" /> },
             ]}
             onAdd={add}
             basketAction={

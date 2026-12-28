@@ -4,7 +4,7 @@ import { Link } from '@/components/ui/link'
 
 const wait = () => new Promise((done) => setTimeout(done, 500))
 
-/** Bare steel is sold out, but it can still be looked at. */
+/** Zinc is sold out, but it can still be looked at. */
 export function CoatHookForSale() {
   return (
     <ProductDetail
@@ -15,18 +15,18 @@ export function CoatHookForSale() {
       priceNote="with two screws and wall plugs"
       delivery="Order by 2 pm and it leaves today. Delivery is ₹60."
       pictures={[
-        { id: 'front', label: 'In black, from the front', media: <CoatHook /> },
+        { id: 'front', label: 'Raw iron, from the front', media: <CoatHook /> },
         { id: 'coat', label: 'With a raincoat on it', media: <CoatOnHook /> },
         { id: 'side', label: 'From the side, with its height', media: <CoatHookSide /> },
-        { id: 'steel', label: 'In bare steel', media: <CoatHook finish="steel" /> },
+        { id: 'zinc', label: 'In zinc', media: <CoatHook finish="zinc" /> },
       ]}
       options={[
         {
           id: 'finish',
           label: 'Finish',
           values: [
-            { value: 'black', label: 'Black', picture: 'front' },
-            { value: 'steel', label: 'Bare steel', picture: 'steel', soldOut: 'Back on 12 January' },
+            { value: 'raw', label: 'Raw iron', picture: 'front' },
+            { value: 'zinc', label: 'Zinc', picture: 'zinc', soldOut: 'Back on 12 January' },
           ],
         },
         {
