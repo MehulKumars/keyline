@@ -1,0 +1,16 @@
+{
+  "name": "press-kit-page",
+  "title": "Press kit page",
+  "kind": "page",
+  "group": "Game",
+  "summary": "Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.",
+  "useWhen": ["Games, apps, books and bands that others write about"],
+  "avoidWhen": ["Selling to players: use Game page", "A portfolio: use Portfolio page"],
+  "rules": [
+    "No form in front of the download",
+    "Write every text so it can be pasted as it is",
+    "Say plainly whether people may stream it"
+  ],
+  "keywords": ["press", "media kit", "download", "presskit", "logo"],
+  "theme": "nightshift"
+}

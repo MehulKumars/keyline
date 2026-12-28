@@ -1,0 +1,14 @@
+{
+  "name": "hud-bars",
+  "title": "HUD bars",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.",
+  "useWhen": ["Readouts over a canvas or a 3D scene", "Game prototypes and screenshots of one"],
+  "avoidWhen": ["Storage or quota in an app: use Meter", "How far a task has got: use Progress"],
+  "rules": [
+    "Show only what the player can act on",
+    "Put them in Hud, which keeps the middle of the screen free and lets clicks through"
+  ],
+  "keywords": ["health bar", "ammo", "stamina", "hud", "overlay"]
+}

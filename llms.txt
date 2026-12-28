@@ -105,6 +105,13 @@
 
 ## Blocks (page sections)
 
+- [Dialogue box](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/dialogue-box.tsx): Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
+- [Game hero](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-hero.tsx): The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
+- [Game menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-menu.tsx): A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+- [HUD bars](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hud-bars.tsx): Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+- [Media strip](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/media-strip.tsx): Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+- [Platform links](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/platform-links.tsx): Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
+- [Release timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/release-timeline.tsx): The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
 - [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
 - [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
 - [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
@@ -131,9 +138,16 @@
 - [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
 - [Site footer](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-footer.tsx): The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
 - [Site header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-header.tsx): The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+- [Cookie notice](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/cookie-notice.tsx): Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.
+- [Error page](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/error-page.tsx): When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?
+- [Maintenance](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/maintenance.tsx): Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?
+- [Not found](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/not-found.tsx): Says which address is missing, works out which page was meant from the spelling, and leaves one way home.
+- [Offline notice](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/offline-notice.tsx): A small bar while there is no connection, that says what is safe and leaves by itself when it is back.
 
 ## Pages (whole screens)
 
+- [Game page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/game-page.tsx): The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
+- [Press kit page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/press-kit-page.tsx): Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
 - [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
@@ -143,10 +157,12 @@
 - [Portfolio page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/portfolio-page.tsx): A personal site in two forms: one for work told in words, one for games and films that have to be seen.
 - [Resume page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/resume-page.tsx): A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 - [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
+- [Not found page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/not-found-page.tsx): A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.
 
 ## Hooks
 
 - [useBox](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-box.ts): The width, height and corner radius of an element, kept up to date.
+- [useGamepad](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-gamepad.ts): Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
 - [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers

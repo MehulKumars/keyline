@@ -1,0 +1,19 @@
+{
+  "name": "error-page",
+  "title": "Error page",
+  "kind": "block",
+  "group": "System",
+  "summary": "When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?",
+  "useWhen": ["A whole page or panel that could not load or save", "The fallback of an error boundary"],
+  "avoidWhen": [
+    "One field is wrong: use Field",
+    "A short message about one action: use Toast or Alert",
+    "A missing page: use Not found"
+  ],
+  "rules": [
+    "Start with what happened to their work",
+    "Name the thing that failed, not the code",
+    "Give an id only if someone can look it up"
+  ],
+  "keywords": ["500", "crash", "failed", "retry", "error boundary"]
+}

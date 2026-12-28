@@ -1,0 +1,12 @@
+{
+  "name": "not-found-page",
+  "title": "Not found page",
+  "kind": "page",
+  "group": "System",
+  "summary": "A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.",
+  "useWhen": ["The 404 page of a site"],
+  "avoidWhen": ["Inside an app with its own frame: use Not found"],
+  "rules": ["Pass your real pages", "One drawing that has to do with your subject"],
+  "keywords": ["404", "missing page", "error"],
+  "theme": "primer"
+}
