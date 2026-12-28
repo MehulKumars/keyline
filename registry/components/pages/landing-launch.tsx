@@ -71,6 +71,43 @@ const PlaceLink = ({ className }: { className?: string }) => (
   </a>
 )
 
+/** Shapes that stand on 40, each 24 wide. */
+const TOOLS = [
+  'M4 22h16v18H4z',
+  'M12 20a10 10 0 1 1 0 20 10 10 0 0 1 0-20z',
+  'M12 17 22 40H2z',
+  'M7 6h10v34H7z',
+  'M2 40a10 10 0 0 1 20 0z',
+  'M5 22h14v12H5zM2 36h20v4H2z',
+  'M7 14h10l4 11H3zM11 25h2v11h-2zM6 36h12v4H6z',
+  'M2 31h20v9H2z',
+  'M3 40V15h6v9h6v8h6v8z',
+  'M12 20a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+]
+
+/** Which tool stands where, so that no two neighbours are the same. */
+const TABLES = ['07418529631064273598', '46137092850431572689']
+
+/** The sentence says forty, so there are forty, on one long table. On phones on two. */
+function FortyTools() {
+  return (
+    <div className="grid w-full gap-x-3 sm:grid-cols-2">
+      {TABLES.map((table) => (
+        <svg
+          key={table}
+          viewBox="0 0 548 40"
+          aria-hidden="true"
+          className="block w-full border-current/25 fill-current first:max-sm:mb-6 first:max-sm:border-b"
+        >
+          {[...table].map((tool, i) => (
+            <path key={i} transform={`translate(${i * 27.5} 0)`} fillRule="evenodd" d={TOOLS[Number(tool)]} />
+          ))}
+        </svg>
+      ))}
+    </div>
+  )
+}
+
 function Programme() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6 sm:pb-32">
@@ -115,6 +152,7 @@ export function LandingLaunch({
           <HeroStatement
             className="pt-8 sm:pt-12"
             statement={<RevealText>{content.statement}</RevealText>}
+            standing={<FortyTools />}
             action={<PlaceLink />}
           >
             <p className="font-semibold text-brand-foreground text-lg">{content.when}</p>

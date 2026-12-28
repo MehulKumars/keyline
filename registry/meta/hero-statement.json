@@ -3,7 +3,7 @@
   "title": "Hero statement",
   "kind": "block",
   "group": "Site",
-  "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
+  "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
   "useWhen": [
     "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
     "There is nothing to show yet, not even a small example"
@@ -15,6 +15,8 @@
   "rules": [
     "A full sentence with a verb, 12 to 25 words, about this product only",
     "Do not colour single words",
+    "Give `standing` whenever the sentence names something that can be drawn, shown or counted. It must be in the sentence: a bird for a bird log, the time left for something that leaves at a time",
+    "One thing only, and it touches the line. No pattern, no abstract shape",
     "Put price, platforms and limits under the line, in one or two short paragraphs"
   ],
   "keywords": ["hero", "landing", "opening", "headline", "text", "typography"]

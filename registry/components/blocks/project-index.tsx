@@ -42,9 +42,12 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
                   {p.name}
                 </a>
               </h3>
-              <p className="mt-2 flex flex-wrap justify-between gap-x-6">
+              {/* The note keeps its own column, so it stands in the same place however long the line is. */}
+              <p className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6">
                 <span className="max-w-[46ch]">{p.line}</span>
-                {p.note && <span className="text-muted-foreground tabular-nums">{p.note}</span>}
+                {p.note && (
+                  <span className="max-w-[16ch] text-right text-muted-foreground tabular-nums">{p.note}</span>
+                )}
               </p>
             </div>
             <div className="max-lg:mt-4 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:w-[38%] lg:pt-6">
