@@ -3,7 +3,7 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { Link } from '@/components/ui/link'
 import { cn } from '@/lib/cn'
 
-export interface PersonIntroProps extends Omit<ComponentProps<'header'>, 'title'> {
+export interface PersonIntroProps extends Omit<ComponentProps<'header'>, 'title' | 'about'> {
   name: string
   /** Goes on from the name and says what the person makes, and for whom: "builds tools for small theatres." */
   does: string

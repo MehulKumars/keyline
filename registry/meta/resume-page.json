@@ -1,0 +1,15 @@
+{
+  "name": "resume-page",
+  "title": "Resume page",
+  "kind": "page",
+  "group": "Showcase",
+  "theme": "primer",
+  "summary": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
+  "useWhen": ["A CV or résumé with its own address", "When people will print it or save it as a PDF"],
+  "avoidWhen": ["A personal site: use Portfolio page"],
+  "rules": [
+    "Check the print view after changing the text: one page is the goal",
+    "Write points that someone could ask you about"
+  ],
+  "keywords": ["cv", "resume", "print", "a4", "pdf", "job"]
+}

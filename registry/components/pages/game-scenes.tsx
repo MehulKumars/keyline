@@ -200,12 +200,10 @@ export function HouseScene({ label, className }: SceneProps) {
   return (
     <div
       ref={box}
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
       className={cn('dark relative size-full overflow-hidden bg-background', className)}
       style={{ '--x': '52%', '--y': '70%' } as CSSProperties}
     >
+      {label && <span role="img" aria-label={label} className="absolute inset-0" />}
       <Frame className="absolute inset-0">
         <HouseLayer />
       </Frame>

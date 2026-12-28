@@ -26,7 +26,7 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
   return (
     <section data-slot="project-index" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
       <h2 className="text-muted-foreground">{title}</h2>
-      <ol className="relative mt-5 max-lg:grid max-lg:gap-12 lg:mt-3">
+      <ol className="relative mt-5 max-lg:grid max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-12 lg:mt-3">
         {projects.map((p, i) => (
           <li key={p.href} data-active={i === at || undefined} className="group/project">
             <div

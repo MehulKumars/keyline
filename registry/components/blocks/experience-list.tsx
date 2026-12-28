@@ -26,7 +26,7 @@ export function ExperienceList({ title, items, className, ...props }: Experience
         {items.map((x) => (
           <li
             key={`${x.period}-${x.place}`}
-            className="grid gap-x-8 gap-y-1 border-b py-5 last:border-b-0 sm:grid-cols-[9rem_minmax(0,1fr)] print:break-inside-avoid print:grid-cols-[7rem_minmax(0,1fr)] print:py-2.5"
+            className="grid gap-x-8 gap-y-1 border-b py-5 last:border-b-0 sm:grid-cols-[8rem_minmax(0,1fr)] print:break-inside-avoid print:grid-cols-[7rem_minmax(0,1fr)] print:py-2.5"
           >
             <p className="text-muted-foreground tabular-nums">{x.period}</p>
             <div>

@@ -32,7 +32,7 @@ export function LedgerPicture() {
         </ul>
         <div className="mt-3 flex items-center justify-between gap-3">
           <p className="text-sm">
-            Marek owes you <span className="font-semibold tabular-nums">16.27</span>
+            Marek owes you <span className="font-semibold">16.27</span>
           </p>
           <Button size="sm" tabIndex={-1}>
             Settle up
@@ -53,11 +53,11 @@ export function RotaPicture() {
     [2, 2, 4, 'Brass band', 'bg-chart-2/20 border-chart-2'],
     [3, 0, 3, 'Choir', 'bg-chart-1/20 border-chart-1'],
     [4, 1, 2, 'Drums', 'bg-chart-4/20 border-chart-4'],
-    [4, 4, 2, 'Open', 'bg-transparent border-border-strong border-dashed'],
+    [4, 4, 2, 'Open', 'bg-transparent border-border-strong border border-dashed'],
   ]
   return (
     <div inert className={cn(still, 'bg-sunken pt-[7%] pl-[7%]')}>
-      <div className="grid h-full w-[34rem] grid-cols-5 grid-rows-[auto_1fr] rounded-tl-xl bg-card text-card-foreground shadow-md">
+      <div className="grid h-full w-[max(34rem,100%)] grid-cols-5 grid-rows-[auto_1fr] rounded-tl-xl bg-card text-card-foreground shadow-md">
         {days.map((d) => (
           <p key={d} className="border-b px-3 py-2 font-medium text-sm not-last:border-r">
             {d}
@@ -95,7 +95,7 @@ export function TrailPicture() {
   return (
     <div inert className={cn(still, 'bg-foreground text-background')}>
       <div className="absolute top-[8%] left-[7%] grid gap-0.5">
-        <p className="type-display text-4xl tabular-nums">1,240 m</p>
+        <p className="type-display text-4xl">1,240 m</p>
         <p className="text-sm opacity-70">up, over 19.4 km</p>
       </div>
       <svg
@@ -112,7 +112,7 @@ export function TrailPicture() {
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <span className="absolute top-[45%] left-[63.2%] size-3.5 -translate-x-1/2 rounded-full border-2 border-foreground bg-brand" />
+      <span className="absolute top-[55%] left-[65.2%] size-3.5 -translate-1/2 rounded-full border-2 border-foreground bg-brand" />
     </div>
   )
 }

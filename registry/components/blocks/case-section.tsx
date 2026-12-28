@@ -11,7 +11,14 @@ export interface CaseSectionProps extends Omit<ComponentProps<'section'>, 'title
   /** What is different now. Leave numbers out unless they were measured. */
   result: ReactNode
   /** Two pictures of the same thing with a line to drag between them. */
-  compare?: { before: ReactNode; after: ReactNode; beforeLabel?: string; afterLabel?: string }
+  compare?: {
+    before: ReactNode
+    after: ReactNode
+    beforeLabel?: string
+    afterLabel?: string
+    /** Where the line starts, 0 to 100. Low shows more of the after picture. */
+    defaultValue?: number
+  }
   /** One picture, when there is nothing to compare. */
   media?: ReactNode
   caption?: ReactNode

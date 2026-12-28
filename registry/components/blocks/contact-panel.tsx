@@ -32,7 +32,7 @@ function Clock({ timeZone, place }: { timeZone: string; place?: string }) {
   }, [])
   const time = now?.toLocaleTimeString('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' })
   return (
-    <p className="text-muted-foreground tabular-nums">
+    <p className="text-muted-foreground">
       {time ? `It is ${time} now in ${place ?? timeZone.split('/').pop()?.replace('_', ' ')}.` : ' '}
     </p>
   )

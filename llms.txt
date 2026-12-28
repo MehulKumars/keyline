@@ -126,7 +126,10 @@
 - [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - [Lesson page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/lesson-page.tsx): One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+- [Case study page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/case-study-page.tsx): One project told through its decisions, each beside a picture that can be compared before and after.
+- [Open source page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/open-source-page.tsx): The front page of a repository: one line on what it does, the install command, and the tool working right there.
 - [Portfolio page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/portfolio-page.tsx): A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- [Resume page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/resume-page.tsx): A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 
 ## Hooks
 

@@ -4468,6 +4468,94 @@
       "packages": []
     },
     {
+      "name": "case-study-page",
+      "title": "Case study page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "One project told through its decisions, each beside a picture that can be compared before and after.",
+      "useWhen": [
+        "Showing how you work, for a portfolio",
+        "A write-up of a redesign"
+      ],
+      "avoidWhen": [
+        "Showing many projects: use Portfolio page",
+        "A technical article: use Article page"
+      ],
+      "rules": [
+        "Two to four Case sections, one decision each",
+        "Say what did not work. It is the part people believe"
+      ],
+      "keywords": [
+        "portfolio",
+        "case study",
+        "redesign",
+        "project"
+      ],
+      "source": "registry/components/pages/case-study-page.tsx",
+      "demo": "registry/demos/case-study-page.tsx",
+      "demos": [
+        "BusStop"
+      ],
+      "exports": [
+        "CaseStudyPage"
+      ],
+      "needs": [
+        "case-section",
+        "cn",
+        "link",
+        "project-hero",
+        "prose"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "open-source-page",
+      "title": "Open source page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "enamel",
+      "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
+      "useWhen": [
+        "The site of a library, command line tool or small app",
+        "A project that can show itself in the browser"
+      ],
+      "avoidWhen": [
+        "Docs: use Docs page",
+        "A paid product with plans: use a landing page"
+      ],
+      "rules": [
+        "Drawn for the Enamel theme. It has the one full brand band a site gets",
+        "The proof must be real: run the tool or a small version of it, not a recording of it",
+        "No download counts or stars unless they are read live"
+      ],
+      "keywords": [
+        "repository",
+        "github",
+        "library",
+        "cli",
+        "launch",
+        "install"
+      ],
+      "source": "registry/components/pages/open-source-page.tsx",
+      "demo": "registry/demos/open-source-page.tsx",
+      "demos": [
+        "LogCleaner"
+      ],
+      "exports": [
+        "OpenSourcePage"
+      ],
+      "needs": [
+        "code-block",
+        "copy-button",
+        "link",
+        "textarea"
+      ],
+      "packages": []
+    },
+    {
       "name": "portfolio-page",
       "title": "Portfolio page",
       "kind": "page",
@@ -4524,6 +4612,49 @@
         "project-index"
       ],
       "packages": []
+    },
+    {
+      "name": "resume-page",
+      "title": "Resume page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
+      "useWhen": [
+        "A CV or résumé with its own address",
+        "When people will print it or save it as a PDF"
+      ],
+      "avoidWhen": [
+        "A personal site: use Portfolio page"
+      ],
+      "rules": [
+        "Check the print view after changing the text: one page is the goal",
+        "Write points that someone could ask you about"
+      ],
+      "keywords": [
+        "cv",
+        "resume",
+        "print",
+        "a4",
+        "pdf",
+        "job"
+      ],
+      "source": "registry/components/pages/resume-page.tsx",
+      "demo": "registry/demos/resume-page.tsx",
+      "demos": [
+        "OnePage"
+      ],
+      "exports": [
+        "ResumePage"
+      ],
+      "needs": [
+        "button",
+        "experience-list",
+        "link"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "use-box",
