@@ -29,12 +29,23 @@ function walk(path: string, found: string[]) {
     found.push(path)
 }
 
+/** A project can keep its parts elsewhere and say so in components.json. */
+function chosen(dir: string): string[] {
+  try {
+    const { ui } = JSON.parse(readFileSync(join(dir, 'components.json'), 'utf8')).aliases
+    const path = String(ui).replace(/^[@~]\//, '')
+    return [join(dir, 'src', path), join(dir, path)]
+  } catch {
+    return []
+  }
+}
+
 /** Looks upwards from a file for the folder that holds the project's own parts. */
 const known = new Map<string, string[]>()
 function partsNear(dir: string): string[] {
   const hit = known.get(dir)
   if (hit) return hit
-  const ui = UI.map((p) => join(dir, p)).find(existsSync)
+  const ui = [...chosen(dir), ...UI.map((p) => join(dir, p))].find(existsSync)
   const up = dirname(dir)
   const parts = ui
     ? readdirSync(ui).map((f) => f.replace(/\.\w+$/, ''))

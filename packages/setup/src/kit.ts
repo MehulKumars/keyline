@@ -1,0 +1,22 @@
+/** What the setup carries into a project. Collected by build.ts and written into the bundle. */
+export interface Kit {
+  themes: {
+    id: string
+    title: string
+    goodFor: string
+    css: string
+    /** npm packages with their versions. */
+    fonts: Record<string, string>
+    /** What to @import for those fonts. */
+    fontImports: string[]
+  }[]
+  tailwind: string
+  /** Base styles for Tailwind, and the part of them that works without it. */
+  base: string
+  plainBase: string
+  /** The short index that every session sees, and the long list it points to. */
+  index: string
+  parts: string
+  design: string
+  check: string
+}

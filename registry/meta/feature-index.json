@@ -1,0 +1,22 @@
+{
+  "name": "feature-index",
+  "title": "Feature index",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Every feature as a dense list in groups, one line each. Answers \"does it have the thing I need?\"",
+  "useWhen": [
+    "Ten to forty features that people search for one of",
+    "Tools that are compared by what they can do"
+  ],
+  "avoidWhen": [
+    "You want to explain one feature: use Feature story",
+    "Facts with a value, such as sizes and limits: use Specs",
+    "Fewer than eight features: write them as prose or use Feature pair"
+  ],
+  "rules": [
+    "Names are the words people search for",
+    "Details say how it behaves, in under 15 words",
+    "Groups follow what people do, not how the code is built"
+  ],
+  "keywords": ["features", "list", "grid", "capabilities", "all features"]
+}

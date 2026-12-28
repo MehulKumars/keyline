@@ -1,0 +1,17 @@
+{
+  "name": "team",
+  "title": "Team",
+  "kind": "block",
+  "group": "Site",
+  "summary": "A list of the people, with large names, what they do and what to ask them. Answers \"who will I be dealing with?\"",
+  "useWhen": [
+    "Studios, clinics, workshops and small companies where the people are the reason",
+    "Up to about ten people"
+  ],
+  "avoidWhen": ["A large staff directory: use Data table", "People in an app: use Item with Avatar"],
+  "rules": [
+    "Say what to ask each person, not where they studied",
+    "Use real photos in one style, or none for anyone"
+  ],
+  "keywords": ["people", "about", "staff", "members", "crew"]
+}

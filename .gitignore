@@ -7,3 +7,4 @@ apps/docs/dist
 shots
 coverage
 .env*
+apps/docs/public/r

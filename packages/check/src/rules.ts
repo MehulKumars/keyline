@@ -1,4 +1,15 @@
-import { attr, classes, type Doc, type El, has, stringsIn, type Text, textOf, within } from './markup.ts'
+import {
+  apart,
+  attr,
+  classes,
+  type Doc,
+  type El,
+  has,
+  stringsIn,
+  type Text,
+  textOf,
+  within,
+} from './markup.ts'
 
 /** `error` breaks the system. `hint` is a habit that makes a page look machine-made. */
 export type Level = 'error' | 'hint'
@@ -292,6 +303,9 @@ export const rules: Rule[] = [
         return hs.flatMap((h, i) => {
           const prev = hs[i - 1]
           if (!prev) return []
+          // <Section title="Bills"> may well hold the heading in between.
+          const titled = (e: El) => /^[A-Z]/.test(e.name) && has(e, 'title', 'heading')
+          if (els.some((e) => titled(e) && e.pos > prev.pos && e.pos < h.pos)) return []
           const [a, b] = [Number(prev.name[1]), Number(h.name[1])]
           return b > a + 1 ? [{ pos: h.pos, message: `The heading level jumps from h${a} to h${b}.` }] : []
         })
@@ -603,16 +617,17 @@ export const rules: Rule[] = [
     find: (c) => {
       if (!/^[jt]sx$|^astro$/.test(c.ext) || isPart(c) || isShowcase(c)) return []
       return views(c).flatMap((els) => {
-        const labels = new Set<string>()
+        const seen: El[] = []
         const out: Hit[] = []
         for (const e of els) {
           if (e.name !== 'Button' || e.spread || e.repeated || e.host || within(e, isPopup)) continue
           const v = attr(e, 'variant')
           if (v && !/^['"]?(?:primary|default)['"]?$/.test(v.value)) continue
           const label = textOf(e)
-          if (labels.has(label)) continue
-          labels.add(label)
-          if (labels.size > 1)
+          const before = seen.filter((s) => !apart(s, e))
+          seen.push(e)
+          // The same action twice on a long page is one action.
+          if (before.length && !before.some((s) => textOf(s) === label))
             out.push({
               pos: e.pos,
               message: `${quote(label || 'This button')} is another primary button in the same view.`,
