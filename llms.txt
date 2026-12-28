@@ -1,0 +1,14 @@
+# Millwork
+
+> A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with `npx shadcn@latest add MehulKumars/millwork/<name>`. Read DESIGN.md for the design rules first.
+
+## Components
+
+- [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Spinner](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
+- [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
+
+## Helpers
+
+- [cn](https://github.com/MehulKumars/millwork/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Millwork's own utilities.
+- [Motion presets](https://github.com/MehulKumars/millwork/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
