@@ -26,6 +26,8 @@
 - [Code block](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
 - [Copy button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
 - [Description list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Loop video](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/loop-video.tsx): A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
+- [Prose](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/prose.tsx): Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - [Separator](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
 - [Alert](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
 - [Empty](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
@@ -119,6 +121,20 @@
 - [Settings section](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/settings-section.tsx): Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - [Setup checklist](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/setup-checklist.tsx): The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - [Split inbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/split-inbox.tsx): A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
+- [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- [Docs layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/docs-layout.tsx): Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- [Exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/exercise.tsx): One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- [Lesson layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/lesson-layout.tsx): A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- [Table of contents](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/table-of-contents.tsx): The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+- [Case section](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/case-section.tsx): One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
+- [Contact panel](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/contact-panel.tsx): One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
+- [Experience list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/experience-list.tsx): Jobs or studies with the years in one column. Answers: where has this person learned their trade?
+- [Person intro](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/person-intro.tsx): Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
+- [Project grid](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/project-grid.tsx): Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
+- [Project hero](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/project-hero.tsx): The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
+- [Project index](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/project-index.tsx): Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
 - [Onboarding steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/onboarding-steps.tsx): A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
 - [Reset password](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/reset-password.tsx): Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
 - [Sign in](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-in.tsx): Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
@@ -134,6 +150,14 @@
 
 ## Pages (whole screens)
 
+- [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- [Lesson page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/lesson-page.tsx): One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+- [Case study page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/case-study-page.tsx): One project told through its decisions, each beside a picture that can be compared before and after.
+- [Open source page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/open-source-page.tsx): The front page of a repository: one line on what it does, the install command, and the tool working right there.
+- [Portfolio page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/portfolio-page.tsx): A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- [Resume page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/resume-page.tsx): A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 - [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
 ## Hooks
