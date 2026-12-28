@@ -22,7 +22,7 @@ export function HeroDemo({ title, children, detail, action, className }: HeroDem
         className,
       )}
     >
-      <h1 className="type-display max-w-[34ch] text-4xl">{title}</h1>
+      <h1 className="type-display text-4xl">{title}</h1>
       <div className="mt-6 min-w-0 flex-1 sm:mt-8">{children}</div>
       <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
         {detail && <div className="max-w-[54ch] text-pretty text-muted-foreground">{detail}</div>}

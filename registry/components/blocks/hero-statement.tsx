@@ -20,11 +20,11 @@ export function HeroStatement({ statement, children, action, className }: HeroSt
       )}
     >
       {/* The sentence has the whole width to itself. Nothing beside it, so nothing competes. */}
-      <h1 className="type-display max-w-[34ch] text-pretty text-6xl">{statement}</h1>
+      <h1 className="type-display max-w-[34ch] text-6xl">{statement}</h1>
       {(children || action) && (
         <div className="mt-12 grid gap-x-16 gap-y-8 border-current/25 border-t pt-6 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_auto]">
           {children && (
-            <div className="grid content-start gap-x-12 gap-y-3 text-muted-foreground *:max-w-[46ch] md:grid-flow-col md:auto-cols-fr">
+            <div className="grid content-start gap-x-12 gap-y-3 text-muted-foreground *:max-w-[46ch] md:grid-flow-col lg:pt-2.5 md:auto-cols-fr">
               {children}
             </div>
           )}
