@@ -1,0 +1,10 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A button that stays pressed.",
+  "useWhen": ["Bold, pin, mute and other on or off actions in a toolbar"],
+  "avoidWhen": ["A setting with a description: use Switch", "Several related options: use Toggle group"],
+  "keywords": ["pressed", "toolbar button"]
+}

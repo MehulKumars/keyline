@@ -1,0 +1,11 @@
+{
+  "name": "meter",
+  "title": "Meter",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "How much of a fixed amount is in use, turning amber then red with words.",
+  "useWhen": ["Storage, seats, API quota, budget used"],
+  "avoidWhen": ["A task moving towards done: use Progress", "A figure with no limit: use Stat"],
+  "rules": ["Pass format so the amount has units"],
+  "keywords": ["quota", "storage", "usage", "gauge", "limit"]
+}

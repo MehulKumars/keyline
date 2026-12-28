@@ -5,10 +5,48 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Avatar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
+- [Badge](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
+- [Card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
+- [Code block](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
+- [Copy button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
+- [Description list](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Separator](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
+- [Alert](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
+- [Empty](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
+- [Meter](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/meter.tsx): How much of a fixed amount is in use, turning amber then red with words.
+- [Progress](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/progress.tsx): A bar for how far a task has got, with an unknown-length state.
+- [Skeleton](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/skeleton.tsx): Grey shapes with a shimmer that hold the layout while content loads.
 - [Spinner](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
+- [Checkbox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
+- [Combobox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
+- [Field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
+- [Input](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input.tsx): A single line of text.
+- [Input group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input-group.tsx): An input with an icon, unit or button inside one outline.
+- [Label](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/label.tsx): The words that name a control outside a Field.
+- [Number field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/number-field.tsx): An exact number with step buttons and a label you can drag.
+- [OTP field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/otp-field.tsx): Separate boxes for a one-time code, filled by typing or pasting.
+- [Password field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/password-field.tsx): A password box with show and hide, and an optional length and variety hint.
+- [Radio group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
+- [Select](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/select.tsx): Pick one from a short known list that opens on click.
+- [Slider](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/slider.tsx): Drag to set a rough number or a range.
+- [Switch](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
+- [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
+- [Toggle](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
+- [Toggle group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
+- [Alert dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
+- [Context menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
 - [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
+- [Drawer](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/drawer.tsx): A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- [Dropdown menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dropdown-menu.tsx): A list of actions or view settings under a button, with shortcuts, ticks and submenus.
+- [Popover](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/popover.tsx): A small floating panel tied to the button that opened it.
+- [Preview card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/preview-card.tsx): A peek at where a link goes, shown on hover.
+- [Sheet](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
+- [Toast](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
+- [Tooltip](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/millwork/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Millwork's own utilities.
 - [Motion presets](https://github.com/MehulKumars/millwork/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Menu styles](https://github.com/MehulKumars/millwork/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

@@ -1,0 +1,14 @@
+{
+  "name": "code-block",
+  "title": "Code block",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "Source with a filename, copy, wrap toggle and marked lines.",
+  "useWhen": [
+    "Commands and snippets in docs or settings",
+    "Showing highlighted output from Shiki as children"
+  ],
+  "avoidWhen": ["Editing code: use a real editor", "A single short value: use Copy button beside it"],
+  "rules": ["No highlighter is included; pass highlighted children if you have one"],
+  "keywords": ["code", "snippet", "syntax", "pre", "terminal"]
+}

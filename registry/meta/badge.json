@@ -1,0 +1,15 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "A short label for a state or a count, quiet by default, in six tones.",
+  "useWhen": ["A record's state next to its name", "A small count or version"],
+  "avoidWhen": [
+    "Something to click: use Button",
+    "A message with a sentence: use Alert",
+    "News above a headline: leave it out"
+  ],
+  "rules": ["Status tones mean status and nothing else"],
+  "keywords": ["tag", "chip", "pill", "status", "label"]
+}

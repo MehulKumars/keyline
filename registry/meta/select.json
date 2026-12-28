@@ -1,0 +1,14 @@
+{
+  "name": "select",
+  "title": "Select",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Pick one from a short known list that opens on click.",
+  "useWhen": ["About five to fifteen fixed options", "Options that need icons or groups"],
+  "avoidWhen": [
+    "Two to four options worth seeing at once: use Radio group or Toggle group",
+    "A long list people search: use Combobox",
+    "Actions rather than values: use Dropdown menu"
+  ],
+  "keywords": ["dropdown", "picker", "options"]
+}

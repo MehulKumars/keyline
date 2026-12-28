@@ -1,0 +1,13 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "An on or off setting that applies immediately.",
+  "useWhen": ["Settings that take effect without a save button"],
+  "avoidWhen": [
+    "A choice saved with the form: use Checkbox",
+    "Two named options such as monthly and yearly: use Toggle group"
+  ],
+  "keywords": ["toggle", "on off", "setting"]
+}

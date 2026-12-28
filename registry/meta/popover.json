@@ -1,0 +1,14 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A small floating panel tied to the button that opened it.",
+  "useWhen": ["A few controls or a short form that belong to one button"],
+  "avoidWhen": [
+    "A plain list of actions: use Dropdown menu",
+    "A label for an icon button: use Tooltip",
+    "A blocking question: use Dialog"
+  ],
+  "keywords": ["floating", "panel", "popup"]
+}

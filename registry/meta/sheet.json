@@ -1,0 +1,18 @@
+{
+  "name": "sheet",
+  "title": "Sheet",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A panel from the edge of the screen for details or a longer form beside the page.",
+  "useWhen": [
+    "Looking at or editing one item without losing the list behind it",
+    "Filters or settings with more content than a dialog holds"
+  ],
+  "avoidWhen": [
+    "A short question: use Dialog",
+    "A phone action list that should be dragged away: use Drawer",
+    "Permanent navigation: use Sidebar"
+  ],
+  "rules": ["Only SheetBody scrolls"],
+  "keywords": ["panel", "side", "offcanvas", "slide"]
+}
