@@ -462,8 +462,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HeroDemo: title, detail?, action
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
   - HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
-  - HeroStatement: statement, action?
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers "is this for me?"
+  - HeroStatement: statement, action?, standing?
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
   - HowItWorks: title, steps: {title, body, picture}[]
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
