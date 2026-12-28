@@ -5772,7 +5772,9 @@
       "rules": [
         "Sound never starts by itself",
         "The first platform link is the one that counts, usually the wishlist",
-        "Say what is hard to take in plain words"
+        "Say what is hard to take in plain words",
+        "No key art yet: leave media out and a marked stand-in is drawn. Never ship it",
+        "With trailer, media is the poster and the film opens large from a button"
       ],
       "keywords": [
         "game",
@@ -5787,15 +5789,19 @@
       "source": "registry/components/blocks/game-hero.tsx",
       "demo": "registry/demos/game-hero.tsx",
       "demos": [
-        "HerringRun"
+        "HerringRun",
+        "BeforeTheArt",
+        "WithTrailer"
       ],
       "exports": [
         "GameHero"
       ],
-      "props": "GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
+      "props": "GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
       "needs": [
         "button",
         "cn",
+        "dialog",
+        "media-strip",
         "platform-links"
       ],
       "packages": [
@@ -5908,7 +5914,9 @@
       ],
       "rules": [
         "Set --edge to the page's side padding, so the first picture lines up with the text",
-        "Labels say what is happening, not Screenshot 3"
+        "Labels say what is happening, not Screenshot 3",
+        "A picture that is still to be made: give only its label and a marked stand-in is drawn",
+        "A trailer is a clip with its poster as media, the film as large and a length"
       ],
       "keywords": [
         "gallery",
@@ -5917,22 +5925,27 @@
         "carousel",
         "trailer"
       ],
+      "files": [
+        "components/blocks/art-to-come.tsx"
+      ],
       "looks": {
         "*": "nightshift dark"
       },
       "source": "registry/components/blocks/media-strip.tsx",
       "demo": "registry/demos/media-strip.tsx",
       "demos": [
-        "PicturesAndAClip"
+        "PicturesAndAClip",
+        "TrailerAndEmptyFrames"
       ],
       "exports": [
         "MediaStrip"
       ],
-      "props": "MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]",
+      "props": "MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]\nArtToCome: label?, note?, seed?",
       "needs": [
         "button",
         "cn",
-        "dialog"
+        "dialog",
+        "surface"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -6245,7 +6258,7 @@
         "Exercise",
         "Quiz"
       ],
-      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?",
+      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?, onFinish?",
       "needs": [
         "button",
         "cn",
@@ -6293,7 +6306,7 @@
       "exports": [
         "LessonLayout"
       ],
-      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
+      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
         "app-link",
         "button",
