@@ -1,0 +1,10 @@
+{
+  "name": "description-list",
+  "title": "Description list",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "Names and values of one record, as rows or a grid.",
+  "useWhen": ["Order, server or profile details", "A summary before confirming"],
+  "avoidWhen": ["Many records with the same fields: use Table", "Editable settings: use form fields"],
+  "keywords": ["details", "key value", "dl", "summary", "metadata"]
+}

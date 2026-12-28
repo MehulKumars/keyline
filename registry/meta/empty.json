@@ -1,0 +1,11 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "The state of a list or screen with nothing in it: what will be here and the first step.",
+  "useWhen": ["A new account, an empty list, a search with no results"],
+  "avoidWhen": ["Content is still loading: use Skeleton", "Something failed: use Alert"],
+  "rules": ["Offer the first step"],
+  "keywords": ["empty state", "no results", "blank", "zero"]
+}

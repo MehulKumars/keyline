@@ -1,0 +1,15 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "Grey shapes with a shimmer that hold the layout while content loads.",
+  "useWhen": ["The shape of the coming content is known and loading takes over 300ms"],
+  "avoidWhen": [
+    "A button is working: use Button loading",
+    "Length of the task is known: use Progress",
+    "Table rows: Data table has its own loading state"
+  ],
+  "rules": ["Mirror the real layout", "Put aria-busy on the loading region"],
+  "keywords": ["loading", "placeholder", "shimmer"]
+}
