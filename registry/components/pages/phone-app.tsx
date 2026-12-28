@@ -538,7 +538,7 @@ function Phone({
           <Skeleton className="h-96 rounded-2xl" />
           <Skeleton shape="text" lines={2} className="pt-8" />
         </div>
-      ) : state === 'error' ? (
+      ) : state === 'error' && tab === 'dinners' ? (
         <Empty className="flex-1 justify-center">
           <EmptyTitle as="h1">You are offline</EmptyTitle>
           <EmptyDescription>
