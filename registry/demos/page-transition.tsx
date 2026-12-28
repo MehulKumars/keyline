@@ -58,7 +58,7 @@ export function Walks() {
 
   if (walk)
     return (
-      <article className="grid min-h-[34rem] w-full max-w-xl content-start gap-5">
+      <article className="grid min-h-[34rem] w-full max-w-xl content-start gap-5 px-2">
         <Button
           variant="ghost"
           className="justify-self-start"
@@ -82,7 +82,7 @@ export function Walks() {
     )
 
   return (
-    <div className="grid min-h-[34rem] w-full max-w-xl content-start gap-4">
+    <div className="grid min-h-[34rem] w-full max-w-xl content-start gap-4 px-2">
       <h3 className="font-semibold text-lg">Walks from the station</h3>
       <ul>
         {walks.map((w) => (
