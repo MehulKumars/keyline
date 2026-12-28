@@ -6353,6 +6353,101 @@
       ]
     },
     {
+      "name": "landing-app",
+      "type": "registry:block",
+      "title": "Landing page: app",
+      "description": "A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.",
+      "categories": [
+        "landing-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/closing-action",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/feature-pair",
+        "MehulKumars/keyline/feature-story",
+        "MehulKumars/keyline/hero-media",
+        "MehulKumars/keyline/item",
+        "MehulKumars/keyline/pricing",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/landing-app.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/landing-app.tsx"
+        }
+      ]
+    },
+    {
+      "name": "landing-launch",
+      "type": "registry:block",
+      "title": "Landing page: launch",
+      "description": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.",
+      "categories": [
+        "landing-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/gallery",
+        "MehulKumars/keyline/hero-statement",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/newsletter",
+        "MehulKumars/keyline/questions",
+        "MehulKumars/keyline/reveal",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/specs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/landing-launch.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/landing-launch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "landing-tool",
+      "type": "registry:block",
+      "title": "Landing page: tool",
+      "description": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.",
+      "categories": [
+        "landing-pages"
+      ],
+      "dependencies": [
+        " items={content.reads.map((name) => ({ name }))} "
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/closing-action",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/comparison",
+        "MehulKumars/keyline/feature-index",
+        "MehulKumars/keyline/hero-demo",
+        "MehulKumars/keyline/how-it-works",
+        "MehulKumars/keyline/logo-row",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/landing-tool.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/landing-tool.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-page",
       "type": "registry:block",
       "title": "Article page",

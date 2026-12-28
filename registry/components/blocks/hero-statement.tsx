@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn'
 
 export interface HeroStatementProps {
   /** One whole sentence, 12 to 25 words, that says exactly what the thing does. */
-  statement: string
+  statement: ReactNode
   /** What the sentence leaves out: who it is for, what it runs on, what it costs. */
   children?: ReactNode
   action?: ReactNode
