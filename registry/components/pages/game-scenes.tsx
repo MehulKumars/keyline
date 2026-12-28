@@ -76,7 +76,7 @@ const WINDOWS = [
 
 function HouseLayer({ lit }: { lit?: boolean }) {
   const id = useId()
-  const up = lit ? 13 : 0
+  const up = lit ? 20 : 0
   const roll = dice(41)
   const back = Array.from({ length: 34 }, (_, i) =>
     spruce(i * 50 + roll() * 30, 640 - Math.sin(i / 5) * 40, 110 + roll() * 110),
@@ -207,7 +207,7 @@ export function HouseScene({ label, className }: SceneProps) {
       <Frame className="absolute inset-0">
         <HouseLayer />
       </Frame>
-      <Frame className="absolute inset-0 [mask-image:radial-gradient(circle_clamp(9rem,17vw,19rem)_at_var(--x)_var(--y),#000_15%,transparent)]">
+      <Frame className="absolute inset-0 [mask-image:radial-gradient(circle_clamp(9rem,19vw,22rem)_at_var(--x)_var(--y),#000_15%,transparent)]">
         <HouseLayer lit />
       </Frame>
       <Frame className="absolute inset-0 bg-transparent">

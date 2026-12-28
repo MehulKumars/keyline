@@ -1,0 +1,18 @@
+{
+  "name": "site-footer",
+  "title": "Site footer",
+  "kind": "block",
+  "group": "Site",
+  "summary": "The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers \"is there anything else, and who is behind this?\"",
+  "useWhen": ["The bottom of any public website", "You want the page to end on a sentence people remember"],
+  "avoidWhen": [
+    "Inside an app: leave the footer out",
+    "The last push to act: use Closing action, and put this after it"
+  ],
+  "rules": [
+    "Link only to pages that exist",
+    "Write a closing line that could belong to no other product, or pass your mark",
+    "Keep the note to one line: who made it, the licence or the address"
+  ],
+  "keywords": ["footer", "links", "copyright", "bottom"]
+}

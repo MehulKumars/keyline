@@ -1,0 +1,16 @@
+{
+  "name": "sign-in-page",
+  "title": "Sign-in page",
+  "kind": "page",
+  "group": "Sign in",
+  "summary": "The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.",
+  "useWhen": [
+    "A product with public information people check before signing in, such as opening hours or free slots"
+  ],
+  "avoidWhen": [
+    "Signing in inside a dialog: use Sign in alone",
+    "Nothing public to show: centre Sign in on an empty page"
+  ],
+  "rules": ["The board must be true and live, or leave it out", "The form never waits for the board"],
+  "keywords": ["login page", "auth page", "landing"]
+}
