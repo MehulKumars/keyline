@@ -5777,7 +5777,9 @@
         "button",
         "cn"
       ],
-      "packages": []
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "step-through",

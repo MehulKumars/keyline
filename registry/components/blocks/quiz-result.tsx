@@ -1,3 +1,6 @@
+'use client'
+
+import { CheckIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
@@ -44,7 +47,7 @@ export function QuizResult({ quiz, topics, next, onRetry, className, ...props }:
     >
       <h2 className="type-display max-w-[24ch] text-balance text-4xl">
         {start
-          ? `Look at ${and.format(again.slice(0, 2).map((t) => t.title))} again.`
+          ? `Look again at ${and.format(again.slice(0, 2).map((t) => t.title))}.`
           : 'You know all of this. Go on.'}
       </h2>
       <p className="mt-3 text-muted-foreground tabular-nums">
@@ -106,10 +109,22 @@ export function QuizResult({ quiz, topics, next, onRetry, className, ...props }:
         </ol>
       )}
       {start && sits.length > 0 && (
-        <p className="mt-6 max-w-[60ch] border-t pt-6 text-muted-foreground">
-          No need to repeat <span className="text-foreground">{and.format(sits.map((t) => t.title))}</span>.
-          You got every question about {sits.length === 1 ? 'it' : 'them'}.
-        </p>
+        <div className="mt-8 border-t pt-6">
+          <h3 className="font-semibold">No need to repeat</h3>
+          <ul className="mt-3 grid gap-2 text-sm">
+            {sits.map((t) => (
+              <li key={t.title} className="flex gap-2.5">
+                <CheckIcon weight="bold" className="mt-0.5 size-4 shrink-0 text-success-text" aria-hidden />
+                <span className="block first-letter:uppercase">
+                  {t.title}
+                  <span className="text-muted-foreground">
+                    , {t.asked === 1 ? 'the one question' : `all ${t.asked} questions`} right
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </section>
   )

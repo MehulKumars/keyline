@@ -46,7 +46,7 @@ export function NothingDue() {
         title="Birds of the coast"
         cards={[]}
         comesBack={() => 'tomorrow'}
-        after={<Button variant="secondary">Learn five new birds</Button>}
+        after={<Button variant="outline">Learn five new birds</Button>}
       />
     </div>
   )

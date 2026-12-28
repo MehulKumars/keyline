@@ -125,7 +125,9 @@ export function CourseMap({ topics, label = 'Course map', className, ...props }:
             {t.state === 'locked' ? (
               <div className="min-w-0 py-2.5 text-muted-foreground">
                 <p className="font-medium">{t.title}</p>
-                <p className="text-sm">Opens after {new Intl.ListFormat('en').format(missing(t))}</p>
+                <p className="text-sm">
+                  {t.length && `${t.length}. `}Opens after {new Intl.ListFormat('en').format(missing(t))}
+                </p>
               </div>
             ) : (
               <a

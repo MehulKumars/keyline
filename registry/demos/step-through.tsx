@@ -105,7 +105,7 @@ export function AddingPrices() {
                 key={price}
                 className={cn(
                   'grid size-11 place-items-center rounded-md border text-lg tabular-nums transition-colors duration-base',
-                  holding[i] === k && 'border-brand bg-brand-soft font-semibold text-brand-text',
+                  holding[i] === k && 'border-active font-semibold ring-1 ring-active',
                   (i === 11 || (holding[i] ?? 0) > k) && 'text-muted-foreground',
                 )}
               >

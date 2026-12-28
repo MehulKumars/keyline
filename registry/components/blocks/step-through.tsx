@@ -72,7 +72,7 @@ export function StepControls({ steps, className, ...props }: StepControlsProps) 
         <CaretLeftIcon />
       </Button>
       <Button
-        variant="secondary"
+        variant="outline"
         size="icon"
         aria-label={playing ? 'Pause' : ended ? 'Play again' : 'Play'}
         onClick={toggle}
@@ -193,13 +193,17 @@ export function StepThrough({
                       key={i}
                       ref={on ? current : undefined}
                       aria-current={on ? 'step' : undefined}
-                      className={cn('flex py-0.5 pr-5', on && 'bg-brand-soft')}
+                      // Neutral on purpose: a red or pink line reads as a mistake to someone new.
+                      className={cn(
+                        'flex border-transparent border-l-3 py-0.5 pr-5',
+                        on && 'border-active bg-accent',
+                      )}
                     >
                       <span
                         aria-hidden
                         className={cn(
-                          'w-12 shrink-0 select-none pr-4 text-right tabular-nums',
-                          on ? 'font-semibold text-brand-text' : 'text-muted-foreground',
+                          'w-11 shrink-0 select-none pr-4 text-right tabular-nums',
+                          on ? 'font-semibold' : 'text-muted-foreground',
                         )}
                       >
                         {i + 1}
@@ -227,16 +231,11 @@ export function StepThrough({
                     key={name}
                     className={cn(
                       '-mx-2 flex items-baseline justify-between gap-6 rounded-sm px-2 py-1 transition-colors duration-base',
-                      changed && 'bg-brand-soft',
+                      changed && 'bg-accent',
                     )}
                   >
                     <dt className="shrink-0 text-muted-foreground">{name}</dt>
-                    <dd
-                      className={cn(
-                        'min-w-0 break-words text-right',
-                        changed && 'font-semibold text-brand-text',
-                      )}
-                    >
+                    <dd className={cn('min-w-0 break-words text-right', changed && 'font-semibold')}>
                       {now ?? <span className="font-sans text-muted-foreground">not there yet</span>}
                       {changed && <span className="sr-only"> (changed)</span>}
                     </dd>

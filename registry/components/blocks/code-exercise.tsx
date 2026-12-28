@@ -110,6 +110,8 @@ export function CodeEditor({
       data-slot="code-editor"
       className={cn(
         'max-h-[28rem] overflow-auto rounded-md border border-input bg-sunken font-mono text-sm',
+        // Below 16px a phone zooms in when the box is tapped.
+        'max-sm:text-base',
         'has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:-outline-offset-1',
         className,
       )}
@@ -144,7 +146,7 @@ export function CodeEditor({
           autoCapitalize="off"
           autoCorrect="off"
           autoComplete="off"
-          className="block w-full resize-none overflow-x-auto overflow-y-hidden whitespace-pre bg-transparent py-3 pr-4 pl-1 outline-none max-sm:text-base max-sm:leading-(--text-sm--line-height)"
+          className="block w-full resize-none overflow-x-auto overflow-y-hidden whitespace-pre bg-transparent py-3 pr-4 pl-1 outline-none"
           {...props}
         />
       </div>

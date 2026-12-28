@@ -155,8 +155,8 @@ export function CoursePage({ className }: { className?: string }) {
             <Prose className="mt-5">
               <p>
                 A program works with values: a price, a word, a date. To use a value again later, you give it
-                a name. In Python, a single equals sign does that. Read it as <em>is now called</em>, but from
-                right to left.
+                a name. In Python, a single equals sign does that. Read <code>price = 3</code> as: from now
+                on, price stands for 3.
               </p>
               <p>Go through these four lines one step at a time, with the buttons or the arrow keys.</p>
             </Prose>
@@ -223,8 +223,8 @@ print(price * cups)`}
             31 lessons, then your own program
           </h2>
           <p className="mt-3 max-w-[56ch] text-muted-foreground">
-            A lesson takes 5 to 12 minutes and ends with something to try. Where two lines meet, you need both
-            topics first.
+            A lesson takes 5 to 12 minutes and ends with something to try. Some topics open only after two
+            others, because they use both.
           </p>
           <CourseMap className="mt-10 max-w-3xl" topics={topics} label="Topics of the course" />
         </section>

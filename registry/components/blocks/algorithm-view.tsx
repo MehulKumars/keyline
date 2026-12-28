@@ -35,7 +35,21 @@ export interface AlgorithmViewProps extends Omit<ComponentProps<'section'>, 'tit
   start?: number
 }
 
-/** A row of values and the pointers over it, moved by the steps you give. */
+const ROW = 1.625
+
+/** Which row each pointer hangs in: a lower one when a neighbour is already there. */
+function hang(pointers: Record<string, number> = {}) {
+  const rows: Record<string, number> = {}
+  for (const [name, at] of Object.entries(pointers)) {
+    const near = Object.keys(rows).filter((other) => Math.abs((pointers[other] ?? 0) - at) <= 1)
+    let row = 0
+    while (near.some((other) => rows[other] === row)) row += 1
+    rows[name] = row
+  }
+  return rows
+}
+
+/** A row of values and the pointers under it, moved by the steps you give. */
 export function AlgorithmView({
   title,
   steps: list,
@@ -59,6 +73,10 @@ export function AlgorithmView({
     place: step.items.findIndex((x) => x.id === item.id),
     from: before.findIndex((x) => x.id === item.id),
   }))
+  const rows = hang(step.pointers)
+  const deepest = Math.max(0, ...list.flatMap((x) => Object.values(hang(x.pointers))))
+  // Values that trade places need room above the row.
+  const swaps = list.some((x) => x.items.some((item, i) => item.id !== list[0]?.items[i]?.id))
   const slot = { width: `${100 / count}%` }
 
   return (
@@ -70,7 +88,7 @@ export function AlgorithmView({
       {...props}
     >
       <h3 className="px-5 pt-4 font-semibold text-sm">{title}</h3>
-      <div className="px-4 pt-12 pb-5 sm:px-8">
+      <div className={cn('px-4 pb-5 sm:px-8', swaps ? 'pt-12' : 'pt-6')}>
         <p className="sr-only">
           The row is {step.items.map((x) => x.value).join(', ')}.
           {Object.entries(step.pointers ?? {}).map(([name, at]) => ` ${name} is at place ${at}.`)}
@@ -88,10 +106,10 @@ export function AlgorithmView({
                 <motion.div
                   key={item.id}
                   initial={false}
-                  // To the right goes over the row, to the left goes under it, so two that swap never touch.
+                  // What goes to the right passes over the row, so two that trade places never run through each other.
                   animate={{
                     x: `${place * 100}%`,
-                    y: travels && !still ? [0, place > from ? -34 : 0, 0] : 0,
+                    y: travels && !still ? [0, place > from ? -40 : 0, 0] : 0,
                   }}
                   transition={{ x: move, y: still ? { duration: 0 } : { duration: 0.45 } }}
                   className={cn('absolute inset-y-0 left-0 px-0.75', travels && place > from && 'z-10')}
@@ -100,7 +118,7 @@ export function AlgorithmView({
                   <div
                     className={cn(
                       'grid size-full place-items-center rounded-md border bg-card font-medium text-lg tabular-nums transition-colors duration-base',
-                      look && 'border-brand bg-brand-soft text-brand-text',
+                      look && 'border-active font-semibold ring-1 ring-active',
                       settled && 'border-success-line bg-success-soft text-success-text',
                       out && 'border-dashed bg-transparent text-muted-foreground',
                     )}
@@ -119,27 +137,23 @@ export function AlgorithmView({
             ))}
           </div>
           {names.length > 0 && (
-            <div className="relative mt-1" style={{ height: `${names.length * 1.625 + 0.75}rem` }}>
-              {names.map((name, row) => {
+            <div className="relative mt-1" style={{ height: `${deepest * ROW + 2.125}rem` }}>
+              {names.map((name) => {
                 const at = step.pointers?.[name]
+                const depth = (rows[name] ?? 0) * ROW
                 return (
                   <motion.div
                     key={name}
                     initial={false}
                     animate={{ x: `${(at ?? 0) * 100}%`, opacity: at === undefined ? 0 : 1 }}
                     transition={move}
-                    className="absolute top-0 left-0"
+                    className="absolute top-0 left-0 flex flex-col items-center"
                     style={slot}
                   >
-                    <div
-                      className="absolute top-0 flex -translate-x-1/2 flex-col items-center"
-                      style={{ left: `${((row + 1) / (names.length + 1)) * 100}%` }}
-                    >
-                      <span className="w-0.5 bg-foreground" style={{ height: `${row * 1.625 + 0.5}rem` }} />
-                      <span className="rounded-sm bg-foreground px-1.5 py-0.5 font-medium font-mono text-background text-xs">
-                        {name}
-                      </span>
-                    </div>
+                    <span className="w-0.5 bg-foreground" style={{ height: `${depth + 0.5}rem` }} />
+                    <span className="relative rounded-sm bg-foreground px-1.5 py-0.5 font-medium font-mono text-background text-xs">
+                      {name}
+                    </span>
                   </motion.div>
                 )
               })}
