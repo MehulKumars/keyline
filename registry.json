@@ -2925,7 +2925,7 @@
         "recharts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/chart"
+        "MehulKumars/keyline/chart"
       ],
       "files": [
         {
@@ -2947,7 +2947,7 @@
         "recharts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/chart"
+        "MehulKumars/keyline/chart"
       ],
       "files": [
         {
@@ -2969,8 +2969,8 @@
         "recharts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/empty"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty"
       ],
       "files": [
         {
@@ -2992,8 +2992,8 @@
         "recharts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/chart",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/chart",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3012,7 +3012,7 @@
         "charts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3034,7 +3034,7 @@
         "recharts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/chart"
+        "MehulKumars/keyline/chart"
       ],
       "files": [
         {
