@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckCircleIcon, WarningIcon, XCircleIcon } from '@phosphor-icons/react'
 import { Link } from '@/components/ui/link'
 import { cn } from '@/lib/cn'

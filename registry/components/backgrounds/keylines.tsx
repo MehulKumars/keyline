@@ -1,3 +1,5 @@
+'use client'
+
 import type { VariantProps } from 'class-variance-authority'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useBox } from '@/hooks/use-box'

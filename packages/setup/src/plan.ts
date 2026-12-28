@@ -3,14 +3,15 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 import { files, type Project } from './detect.ts'
 import type { Kit } from './kit.ts'
+import { next } from './next.ts'
 
 const SOURCE = 'MehulKumars/keyline'
 const REGISTRY = 'https://mehulkumars.github.io/keyline/r/{name}.json'
 
 export interface Change {
   path: string
-  content: string
-  how: 'new' | 'changed' | 'same'
+  content: string | Buffer
+  how: 'new' | 'changed' | 'same' | 'removed'
 }
 
 export interface Plan {
@@ -57,7 +58,13 @@ export function themeInUse(dir: string): string | undefined {
     : undefined
 }
 
-export function plan(p: Project, kit: Kit, themeId: string, replace = false): Plan {
+/** The files of a font: its woff2 files as named in the CSS, and its licence. */
+const fontFiles = (css: string) => {
+  const files = [...css.matchAll(/url\(\.\/(fonts\/[^)]+)\)/g)].map((m) => m[1] as string)
+  return [...new Set([...files, ...files.map((f) => `${dirname(f)}/LICENSE`)])]
+}
+
+export function plan(p: Project, kit: Kit, themeId: string, replace = false, fonts?: string): Plan {
   const theme = kit.themes.find((t) => t.id === themeId)
   if (!theme) throw new Error(`There is no theme "${themeId}".`)
   const changes: Change[] = []
@@ -65,7 +72,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
   const todo: string[] = []
   const has = (path: string) => existsSync(join(p.dir, path))
   const read = (path: string) =>
-    changes.find((c) => c.path === path)?.content ??
+    changes.find((c) => c.path === path)?.content.toString() ??
     (has(path) ? readFileSync(join(p.dir, path), 'utf8') : '')
   const write = (path: string, content: string) => {
     const old = has(path) ? readFileSync(join(p.dir, path), 'utf8') : null
@@ -75,15 +82,17 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     else changes[at] = change
   }
 
+  const remove = (path: string) => changes.push({ path, content: '', how: 'removed' })
+
   // 1. The style files.
   const tailwind = p.css !== null
-  const home = tailwind
-    ? join(dirname(p.css as string), 'keyline')
-    : p.kind === 'next'
-      ? `${p.src ? 'src/' : ''}app/keyline`
-      : p.src
-        ? 'src/keyline'
-        : 'keyline'
+  const plainHome =
+    p.kind === 'next' ? `${p.src ? 'src/' : ''}app/keyline` : p.src ? 'src/keyline' : 'keyline'
+  const home = tailwind ? join(dirname(p.css as string), 'keyline') : plainHome
+  // Without a package manager the font files come along, so the page needs no other server.
+  const faces = theme.fontFaces
+  const ownFonts =
+    !tailwind && fonts !== undefined && existsSync(join(fonts, '..', fontFiles(faces)[0] ?? '-'))
   const styles: [string, string][] = tailwind
     ? [
         ['theme.css', theme.css],
@@ -91,6 +100,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
         ['base.css', kit.base],
       ]
     : [
+        ...(ownFonts ? [['fonts.css', faces] as [string, string]] : []),
         ['theme.css', theme.css],
         ['base.css', kit.plainBase],
         ['classes.css', kit.classes],
@@ -103,24 +113,40 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     }
     write(path, stamp(body))
   }
+  if (ownFonts)
+    for (const file of fontFiles(faces)) {
+      const path = `${home}/${file}`
+      const content = readFileSync(join(fonts, '..', file))
+      if (!has(path) || !readFileSync(join(p.dir, path)).equals(content))
+        changes.push({ path, content, how: has(path) ? 'changed' : 'new' })
+    }
 
   // The saved light or dark choice has to be on <html> before anything is drawn.
-  if (p.kind === 'vite' || p.kind === 'html')
-    for (const file of files(p.dir, /\.html$/)) {
+  const shells = p.kind === 'astro' ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f))) : []
+  if (p.kind !== 'next')
+    for (const file of p.kind === 'astro' ? shells : files(p.dir, /\.html$/)) {
       const text = read(file)
       // Already there, by hand or from an earlier run that the person then changed.
       if (text.includes('keyline-theme') && !text.includes('<!-- keyline-theme:start -->')) continue
-      const script = `<script>${kit.themeScript}</script>`
+      const script = `<script${p.kind === 'astro' ? ' is:inline' : ''}>${kit.themeScript}</script>`
       const next = between(
         text,
         '<!-- keyline-theme:start -->',
         '<!-- keyline-theme:end -->',
         script,
         (b) => {
-          const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<script\b|<\/head>)/i.exec(text)
-          return spot ? `${text.slice(0, spot.index)}${b}\n${text.slice(spot.index)}` : text
+          const head = Math.max(0, text.search(/<head\b/i))
+          const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<script\b|<\/head>)/i.exec(
+            text.slice(head),
+          )
+          const at = head + (spot?.index ?? 0)
+          return spot ? `${text.slice(0, at)}${b}\n${text.slice(at)}` : text
         },
       )
+      if (!next.includes('keyline-theme'))
+        todo.push(
+          `Paste this at the top of <head>, so light or dark is right from the start:\n     ${script}`,
+        )
       if (next !== text) write(file, next)
     }
 
@@ -154,6 +180,31 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
 
   if (tailwind) {
     const css = p.css as string
+    // What an earlier run did before there was Tailwind.
+    const pages = files(p.dir, /\.(html|astro)$|^layout\.[jt]sx?$/)
+    for (const file of pages) {
+      const text = read(file)
+      const next = text
+        .replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\n?/, '')
+        .replace(/\/\/ keyline:start\n[\s\S]*?\/\/ keyline:end\n?/, '')
+      if (next !== text) write(file, next)
+    }
+    const old = ['theme.css', 'base.css', 'classes.css', 'fonts.css'].map((n) => `${plainHome}/${n}`)
+    for (const file of old) {
+      if (!has(file) || changes.some((c) => c.path === file)) continue
+      if (untouched(read(file))) remove(file)
+      else if (!styles.some(([n]) => `${home}/${n}` === file))
+        notes.push(`${file} is no longer used, but was changed by hand, so it is still there.`)
+    }
+    if (
+      p.kind === 'astro' &&
+      !files(p.dir, /\.(astro|[jt]sx?)$/).some((f) => read(f).includes(basename(css)))
+    )
+      todo.push(
+        shells.length
+          ? `Import the stylesheet at the top of ${shells.join(', ')}: import '${from(shells[0] as string, css)}'`
+          : `Import ${css} in the layout every page uses.`,
+      )
     const lines = [
       ...theme.fontImports.map((f) => `@import "${f}";`),
       ...styles.map(([n]) => `@import "./keyline/${n}";`),
@@ -172,7 +223,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
   } else {
     const roots =
       p.kind === 'astro'
-        ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f)))
+        ? shells
         : ['app', 'src/app'].flatMap((d) => ['tsx', 'jsx', 'js'].map((e) => `${d}/layout.${e}`)).filter(has)
     for (const f of roots) importIn(f)
     if (!roots.length) todo.push(`Import ${list} in the layout every page uses, in that order.`)
@@ -205,7 +256,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
   if (tailwind) {
     if (fontNames.some((n) => !has(`node_modules/${n}`)))
       todo.push(`Install the fonts, which are now in package.json: ${p.install}`)
-  } else
+  } else if (!ownFonts)
     todo.push(
       p.kind === 'html'
         ? `Fonts: download them and add @font-face, or link them from a public server. Until then the system font shows.\n${fontNames
@@ -224,7 +275,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
       $schema: 'https://ui.shadcn.com/schema.json',
       style: 'base-nova',
       rsc: p.kind === 'next',
-      tsx: files(p.dir, /\.tsx?$/).length > 0,
+      // Astro reads TypeScript without a setting, and the parts are .tsx files.
+      tsx: p.kind === 'astro' || files(p.dir, /\.tsx?$/).length > 0,
       tailwind: { config: '', css: p.css, baseColor: 'neutral', cssVariables: true },
       iconLibrary: 'phosphor',
       aliases: {
@@ -238,7 +290,23 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     config.registries = { ...config.registries, '@keyline': REGISTRY }
     write('components.json', `${JSON.stringify(config, null, 2)}\n`)
     const knows = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json'].some((f) => /"@\/\*"/.test(read(f)))
-    if (!knows)
+    const target = [`./${p.src ? 'src/' : ''}*`]
+    let written = false
+    if (!knows && p.kind === 'astro')
+      try {
+        const ts = has('tsconfig.json')
+          ? JSON.parse(read('tsconfig.json'))
+          : { extends: 'astro/tsconfigs/strict' }
+        ts.compilerOptions = {
+          ...ts.compilerOptions,
+          paths: { ...ts.compilerOptions?.paths, '@/*': target },
+        }
+        write('tsconfig.json', `${JSON.stringify(ts, null, 2)}\n`)
+        written = true
+      } catch {
+        // It has comments in it. Those are worth more than the convenience, so the person does it.
+      }
+    if (!knows && !written)
       todo.push(
         `Make @/ point at ${p.src ? 'src' : 'the project'}: "paths": { "@/*": ["./${p.src ? 'src/' : ''}*"] } in tsconfig.json${
           p.kind === 'vite' ? ', and resolve: { tsconfigPaths: true } in vite.config' : ''
@@ -252,6 +320,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
           ? 'The parts are React components. This project has no React, so build from the tokens.'
           : `The parts need ${p.react ? '' : 'React and '}Tailwind 4, so only the plain theme was added. Run setup again after adding ${p.react ? 'it' : 'them'}.`,
     )
+
+  if (p.kind === 'next') next(p, kit, home, { has, read, write, notes, todo })
 
   // 5. What an agent reads and runs.
   write('.keyline/check.mjs', kit.check)

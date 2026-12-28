@@ -1,5 +1,5 @@
 import { Pricing } from '@/components/blocks/pricing'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 
 export function ThreePlans() {
   return (

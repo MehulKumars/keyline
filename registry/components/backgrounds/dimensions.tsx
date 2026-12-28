@@ -1,3 +1,5 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useRef } from 'react'
 import { useBox } from '@/hooks/use-box'
 import { cn } from '@/lib/cn'
