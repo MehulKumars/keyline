@@ -2,11 +2,13 @@ import { GithubLogoIcon, ListIcon, MoonIcon, SunIcon } from '@phosphor-icons/rea
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
 import { Keylines, KeylinesSwitch } from './keylines'
 import { partByName, repoUrl } from './lib/catalog'
 import { setLook, useLook } from './lib/theme'
+import { KeylineMark } from './mark'
 import { PartsIndex } from './parts-index'
 import { ThemeMenu } from './theme-menu'
 
@@ -67,7 +69,7 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
       <div className="flex h-14 items-center gap-1 px-3 sm:px-5">
         <IndexSheet className={sheet === 'phone' ? 'lg:hidden' : undefined} />
         <Link to="/" className="type-display rounded-sm px-1 text-lg">
-          Keyline
+          <Logo mark={<KeylineMark />} name="Keyline" />
         </Link>
         <nav aria-label="Pages" className="ml-6 hidden items-center gap-1 md:flex">
           {PLACES.map(([to, name]) => (
