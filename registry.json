@@ -3268,6 +3268,7 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/empty",
         "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table"
       ],
@@ -4385,6 +4386,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/dropdown-menu"
       ],
@@ -4473,6 +4475,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4541,6 +4544,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
@@ -4587,6 +4591,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet",
@@ -5488,6 +5493,7 @@
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/textarea"
       ],
       "files": [
@@ -5510,6 +5516,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/breadcrumb",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
@@ -5593,7 +5600,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/code-block",
-        "MehulKumars/keyline/copy-button"
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/kbd"
       ],
       "files": [
         {
@@ -5670,6 +5678,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/popover"
       ],
       "files": [
@@ -5723,6 +5732,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/popover",
@@ -5906,7 +5916,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/calendar",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/money"
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/skeleton"
       ],
       "files": [
         {
@@ -5998,6 +6009,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/media-strip",
         "MehulKumars/keyline/platform-links"
       ],
       "files": [
@@ -6063,13 +6076,19 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/dialog"
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/surface"
       ],
       "files": [
         {
           "path": "registry/components/blocks/media-strip.tsx",
           "type": "registry:component",
           "target": "@components/blocks/media-strip.tsx"
+        },
+        {
+          "path": "registry/components/blocks/art-to-come.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/art-to-come.tsx"
         }
       ]
     },
@@ -6145,6 +6164,7 @@
         "reading"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6186,6 +6206,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/kbd",
@@ -6238,6 +6259,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/progress",
@@ -6454,6 +6476,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6494,6 +6517,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6532,6 +6556,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6576,6 +6601,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/checkbox",
         "MehulKumars/keyline/cn",
@@ -6603,6 +6629,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
@@ -6681,6 +6708,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn"
       ],
@@ -6857,7 +6885,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Hero statement",
-      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
       "categories": [
         "site"
       ],
@@ -7031,6 +7059,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet"
@@ -8062,6 +8091,22 @@
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:lib",
+      "title": "App link",
+      "description": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/app-link.tsx",
+          "type": "registry:lib",
+          "target": "@lib/app-link.tsx"
         }
       ]
     },

@@ -79,7 +79,10 @@ export function SheetFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn('flex justify-end gap-2 border-t px-5 py-4', className)}
+      className={cn(
+        'flex justify-end gap-2 border-t px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]',
+        className,
+      )}
       {...props}
     />
   )

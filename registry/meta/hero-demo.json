@@ -5,18 +5,31 @@
   "group": "Site",
   "summary": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
   "useWhen": [
+    "The first choice for any tool, app or service: one filled-in example with two or three things to change is enough",
     "The core of the product can run in the page: a calculator, an editor, a planner, a converter",
     "People understand it faster by trying than by reading"
   ],
   "avoidWhen": [
-    "The product needs an account or real data before it makes sense: use Hero statement",
+    "There is nothing to show even with made-up example data: use Hero statement",
     "The thing is a game, a film or a place: use Hero media"
   ],
   "rules": [
     "The slot takes a real, working piece, never a screenshot or a fake window",
-    "Start it half done, so there is something to change",
+    "Start it half done, so there is something to change, and one thing in it already in the brand colour",
+    "A product behind a sign-in is shown with example data. Say in the detail that it is an example",
     "The title says what it is in one line. No slogan",
     "Keep the primary button of the page out of the demo"
   ],
-  "keywords": ["hero", "landing", "opening", "live demo", "interactive", "product"]
+  "keywords": [
+    "hero",
+    "landing",
+    "opening",
+    "live demo",
+    "interactive",
+    "product",
+    "saas",
+    "app",
+    "tool",
+    "try it"
+  ]
 }

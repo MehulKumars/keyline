@@ -62,9 +62,10 @@ export function Stepper({ steps, current, orientation = 'horizontal', className,
               </div>
               <div
                 className={cn(
-                  'wrap-break-word min-w-0 pt-0.5 pb-4 text-sm',
+                  // The title sits level with the number beside it, in every theme.
+                  'wrap-break-word min-w-0 pt-[calc((--spacing(7)-1lh)/2)] pb-4 text-sm',
                   last && 'pb-0',
-                  row && '@lg:pr-4 @lg:pb-0',
+                  row && '@lg:pt-0 @lg:pr-4 @lg:pb-0',
                 )}
               >
                 <p className={cn('font-medium', state === 'upcoming' && 'text-muted-foreground')}>
