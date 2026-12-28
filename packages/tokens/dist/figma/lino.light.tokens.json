@@ -689,24 +689,24 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.1333,
-          0.4431,
-          0.8078
+          0.1059,
+          0.4196,
+          0.7843
         ],
         "alpha": 1,
-        "hex": "#2271ce"
+        "hex": "#1b6bc8"
       }
     },
     "chart-3": {
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.7176,
-          0.5176,
+          0.6824,
+          0.4902,
           0
         ],
         "alpha": 1,
-        "hex": "#b78400"
+        "hex": "#ae7d00"
       }
     },
     "chart-4": {

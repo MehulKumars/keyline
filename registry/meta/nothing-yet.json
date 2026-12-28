@@ -1,0 +1,21 @@
+{
+  "name": "nothing-yet",
+  "title": "Nothing yet",
+  "kind": "illustration",
+  "group": "Empty",
+  "summary": "A pot with a name tag in it, and nothing growing so far.",
+  "useWhen": ["Something is set up and will fill by itself with time: numbers, sales, answers, a history"],
+  "avoidWhen": [
+    "The person has to make the first thing: use First project",
+    "Files: use Empty folder",
+    "Messages from others: use Empty inbox",
+    "A search or a filter found nothing: use No results"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Say when the first thing will show up"
+  ],
+  "keywords": ["empty state", "waiting for data", "no data yet", "plant", "collecting"]
+}

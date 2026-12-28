@@ -1,7 +1,7 @@
 'use client'
 
 import { ContextMenu as MenuPrimitive } from '@base-ui/react/context-menu'
-import { CaretRightIcon, CheckIcon, DotOutlineIcon } from '@phosphor-icons/react'
+import { CaretRightIcon, CheckIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'
 import { menuStyles } from '@/lib/menu-styles'
@@ -84,7 +84,7 @@ export function ContextMenuRadioItem({
       {...props}
     >
       <MenuPrimitive.RadioItemIndicator className={menuStyles.indicator}>
-        <DotOutlineIcon weight="fill" />
+        <span className="size-1.5 rounded-full bg-current" />
       </MenuPrimitive.RadioItemIndicator>
       {children}
     </MenuPrimitive.RadioItem>

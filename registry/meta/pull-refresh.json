@@ -1,0 +1,17 @@
+{
+  "name": "pull-refresh",
+  "title": "Pull refresh",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+  "useWhen": ["Lists that change while you look: departures, messages, deliveries"],
+  "avoidWhen": ["Content that updates by itself", "Pages that never change"],
+  "rules": [
+    "Reject the promise when it fails, the old content stays with a note",
+    "Give the parent a height, the part scrolls inside"
+  ],
+  "keywords": ["reload", "update", "gesture", "mobile", "pull to refresh"],
+  "looks": {
+    "*": "lino"
+  }
+}
