@@ -1,3 +1,5 @@
+'use client'
+
 import { type CSSProperties, useId } from 'react'
 import { cn } from '@/lib/cn'
 import { random } from '@/lib/surface'
