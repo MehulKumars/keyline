@@ -245,6 +245,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
 
+**App flows**
+- `api-keys`: Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers "what has access, and is it still needed?"
+- `audit-log`: Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers "who changed this?"
+- `delete-account`: Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers "what do I lose, and can I still come back?"
+- `export-dialog`: Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers "what exactly will be in this file?"
+- `import-wizard`: A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers "how do I bring my list with me?"
+- `invite-accept`: The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers "what am I joining, and as whom?"
+- `passkey-setup`: Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers "how do I stop typing a password, and what if I lose this phone?"
+- `plan-change`: Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers "what happens to my money and my things if I press this?"
+- `share-dialog`: One thing shared with people by email and role, and with a link that has limits and an end. Answers "who can open this right now?"
+- `two-factor-setup`: Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers "how do I lock my account without locking myself out?"
+- `webhooks`: Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers "why did my server not hear about it?"
+
 **Booking**
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
 - `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
@@ -383,6 +396,9 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ### Helpers
+
+**App flows**
+- `csv`: Reads and writes CSV text, and hands the person a text file.
 
 **Helpers**
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.

@@ -1,0 +1,19 @@
+{
+  "name": "delete-account",
+  "title": "Delete account",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers \"what do I lose, and can I still come back?\"",
+  "useWhen": ["The page where a person closes their own account"],
+  "avoidWhen": [
+    "Deleting one project or workspace: use Danger zone",
+    "Asking people why they leave before they may go: put that after, and make it optional"
+  ],
+  "rules": [
+    "Count what is lost from the real account",
+    "Say what you keep and why",
+    "Name the last day as a date, not only as a number of days",
+    "Never hide the button behind a phone call"
+  ],
+  "keywords": ["close account", "gdpr", "erase", "grace period", "export data", "leave"]
+}

@@ -5522,6 +5522,582 @@
       ]
     },
     {
+      "name": "api-keys",
+      "title": "API keys",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers \"what has access, and is it still needed?\"",
+      "useWhen": [
+        "A product with an API that other programs call"
+      ],
+      "avoidWhen": [
+        "Signing people in: use Sign in",
+        "A list of people and roles: use Members"
+      ],
+      "rules": [
+        "Store a hash and the last four characters, never the key",
+        "Say for each scope what a stranger could do with it",
+        "Offer an end date by default"
+      ],
+      "keywords": [
+        "token",
+        "secret",
+        "developer",
+        "scopes",
+        "revoke",
+        "credentials"
+      ],
+      "source": "registry/components/blocks/api-keys.tsx",
+      "demo": "registry/demos/api-keys.tsx",
+      "demos": [
+        "GreenhouseKeys",
+        "MakeAKey",
+        "NoKeysYet"
+      ],
+      "exports": [
+        "maskKey",
+        "keyState",
+        "ApiKeys"
+      ],
+      "props": "ApiKeys: keys: {id, name, hint, scopes: string[], created, lastUsed?, expires?, by?}[], scopes: {value, label, about, writes?}[], onCreate, onRevoke, now?, title?, note?, loading?, defaultOpen?",
+      "needs": [
+        "alert",
+        "alert-dialog",
+        "badge",
+        "button",
+        "checkbox",
+        "cn",
+        "copy-button",
+        "dialog",
+        "empty",
+        "field",
+        "input",
+        "select",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "audit-log",
+      "title": "Audit log",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers \"who changed this?\"",
+      "useWhen": [
+        "Workspaces where people must be able to prove who did something"
+      ],
+      "avoidWhen": [
+        "The history of one thing with comments: use Activity feed"
+      ],
+      "rules": [
+        "Write what was done as a sentence, and keep before and after",
+        "Include keys and the system itself, not only people",
+        "Export what the filters show"
+      ],
+      "keywords": [
+        "audit",
+        "history",
+        "compliance",
+        "security log",
+        "events",
+        "who changed"
+      ],
+      "source": "registry/components/blocks/audit-log.tsx",
+      "demo": "registry/demos/audit-log.tsx",
+      "demos": [
+        "VetClinic",
+        "NothingMatches"
+      ],
+      "exports": [
+        "groupByDay",
+        "auditCsv",
+        "AuditLog"
+      ],
+      "props": "AuditLog: entries: {id, at, who: {name, kind?: 'person'|'key'|'system'}, action, did, changes?: {field, before?, after?}[], from?}[], actions: {value, label}[], title?, kept?, timeZone?, onExport?, loading?, defaultFilter?: {query, filters, sort}",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "collapsible",
+        "csv",
+        "empty",
+        "filter-bar",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "delete-account",
+      "title": "Delete account",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers \"what do I lose, and can I still come back?\"",
+      "useWhen": [
+        "The page where a person closes their own account"
+      ],
+      "avoidWhen": [
+        "Deleting one project or workspace: use Danger zone",
+        "Asking people why they leave before they may go: put that after, and make it optional"
+      ],
+      "rules": [
+        "Count what is lost from the real account",
+        "Say what you keep and why",
+        "Name the last day as a date, not only as a number of days",
+        "Never hide the button behind a phone call"
+      ],
+      "keywords": [
+        "close account",
+        "gdpr",
+        "erase",
+        "grace period",
+        "export data",
+        "leave"
+      ],
+      "source": "registry/components/blocks/delete-account.tsx",
+      "demo": "registry/demos/delete-account.tsx",
+      "demos": [
+        "LeaveTheRunningApp",
+        "OnlyOwnerOfAClub",
+        "StillTimeToKeepIt"
+      ],
+      "exports": [
+        "deletionDay",
+        "sameAccount",
+        "DeleteAccount"
+      ],
+      "props": "DeleteAccount: account, lost: string[], stays?: string[], blockers?: {id, title, action}[], graceDays?, today, onExport, onDelete, onKeep, scheduledFor?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "export-dialog",
+      "title": "Export dialog",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers \"what exactly will be in this file?\"",
+      "useWhen": [
+        "A table or list whose rows people take into another program"
+      ],
+      "avoidWhen": [
+        "One fixed file, such as an invoice: use a plain download button",
+        "Everything a person has: use the copy in Delete account"
+      ],
+      "rules": [
+        "Show the count for each choice, so nobody exports the wrong one",
+        "Leave columns about people unticked and say why"
+      ],
+      "keywords": [
+        "download",
+        "csv",
+        "json",
+        "columns",
+        "report",
+        "spreadsheet"
+      ],
+      "source": "registry/components/blocks/export-dialog.tsx",
+      "demo": "registry/demos/export-dialog.tsx",
+      "demos": [
+        "RidesOfAWeek",
+        "TooLargeToWaitFor"
+      ],
+      "exports": [
+        "exportPlan",
+        "ExportDialog"
+      ],
+      "props": "ExportDialog: noun, scopes: {value, label, rows}[], columns: {key, label, width?, sensitive?}[], formats: {value, label, about, weight?}[], email, most?, onExport, trigger?, defaultOpen?",
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "dialog",
+        "field",
+        "file-drop",
+        "radio-group",
+        "select"
+      ],
+      "packages": []
+    },
+    {
+      "name": "import-wizard",
+      "title": "Import wizard",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers \"how do I bring my list with me?\"",
+      "useWhen": [
+        "People arrive with a spreadsheet of customers, guests, products or contacts"
+      ],
+      "avoidWhen": [
+        "Attaching a file as it is: use File drop",
+        "Fewer than about ten rows: let people type or paste them"
+      ],
+      "rules": [
+        "Give each field the other names it goes by, so the first guess is mostly right",
+        "A check returns how to fix the value, not only that it is wrong",
+        "Return rows the server refused, so the result is complete"
+      ],
+      "keywords": [
+        "csv",
+        "upload",
+        "spreadsheet",
+        "mapping",
+        "columns",
+        "bulk",
+        "excel",
+        "migrate"
+      ],
+      "source": "registry/components/blocks/import-wizard.tsx",
+      "demo": "registry/demos/import-wizard.tsx",
+      "demos": [
+        "FixRows",
+        "MatchColumns",
+        "ChooseFile"
+      ],
+      "exports": [
+        "guessColumns",
+        "readRows",
+        "checkRow",
+        "sortRows",
+        "ImportWizard"
+      ],
+      "props": "ImportWizard: fields: {key, label, required?, aliases?: string[], check?}[], noun, onImport, after?, title?, defaultFile?: {name, text}, defaultStep?: 'columns'|'rows'",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "csv",
+        "field",
+        "file-drop",
+        "input",
+        "select",
+        "stepper"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "invite-accept",
+      "title": "Invite accept",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers \"what am I joining, and as whom?\"",
+      "useWhen": [
+        "Someone opens the link in an invitation email"
+      ],
+      "avoidWhen": [
+        "Sending invitations: use Members or Share dialog"
+      ],
+      "rules": [
+        "Name the person who asked, not only the workspace",
+        "Show both addresses when the account is the wrong one",
+        "Never accept by opening the link alone, because mail programs open links too"
+      ],
+      "keywords": [
+        "invitation",
+        "join",
+        "team",
+        "workspace",
+        "expired link",
+        "wrong account"
+      ],
+      "source": "registry/components/blocks/invite-accept.tsx",
+      "demo": "registry/demos/invite-accept.tsx",
+      "demos": [
+        "RightAccount",
+        "WrongAccount",
+        "RunOut",
+        "NotSignedIn"
+      ],
+      "exports": [
+        "inviteState",
+        "InviteAccept"
+      ],
+      "props": "InviteAccept: invite: {place, mark?, from, email, role, about?, expires, state?: 'open'|'used'|'withdrawn'}, account?, now?, onAccept, onDecline, onSignIn, onAskAgain, enter?",
+      "needs": [
+        "alert",
+        "avatar",
+        "button",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "passkey-setup",
+      "title": "Passkey setup",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers \"how do I stop typing a password, and what if I lose this phone?\"",
+      "useWhen": [
+        "The security page of an account, or right after someone signed in with a password"
+      ],
+      "avoidWhen": [
+        "Codes from an app: use Two-factor setup",
+        "The sign-in page itself: use Sign in"
+      ],
+      "rules": [
+        "Closing the browser's window is not an error, so say nothing",
+        "Never let the last way in be removed",
+        "Name a new passkey after the device it was made on"
+      ],
+      "keywords": [
+        "passkey",
+        "webauthn",
+        "biometrics",
+        "face id",
+        "fingerprint",
+        "passwordless",
+        "security key"
+      ],
+      "source": "registry/components/blocks/passkey-setup.tsx",
+      "demo": "registry/demos/passkey-setup.tsx",
+      "demos": [
+        "LibraryAccount",
+        "FirstPasskey",
+        "OnlyWayIn",
+        "OldBrowser"
+      ],
+      "exports": [
+        "passkeyProblem",
+        "isLastWayIn",
+        "PasskeySetup"
+      ],
+      "props": "PasskeySetup: passkeys: {id, name, added, used?, synced?}[], onCreate, onRename, onRemove, otherWays?, supported?",
+      "needs": [
+        "alert",
+        "alert-dialog",
+        "badge",
+        "button",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "plan-change",
+      "title": "Plan change",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers \"what happens to my money and my things if I press this?\"",
+      "useWhen": [
+        "Someone who already pays wants a larger or smaller plan"
+      ],
+      "avoidWhen": [
+        "Choosing a plan for the first time: use Pricing",
+        "Showing the plan and invoices: use Billing"
+      ],
+      "rules": [
+        "The amount shown is an estimate until the server says the same, so ask the server for the quote before charging",
+        "Say what happens to things over the limit with real numbers",
+        "A smaller plan starts when the paid time is over"
+      ],
+      "keywords": [
+        "upgrade",
+        "downgrade",
+        "proration",
+        "subscription",
+        "switch plan",
+        "billing"
+      ],
+      "source": "registry/components/blocks/plan-change.tsx",
+      "demo": "registry/demos/plan-change.tsx",
+      "demos": [
+        "ToALargerPlan",
+        "ToASmallerPlan",
+        "CardRefused"
+      ],
+      "exports": [
+        "planQuote",
+        "planDifference",
+        "PlanChange"
+      ],
+      "props": "PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, title?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "radio-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "title": "Share dialog",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "One thing shared with people by email and role, and with a link that has limits and an end. Answers \"who can open this right now?\"",
+      "useWhen": [
+        "Sharing one document, file, board or recording"
+      ],
+      "avoidWhen": [
+        "Everyone in a workspace and their roles: use Members",
+        "Handing a page to other apps on a phone: use the system share sheet"
+      ],
+      "rules": [
+        "The link starts off, and starts with the smallest right",
+        "Changes apply at once, so there is no Save button",
+        "Say in words who can open it now"
+      ],
+      "keywords": [
+        "share",
+        "invite",
+        "permissions",
+        "link",
+        "access",
+        "collaborate"
+      ],
+      "source": "registry/components/blocks/share-dialog.tsx",
+      "demo": "registry/demos/share-dialog.tsx",
+      "demos": [
+        "RoughMix",
+        "PeopleOnly",
+        "LinksNotAllowed"
+      ],
+      "exports": [
+        "sortAddresses",
+        "shareSummary",
+        "ShareDialog"
+      ],
+      "props": "ShareDialog: subject, people: {id, name?, email, avatar?, role, pending?}[], roles: {value, label}[], url, link: {on, role, days}, onLink, onInvite, onRole, onRemove, linkLocked?, trigger?, defaultOpen?",
+      "needs": [
+        "avatar",
+        "badge",
+        "button",
+        "copy-button",
+        "dialog",
+        "field",
+        "input",
+        "select",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "two-factor-setup",
+      "title": "Two-factor setup",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers \"how do I lock my account without locking myself out?\"",
+      "useWhen": [
+        "The security page of an account"
+      ],
+      "avoidWhen": [
+        "Asking for the code at sign-in: use Verify code"
+      ],
+      "rules": [
+        "Turn it on only after one code was right",
+        "Draw the QR code on your own server, because it holds the secret",
+        "Ask for a code or the password before turning it off"
+      ],
+      "keywords": [
+        "2fa",
+        "mfa",
+        "totp",
+        "authenticator",
+        "security",
+        "recovery codes",
+        "otp"
+      ],
+      "source": "registry/components/blocks/two-factor-setup.tsx",
+      "demo": "registry/demos/two-factor-setup.tsx",
+      "demos": [
+        "ScanTheCode",
+        "KeepTheCodes",
+        "AlreadyOn",
+        "StillOff"
+      ],
+      "exports": [
+        "groupKey",
+        "recoveryText",
+        "TwoFactorSetup"
+      ],
+      "props": "TwoFactorSetup: product, account, onStart, onConfirm, onStop, onNewCodes, active?: {codesLeft}, defaultStep?: 'off'|'scan'|'codes'|'on'|'stop', defaultSecret?: {qr, key}, defaultCodes?: string[]",
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "cn",
+        "copy-button",
+        "csv",
+        "field",
+        "otp-field"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "webhooks",
+      "title": "Webhooks",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers \"why did my server not hear about it?\"",
+      "useWhen": [
+        "Developers connect their own server to your product"
+      ],
+      "avoidWhen": [
+        "Messages to people: use Notifications",
+        "Keys that call your API: use API keys"
+      ],
+      "rules": [
+        "Say what a status means and where to look, not only the number",
+        "Sign every message and let the secret be changed",
+        "Show when the next try is"
+      ],
+      "keywords": [
+        "webhook",
+        "endpoint",
+        "delivery",
+        "retry",
+        "integration",
+        "developer",
+        "events"
+      ],
+      "source": "registry/components/blocks/webhooks.tsx",
+      "demo": "registry/demos/webhooks.tsx",
+      "demos": [
+        "ParcelLockers",
+        "NoAddressYet"
+      ],
+      "exports": [
+        "arrived",
+        "hookHealth",
+        "explainStatus",
+        "Webhooks"
+      ],
+      "props": "Webhooks: hooks: {id, url, events: string[], on, attempts: {id, event, at, status, took?, body?, answer?, test?, retry?}[]}[], onTest, onResend, onToggle, add?, defaultOpen?, title?, loading?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "code-block",
+        "collapsible",
+        "empty",
+        "select",
+        "skeleton",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "booking-summary",
       "title": "Booking summary",
       "kind": "block",
@@ -9792,6 +10368,37 @@
       "exports": [
         "useTheme",
         "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "csv",
+      "title": "CSV",
+      "kind": "lib",
+      "group": "App flows",
+      "summary": "Reads and writes CSV text, and hands the person a text file.",
+      "useWhen": [
+        "Importing or exporting rows in the browser"
+      ],
+      "avoidWhen": [
+        "Files over about 50 MB: read them on the server"
+      ],
+      "keywords": [
+        "csv",
+        "parse",
+        "export",
+        "download",
+        "spreadsheet"
+      ],
+      "source": "registry/lib/csv.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "parseCsv",
+        "toCsv",
+        "downloadText"
       ],
       "props": "",
       "needs": [],

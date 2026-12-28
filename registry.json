@@ -5847,6 +5847,313 @@
       ]
     },
     {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers \"what has access, and is it still needed?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/api-keys.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/api-keys.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit log",
+      "description": "Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers \"who changed this?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/filter-bar",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/audit-log.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/audit-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delete-account",
+      "type": "registry:block",
+      "title": "Delete account",
+      "description": "Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers \"what do I lose, and can I still come back?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/delete-account.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/delete-account.tsx"
+        }
+      ]
+    },
+    {
+      "name": "export-dialog",
+      "type": "registry:block",
+      "title": "Export dialog",
+      "description": "Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers \"what exactly will be in this file?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/file-drop",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/export-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/export-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "import-wizard",
+      "type": "registry:block",
+      "title": "Import wizard",
+      "description": "A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers \"how do I bring my list with me?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/file-drop",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/stepper"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/import-wizard.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/import-wizard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invite-accept",
+      "type": "registry:block",
+      "title": "Invite accept",
+      "description": "The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers \"what am I joining, and as whom?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/invite-accept.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invite-accept.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passkey-setup",
+      "type": "registry:block",
+      "title": "Passkey setup",
+      "description": "Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers \"how do I stop typing a password, and what if I lose this phone?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/passkey-setup.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/passkey-setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-change",
+      "type": "registry:block",
+      "title": "Plan change",
+      "description": "Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers \"what happens to my money and my things if I press this?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/plan-change.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/plan-change.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "type": "registry:block",
+      "title": "Share dialog",
+      "description": "One thing shared with people by email and role, and with a link that has limits and an end. Answers \"who can open this right now?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/share-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/share-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-setup",
+      "type": "registry:block",
+      "title": "Two-factor setup",
+      "description": "Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers \"how do I lock my account without locking myself out?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/otp-field"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/two-factor-setup.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/two-factor-setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers \"why did my server not hear about it?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/webhooks.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/webhooks.tsx"
+        }
+      ]
+    },
+    {
       "name": "booking-summary",
       "type": "registry:block",
       "title": "Booking summary",
@@ -8034,6 +8341,22 @@
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "csv",
+      "type": "registry:lib",
+      "title": "CSV",
+      "description": "Reads and writes CSV text, and hands the person a text file.",
+      "categories": [
+        "app-flows"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/csv.ts",
+          "type": "registry:lib",
+          "target": "@lib/csv.ts"
         }
       ]
     },
