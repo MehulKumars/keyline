@@ -110,7 +110,7 @@ export function FileDrop({
           'flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-input border-dashed bg-background px-4 py-7 text-center text-sm',
           'transition-[border-color,background-color] duration-quick hover:border-muted-foreground hover:bg-sunken',
           'has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2',
-          'data-over:border-brand data-over:border-solid data-over:bg-brand-soft',
+          'data-over:border-active data-over:border-solid data-over:bg-brand-soft',
           'data-disabled:cursor-not-allowed data-disabled:opacity-45',
         )}
       >
@@ -186,7 +186,7 @@ export function FileList({
                   className="h-1 flex-1 overflow-hidden rounded-full bg-secondary-hover"
                 >
                   <span
-                    className="block h-full bg-brand transition-[translate] duration-base ease-out"
+                    className="block h-full bg-active transition-[translate] duration-base ease-out"
                     style={{ translate: `${file.progress - 100}%` }}
                   />
                 </span>

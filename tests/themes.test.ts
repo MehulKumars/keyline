@@ -14,6 +14,7 @@ const TEXT: [string, string[]][] = [
   ['primary-foreground', ['primary', 'primary-hover']],
   ['secondary-foreground', ['secondary', 'secondary-hover']],
   ['brand-foreground', ['brand', 'brand-hover']],
+  ['active-foreground', ['active']],
   ['brand-text', ['background', 'sunken', 'card', 'panel', 'brand-soft', 'brand-soft-hover']],
   ...['success', 'warning', 'destructive', 'info'].flatMap((s): [string, string[]][] => [
     [`${s}-foreground`, [s, `${s}-hover`]],
@@ -35,7 +36,7 @@ describe.each(themes.flatMap((t) => [['light', t] as const, ['dark', t] as const
   })
 
   it(`${spec.id}: control outlines and focus rings can be seen`, () => {
-    const bad = ['input', 'ring'].flatMap((line) =>
+    const bad = ['input', 'ring', 'active'].flatMap((line) =>
       ['background', 'card', 'panel'].flatMap((s) => {
         const ratio = contrast(read(tokens[line]), read(tokens[s]))
         return ratio < 3 ? [`${line} on ${s}: ${ratio.toFixed(2)}`] : []

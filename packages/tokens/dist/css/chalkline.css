@@ -87,6 +87,8 @@
   --brand-soft: oklch(0.955 0.0216 258);
   --brand-soft-hover: oklch(0.925 0.0216 258);
   --brand-line: oklch(0.8275 0.0721 258);
+  --active: oklch(0.53 0.19 258);
+  --active-foreground: oklch(0.995 0 0);
   --success: oklch(0.5452 0.13 150);
   --success-hover: oklch(0.5002 0.13 150);
   --success-foreground: oklch(0.995 0 0);
@@ -164,6 +166,8 @@
   --brand-soft: oklch(0.275 0.05 258);
   --brand-soft-hover: oklch(0.31 0.05 258);
   --brand-line: oklch(0.3908 0.106 258);
+  --active: oklch(0.5646 0.19 258);
+  --active-foreground: oklch(0.995 0 0);
   --success: oklch(0.5452 0.13 150);
   --success-hover: oklch(0.5002 0.13 150);
   --success-foreground: oklch(0.995 0 0);

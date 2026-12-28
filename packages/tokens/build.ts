@@ -6,6 +6,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { buildTheme, type Tokens } from './src/build-theme.ts'
 import { toHex } from './src/color.ts'
+import { needsPoints, pointsCss } from './src/points.ts'
 import { type ThemeSpec, themes } from './src/themes.ts'
 
 const out = join(import.meta.dirname, 'dist')
@@ -40,10 +41,10 @@ themes.forEach((spec, i) => {
   )
   write(
     `css/${spec.id}.css`,
-    `${banner}/* ${spec.title}: ${spec.look} */\n:root {\n  color-scheme: light;\n${lines(t.shape)}\n${lines(t.light)}\n}\n\n.dark {\n  color-scheme: dark;\n${lines(t.dark)}\n}\n`,
+    `${banner}/* ${spec.title}: ${spec.look} */\n${needsPoints(spec) ? `${pointsCss}\n\n` : ''}:root {\n  color-scheme: light;\n${lines(t.shape)}\n${lines(t.light)}\n}\n\n.dark {\n  color-scheme: dark;\n${lines(t.dark)}\n}\n`,
   )
 })
-write('css/themes.css', `${banner}${all.join('\n\n')}\n`)
+write('css/themes.css', `${banner}${pointsCss}\n\n${all.join('\n\n')}\n`)
 
 // 2. The Tailwind side: which utilities exist and which variable each one reads.
 const primer = buildTheme(themes[0] as ThemeSpec)
@@ -131,7 +132,12 @@ for (const spec of themes) {
       ['$type', 'fontFamily'],
       ...pick(/^font-(sans|display|mono)$/).map(([k, v]) => [
         k.slice(5),
-        { $value: v.split(', ').map((f) => f.replaceAll('"', '')) },
+        {
+          $value: v
+            .replace('"Keyline Points", ', '')
+            .split(', ')
+            .map((f) => f.replaceAll('"', '')),
+        },
       ]),
     ]),
   }
@@ -205,7 +211,9 @@ for (const spec of themes) {
         font: Object.fromEntries(
           pick(/^font-(sans|display|mono)$/).map(([k, v]) => [
             k.slice(5),
-            (v.split(',')[0] as string).replaceAll('"', '').replace(' Variable', ''),
+            (v.replace('"Keyline Points", ', '').split(',')[0] as string)
+              .replaceAll('"', '')
+              .replace(' Variable', ''),
           ]),
         ),
       },

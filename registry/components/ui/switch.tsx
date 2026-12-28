@@ -11,7 +11,7 @@ export function Switch({
       data-slot="switch"
       className={cn(
         'hit-area inline-flex h-5 w-9 shrink-0 rounded-full bg-input p-0.5',
-        'transition-[background-color] duration-quick data-checked:bg-brand data-disabled:opacity-45',
+        'transition-[background-color] duration-quick data-checked:bg-active data-disabled:opacity-45',
         'data-invalid:outline-2 data-invalid:outline-destructive',
         className,
       )}

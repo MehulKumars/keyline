@@ -14,8 +14,8 @@
   --radius-xl: 0.8125rem;
   --radius-2xl: 1.125rem;
   --spacing: 0.25rem;
-  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Keyline Points", "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Keyline Points", "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Spline Sans Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-weight-display: 620;
   --text-xs: 0.75rem;
@@ -84,6 +84,8 @@
   --color-brand-soft: var(--brand-soft);
   --color-brand-soft-hover: var(--brand-soft-hover);
   --color-brand-line: var(--brand-line);
+  --color-active: var(--active);
+  --color-active-foreground: var(--active-foreground);
   --color-success: var(--success);
   --color-success-hover: var(--success-hover);
   --color-success-foreground: var(--success-foreground);
