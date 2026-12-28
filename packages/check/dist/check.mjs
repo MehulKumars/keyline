@@ -350,7 +350,9 @@ var rules = [
         const before = c.code.slice(Math.max(0, m.index - 300), m.index);
         const style = /style=(?:\{\{([^}]*)|"([^"]*))$/.exec(before)?.slice(1).join("");
         const prop = c.ext === "css" ? property(c.code, m.index) : /(?:^|[;,{])\s*([\w-]+)\s*:[^;:]*$/.exec(style ?? "")?.[1];
-        return /^(?:color|background|fill|stroke|border|outline)(?![\w-]*(?:image|style|width))/i.test(prop ?? "") ? { pos: m.index, message: `${m[0]} ${says}` } : null;
+        return /^(?:color|background|fill|stroke|border|outline)(?![\w-]*(?:image|style|width))/i.test(
+          prop ?? ""
+        ) ? { pos: m.index, message: `${m[0]} ${says}` } : null;
       });
       const values = every(c.code, raw, (m) => {
         const pos = m.index;
@@ -393,10 +395,14 @@ var rules = [
     id: "black-white",
     level: "error",
     fix: "Use bg-background, bg-card or text-foreground, or the partner of the fill, such as text-primary-foreground.",
-    find: (c) => every(c.code, new RegExp(`${EDGE}(?:(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])|text-(?:white|black)/\\d+)`, "g"), (m) => ({
-      pos: m.index,
-      message: `${m[0]} stays the same in dark mode.`
-    }))
+    find: (c) => every(
+      c.code,
+      new RegExp(`${EDGE}(?:(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])|text-(?:white|black)/\\d+)`, "g"),
+      (m) => ({
+        pos: m.index,
+        message: `${m[0]} stays the same in dark mode.`
+      })
+    )
   },
   {
     id: "off-scale",
@@ -912,7 +918,9 @@ for (const p of paths.length ? paths : ["."]) {
   walk(p, files);
 }
 if (!files.length) {
-  console.error(`Nothing to check: there are no ${EXTENSIONS.join(", ")} files in ${paths.join(", ") || "this folder"}.`);
+  console.error(
+    `Nothing to check: there are no ${EXTENSIONS.join(", ")} files in ${paths.join(", ") || "this folder"}.`
+  );
   process.exit(2);
 }
 var results = [...new Set(files)].map((f) => {
