@@ -10,6 +10,8 @@ export interface Kit {
     /** What to @import for those fonts. */
     fontImports: string[]
   }[]
+  /** Source of registry/lib/app-link.tsx, which the provider for Next needs before any part is added. */
+  appLink: string
   tailwind: string
   /** Base styles for Tailwind, and the part of them that works without it. */
   base: string
@@ -21,6 +23,4 @@ export interface Kit {
   check: string
   /** Plain script for <head> that sets light or dark before the page is drawn. */
   themeScript: string
-  /** Source of registry/lib/app-link.tsx, which the provider for Next needs before any part is added. */
-  appLink: string
 }

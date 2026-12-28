@@ -77,6 +77,7 @@ export function load(root: string): Kit {
         fontImports,
       }
     }),
+    appLink: read('registry/lib/app-link.tsx'),
     tailwind: read(`${dist}/tailwind.css`),
     base,
     plainBase: `${withoutUtilities(base.slice(base.indexOf('@layer base')))
@@ -122,6 +123,5 @@ ${groups
       .replaceAll('`pnpm check-design`', 'The `check-design` script'),
     check: read('packages/check/dist/check.mjs'),
     themeScript: themeScript(read('registry/hooks/use-theme.ts')),
-    appLink: read('registry/lib/app-link.tsx'),
   }
 }
