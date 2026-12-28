@@ -292,6 +292,9 @@ export const rules: Rule[] = [
         return hs.flatMap((h, i) => {
           const prev = hs[i - 1]
           if (!prev) return []
+          // <Section title="Bills"> may well hold the heading in between.
+          const titled = (e: El) => /^[A-Z]/.test(e.name) && has(e, 'title', 'heading')
+          if (els.some((e) => titled(e) && e.pos > prev.pos && e.pos < h.pos)) return []
           const [a, b] = [Number(prev.name[1]), Number(h.name[1])]
           return b > a + 1 ? [{ pos: h.pos, message: `The heading level jumps from h${a} to h${b}.` }] : []
         })

@@ -454,6 +454,8 @@ var rules = [
       return hs.flatMap((h, i) => {
         const prev = hs[i - 1];
         if (!prev) return [];
+        const titled = (e) => /^[A-Z]/.test(e.name) && has(e, "title", "heading");
+        if (els.some((e) => titled(e) && e.pos > prev.pos && e.pos < h.pos)) return [];
         const [a, b] = [Number(prev.name[1]), Number(h.name[1])];
         return b > a + 1 ? [{ pos: h.pos, message: `The heading level jumps from h${a} to h${b}.` }] : [];
       });
@@ -822,11 +824,20 @@ function walk(path, found) {
   } else if (EXTENSIONS.includes(extname(path).slice(1)) && !/\.(gen|min|test|spec)\./.test(basename(path)))
     found.push(path);
 }
+function chosen(dir) {
+  try {
+    const { ui } = JSON.parse(readFileSync(join(dir, "components.json"), "utf8")).aliases;
+    const path = String(ui).replace(/^[@~]\//, "");
+    return [join(dir, "src", path), join(dir, path)];
+  } catch {
+    return [];
+  }
+}
 var known = /* @__PURE__ */ new Map();
 function partsNear(dir) {
   const hit = known.get(dir);
   if (hit) return hit;
-  const ui = UI.map((p) => join(dir, p)).find(existsSync);
+  const ui = [...chosen(dir), ...UI.map((p) => join(dir, p))].find(existsSync);
   const up = dirname(dir);
   const parts = ui ? readdirSync(ui).map((f) => f.replace(/\.\w+$/, "")) : up === dir || existsSync(join(dir, ".git")) ? [] : partsNear(up);
   known.set(dir, parts);

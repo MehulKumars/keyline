@@ -88,6 +88,7 @@ const cases: Record<string, { bad: string[]; good: string[]; file?: string }> = 
     bad: [page('<h1>Bills</h1><h3>March</h3>')],
     good: [
       page('<h1>Bills</h1><h2>March</h2><h3>Rent</h3><h2>April</h2>'),
+      page('<h1>Bills</h1><Section title="March"><h3>Rent</h3></Section>'),
       'export function A() {\n  return <h1>A</h1>\n}\nexport function B() {\n  return <h3>B</h3>\n}\n',
     ],
   },
