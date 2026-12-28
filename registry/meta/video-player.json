@@ -1,0 +1,22 @@
+{
+  "name": "video-player",
+  "title": "Video player",
+  "kind": "ui",
+  "group": "Media",
+  "summary": "A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.",
+  "useWhen": [
+    "Trailers, lessons and talks people choose to watch",
+    "A film longer than about 20 seconds, or with speech"
+  ],
+  "avoidWhen": [
+    "A short silent clip that repeats: use Loop video",
+    "Sound without a picture: use Audio player",
+    "Videos hosted by another site: use their own player"
+  ],
+  "rules": [
+    "Give captions whenever people speak",
+    "Set ratio to the shape of the film so the page does not jump",
+    "It never starts by itself"
+  ],
+  "keywords": ["video", "player", "film", "trailer", "captions", "subtitles", "media"]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "waitlist-page",
+  "title": "Waitlist page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers \"what am I signing up for, and when?\"",
+  "useWhen": ["A product that is not open yet and lets people in over time"],
+  "avoidWhen": [
+    "The product can be used today: use a landing page with Sign up",
+    "Regular news by email: use Newsletter",
+    "A launch with a lot to show: use Landing launch"
+  ],
+  "rules": [
+    "Ask for the address and nothing else",
+    "Give real dates, and say how often you will write",
+    "Do not show a number of people waiting unless it is true",
+    "Swap the drawing for one of your subject"
+  ],
+  "keywords": ["waitlist", "coming soon", "early access", "launch", "beta", "sign up"],
+  "looks": {
+    "*": "enamel"
+  }
+}
