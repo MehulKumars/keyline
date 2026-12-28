@@ -67,6 +67,9 @@ export function Calendar(props: CalendarProps) {
   const [ownMonth, setOwnMonth] = useState(() => startOf(props.defaultMonth ?? anchor ?? new Date()))
   const month = props.month ?? ownMonth
   const [hovered, setHovered] = useState<Date | null>(null)
+  // The day on the server may not be the reader's, so today is marked after mounting.
+  const [today, setToday] = useState<Date | null>(null)
+  useEffect(() => setToday(new Date()), [])
   const grid = useRef<HTMLTableElement>(null)
   const wantsFocus = useRef(autoFocus ?? false)
   const titleId = useId()
@@ -110,9 +113,10 @@ export function Calendar(props: CalendarProps) {
   const onKeyDown = (event: KeyboardEvent) => {
     const offset = (tabStop.getDay() - weekStartsOn + 7) % 7
     const months = event.shiftKey ? 12 : 1
+    const right = getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1
     const next = {
-      ArrowLeft: () => addDays(tabStop, -1),
-      ArrowRight: () => addDays(tabStop, 1),
+      ArrowLeft: () => addDays(tabStop, -right),
+      ArrowRight: () => addDays(tabStop, right),
       ArrowUp: () => addDays(tabStop, -7),
       ArrowDown: () => addDays(tabStop, 7),
       Home: () => addDays(tabStop, -offset),
@@ -133,9 +137,11 @@ export function Calendar(props: CalendarProps) {
   )
   const title = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(first)
   const short = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+  const narrow = new Intl.DateTimeFormat(locale, { weekday: 'narrow' })
+  // In Arabic all short names start with the same two letters.
+  const distinct = new Set(weeks[0]?.map((d) => short.format(d).slice(0, 2))).size === 7
   const long = new Intl.DateTimeFormat(locale, { weekday: 'long' })
   const full = new Intl.DateTimeFormat(locale, { dateStyle: 'full' })
-  const today = new Date()
 
   const end = range?.to ?? (range ? hovered : null)
   const [lo, hi] = range && end ? (end < range.from ? [end, range.from] : [range.from, end]) : [null, null]
@@ -174,7 +180,7 @@ export function Calendar(props: CalendarProps) {
                 abbr={long.format(d)}
                 className="pb-1 font-normal text-muted-foreground text-xs"
               >
-                {short.format(d).slice(0, 2)}
+                {distinct ? short.format(d).slice(0, 2) : narrow.format(d)}
               </th>
             ))}
           </tr>
@@ -209,7 +215,7 @@ export function Calendar(props: CalendarProps) {
                       tabIndex={same(date, tabStop) ? 0 : -1}
                       aria-label={full.format(date)}
                       aria-disabled={off || undefined}
-                      aria-current={same(date, today) ? 'date' : undefined}
+                      aria-current={today && same(date, today) ? 'date' : undefined}
                       onClick={() => choose(date)}
                       onPointerEnter={() => setHovered(off ? null : date)}
                       className={cn(

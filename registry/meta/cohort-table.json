@@ -1,0 +1,11 @@
+{
+  "name": "cohort-table",
+  "title": "Cohort table",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Who came back, by when they joined, coloured by share.",
+  "useWhen": ["Retention of customers or readers over months"],
+  "avoidWhen": ["One group only: use Line chart", "Activity per day: use Heatmap"],
+  "rules": ["Leave out periods that are not over yet"],
+  "keywords": ["retention", "churn", "triangle", "returning"]
+}

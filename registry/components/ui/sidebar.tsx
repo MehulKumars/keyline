@@ -79,7 +79,13 @@ export function SidebarProvider({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey)
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey
+      )
         return
       // In a text editor these keys mean bold.
       if (event.key.toLowerCase() !== 'b' || (event.target as HTMLElement).isContentEditable) return
@@ -101,7 +107,12 @@ export function SidebarProvider({
   )
 }
 
-export function Sidebar({ children, className, label = 'Main' }: ComponentProps<'nav'> & { label?: string }) {
+export function Sidebar({
+  children,
+  className,
+  label = 'Main',
+  ...props
+}: ComponentProps<'nav'> & { label?: string }) {
   const { collapsed, isPhone, openOnPhone, setOpenOnPhone } = useSidebar()
   const nav = (
     <nav
@@ -113,11 +124,13 @@ export function Sidebar({ children, className, label = 'Main' }: ComponentProps<
         isPhone
           ? 'h-full'
           : [
-              'sticky top-0 h-dvh shrink-0 border-sidebar-border border-r',
+              // The server does not know the width, so a phone hides this one until the script has run.
+              'sticky top-0 h-dvh shrink-0 border-sidebar-border border-r max-[767px]:hidden',
               collapsed ? 'w-[max(--spacing(14),calc(var(--control-md)+--spacing(4)+1px))]' : 'w-60',
             ],
         className,
       )}
+      {...props}
     >
       {children}
     </nav>
@@ -133,15 +146,19 @@ export function Sidebar({ children, className, label = 'Main' }: ComponentProps<
   )
 }
 
-export function SidebarTrigger({ className, ...props }: ButtonProps) {
-  const { toggle } = useSidebar()
+export function SidebarTrigger({ className, onClick, ...props }: ButtonProps) {
+  const { toggle, collapsed, isPhone, openOnPhone } = useSidebar()
   return (
     <Button
       variant="ghost"
       size="icon-sm"
       aria-label="Toggle sidebar"
+      aria-expanded={isPhone ? openOnPhone : !collapsed}
       className={className}
-      onClick={toggle}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) toggle()
+      }}
       {...props}
     >
       <SidebarSimpleIcon />

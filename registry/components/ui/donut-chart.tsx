@@ -38,7 +38,7 @@ export function DonutChart({
           height={height}
           table={{ head: ['Part', 'Value'], rows: parts.map((d) => [d.name, format(d.value)]) }}
         >
-          <PieChart>
+          <PieChart aria-label={label}>
             <ChartTooltip format={format} cursor={false} />
             <Pie
               data={parts.map((d, i) => ({ ...d, fill: chartColor(i) }))}

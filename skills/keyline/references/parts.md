@@ -32,19 +32,37 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - AreaChart: label, data, x, series: {key, label}[], format?, height?, stacked?
 - `bar-chart`: Amounts across categories or periods, side by side or stacked.
   - BarChart: label, data, x, series: {key, label}[], format?, height?, stacked?
+- `bar-list`: Names ranked by an amount, with the rest added up in one row.
+  - BarList: label, items: {name, value, href?}[], unit, limit?, format?
 - `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
   - ChartTooltipContent: active?, payload?: {name?, value?, color?, payload?: {fill?}}[], label?, format?
   - ChartTooltip: format?, cursor?
   - ChartLegend: items: {label, value?}[]
   - ChartContainer: label, table: {head: string[], rows}, legend?, height?
+- `chart-card`: A chart with the sentence it proves, a legend and a switch to the plain numbers.
+  - ChartCard: title, description, table: {head: string[], rows}, legend?: {name, color}[], source?, loading?, as?: 'h2'|'h3'|'h4'
+- `cohort-table`: Who came back, by when they joined, coloured by share.
+  - CohortTable: label, cohorts: {name, size, kept: number[]}[], period, unit
 - `donut-chart`: Shares of one total, with the total in the middle.
   - DonutChart: label, data: {name, value}[], format?, totalLabel?, height?
+- `funnel`: Steps people go through, with the loss between them said in words.
+  - Funnel: label, steps: {name, value, lost?, reached?}[], unit, format?
 - `heatmap`: Activity per day as a calendar of weeks.
   - Heatmap: label, data: {date, value}[], unit
 - `line-chart`: Change over time for up to five series.
   - LineChart: label, data, x, series: {key, label}[], format?, height?
+- `range-chart`: The usual range as a band, with today's line on top.
+  - RangeChart: label, data: {x, low, high, value?}[], current?, usual?, format?, height?
+- `ring`: One share of one whole, with the figure inside.
+  - Ring: label, value, total, name, restName, format?, size?
+- `scatter-chart`: One dot per thing on two measures, with the few that matter named.
+  - ScatterChart: label, points: {name, x, y, group?}[], xLabel, yLabel, named?: string[], formatX?, formatY?, height?
+- `small-multiples`: The same little line for many names on one scale, with one in colour.
+  - SmallMultiples: label, x: string[], series: {name, data: number[]}[], highlight?, format?
 - `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
   - Sparkline: data: number[], label, format?, range?
+- `timeline-chart`: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
+  - TimelineChart: label, spans: {name, lane, start, end, state?: 'done'|'planned'|'failed'}[], formatTime, formatLength, tick, now?: {at, name}
 
 **Data**
 - `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
@@ -731,6 +749,12 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
   - LinkProvider: component?, navigate?
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
+- `chart-base`: What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
+  - ChartFigure: label, table?: {head: string[], rows}, empty?
+  - ChartPlot: label, count, at, onAt, say, start?
+  - ChartAxes: xTicks: {at, text}[], yTicks: {at, text}[], height
+  - ChartReadout: x, y, title, rows: {name, value, color?}[], note?
+  - ChartDot: x, y, color?
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate

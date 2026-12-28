@@ -14,11 +14,20 @@
 - [Logo](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/logo.tsx): A mark and a name on one line, lined up and spaced the same way at every size.
 - [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
 - [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
+- [Bar list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-list.tsx): Names ranked by an amount, with the rest added up in one row.
 - [Chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- [Chart card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart-card.tsx): A chart with the sentence it proves, a legend and a switch to the plain numbers.
+- [Cohort table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/cohort-table.tsx): Who came back, by when they joined, coloured by share.
 - [Donut chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/donut-chart.tsx): Shares of one total, with the total in the middle.
+- [Funnel](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/funnel.tsx): Steps people go through, with the loss between them said in words.
 - [Heatmap](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/heatmap.tsx): Activity per day as a calendar of weeks.
 - [Line chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/line-chart.tsx): Change over time for up to five series.
+- [Range chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/range-chart.tsx): The usual range as a band, with today's line on top.
+- [Ring](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/ring.tsx): One share of one whole, with the figure inside.
+- [Scatter chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/scatter-chart.tsx): One dot per thing on two measures, with the few that matter named.
+- [Small multiples](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/small-multiples.tsx): The same little line for many names on one scale, with one in colour.
 - [Sparkline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
+- [Timeline chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/timeline-chart.tsx): Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
 - [Data table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
 - [Item](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
 - [Stat](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/stat.tsx): One figure with its label, what changed and an optional sparkline.
@@ -335,6 +344,7 @@
 - [CSV](https://github.com/MehulKumars/keyline/blob/main/registry/lib/csv.ts): Reads and writes CSV text, and hands the person a text file.
 - [App link](https://github.com/MehulKumars/keyline/blob/main/registry/lib/app-link.tsx): Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
+- [Chart base](https://github.com/MehulKumars/keyline/blob/main/registry/lib/chart-base.tsx): What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.

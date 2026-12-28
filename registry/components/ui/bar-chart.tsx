@@ -18,7 +18,7 @@ export function BarChart({ stacked, ...props }: XyChartProps & { stacked?: boole
   const { series, legend, table } = xyParts(props)
   return (
     <ChartContainer label={label} table={table} legend={legend} height={height} className={className}>
-      <Plot data={data} barGap={2} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+      <Plot aria-label={label} data={data} barGap={2} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
         <CartesianGrid {...gridProps} />
         <XAxis dataKey={x} {...xAxisProps} />
         <YAxis {...yAxisProps} />

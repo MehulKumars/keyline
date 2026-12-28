@@ -70,7 +70,9 @@ export function Reasoning({
             )}
           </>
         ) : (
-          <span className="tabular-nums">{time > 0 ? `Thought for ${wordTime(time)}` : 'Thinking'}</span>
+          <span className="tabular-nums">
+            {time > 0 ? `Thought for ${wordTime(time)}` : 'Thought briefly'}
+          </span>
         )}
       </CollapsibleTrigger>
       <CollapsibleContent className="wrap-break-word ml-1.5 max-w-[65ch] whitespace-pre-wrap border-border border-l py-1 pl-4 text-muted-foreground">

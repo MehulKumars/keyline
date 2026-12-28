@@ -76,14 +76,15 @@ export function Tree({
   const key = (e: KeyboardEvent, row: Row, i: number) => {
     const { node, parent } = row
     if (e.ctrlKey || e.metaKey || e.altKey) return
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'
     if (e.key === 'ArrowDown') go(rows[i + 1]?.node.id)
     else if (e.key === 'ArrowUp') go(rows[i - 1]?.node.id)
     else if (e.key === 'Home') go(rows[0]?.node.id)
     else if (e.key === 'End') go(rows.at(-1)?.node.id)
-    else if (e.key === 'ArrowRight') {
+    else if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
       if (node.children && !open.has(node.id)) flip(node.id, true)
       else if (node.children?.length) go(rows[i + 1]?.node.id)
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) {
       if (node.children && open.has(node.id)) flip(node.id, false)
       else go(parent)
     } else if (e.key === 'Enter' || e.key === ' ') activate(node)
@@ -120,7 +121,7 @@ export function Tree({
             onClick={() => activate(node)}
             onKeyDown={(e) => key(e, row, i)}
             onFocus={() => setFocused(node.id)}
-            style={{ paddingLeft: `calc(var(--spacing) * ${2 + (level - 1) * 4})` }}
+            style={{ paddingInlineStart: `calc(var(--spacing) * ${2 + (level - 1) * 4})` }}
             className="flex h-control-sm min-w-0 cursor-pointer select-none items-center gap-1.5 rounded-sm pr-2 -outline-offset-2 hover:bg-accent aria-selected:bg-brand-soft aria-selected:text-brand-text pointer-coarse:h-11"
           >
             <CaretRightIcon
