@@ -6333,7 +6333,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Hero statement",
-      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
       "categories": [
         "site"
       ],
