@@ -647,9 +647,9 @@ export interface PhoneAppProps {
 export function PhoneApp({ content = phoneContent, state = 'ready', className }: PhoneAppProps) {
   const app = useApp(state === 'empty' ? { ...content, dinners: [], shopping: [] } : content)
   return (
-    <div className={cn('h-dvh', className)}>
+    <main className={cn('h-dvh', className)}>
       <Phone app={app} state={state === 'empty' ? 'ready' : state} />
-    </div>
+    </main>
   )
 }
 

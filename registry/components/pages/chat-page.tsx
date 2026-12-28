@@ -361,7 +361,7 @@ export function ChatPage({
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Close the passage"
-                  // biome-ignore lint/a11y/noAutofocus: opened by a press, and it covers what was pressed
+                  // It covers what was pressed on a small screen, so the keyboard has to come along.
                   autoFocus
                   className="-mt-1 -mr-1"
                   onClick={() => setPassage(undefined)}

@@ -10,7 +10,11 @@ export function LostAndBack() {
       <Button variant="secondary" onClick={() => setOff(!off)}>
         {off ? 'Bring the connection back' : 'Lose the connection'}
       </Button>
-      <OfflineNotice offline={off} />
+      <OfflineNotice
+        offline={off}
+        text="No connection. Your changes are kept here and sent when it is back."
+        backText="Connected again. Everything is sent."
+      />
     </div>
   )
 }

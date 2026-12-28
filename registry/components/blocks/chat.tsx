@@ -71,7 +71,7 @@ function inline(text: string, sources: ChatSource[], open?: string) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*| ?\[\d+\])/g).map((part, i) => {
     if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
       return (
-        <code key={i} className="wrap-break-word rounded-xs bg-muted px-1 py-0.5 font-mono text-[0.9em]">
+        <code key={i} className="wrap-anywhere rounded-xs bg-muted px-1 py-0.5 font-mono text-[0.9em]">
           {part.slice(1, -1)}
         </code>
       )
@@ -127,7 +127,7 @@ function Answer({ text, sources = [], open }: { text: string; sources?: ChatSour
                     ))}
                   </ul>
                 ) : (
-                  <p className="wrap-break-word">{inline(block, sources, open)}</p>
+                  <p className="wrap-anywhere">{inline(block, sources, open)}</p>
                 )}
               </Fragment>
             )
@@ -373,7 +373,7 @@ export function Chat({
                         </div>
                       )}
                       {m.text && (
-                        <div className="wrap-break-word whitespace-pre-wrap rounded-xl rounded-br-xs bg-muted px-3.5 py-2">
+                        <div className="wrap-anywhere whitespace-pre-wrap rounded-xl rounded-br-xs bg-muted px-3.5 py-2">
                           {m.text}
                         </div>
                       )}

@@ -226,19 +226,19 @@ export function GamePage() {
   const wind = useWind()
   return (
     <div className="dark min-h-dvh bg-background text-foreground">
-      <GameHero
-        title={content.title}
-        maker={content.maker}
-        line={content.line}
-        release={content.release}
-        warning={content.warning}
-        platforms={content.platforms}
-        media={
-          <HouseScene label="A house on a hill at night. One window is lit. A lamp moves over the path, and there are footprints." />
-        }
-        onSound={wind}
-      />
       <main>
+        <GameHero
+          title={content.title}
+          maker={content.maker}
+          line={content.line}
+          release={content.release}
+          warning={content.warning}
+          platforms={content.platforms}
+          media={
+            <HouseScene label="A house on a hill at night. One window is lit. A lamp moves over the path, and there are footprints." />
+          }
+          onSound={wind}
+        />
         <section className="mx-auto grid max-w-7xl gap-x-14 gap-y-6 px-4 pt-24 sm:px-8 lg:grid-cols-2 lg:pt-36">
           {content.pitch.map((p, i) => (
             <p

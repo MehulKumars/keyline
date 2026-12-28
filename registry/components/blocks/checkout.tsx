@@ -126,7 +126,7 @@ export function Checkout({
           <span className="ml-auto font-semibold text-base tabular-nums">{show(total)}</span>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <div className="pt-2 pb-5">{summary}</div>
+          <div className="max-h-[60dvh] overflow-y-auto overscroll-contain pt-2 pb-5">{summary}</div>
         </CollapsibleContent>
       </Collapsible>
 
