@@ -125,7 +125,7 @@ export function PressKitPage() {
         <Block title="Facts">
           <DescriptionList layout="grid" className="text-base">
             {content.facts.map((f) => (
-              <DescriptionItem key={f.name} term={f.name}>
+              <DescriptionItem key={f.name} term={f.name} className="content-start">
                 {f.value}
               </DescriptionItem>
             ))}
@@ -133,7 +133,7 @@ export function PressKitPage() {
         </Block>
 
         <Block title="Texts">
-          <div className="grid gap-8">
+          <div className="grid max-w-3xl gap-8">
             {content.texts.map((t) => (
               <div key={t.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6">
                 <p className="text-muted-foreground text-sm">{t.name}</p>

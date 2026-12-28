@@ -26,7 +26,7 @@ function Until({ until, late }: { until: Date; late: string }) {
   }, [])
   if (!now) return <p className="type-display text-5xl">&nbsp;</p>
   const minutes = Math.ceil((until.getTime() - now.getTime()) / 60_000)
-  const time = until.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  const time = until.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
   const sameDay = until.toDateString() === now.toDateString()
   const day = until.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })
   if (minutes <= 0) return <p className="max-w-[32ch] font-semibold text-xl">{late}</p>

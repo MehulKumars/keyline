@@ -76,14 +76,6 @@ const content: {
   ],
   shots: [
     {
-      label: 'The hall on the second floor. One door is open.',
-      media: (
-        <Shot oil={64} breath={90} matches={5}>
-          <HallScene />
-        </Shot>
-      ),
-    },
-    {
       label: 'The cellar stair, which was shorter yesterday.',
       media: (
         <Shot oil={31} breath={46} matches={2}>
@@ -96,6 +88,14 @@ const content: {
       media: (
         <Shot oil={88} breath={100} matches={7}>
           <HouseScene />
+        </Shot>
+      ),
+    },
+    {
+      label: 'The hall on the second floor. One door is open.',
+      media: (
+        <Shot oil={64} breath={90} matches={5}>
+          <HallScene />
         </Shot>
       ),
     },
@@ -225,7 +225,7 @@ export function GamePage() {
         onSound={wind}
       />
       <main>
-        <section className="mx-auto grid max-w-6xl gap-x-14 gap-y-6 px-4 pt-24 sm:px-8 lg:grid-cols-2 lg:pt-36">
+        <section className="mx-auto grid max-w-7xl gap-x-14 gap-y-6 px-4 pt-24 sm:px-8 lg:grid-cols-2 lg:pt-36">
           {content.pitch.map((p, i) => (
             <p
               key={p}
@@ -240,7 +240,7 @@ export function GamePage() {
           <div className="absolute inset-0 -z-10">
             <HallScene />
           </div>
-          <div className="mx-auto flex min-h-[38rem] max-w-6xl items-end px-4 py-8 sm:px-8 sm:py-12">
+          <div className="mx-auto flex min-h-[38rem] max-w-7xl items-end px-4 py-8 sm:px-8 sm:py-12">
             <DialogueBox lines={content.talk} className="mx-auto" />
           </div>
         </section>
@@ -251,7 +251,7 @@ export function GamePage() {
           className="mt-5 [--edge:1rem] sm:[--edge:2rem]"
         />
 
-        <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <ReleaseTimeline
             title="Where it stands"
             milestones={content.milestones}
@@ -286,7 +286,7 @@ export function GamePage() {
           </section>
         </div>
       </main>
-      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-3 px-4 py-14 text-sm sm:px-8">
+      <footer className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-3 px-4 py-14 text-sm sm:px-8">
         <p className="text-muted-foreground">Lamp Oil and Lantern Room are invented for this page.</p>
         <ul className="flex flex-wrap gap-x-6">
           {content.links.map((l) => (

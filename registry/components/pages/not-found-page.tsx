@@ -62,10 +62,12 @@ export function NotFoundPage({ path }: { path?: string }) {
   const asked = path ?? (typeof location === 'undefined' ? undefined : location.pathname)
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
-        <a href={content.home.href} className="rounded-sm font-semibold text-lg">
-          {content.name}
-        </a>
+      <header className="px-4 py-6 sm:px-6">
+        <div className="mx-auto w-full max-w-5xl">
+          <a href={content.home.href} className="rounded-sm font-semibold text-lg">
+            {content.name}
+          </a>
+        </div>
       </header>
       <main className="flex flex-1 items-center px-4 pt-6 pb-20 sm:px-6">
         <NotFound

@@ -45,7 +45,7 @@ export function ErrorPage({
       <h1 className="type-display text-4xl">{title}</h1>
       {kept && <p className="mt-3 text-lg">{kept}</p>}
       {steps.length > 0 && (
-        <ol className="mt-6 grid list-decimal gap-2 pl-5 text-muted-foreground marker:text-foreground">
+        <ol className="mt-6 grid list-decimal gap-2 pl-5 text-muted-foreground marker:text-foreground marker:[font-variant-numeric:normal]">
           {steps.map((s, i) => (
             <li key={i} className="pl-1">
               {s}

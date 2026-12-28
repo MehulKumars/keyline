@@ -63,7 +63,8 @@ export function DialogueBox({
     let timer: ReturnType<typeof setTimeout>
     const type = () => {
       n += 1
-      setCount(n)
+      // A press may have finished the line already. Never go back from that.
+      setCount((now) => Math.max(now, n))
       if (n >= text.length) return
       const letter = text[n - 1] ?? ''
       const breath = /[.!?…]/.test(letter) ? 9 : /[,;:]/.test(letter) ? 4 : 1
