@@ -5598,6 +5598,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/button",
         "MehulKumars/keyline/calendar",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/money"
@@ -5630,6 +5631,27 @@
           "path": "registry/components/blocks/week-view.tsx",
           "type": "registry:component",
           "target": "@components/blocks/week-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.",
+      "categories": [
+        "company"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/table"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/invoice.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invoice.tsx"
         }
       ]
     },
@@ -7080,6 +7102,169 @@
           "path": "registry/components/pages/booking-pictures.tsx",
           "type": "registry:component",
           "target": "@components/pages/booking-pictures.tsx"
+        }
+      ]
+    },
+    {
+      "name": "about-page",
+      "type": "registry:block",
+      "title": "About page",
+      "description": "Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers \"are these people I want to rely on?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/about-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/about-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-page",
+      "type": "registry:block",
+      "title": "Contact page",
+      "description": "Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers \"how do I reach the right person?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/contact-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/contact-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "help-page",
+      "type": "registry:block",
+      "title": "Help page",
+      "description": "Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers \"how do I fix this now?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/help-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/help-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal page",
+      "description": "Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers \"what am I agreeing to, and what changed?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/legal-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/legal-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-page",
+      "type": "registry:block",
+      "title": "Pricing page",
+      "description": "A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers \"what will this really cost me?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        ",\n      },\n      {\n        what: "
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/pricing",
+        "MehulKumars/keyline/questions",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/pricing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/pricing-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status page",
+      "description": "Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers \"is it broken, or is it me?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/status-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/status-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-page",
+      "type": "registry:block",
+      "title": "Waitlist page",
+      "description": "One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers \"what am I signing up for, and when?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/waitlist-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/waitlist-page.tsx"
         }
       ]
     },
