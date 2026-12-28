@@ -83,6 +83,52 @@
   ],
   "parts": [
     {
+      "name": "action-bar",
+      "title": "Action bar",
+      "kind": "ui",
+      "group": "Actions",
+      "summary": "Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.",
+      "useWhen": [
+        "A list, grid or board where several things can be selected",
+        "The same few actions for one or many"
+      ],
+      "avoidWhen": [
+        "Tools that are always there: use Toolbar",
+        "Saving a form: put the button in the form",
+        "Inside Data table: it has its own place for bulk actions"
+      ],
+      "rules": [
+        "Four actions at most",
+        "Offer Undo in a toast and ask first only for what cannot be undone",
+        "Leave room under the list so the bar never covers the last row"
+      ],
+      "keywords": [
+        "bulk actions",
+        "selection",
+        "multi select",
+        "floating bar",
+        "batch"
+      ],
+      "source": "registry/components/ui/action-bar.tsx",
+      "demo": "registry/demos/action-bar.tsx",
+      "demos": [
+        "ParcelsToSend",
+        "Working"
+      ],
+      "exports": [
+        "ActionBar"
+      ],
+      "props": "ActionBar: count, onClear, actions: {id, label, icon, onClick, disabled?}[], total?, onSelectAll?, busy?, position?: 'sticky'|'fixed'",
+      "needs": [
+        "button",
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "button",
       "title": "Button",
       "kind": "ui",
@@ -6883,6 +6929,55 @@
       "packages": []
     },
     {
+      "name": "agenda",
+      "title": "Agenda",
+      "kind": "block",
+      "group": "App",
+      "summary": "Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.",
+      "useWhen": [
+        "The first screen of someone whose day is made of appointments",
+        "A side panel next to other work"
+      ],
+      "avoidWhen": [
+        "Finding a free time in a week: use Week view",
+        "The shape of a whole month: use Month view",
+        "Steps that already happened: use Timeline"
+      ],
+      "rules": [
+        "Give the event that is on now one action, not three",
+        "Write the place the way people say it, with the door to use"
+      ],
+      "keywords": [
+        "calendar",
+        "today",
+        "schedule",
+        "day",
+        "upcoming",
+        "events"
+      ],
+      "source": "registry/components/blocks/agenda.tsx",
+      "demo": "registry/demos/agenda.tsx",
+      "demos": [
+        "TunersDay",
+        "InAGap",
+        "FreeDay",
+        "Loading"
+      ],
+      "exports": [
+        "agendaOf",
+        "spell",
+        "Agenda"
+      ],
+      "props": "Agenda: events: {id, title, start, end, allDay?, place?, detail?, action?}[], now?, onOpen?, ahead?, locale?, empty?, loading?",
+      "needs": [
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "app-shell",
       "title": "App shell",
       "kind": "block",
@@ -7127,6 +7222,66 @@
       "packages": []
     },
     {
+      "name": "edit-grid",
+      "title": "Edit grid",
+      "kind": "block",
+      "group": "App",
+      "summary": "A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.",
+      "useWhen": [
+        "People enter or correct many short values at once",
+        "Values come from a spreadsheet and go back to one"
+      ],
+      "avoidWhen": [
+        "Rows to read, sort and act on: use Data table",
+        "One record at a time: use Form",
+        "More than about 500 rows: load them in parts",
+        "Formulas that read other cells: Keyline has no spreadsheet. Use a library made for it"
+      ],
+      "rules": [
+        "Give every column that can be wrong a check that says how to fix it",
+        "Lock columns that come from elsewhere",
+        "Enter moves down and Tab moves right while typing. When not typing, Tab leaves the grid",
+        "Save on its own or with one button, never per cell"
+      ],
+      "keywords": [
+        "spreadsheet",
+        "excel",
+        "cells",
+        "bulk edit",
+        "inline edit",
+        "paste",
+        "sheet"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/blocks/edit-grid.tsx",
+      "demo": "registry/demos/edit-grid.tsx",
+      "demos": [
+        "SaturdayBake",
+        "StockCount",
+        "NothingYet",
+        "Loading"
+      ],
+      "exports": [
+        "gridBox",
+        "gridToText",
+        "textToGrid",
+        "gridPaste",
+        "gridErrors",
+        "EditGrid"
+      ],
+      "props": "EditGrid: label, columns: {id, header, width?, numeric?, locked?, check?}[], rows, onRowsChange, canAddRows?, addLabel?, empty?, loading?",
+      "needs": [
+        "button",
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "file-browser",
       "title": "File browser",
       "kind": "block",
@@ -7229,6 +7384,100 @@
       ]
     },
     {
+      "name": "integrations",
+      "title": "Integrations",
+      "kind": "block",
+      "group": "App",
+      "summary": "Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.",
+      "useWhen": [
+        "The page in settings where other services are connected"
+      ],
+      "avoidWhen": [
+        "Keys for developers: use a table with Copy button",
+        "Showing off partners on a site: use Logo row"
+      ],
+      "rules": [
+        "Say what a service does for the person, not what it is",
+        "List what stops and what stays before someone disconnects",
+        "Say since when something is broken and what was missed"
+      ],
+      "keywords": [
+        "connections",
+        "apps",
+        "oauth",
+        "connect",
+        "services",
+        "plugins"
+      ],
+      "source": "registry/components/blocks/integrations.tsx",
+      "demo": "registry/demos/integrations.tsx",
+      "demos": [
+        "ShopConnections",
+        "Loading"
+      ],
+      "exports": [
+        "Integrations"
+      ],
+      "props": "Integrations: items: {id, name, mark, does, status: 'off'|'on'|'attention', account?, last?, problem?, stops?: string[], keeps?, blocked?}[], onConnect, onDisconnect, onSettings?, empty?, loading?",
+      "needs": [
+        "alert-dialog",
+        "button",
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "title": "Leaderboard",
+      "kind": "block",
+      "group": "App",
+      "summary": "Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.",
+      "useWhen": [
+        "Friendly contests in a team, a class or a game",
+        "Scores that change by week or month"
+      ],
+      "avoidWhen": [
+        "Amounts to compare without a contest: use Bar chart",
+        "Judging people at work"
+      ],
+      "rules": [
+        "Let people leave the board",
+        "Always set you when the person is on the board",
+        "Say when it was last counted"
+      ],
+      "keywords": [
+        "ranking",
+        "scores",
+        "top",
+        "contest",
+        "points",
+        "high score"
+      ],
+      "source": "registry/components/blocks/leaderboard.tsx",
+      "demo": "registry/demos/leaderboard.tsx",
+      "demos": [
+        "CycleToWork",
+        "BestRuns",
+        "NobodyYet",
+        "Loading"
+      ],
+      "exports": [
+        "ranked",
+        "Leaderboard"
+      ],
+      "props": "Leaderboard: title, entries: {id, name, score, src?, detail?}[], you?, top?, format?, periods?: {value, label}[], period?, onPeriodChange?, note?, empty?, loading?",
+      "needs": [
+        "avatar",
+        "cn",
+        "skeleton",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
       "name": "members",
       "title": "Members",
       "kind": "block",
@@ -7273,6 +7522,51 @@
         "select",
         "table",
         "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "month-view",
+      "title": "Month view",
+      "kind": "block",
+      "group": "App",
+      "summary": "Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.",
+      "useWhen": [
+        "Events that last days, or a few per day",
+        "Seeing how full a month is"
+      ],
+      "avoidWhen": [
+        "Hours matter more than days: use Week view",
+        "Choosing a date: use Calendar",
+        "Only today counts: use Agenda"
+      ],
+      "rules": [
+        "Keep titles short, they get one line",
+        "Use the strong tone only for the person's own events"
+      ],
+      "keywords": [
+        "calendar",
+        "events",
+        "schedule",
+        "planner",
+        "month"
+      ],
+      "source": "registry/components/blocks/month-view.tsx",
+      "demo": "registry/demos/month-view.tsx",
+      "demos": [
+        "PotteryMonth"
+      ],
+      "exports": [
+        "monthWeeks",
+        "MonthView"
+      ],
+      "props": "MonthView: month, onMonthChange, events: {id, title, start, end, allDay?, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, lines?, now?, weekStartsOn?, locale?",
+      "needs": [
+        "button",
+        "cn",
+        "popover"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -7627,6 +7921,102 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "survey",
+      "title": "Survey",
+      "kind": "block",
+      "group": "App",
+      "summary": "Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.",
+      "useWhen": [
+        "Asking for opinions, where people may stop halfway",
+        "Short questions after a visit, a repair or a course"
+      ],
+      "avoidWhen": [
+        "Details you need to do something: use Form",
+        "Setting up an account: use Onboarding steps",
+        "Questions with a right answer: use Exercise"
+      ],
+      "rules": [
+        "Ask only what will change something",
+        "Say in the thanks what happens with the answers and when",
+        "Use the page layout for up to six short questions"
+      ],
+      "keywords": [
+        "questionnaire",
+        "feedback",
+        "poll",
+        "nps",
+        "form",
+        "typeform"
+      ],
+      "source": "registry/components/blocks/survey.tsx",
+      "demo": "registry/demos/survey.tsx",
+      "demos": [
+        "PoolSurvey",
+        "AfterARepair"
+      ],
+      "exports": [
+        "Survey"
+      ],
+      "props": "Survey: questions, layout?: 'steps'|'page', saved?, onSave?, onSend, sendLabel?, thanks",
+      "needs": [
+        "button",
+        "checkbox",
+        "cn",
+        "progress",
+        "radio-group",
+        "textarea",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "usage",
+      "title": "Usage",
+      "kind": "block",
+      "group": "App",
+      "summary": "What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.",
+      "useWhen": [
+        "A plan has limits that people can reach",
+        "Costs or pauses that come with use"
+      ],
+      "avoidWhen": [
+        "Invoices and payment: use Billing",
+        "One amount without a period: use Meter",
+        "Use over months: use Area chart"
+      ],
+      "rules": [
+        "Always say what happens at the limit, as a full sentence",
+        "Storage and seats do not start again, so set stays"
+      ],
+      "keywords": [
+        "quota",
+        "limits",
+        "metering",
+        "plan",
+        "consumption",
+        "allowance"
+      ],
+      "source": "registry/components/blocks/usage.tsx",
+      "demo": "registry/demos/usage.tsx",
+      "demos": [
+        "RadioStation",
+        "LimitReached",
+        "Loading"
+      ],
+      "exports": [
+        "pace",
+        "Usage"
+      ],
+      "props": "Usage: plan, from, reset, items: {id, label, used, limit, format?, atLimit, stays?, parts?: {label, amount}[]}[], onChangePlan?, now?, locale?, loading?",
+      "needs": [
+        "button",
+        "cn",
+        "meter",
+        "skeleton"
+      ],
+      "packages": []
     },
     {
       "name": "api-keys",
@@ -12103,6 +12493,67 @@
         "label",
         "skeleton",
         "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "search-page",
+      "title": "Search page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.",
+      "useWhen": [
+        "A search that covers more than one kind of thing",
+        "The page behind the search field of an app"
+      ],
+      "avoidWhen": [
+        "Jumping to a page or an action: use Command",
+        "One list: use Filter bar"
+      ],
+      "rules": [
+        "Show the words around the hit, not the start of the file",
+        "When filters hide every result, say how many there are without them"
+      ],
+      "keywords": [
+        "results",
+        "find",
+        "filters",
+        "global search",
+        "query"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/pages/search-page.tsx",
+      "demo": "registry/demos/search-page.tsx",
+      "demos": [
+        "BoatyardSearch",
+        "NothingFound",
+        "BeforeTyping",
+        "NotAnswering"
+      ],
+      "exports": [
+        "hits",
+        "searchResults",
+        "nearest",
+        "searchContent",
+        "SearchPage"
+      ],
+      "props": "SearchPage: content?, defaultQuery?, state?: 'ready'|'loading'|'error', onRetry?",
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "badge",
+        "button",
+        "cn",
+        "empty",
+        "input-group",
+        "kbd",
+        "select",
+        "skeleton"
       ],
       "packages": [
         "@phosphor-icons/react"

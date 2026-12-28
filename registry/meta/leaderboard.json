@@ -1,0 +1,15 @@
+{
+  "name": "leaderboard",
+  "title": "Leaderboard",
+  "kind": "block",
+  "group": "App",
+  "summary": "Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.",
+  "useWhen": ["Friendly contests in a team, a class or a game", "Scores that change by week or month"],
+  "avoidWhen": ["Amounts to compare without a contest: use Bar chart", "Judging people at work"],
+  "rules": [
+    "Let people leave the board",
+    "Always set you when the person is on the board",
+    "Say when it was last counted"
+  ],
+  "keywords": ["ranking", "scores", "top", "contest", "points", "high score"]
+}

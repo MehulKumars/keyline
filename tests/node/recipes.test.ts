@@ -157,7 +157,7 @@ describe('find_parts', () => {
     'floor plan editor',
     'a drum machine with sixteen pads and a tempo',
     'a viewer that turns a molecule in three dimensions',
-    'a spreadsheet with formulas in its cells',
+    'a family tree editor with portraits',
   ])('has nothing for: %s', async (query) =>
     expect(await ask('find_parts', { query })).toMatch(/^Nothing in Keyline fits/),
   )

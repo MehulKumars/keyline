@@ -1,0 +1,15 @@
+{
+  "name": "month-view",
+  "title": "Month view",
+  "kind": "block",
+  "group": "App",
+  "summary": "Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.",
+  "useWhen": ["Events that last days, or a few per day", "Seeing how full a month is"],
+  "avoidWhen": [
+    "Hours matter more than days: use Week view",
+    "Choosing a date: use Calendar",
+    "Only today counts: use Agenda"
+  ],
+  "rules": ["Keep titles short, they get one line", "Use the strong tone only for the person's own events"],
+  "keywords": ["calendar", "events", "schedule", "planner", "month"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "survey",
+  "title": "Survey",
+  "kind": "block",
+  "group": "App",
+  "summary": "Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.",
+  "useWhen": [
+    "Asking for opinions, where people may stop halfway",
+    "Short questions after a visit, a repair or a course"
+  ],
+  "avoidWhen": [
+    "Details you need to do something: use Form",
+    "Setting up an account: use Onboarding steps",
+    "Questions with a right answer: use Exercise"
+  ],
+  "rules": [
+    "Ask only what will change something",
+    "Say in the thanks what happens with the answers and when",
+    "Use the page layout for up to six short questions"
+  ],
+  "keywords": ["questionnaire", "feedback", "poll", "nps", "form", "typeform"]
+}

@@ -5,11 +5,11 @@ A design system and React parts library, made so that people and AI agents can b
 ## Before you build interface
 
 1. Look in the index at the end of this file. If a part exists, use it. If it nearly fits, pass `className` or compose it.
-2. Read `DESIGN.md` once per session. It is short, and says why where the reason is not plain.
+2. Read `DESIGN.md` once per session. It is short, and every rule has a reason.
 3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
 4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
 
-The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.
+On a landing page the first screen shows the product doing its job: `hero-demo` with a small working or honest example. `hero-statement` is for things that cannot be shown.
 
 ## What is where
 
@@ -66,6 +66,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Components
 
 **Actions**
+- `action-bar`: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 
 **Assistant**
@@ -283,14 +284,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **App**
 - `activity-feed`: Who did what to one thing, by day, with comments and a box to write one. Answers "what happened here while I was away?"
+- `agenda`: Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.
 - `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
 - `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
+- `edit-grid`: A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.
 - `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
+- `integrations`: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
+- `leaderboard`: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
+- `month-view`: Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
@@ -299,6 +305,8 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
+- `survey`: Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.
+- `usage`: What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.
 
 **App flows**
 - `api-keys`: Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers "what has access, and is it still needed?"
@@ -424,6 +432,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
+- `search-page`: Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
 
 **Booking**

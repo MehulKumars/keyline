@@ -4900,6 +4900,30 @@
       "docs": "Fonts are imported from @fontsource-variable/familjen-grotesk, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
     },
     {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -8407,6 +8431,29 @@
       ]
     },
     {
+      "name": "agenda",
+      "type": "registry:block",
+      "title": "Agenda",
+      "description": "Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/agenda.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/agenda.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:block",
       "title": "App shell",
@@ -8536,6 +8583,30 @@
       ]
     },
     {
+      "name": "edit-grid",
+      "type": "registry:block",
+      "title": "Edit grid",
+      "description": "A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/edit-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/edit-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-browser",
       "type": "registry:block",
       "title": "File browser",
@@ -8592,6 +8663,53 @@
       ]
     },
     {
+      "name": "integrations",
+      "type": "registry:block",
+      "title": "Integrations",
+      "description": "Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/integrations.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/integrations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "Leaderboard",
+      "description": "Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/leaderboard.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/leaderboard.tsx"
+        }
+      ]
+    },
+    {
       "name": "members",
       "type": "registry:block",
       "title": "Members",
@@ -8619,6 +8737,30 @@
           "path": "registry/components/blocks/members.tsx",
           "type": "registry:component",
           "target": "@components/blocks/members.tsx"
+        }
+      ]
+    },
+    {
+      "name": "month-view",
+      "type": "registry:block",
+      "title": "Month view",
+      "description": "Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/month-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/month-view.tsx"
         }
       ]
     },
@@ -8799,6 +8941,53 @@
           "path": "registry/components/blocks/split-inbox.tsx",
           "type": "registry:component",
           "target": "@components/blocks/split-inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "survey",
+      "type": "registry:block",
+      "title": "Survey",
+      "description": "Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/survey.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/survey.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage",
+      "type": "registry:block",
+      "title": "Usage",
+      "description": "What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/meter",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/usage.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/usage.tsx"
         }
       ]
     },
@@ -11034,6 +11223,38 @@
           "path": "registry/components/pages/phone-app.tsx",
           "type": "registry:component",
           "target": "@components/pages/phone-app.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-page",
+      "type": "registry:block",
+      "title": "Search page",
+      "description": "Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-shell",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/search-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/search-page.tsx"
         }
       ]
     },
