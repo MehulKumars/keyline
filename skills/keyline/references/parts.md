@@ -151,6 +151,24 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 
 ### Blocks (page sections)
 
+**App**
+- `activity-feed`: Who did what to one thing, by day, with comments and a box to write one. Answers "what happened here while I was away?"
+- `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
+- `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
+- `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
+- `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
+- `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
+- `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
+- `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
+- `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
+- `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
+- `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
+- `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
+- `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
+- `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
+- `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
+- `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
+
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
 - `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?

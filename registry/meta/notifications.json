@@ -1,0 +1,18 @@
+{
+  "name": "notifications",
+  "title": "Notifications",
+  "kind": "block",
+  "group": "App",
+  "summary": "A bell with a count and a panel, grouped by day, with read and unread. Answers \"did something happen that concerns me?\"",
+  "useWhen": ["Things others did that the person wants to know about"],
+  "avoidWhen": [
+    "Confirming what the person just did: use Toast",
+    "Problems with the page they are on: use Alert",
+    "Long messages to answer: use Split inbox"
+  ],
+  "rules": [
+    "Write the whole message in the title",
+    "Do not clear the count just because the panel was opened"
+  ],
+  "keywords": ["bell", "inbox", "unread", "alerts", "popover"]
+}
