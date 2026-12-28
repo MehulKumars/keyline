@@ -11,11 +11,11 @@ For one person with two kinds of work: games that have to be seen, and apps that
 
 ## Theme
 
-Nightshift, leading in dark, when a game carries the page. Take Primer when the work you want next is mostly apps and web, and use the other form of the same page.
+Nightshift, leading in dark, when a game carries the page. Take Primer when the work you want next is mostly apps and web, and Plumb when still pictures should speak. Both use the other form of the same page.
 
 ## Parts, in page order
 
-`portfolio-page` exports two pages. Take `GamePortfolioPage` with Nightshift, `PortfolioPage` with Primer.
+Nothing there yet? The starter [`portfolio`](../starters.md) with `--theme nightshift` has the work, a page for each project, a résumé and contact. Otherwise `portfolio-page` exports two pages: `GamePortfolioPage` for Nightshift, `PortfolioPage` for Primer and Plumb.
 
 1. The newest game fills the first screen: your name, what you make, one button to play or watch it. Use `loop-video` for a silent clip
 2. `project-grid`: the other games, strongest first, because the first gets the most room
@@ -63,7 +63,8 @@ Apps: [name, what it does, link, for each]
 My address: [...]
 
 Read my repositories for facts, and ask me for my part in team projects if it is not there.
-Start from GamePortfolioPage in the portfolio-page part and add project-index for the apps.
+In an empty folder begin with the portfolio starter, otherwise with GamePortfolioPage in the
+portfolio-page part. The apps are a project-index.
 Do not invent results, clients or dates. Mark missing pictures clearly and list them for me.
 Run the checker, take the four pictures, and fix what you see.
 ```

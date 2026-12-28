@@ -13,8 +13,8 @@ From a request to a finished page, one short file for each kind of project. For 
 | [Course platform](recipes/course-platform.md) | course, lessons, exercises, learning site, tutorials | Folio | `lesson-page` |
 | [Docs site](recipes/docs-site.md) | docs, documentation, guide, reference, knowledge base | Primer | `docs-page` |
 | [Phone web app](recipes/phone-app.md) | phone app, mobile app, home screen app, companion app | Lino | `phone-app` |
-| [Small shop](recipes/small-shop.md) | shop, online store, products, selling, basket | Enamel | `shop-page` |
-| [Booking site](recipes/booking-site.md) | booking, reservations, appointments, renting by the hour | Lino | `booking-page` |
+| [Small shop](recipes/small-shop.md) | shop, online store, products, selling, basket | Awning | `shop-page` |
+| [Booking site](recipes/booking-site.md) | booking, reservations, appointments, renting by the hour | Awning | `booking-page` |
 | [Restyle an existing project](recipes/restyle.md) | restyle, redesign, refresh, modernise, new look | from the use | your own project |
 
 Nothing fits? Take the nearest one for its questions, and let the content decide the parts.
@@ -28,7 +28,7 @@ With the [plugin](getting-started.md#build-with-claude) the agent can look parts
 ## If you are the agent
 
 1. **Settle.** Answer the questions from the project: its README, its data, its pages. Ask only when two answers would lead to two different pages. Write down what you assumed.
-2. **Set up.** Look for a theme that is already there, and keep it. If there is none, run the setup from [getting started](getting-started.md).
+2. **Set up.** Look for a theme that is already there, and keep it. If the folder is empty, take a [starter](starters.md) when the recipe names one. Otherwise run the setup from [getting started](getting-started.md).
 3. **Write.** The words under "Write first" come before any layout.
 4. **Build.** Start from the page part, replace its content object, then take out what you have nothing true for. The order in a recipe is a start, not a rule. Skip a step before you fill it with something invented.
 5. **Give each list and form its states,** before you begin the next screen.

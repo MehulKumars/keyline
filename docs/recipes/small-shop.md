@@ -11,7 +11,7 @@ For someone who sells between one and about fifty things, made or chosen by them
 
 ## Theme
 
-Enamel, which `shop-page` is drawn for: white ground, so the photos carry the colour. Take Lino for soft things and Folio for books and paper.
+Awning, warm and local: a bakery, a potter, a garden centre. Take Enamel, which `shop-page` is drawn for, when the shop should be loud, and Plumb for furniture and design, where the photos speak first.
 
 ## Parts, screen by screen
 
@@ -58,7 +58,7 @@ Enamel, which `shop-page` is drawn for: white ground, so the photos carry the co
 
 ```text
 Build my small shop with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/small-shop.md there. Theme: Enamel.
+Follow docs/recipes/small-shop.md there. Theme: [Awning, Enamel or Plumb].
 
 I sell: [...]. The first product people should see: [...]
 Products: [file or list with name, price, options, measures, stock]

@@ -11,7 +11,7 @@ For a place or a person that is booked by the hour: a studio, a workshop, lesson
 
 ## Theme
 
-Lino, because most people book on a phone, between two other things. When the place itself is dark, such as a darkroom, a stage or a recording studio, take Nightshift, which `booking-page` is drawn for. Folio suits lessons and quiet places.
+Awning, for warm places people walk into: a barber, a workshop, a table for four. When the place itself is dark, such as a darkroom, a stage or a recording studio, take Nightshift, which `booking-page` is drawn for. Assay suits a clinic or an adviser.
 
 ## Parts, in page order
 
@@ -26,7 +26,7 @@ Start from `booking-page`, which holds steps 1 to 6.
 7. `form` for the name and one way to reach them. Ask after the time is chosen
 8. `booking-summary` again as the confirmation, with the way in, on a page they can open later
 
-For the people who run the place: `app-shell` with `week-view` for the week, `sheet` for one booking.
+For the people who run the place: `app-shell` with `agenda` for today, `week-view` or `month-view` to plan, and `sheet` for one booking.
 
 ## Leave out
 
@@ -60,7 +60,7 @@ Then open it twice and book the same hour in both windows. One of them must be t
 
 ```text
 Build a booking site with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/booking-site.md there. Theme: [Lino, Nightshift or Folio].
+Follow docs/recipes/booking-site.md there. Theme: [Awning, Nightshift or Assay].
 
 What people book: [...]. Price: [...]. Shortest and longest time: [...]
 Open: [days and hours]. Can be moved or cancelled until: [...]

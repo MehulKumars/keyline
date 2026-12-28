@@ -11,16 +11,16 @@ For a library, a command line tool or any repository that needs a front page.
 
 ## Theme
 
-Enamel, because a free tool has a few seconds to be noticed and `open-source-page` is drawn for it. Take Primer when the project is for calm work, such as health or finance.
+Enamel, because a free tool has a few seconds to be noticed and `open-source-page` is drawn for it. Take Primer for calm work, and Assay when the project is about money or health.
 
 ## Parts, in page order
 
-Start from `open-source-page` and replace its `content` object. It already holds steps 1 to 6.
+Nothing there yet? The starter [`open-source`](../starters.md) has the front page, docs with search and a changelog. Otherwise start from `open-source-page` and replace its `content` object.
 
 1. A plain header: the name, the docs, the repository
 2. One headline that says what it does
-3. `copy-button` beside the install command
-4. The tool itself at work, with `textarea` or `input` for what people type
+3. `install-command`, with a tab for each way to install it
+4. The tool itself at work, with `textarea` or `input` for what people type. When it cannot run in a page, `terminal` with a real session
 5. `code-block` for the two ways most people use it, each with its file name
 6. `link` list to the docs, the releases and the issues
 7. `comparison`, only if people ask why they should leave what they have
@@ -58,7 +58,8 @@ Follow docs/recipes/open-source-site.md there. Theme: Enamel.
 
 Project: [link to the repository]
 Read the README and the code before you write a word. Take every fact from them.
-Start from the open-source-page part. The example on the first screen must run the real
+In an empty folder begin with the open-source starter, otherwise with the open-source-page
+part. The example on the first screen must run the real
 code in the browser. If that is not possible, show a true input with its true output.
 
 No stars, users or quotes. If something is missing, leave it out and tell me.

@@ -11,7 +11,7 @@ For a screen people open to find out if they have to do something.
 
 ## Theme
 
-Chalkline. It is compact, has visible lines and is made for screens that stay open. Dark Chalkline for a wall. Take Primer when the dashboard is one page inside a calmer product.
+Chalkline. It is compact, has visible lines and is made for screens that stay open. Dark Chalkline for a wall. Take Assay for money or health, where a wrong digit hurts.
 
 ## Parts, in page order
 
@@ -21,8 +21,8 @@ Start from `dashboard-page`. For readings seen from across a room, start from `m
 2. `page-header`: the name, when the data was updated, one action
 3. `alert`, only when the data itself is late or broken
 4. `overview`: what needs a person, then one leading figure with its history, then the rest as lines
-5. One chart that explains the leading figure: `line-chart` for change, `bar-chart` for amounts, `donut-chart` for shares of one total
-6. `filter-bar`, then `data-table` or `table`, with trouble sorted to the top
+5. `chart-card` with one chart that explains the leading figure, and what it shows as its title: `line-chart` for change, `range-chart` for "is this normal?", `bar-list` for ranks, `funnel` for steps people drop out of, `cohort-table` for who comes back, `timeline-chart` for jobs that overlap
+6. `filter-bar` over a plain `table`, with trouble sorted to the top. `data-table` has its own search, so it stands alone
 7. `sheet` with a `description-list` for one row, so the list stays in view
 
 ## Leave out
