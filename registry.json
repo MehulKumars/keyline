@@ -5888,7 +5888,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/calendar",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/money"
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/skeleton"
       ],
       "files": [
         {

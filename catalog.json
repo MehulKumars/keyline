@@ -5604,12 +5604,13 @@
       "exports": [
         "SlotPicker"
       ],
-      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?",
       "needs": [
         "button",
         "calendar",
         "cn",
-        "money"
+        "money",
+        "skeleton"
       ],
       "packages": [
         "@base-ui/react"
