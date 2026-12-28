@@ -132,6 +132,10 @@ importers:
 
   apps/docs: {}
 
+  packages/brand: {}
+
+  packages/check: {}
+
   packages/tokens: {}
 
 packages:

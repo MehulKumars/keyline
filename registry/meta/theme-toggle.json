@@ -1,0 +1,14 @@
+{
+  "name": "theme-toggle",
+  "title": "Theme toggle",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "Switches between light and dark. Dark comes down over the page like a blind, light raises it.",
+  "useWhen": ["A site or app that supports both modes and has a header or settings page"],
+  "avoidWhen": [
+    "Three choices with System: build a radio group or menu on useTheme",
+    "A page that only works in one mode: set the class on html and leave the button out"
+  ],
+  "rules": ["Put themeScript from use-theme in the head so the page does not flash", "One per screen"],
+  "keywords": ["dark mode", "light mode", "view transition", "sun moon"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll area",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "A scrolling box with a thin bar that appears when needed.",
+  "useWhen": ["A list in a card, menu or side panel"],
+  "avoidWhen": ["The page itself: let the browser scroll it"],
+  "rules": ["Give it a height"],
+  "keywords": ["scrollbar", "overflow", "fade"]
+}

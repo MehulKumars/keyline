@@ -1,0 +1,13 @@
+{
+  "name": "file-drop",
+  "title": "File drop",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+  "useWhen": ["Attaching documents or pictures, one or many"],
+  "avoidWhen": [
+    "A profile picture with cropping: build on this and show a preview",
+    "Importing pasted text: use Textarea"
+  ],
+  "keywords": ["upload", "attachment", "dropzone", "progress"]
+}
