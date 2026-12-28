@@ -105,7 +105,7 @@ function inline(text: string, sources: ChatSource[], open?: string) {
 function Answer({ text, sources = [], open }: { text: string; sources?: ChatSource[]; open?: string }) {
   // An odd number of fences means the last block is still arriving. It is drawn as code already.
   return (
-    <div className="grid min-w-0 gap-3.5">
+    <div className="wrap-anywhere grid min-w-0 gap-3.5">
       {text.split(/```/g).map((chunk, i) => {
         if (i % 2) {
           const [first = '', ...lines] = chunk.split('\n')
