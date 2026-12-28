@@ -1,3 +1,5 @@
+'use client'
+
 import { Field as FieldPrimitive } from '@base-ui/react/field'
 import { XIcon } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'

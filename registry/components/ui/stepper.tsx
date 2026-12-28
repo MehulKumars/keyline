@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'

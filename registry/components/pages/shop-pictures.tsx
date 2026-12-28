@@ -38,7 +38,7 @@ export type Finish = 'raw' | 'painted' | 'zinc'
 const FINISH: Record<Finish, string> = {
   raw: 'fill-foreground stroke-foreground',
   painted: 'fill-brand stroke-brand',
-  zinc: 'fill-border-strong stroke-border-strong',
+  zinc: 'fill-muted-foreground stroke-muted-foreground',
 }
 
 /** One long coat hook, screwed to the wall. */

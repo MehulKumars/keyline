@@ -11,9 +11,12 @@
   ],
   "rules": [
     "Set --edge to the page's side padding, so the first picture lines up with the text",
-    "Labels say what is happening, not Screenshot 3"
+    "Labels say what is happening, not Screenshot 3",
+    "A picture that is still to be made: give only its label and a marked stand-in is drawn",
+    "A trailer is a clip with its poster as media, the film as large and a length"
   ],
   "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"],
+  "files": ["components/blocks/art-to-come.tsx"],
   "looks": {
     "*": "nightshift dark"
   }

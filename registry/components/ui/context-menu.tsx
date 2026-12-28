@@ -1,3 +1,5 @@
+'use client'
+
 import { ContextMenu as MenuPrimitive } from '@base-ui/react/context-menu'
 import { CaretRightIcon, CheckIcon, DotOutlineIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'

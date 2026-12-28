@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckCircleIcon, LightbulbIcon, XCircleIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -186,16 +188,21 @@ export interface QuizProps extends Omit<ComponentProps<'section'>, 'title' | 'ch
   questions: ExerciseQuestion[]
   /** What to do after the last question. */
   after?: ReactNode
+  /** Called when the last question is behind the person, with the ones they needed the answer for. */
+  onFinish?: (missed: string[]) => void
 }
 
 /** A few questions in a row, one at a time. Ends with what to look at again, not with a grade. */
-export function Quiz({ title, questions, after, className, ...props }: QuizProps) {
+export function Quiz({ title, questions, after, onFinish, className, ...props }: QuizProps) {
   const [round, setRound] = useState({ queue: questions, at: 0, no: 1 })
   const [results, setResults] = useState<Record<string, ExerciseResult>>({})
   const q = round.queue[round.at]
   const missed = questions.filter((x) => results[x.id] === 'shown')
   const solved = questions.length - missed.length
-  const next = () => setRound({ ...round, at: round.at + 1 })
+  const next = () => {
+    setRound({ ...round, at: round.at + 1 })
+    if (round.at + 1 === round.queue.length) onFinish?.(missed.map((x) => x.id))
+  }
 
   return (
     <section
