@@ -143,6 +143,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**

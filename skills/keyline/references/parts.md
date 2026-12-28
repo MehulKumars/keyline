@@ -137,6 +137,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - AudioPlayer: src, title, detail?, peaks: number[], length?
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
   - Carousel: label, slideClassName?, slideLabels?: string[]
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
+  - ImageCrop: src, alt, ratio?, round?, defaultValue?: {x, y, zoom}, onValueChange?, maxZoom?
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
   - Scrubber: time, length, onSeek, label?
   - SpeedMenu: speed, speeds?: number[], onSpeedChange

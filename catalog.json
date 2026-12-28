@@ -2536,6 +2536,56 @@
       ]
     },
     {
+      "name": "image-crop",
+      "title": "Image crop",
+      "kind": "ui",
+      "group": "Media",
+      "summary": "Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.",
+      "useWhen": [
+        "Profile pictures and covers that must have one shape",
+        "Straight after someone picked a picture"
+      ],
+      "avoidWhen": [
+        "Choosing the file: use File drop first",
+        "Showing a picture in a shape: use CSS object-fit, no one has to decide",
+        "Turning, colours or free shapes: use a real picture editor"
+      ],
+      "rules": [
+        "Put it in a Dialog with the button that saves",
+        "Set round only when the picture is shown as a circle",
+        "Cut with cutImage when the person saves, not while they move"
+      ],
+      "keywords": [
+        "crop",
+        "avatar",
+        "photo",
+        "zoom",
+        "picture",
+        "cover",
+        "upload"
+      ],
+      "source": "registry/components/ui/image-crop.tsx",
+      "demo": "registry/demos/image-crop.tsx",
+      "demos": [
+        "ProfilePicture",
+        "PageCover"
+      ],
+      "exports": [
+        "cropArea",
+        "cutImage",
+        "ImageCrop"
+      ],
+      "props": "ImageCrop: src, alt, ratio?, round?, defaultValue?: {x, y, zoom}, onValueChange?, maxZoom?",
+      "needs": [
+        "button",
+        "cn",
+        "slider"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "video-player",
       "title": "Video player",
       "kind": "ui",

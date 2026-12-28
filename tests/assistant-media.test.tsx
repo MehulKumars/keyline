@@ -23,6 +23,16 @@ describe('prompt input', () => {
     fireEvent.keyDown(box, { key: 'Enter' })
     await waitFor(() => expect(box.value).toBe('And low?'))
   })
+
+  it('keeps a draft for each conversation', () => {
+    const { rerender } = render(<PromptInput draftKey="harbour" onSend={() => {}} />)
+    const box = screen.getByRole<HTMLTextAreaElement>('textbox')
+    fireEvent.change(box, { target: { value: 'Which berth' } })
+    rerender(<PromptInput draftKey="bakery" onSend={() => {}} />)
+    expect(box.value).toBe('')
+    rerender(<PromptInput draftKey="harbour" onSend={() => {}} />)
+    expect(box.value).toBe('Which berth')
+  })
 })
 
 it('reads a patch, also when a removed line looks like a file header', () => {

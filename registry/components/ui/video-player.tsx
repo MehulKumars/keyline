@@ -9,7 +9,14 @@ import {
   SpeakerHighIcon,
   SpeakerSlashIcon,
 } from '@phosphor-icons/react'
-import { type ComponentProps, type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -144,9 +151,17 @@ export interface VideoPlayerProps
  * A video with our own controls under the picture, so they never cover it and need no contrast tricks.
  * Keys: Space or K plays, arrows jump and change volume, M mutes, C captions, F full screen.
  */
-export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...props }: VideoPlayerProps) {
+export function VideoPlayer({
+  title,
+  captions,
+  ratio = '16 / 9',
+  className,
+  ref,
+  ...props
+}: VideoPlayerProps) {
   const frame = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  useImperativeHandle(ref, () => video.current as HTMLVideoElement)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [length, setLength] = useState(0)
@@ -247,19 +262,37 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
           playsInline
           preload="metadata"
           tabIndex={0}
-          onClick={toggle}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => setLength(event.currentTarget.duration)}
-          onDurationChange={(event) => setLength(event.currentTarget.duration)}
+          {...props}
+          onClick={(event) => {
+            props.onClick?.(event)
+            if (!event.defaultPrevented) toggle()
+          }}
+          onPlay={(event) => {
+            props.onPlay?.(event)
+            setPlaying(true)
+          }}
+          onPause={(event) => {
+            props.onPause?.(event)
+            setPlaying(false)
+          }}
+          onTimeUpdate={(event) => {
+            props.onTimeUpdate?.(event)
+            setTime(event.currentTarget.currentTime)
+          }}
+          onDurationChange={(event) => {
+            props.onDurationChange?.(event)
+            setLength(event.currentTarget.duration)
+          }}
           onVolumeChange={(event) => {
+            props.onVolumeChange?.(event)
             setVolume(event.currentTarget.volume)
             setMuted(event.currentTarget.muted)
           }}
-          onError={() => setFailed(true)}
+          onError={(event) => {
+            props.onError?.(event)
+            setFailed(true)
+          }}
           className="absolute inset-0 size-full cursor-pointer object-contain -outline-offset-2"
-          {...props}
         >
           {captions && (
             <track kind="captions" src={captions.src} srcLang={captions.lang} label={captions.label} />
@@ -309,6 +342,7 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
             <ClosedCaptioningIcon weight={words ? 'fill' : 'regular'} />
           </Button>
         )}
+        {/* The menu opens in the page, which is behind the film in full screen. */}
         <span className={cn('contents', full && 'hidden')}>
           <SpeedMenu
             speed={speed}
