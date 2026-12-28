@@ -26,7 +26,7 @@ export function SmallMultiples({
 }: SmallMultiplesProps) {
   const [at, setAt] = useState<number | null>(null)
   const values = series.flatMap((s) => s.data)
-  const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values), 2)
+  const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values))
   const bottom = ticks[0] as number
   const top = ticks.at(-1) as number
   const last = x.length - 1

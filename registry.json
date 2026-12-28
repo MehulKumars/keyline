@@ -3246,7 +3246,8 @@
         "charts"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/chart-base"
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {

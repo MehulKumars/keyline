@@ -82,6 +82,8 @@ export function TimelineChart({
     s
       ? `${s.name} on ${s.lane}, ${formatTime(s.start)} to ${formatTime(s.end)}, ${formatLength(s.end - s.start)}${s.state && s.state !== 'done' ? `, ${WORD[s.state]}` : ''}`
       : ''
+  // The word on the now line needs the room of the date under it.
+  const nearNow = (t: number) => !!now && (Math.abs(x(t) - x(now.at)) / 100) * (box?.width ?? 640) < 56
   const change = (by: number) => setLevel((l) => clamp(l + by, 0, ZOOM.length - 1))
 
   // Keep the span being read in the middle while moving or zooming.
@@ -178,7 +180,7 @@ export function TimelineChart({
                 className="absolute top-0 bottom-7 w-px bg-border"
                 style={{ left: `${x(t)}%`, translate: `${-x(t)}% 0` }}
               >
-                {i % every === 0 && (
+                {i % every === 0 && !nearNow(t) && (
                   <span
                     className="absolute top-full mt-1.5 whitespace-nowrap text-muted-foreground text-xs tabular-nums"
                     style={{ transform: `translateX(${-x(t)}%)` }}

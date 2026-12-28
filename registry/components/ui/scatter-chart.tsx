@@ -11,6 +11,7 @@ import {
   plainNumber,
   pointerShare,
 } from '@/lib/chart-base'
+import { cn } from '@/lib/cn'
 
 export interface ScatterPoint {
   name: string
@@ -33,6 +34,9 @@ export interface ScatterChartProps {
   height?: number
   className?: string
 }
+
+/* A shape as well as a colour, for people who cannot tell the colours apart. */
+const SHAPE = ['rounded-full', 'rotate-45 rounded-none', 'rounded-none']
 
 /** Whether two numbers go together, and who does not follow. One dot per thing. */
 export function ScatterChart({
@@ -59,7 +63,7 @@ export function ScatterChart({
   }
   const x = (p: ScatterPoint) => place(p.x, xs)
   const y = (p: ScatterPoint) => 100 - place(p.y, ys)
-  const color = (p: ScatterPoint) => `var(--chart-${Math.max(0, groups.indexOf(p.group ?? '')) + 1})`
+  const kind = (p: ScatterPoint) => Math.max(0, groups.indexOf(p.group ?? ''))
   const point = at === null ? undefined : sorted[at]
 
   return (
@@ -84,7 +88,7 @@ export function ScatterChart({
           <span className="flex flex-wrap gap-x-4 gap-y-1">
             {groups.map((g, i) => (
               <span key={g} className="flex items-center gap-2 text-muted-foreground">
-                <span className="size-2.5 rounded-full" style={{ background: `var(--chart-${i + 1})` }} />
+                <span className={cn('size-2.5', SHAPE[i])} style={{ background: `var(--chart-${i + 1})` }} />
                 {g}
               </span>
             ))}
@@ -102,8 +106,8 @@ export function ScatterChart({
               key={p.name}
               x={x(p)}
               y={y(p)}
-              color={color(p)}
-              className={at === i ? 'z-1 size-3.5' : point ? 'opacity-50' : undefined}
+              color={`var(--chart-${kind(p) + 1})`}
+              className={cn(SHAPE[kind(p)], at === i ? 'z-1 size-3.5' : point && 'opacity-50')}
             />
           ))}
           {sorted

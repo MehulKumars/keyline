@@ -634,7 +634,8 @@
       ],
       "props": "ScatterChart: label, points: {name, x, y, group?}[], xLabel, yLabel, named?: string[], formatX?, formatY?, height?",
       "needs": [
-        "chart-base"
+        "chart-base",
+        "cn"
       ],
       "packages": []
     },
