@@ -7,7 +7,7 @@
       "name": "theme-primer",
       "type": "registry:theme",
       "title": "Primer theme",
-      "description": "White surfaces, ink buttons and a deep evergreen that only marks what is active. The safe start: product sites, web apps, developer tools, anything without a brand yet.",
+      "description": "White surfaces, ink buttons and a deep evergreen that only marks what is active. The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
       "categories": [
         "themes"
       ],
@@ -254,8 +254,8 @@
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
           "chart-1": "oklch(0.562 0.12 162)",
-          "chart-2": "oklch(0.552 0.1365 55.5)",
-          "chart-3": "oklch(0.646 0.1517 241.3)",
+          "chart-2": "oklch(0.534 0.1321 55.5)",
+          "chart-3": "oklch(0.622 0.1461 241.3)",
           "chart-4": "oklch(0.461 0.162 9.3)",
           "chart-5": "oklch(0.541 0.1041 226.3)",
           "sidebar": "oklch(0.978 0.002 165)",
@@ -410,7 +410,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -747,8 +748,8 @@
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
           "chart-1": "oklch(0.562 0.17 258)",
-          "chart-2": "oklch(0.552 0.1473 151.5)",
-          "chart-3": "oklch(0.646 0.162 337.3)",
+          "chart-2": "oklch(0.534 0.1425 151.5)",
+          "chart-3": "oklch(0.622 0.162 337.3)",
           "chart-4": "oklch(0.491 0.1049 105.3)",
           "chart-5": "oklch(0.501 0.162 322.3)",
           "sidebar": "oklch(0.978 0.004 255)",
@@ -896,7 +897,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -986,7 +988,7 @@
       "name": "theme-folio",
       "type": "registry:theme",
       "title": "Folio theme",
-      "description": "Bright paper, book type and an oxblood accent. Generous lines, few boxes. Reading: courses, docs, blogs, case studies, long explanations.",
+      "description": "Bright paper, book type and an oxblood accent. Generous lines, few boxes. Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
       "categories": [
         "themes"
       ],
@@ -1187,71 +1189,71 @@
           "primary": "oklch(0.42 0.135 20)",
           "primary-hover": "oklch(0.375 0.135 20)",
           "primary-foreground": "oklch(0.995 0 0)",
-          "secondary": "oklch(0.962 0.0021 25)",
-          "secondary-hover": "oklch(0.94 0.0027 25)",
+          "secondary": "oklch(0.942 0.0021 25)",
+          "secondary-hover": "oklch(0.92 0.0027 25)",
           "secondary-foreground": "oklch(0.2 0.0054 25)",
-          "muted": "oklch(0.962 0.0021 25)",
-          "muted-foreground": "oklch(0.5056 0.006 25)",
-          "accent": "oklch(0.94 0.0027 25)",
+          "muted": "oklch(0.942 0.0021 25)",
+          "muted-foreground": "oklch(0.4927 0.006 25)",
+          "accent": "oklch(0.92 0.0027 25)",
           "accent-foreground": "oklch(0.2 0.0054 25)",
-          "border": "oklch(0.905 0.003 25)",
-          "border-strong": "oklch(0.84 0.0036 25)",
-          "input": "oklch(0.6382 0.0045 25)",
-          "ring": "oklch(0.5147 0.1242 20)",
-          "selection": "oklch(0.955 0.0224 20)",
+          "border": "oklch(0.885 0.003 25)",
+          "border-strong": "oklch(0.82 0.0036 25)",
+          "input": "oklch(0.6215 0.0045 25)",
+          "ring": "oklch(0.4995 0.1242 20)",
+          "selection": "oklch(0.935 0.0297 20)",
           "overlay": "oklch(0.2 0.0054 25 / 40%)",
           "brand": "oklch(0.42 0.135 20)",
           "brand-hover": "oklch(0.375 0.135 20)",
           "brand-foreground": "oklch(0.995 0 0)",
-          "brand-text": "oklch(0.5147 0.1242 20)",
-          "brand-soft": "oklch(0.955 0.0224 20)",
-          "brand-soft-hover": "oklch(0.925 0.0224 20)",
-          "brand-line": "oklch(0.7945 0.0561 20)",
+          "brand-text": "oklch(0.4995 0.1242 20)",
+          "brand-soft": "oklch(0.935 0.0297 20)",
+          "brand-soft-hover": "oklch(0.905 0.0297 20)",
+          "brand-line": "oklch(0.7805 0.0613 20)",
           "active": "oklch(0.42 0.135 20)",
           "active-foreground": "oklch(0.995 0 0)",
           "success": "oklch(0.5452 0.13 150)",
           "success-hover": "oklch(0.5002 0.13 150)",
           "success-foreground": "oklch(0.995 0 0)",
-          "success-text": "oklch(0.4899 0.1196 150)",
-          "success-soft": "oklch(0.955 0.0286 150)",
-          "success-line": "oklch(0.8321 0.059 150)",
+          "success-text": "oklch(0.4763 0.1196 150)",
+          "success-soft": "oklch(0.935 0.0286 150)",
+          "success-line": "oklch(0.8181 0.059 150)",
           "warning": "oklch(0.79 0.155 75)",
           "warning-hover": "oklch(0.825 0.1533 75)",
           "warning-foreground": "oklch(0.18 0.03 75)",
-          "warning-text": "oklch(0.5043 0.107 75)",
-          "warning-soft": "oklch(0.955 0.0341 75)",
-          "warning-line": "oklch(0.9055 0.0704 75)",
+          "warning-text": "oklch(0.4907 0.1042 75)",
+          "warning-soft": "oklch(0.935 0.0341 75)",
+          "warning-line": "oklch(0.8915 0.0704 75)",
           "destructive": "oklch(0.55 0.2 27)",
           "destructive-hover": "oklch(0.505 0.2 27)",
           "destructive-foreground": "oklch(0.995 0 0)",
-          "destructive-text": "oklch(0.5204 0.184 27)",
-          "destructive-soft": "oklch(0.955 0.0224 27)",
-          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "destructive-text": "oklch(0.5051 0.184 27)",
+          "destructive-soft": "oklch(0.935 0.0329 27)",
+          "destructive-line": "oklch(0.8195 0.083 27)",
           "info": "oklch(0.55 0.1264 240)",
           "info-hover": "oklch(0.505 0.1162 240)",
           "info-foreground": "oklch(0.995 0 0)",
-          "info-text": "oklch(0.4982 0.1147 240)",
-          "info-soft": "oklch(0.955 0.024 240)",
-          "info-line": "oklch(0.8335 0.0547 240)",
+          "info-text": "oklch(0.4848 0.1116 240)",
+          "info-soft": "oklch(0.935 0.0286 240)",
+          "info-line": "oklch(0.8195 0.0579 240)",
           "chart-1": "oklch(0.562 0.135 20)",
-          "chart-2": "oklch(0.552 0.162 273.5)",
-          "chart-3": "oklch(0.646 0.1344 99.3)",
+          "chart-2": "oklch(0.534 0.162 273.5)",
+          "chart-3": "oklch(0.622 0.1294 99.3)",
           "chart-4": "oklch(0.541 0.1051 227.3)",
           "chart-5": "oklch(0.511 0.1054 84.3)",
           "sidebar": "oklch(0.978 0.0015 25)",
           "sidebar-foreground": "oklch(0.2 0.0054 25)",
           "sidebar-primary": "oklch(0.42 0.135 20)",
           "sidebar-primary-foreground": "oklch(0.995 0 0)",
-          "sidebar-accent": "oklch(0.94 0.0027 25)",
+          "sidebar-accent": "oklch(0.92 0.0027 25)",
           "sidebar-accent-foreground": "oklch(0.2 0.0054 25)",
-          "sidebar-border": "oklch(0.905 0.003 25)",
-          "sidebar-ring": "oklch(0.5147 0.1242 20)",
+          "sidebar-border": "oklch(0.885 0.003 25)",
+          "sidebar-ring": "oklch(0.4995 0.1242 20)",
           "elevation-xs": "0 1px 2px 0 oklch(0.22 0.006 25 / 6%)",
           "elevation-sm": "0 0 0 1px oklch(0.22 0.006 25 / 7%), 0 1px 2px -1px oklch(0.22 0.006 25 / 7%), 0 2px 4px 0 oklch(0.22 0.006 25 / 4%)",
           "elevation-md": "0 0 0 1px oklch(0.22 0.006 25 / 7%), 0 2px 4px -2px oklch(0.22 0.006 25 / 7%), 0 6px 16px -4px oklch(0.22 0.006 25 / 9%)",
           "elevation-lg": "0 0 0 1px oklch(0.22 0.006 25 / 7%), 0 4px 8px -4px oklch(0.22 0.006 25 / 8%), 0 18px 40px -12px oklch(0.22 0.006 25 / 17%)",
           "elevation-panel": "0 0 0 0 transparent",
-          "panel": "oklch(0.962 0.0021 25)"
+          "panel": "oklch(0.968 0.0021 25)"
         },
         "dark": {
           "background": "oklch(0.175 0.0042 25)",
@@ -1391,7 +1393,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -1682,71 +1685,71 @@
           "primary": "oklch(0.87 0.178 95)",
           "primary-hover": "oklch(0.905 0.1509 95)",
           "primary-foreground": "oklch(0.18 0.03 95)",
-          "secondary": "oklch(0.962 0 0)",
-          "secondary-hover": "oklch(0.94 0 0)",
+          "secondary": "oklch(0.942 0 0)",
+          "secondary-hover": "oklch(0.92 0 0)",
           "secondary-foreground": "oklch(0.2 0 0)",
-          "muted": "oklch(0.962 0 0)",
-          "muted-foreground": "oklch(0.505 0 0)",
-          "accent": "oklch(0.94 0 0)",
+          "muted": "oklch(0.942 0 0)",
+          "muted-foreground": "oklch(0.4908 0 0)",
+          "accent": "oklch(0.92 0 0)",
           "accent-foreground": "oklch(0.2 0 0)",
-          "border": "oklch(0.905 0 0)",
-          "border-strong": "oklch(0.84 0 0)",
-          "input": "oklch(0.6351 0 0)",
+          "border": "oklch(0.885 0 0)",
+          "border-strong": "oklch(0.82 0 0)",
+          "input": "oklch(0.6217 0 0)",
           "ring": "oklch(0.2 0 0)",
-          "selection": "oklch(0.955 0.0392 95)",
+          "selection": "oklch(0.935 0.0392 95)",
           "overlay": "oklch(0.2 0 0 / 40%)",
           "brand": "oklch(0.87 0.178 95)",
           "brand-hover": "oklch(0.905 0.1509 95)",
           "brand-foreground": "oklch(0.18 0.03 95)",
-          "brand-text": "oklch(0.5021 0.1037 95)",
-          "brand-soft": "oklch(0.955 0.0392 95)",
-          "brand-soft-hover": "oklch(0.925 0.0392 95)",
-          "brand-line": "oklch(0.9295 0.0808 95)",
+          "brand-text": "oklch(0.4849 0.1002 95)",
+          "brand-soft": "oklch(0.935 0.0392 95)",
+          "brand-soft-hover": "oklch(0.905 0.0392 95)",
+          "brand-line": "oklch(0.9155 0.0808 95)",
           "active": "oklch(0.2 0 0)",
           "active-foreground": "oklch(1 0 0)",
           "success": "oklch(0.5452 0.13 150)",
           "success-hover": "oklch(0.5002 0.13 150)",
           "success-foreground": "oklch(0.995 0 0)",
-          "success-text": "oklch(0.4899 0.1196 150)",
-          "success-soft": "oklch(0.955 0.0286 150)",
-          "success-line": "oklch(0.8321 0.059 150)",
+          "success-text": "oklch(0.4763 0.1196 150)",
+          "success-soft": "oklch(0.935 0.0286 150)",
+          "success-line": "oklch(0.8181 0.059 150)",
           "warning": "oklch(0.79 0.155 75)",
           "warning-hover": "oklch(0.825 0.1533 75)",
           "warning-foreground": "oklch(0.18 0.03 75)",
-          "warning-text": "oklch(0.5043 0.107 75)",
-          "warning-soft": "oklch(0.955 0.0341 75)",
-          "warning-line": "oklch(0.9055 0.0704 75)",
+          "warning-text": "oklch(0.4907 0.1042 75)",
+          "warning-soft": "oklch(0.935 0.0341 75)",
+          "warning-line": "oklch(0.8915 0.0704 75)",
           "destructive": "oklch(0.55 0.2 27)",
           "destructive-hover": "oklch(0.505 0.2 27)",
           "destructive-foreground": "oklch(0.995 0 0)",
-          "destructive-text": "oklch(0.5204 0.184 27)",
-          "destructive-soft": "oklch(0.955 0.0224 27)",
-          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "destructive-text": "oklch(0.5051 0.184 27)",
+          "destructive-soft": "oklch(0.935 0.0329 27)",
+          "destructive-line": "oklch(0.8195 0.083 27)",
           "info": "oklch(0.55 0.1264 240)",
           "info-hover": "oklch(0.505 0.1162 240)",
           "info-foreground": "oklch(0.995 0 0)",
-          "info-text": "oklch(0.4982 0.1147 240)",
-          "info-soft": "oklch(0.955 0.024 240)",
-          "info-line": "oklch(0.8335 0.0547 240)",
+          "info-text": "oklch(0.4848 0.1116 240)",
+          "info-soft": "oklch(0.935 0.0286 240)",
+          "info-line": "oklch(0.8195 0.0579 240)",
           "chart-1": "oklch(0.562 0.1159 95)",
-          "chart-2": "oklch(0.552 0.162 348.5)",
-          "chart-3": "oklch(0.646 0.1228 174.3)",
+          "chart-2": "oklch(0.534 0.162 348.5)",
+          "chart-3": "oklch(0.622 0.1183 174.3)",
           "chart-4": "oklch(0.461 0.162 302.3)",
           "chart-5": "oklch(0.501 0.1151 159.3)",
           "sidebar": "oklch(0.978 0 0)",
           "sidebar-foreground": "oklch(0.2 0 0)",
           "sidebar-primary": "oklch(0.87 0.178 95)",
           "sidebar-primary-foreground": "oklch(0.18 0.03 95)",
-          "sidebar-accent": "oklch(0.94 0 0)",
+          "sidebar-accent": "oklch(0.92 0 0)",
           "sidebar-accent-foreground": "oklch(0.2 0 0)",
-          "sidebar-border": "oklch(0.905 0 0)",
+          "sidebar-border": "oklch(0.885 0 0)",
           "sidebar-ring": "oklch(0.2 0 0)",
           "elevation-xs": "0 1px 2px 0 oklch(0.22 0 0 / 6%)",
           "elevation-sm": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 1px 2px -1px oklch(0.22 0 0 / 7%), 0 2px 4px 0 oklch(0.22 0 0 / 4%)",
           "elevation-md": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 2px 4px -2px oklch(0.22 0 0 / 7%), 0 6px 16px -4px oklch(0.22 0 0 / 9%)",
           "elevation-lg": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 4px 8px -4px oklch(0.22 0 0 / 8%), 0 18px 40px -12px oklch(0.22 0 0 / 17%)",
           "elevation-panel": "0 0 0 0 transparent",
-          "panel": "oklch(0.962 0 0)"
+          "panel": "oklch(0.968 0 0)"
         },
         "dark": {
           "background": "oklch(0.175 0 0)",
@@ -1879,7 +1882,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -2161,7 +2165,7 @@
           "spring-bounce": "0.25",
           "background": "oklch(0.978 0.004 345)",
           "foreground": "oklch(0.2 0.0144 345)",
-          "sunken": "oklch(0.962 0.0056 345)",
+          "sunken": "oklch(0.962 0.004 345)",
           "card": "oklch(1 0 345)",
           "card-foreground": "oklch(0.2 0.0144 345)",
           "popover": "oklch(1 0 345)",
@@ -2169,65 +2173,65 @@
           "primary": "oklch(0.55 0.2 2)",
           "primary-hover": "oklch(0.505 0.2 2)",
           "primary-foreground": "oklch(0.995 0 0)",
-          "secondary": "oklch(0.962 0.0056 345)",
-          "secondary-hover": "oklch(0.94 0.0072 345)",
+          "secondary": "oklch(0.952 0.0056 345)",
+          "secondary-hover": "oklch(0.93 0.0072 345)",
           "secondary-foreground": "oklch(0.2 0.0144 345)",
-          "muted": "oklch(0.962 0.0056 345)",
-          "muted-foreground": "oklch(0.5063 0.016 345)",
-          "accent": "oklch(0.94 0.0072 345)",
+          "muted": "oklch(0.952 0.0056 345)",
+          "muted-foreground": "oklch(0.5004 0.016 345)",
+          "accent": "oklch(0.93 0.0072 345)",
           "accent-foreground": "oklch(0.2 0.0144 345)",
-          "border": "oklch(0.905 0.008 345)",
-          "border-strong": "oklch(0.84 0.0096 345)",
-          "input": "oklch(0.6372 0.012 345)",
-          "ring": "oklch(0.5225 0.184 2)",
-          "selection": "oklch(0.955 0.0238 2)",
+          "border": "oklch(0.895 0.008 345)",
+          "border-strong": "oklch(0.83 0.0096 345)",
+          "input": "oklch(0.6306 0.012 345)",
+          "ring": "oklch(0.5147 0.184 2)",
+          "selection": "oklch(0.945 0.0294 2)",
           "overlay": "oklch(0.2 0.0144 345 / 40%)",
           "brand": "oklch(0.55 0.2 2)",
           "brand-hover": "oklch(0.505 0.2 2)",
           "brand-foreground": "oklch(0.995 0 0)",
-          "brand-text": "oklch(0.5225 0.184 2)",
-          "brand-soft": "oklch(0.955 0.0238 2)",
-          "brand-soft-hover": "oklch(0.925 0.0238 2)",
-          "brand-line": "oklch(0.8335 0.0767 2)",
+          "brand-text": "oklch(0.5147 0.184 2)",
+          "brand-soft": "oklch(0.945 0.0294 2)",
+          "brand-soft-hover": "oklch(0.915 0.0294 2)",
+          "brand-line": "oklch(0.8265 0.0806 2)",
           "active": "oklch(0.55 0.2 2)",
           "active-foreground": "oklch(0.995 0 0)",
           "success": "oklch(0.5452 0.13 150)",
           "success-hover": "oklch(0.5002 0.13 150)",
           "success-foreground": "oklch(0.995 0 0)",
-          "success-text": "oklch(0.4899 0.1196 150)",
-          "success-soft": "oklch(0.955 0.0286 150)",
-          "success-line": "oklch(0.8321 0.059 150)",
+          "success-text": "oklch(0.4831 0.1196 150)",
+          "success-soft": "oklch(0.945 0.0286 150)",
+          "success-line": "oklch(0.8251 0.059 150)",
           "warning": "oklch(0.79 0.155 75)",
           "warning-hover": "oklch(0.825 0.1533 75)",
           "warning-foreground": "oklch(0.18 0.03 75)",
-          "warning-text": "oklch(0.5043 0.107 75)",
-          "warning-soft": "oklch(0.955 0.0341 75)",
-          "warning-line": "oklch(0.9055 0.0704 75)",
+          "warning-text": "oklch(0.4962 0.1053 75)",
+          "warning-soft": "oklch(0.945 0.0341 75)",
+          "warning-line": "oklch(0.8985 0.0704 75)",
           "destructive": "oklch(0.55 0.2 27)",
           "destructive-hover": "oklch(0.505 0.2 27)",
           "destructive-foreground": "oklch(0.995 0 0)",
-          "destructive-text": "oklch(0.5204 0.184 27)",
-          "destructive-soft": "oklch(0.955 0.0224 27)",
-          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "destructive-text": "oklch(0.5132 0.184 27)",
+          "destructive-soft": "oklch(0.945 0.0276 27)",
+          "destructive-line": "oklch(0.8265 0.0793 27)",
           "info": "oklch(0.55 0.1264 240)",
           "info-hover": "oklch(0.505 0.1162 240)",
           "info-foreground": "oklch(0.995 0 0)",
-          "info-text": "oklch(0.4982 0.1147 240)",
-          "info-soft": "oklch(0.955 0.024 240)",
-          "info-line": "oklch(0.8335 0.0547 240)",
+          "info-text": "oklch(0.4915 0.1131 240)",
+          "info-soft": "oklch(0.945 0.0286 240)",
+          "info-line": "oklch(0.8265 0.0579 240)",
           "chart-1": "oklch(0.562 0.17 2)",
-          "chart-2": "oklch(0.552 0.162 255.5)",
-          "chart-3": "oklch(0.646 0.1337 81.3)",
+          "chart-2": "oklch(0.534 0.162 255.5)",
+          "chart-3": "oklch(0.622 0.1288 81.3)",
           "chart-4": "oklch(0.611 0.1057 209.3)",
           "chart-5": "oklch(0.501 0.1119 66.3)",
-          "sidebar": "oklch(0.962 0.0056 345)",
+          "sidebar": "oklch(0.962 0.004 345)",
           "sidebar-foreground": "oklch(0.2 0.0144 345)",
           "sidebar-primary": "oklch(0.55 0.2 2)",
           "sidebar-primary-foreground": "oklch(0.995 0 0)",
-          "sidebar-accent": "oklch(0.94 0.0072 345)",
+          "sidebar-accent": "oklch(0.93 0.0072 345)",
           "sidebar-accent-foreground": "oklch(0.2 0.0144 345)",
-          "sidebar-border": "oklch(0.905 0.008 345)",
-          "sidebar-ring": "oklch(0.5225 0.184 2)",
+          "sidebar-border": "oklch(0.895 0.008 345)",
+          "sidebar-ring": "oklch(0.5147 0.184 2)",
           "elevation-xs": "0 1px 2px 0 oklch(0.22 0.016 345 / 6%)",
           "elevation-sm": "0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 1px 2px -1px oklch(0.22 0.016 345 / 7%), 0 2px 4px 0 oklch(0.22 0.016 345 / 4%)",
           "elevation-md": "0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 2px 4px -2px oklch(0.22 0.016 345 / 7%), 0 6px 16px -4px oklch(0.22 0.016 345 / 9%)",
@@ -2365,7 +2369,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -2656,71 +2661,71 @@
           "primary": "oklch(0.84 0.075 205)",
           "primary-hover": "oklch(0.875 0.075 205)",
           "primary-foreground": "oklch(0.18 0.03 205)",
-          "secondary": "oklch(0.962 0.0098 235)",
-          "secondary-hover": "oklch(0.94 0.0126 235)",
+          "secondary": "oklch(0.942 0.0098 235)",
+          "secondary-hover": "oklch(0.92 0.0126 235)",
           "secondary-foreground": "oklch(0.2 0.0252 235)",
-          "muted": "oklch(0.962 0.0098 235)",
-          "muted-foreground": "oklch(0.5047 0.028 235)",
-          "accent": "oklch(0.94 0.0126 235)",
+          "muted": "oklch(0.942 0.0098 235)",
+          "muted-foreground": "oklch(0.4907 0.028 235)",
+          "accent": "oklch(0.92 0.0126 235)",
           "accent-foreground": "oklch(0.2 0.0252 235)",
-          "border": "oklch(0.905 0.014 235)",
-          "border-strong": "oklch(0.84 0.0168 235)",
-          "input": "oklch(0.6366 0.021 235)",
+          "border": "oklch(0.885 0.014 235)",
+          "border-strong": "oklch(0.82 0.0168 235)",
+          "input": "oklch(0.62 0.021 235)",
           "ring": "oklch(0.2 0.0252 235)",
-          "selection": "oklch(0.955 0.0165 205)",
+          "selection": "oklch(0.935 0.0165 205)",
           "overlay": "oklch(0.2 0.0252 235 / 40%)",
           "brand": "oklch(0.84 0.075 205)",
           "brand-hover": "oklch(0.875 0.075 205)",
           "brand-foreground": "oklch(0.18 0.03 205)",
-          "brand-text": "oklch(0.4952 0.069 205)",
-          "brand-soft": "oklch(0.955 0.0165 205)",
-          "brand-soft-hover": "oklch(0.925 0.0165 205)",
-          "brand-line": "oklch(0.9205 0.0341 205)",
+          "brand-text": "oklch(0.4792 0.069 205)",
+          "brand-soft": "oklch(0.935 0.0165 205)",
+          "brand-soft-hover": "oklch(0.905 0.0165 205)",
+          "brand-line": "oklch(0.9065 0.0341 205)",
           "active": "oklch(0.2 0.0252 235)",
           "active-foreground": "oklch(1 0 235)",
           "success": "oklch(0.5452 0.13 150)",
           "success-hover": "oklch(0.5002 0.13 150)",
           "success-foreground": "oklch(0.995 0 0)",
-          "success-text": "oklch(0.4899 0.1196 150)",
-          "success-soft": "oklch(0.955 0.0286 150)",
-          "success-line": "oklch(0.8321 0.059 150)",
+          "success-text": "oklch(0.4763 0.1196 150)",
+          "success-soft": "oklch(0.935 0.0286 150)",
+          "success-line": "oklch(0.8181 0.059 150)",
           "warning": "oklch(0.79 0.155 75)",
           "warning-hover": "oklch(0.825 0.1533 75)",
           "warning-foreground": "oklch(0.18 0.03 75)",
-          "warning-text": "oklch(0.5043 0.107 75)",
-          "warning-soft": "oklch(0.955 0.0341 75)",
-          "warning-line": "oklch(0.9055 0.0704 75)",
+          "warning-text": "oklch(0.4907 0.1042 75)",
+          "warning-soft": "oklch(0.935 0.0341 75)",
+          "warning-line": "oklch(0.8915 0.0704 75)",
           "destructive": "oklch(0.55 0.2 27)",
           "destructive-hover": "oklch(0.505 0.2 27)",
           "destructive-foreground": "oklch(0.995 0 0)",
-          "destructive-text": "oklch(0.5204 0.184 27)",
-          "destructive-soft": "oklch(0.955 0.0224 27)",
-          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "destructive-text": "oklch(0.5051 0.184 27)",
+          "destructive-soft": "oklch(0.935 0.0329 27)",
+          "destructive-line": "oklch(0.8195 0.083 27)",
           "info": "oklch(0.55 0.1264 240)",
           "info-hover": "oklch(0.505 0.1162 240)",
           "info-foreground": "oklch(0.995 0 0)",
-          "info-text": "oklch(0.4982 0.1147 240)",
-          "info-soft": "oklch(0.955 0.024 240)",
-          "info-line": "oklch(0.8335 0.0547 240)",
+          "info-text": "oklch(0.4848 0.1116 240)",
+          "info-soft": "oklch(0.935 0.0286 240)",
+          "info-line": "oklch(0.8195 0.0579 240)",
           "chart-1": "oklch(0.612 0.1048 205)",
-          "chart-2": "oklch(0.552 0.1147 98.5)",
-          "chart-3": "oklch(0.646 0.162 284.3)",
+          "chart-2": "oklch(0.534 0.111 98.5)",
+          "chart-3": "oklch(0.622 0.162 284.3)",
           "chart-4": "oklch(0.461 0.119 52.3)",
           "chart-5": "oklch(0.501 0.162 269.3)",
           "sidebar": "oklch(0.978 0.007 235)",
           "sidebar-foreground": "oklch(0.2 0.0252 235)",
           "sidebar-primary": "oklch(0.84 0.075 205)",
           "sidebar-primary-foreground": "oklch(0.18 0.03 205)",
-          "sidebar-accent": "oklch(0.94 0.0126 235)",
+          "sidebar-accent": "oklch(0.92 0.0126 235)",
           "sidebar-accent-foreground": "oklch(0.2 0.0252 235)",
-          "sidebar-border": "oklch(0.905 0.014 235)",
+          "sidebar-border": "oklch(0.885 0.014 235)",
           "sidebar-ring": "oklch(0.2 0.0252 235)",
           "elevation-xs": "0 1px 2px 0 oklch(0.22 0.028 235 / 6%)",
           "elevation-sm": "0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 1px 2px -1px oklch(0.22 0.028 235 / 7%), 0 2px 4px 0 oklch(0.22 0.028 235 / 4%)",
           "elevation-md": "0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 2px 4px -2px oklch(0.22 0.028 235 / 7%), 0 6px 16px -4px oklch(0.22 0.028 235 / 9%)",
           "elevation-lg": "0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 4px 8px -4px oklch(0.22 0.028 235 / 8%), 0 18px 40px -12px oklch(0.22 0.028 235 / 17%)",
           "elevation-panel": "0 0 0 0 transparent",
-          "panel": "oklch(0.962 0.0098 235)"
+          "panel": "oklch(0.968 0.0098 235)"
         },
         "dark": {
           "background": "oklch(0.155 0.0196 235)",
@@ -2853,7 +2858,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -2940,6 +2946,1960 @@
       "docs": "Fonts are imported from @fontsource-variable/hanken-grotesk, @fontsource-variable/big-shoulders, @fontsource-variable/martian-mono. Put class=\"dark\" on <html> for dark mode."
     },
     {
+      "name": "theme-assay",
+      "type": "registry:theme",
+      "title": "Assay theme",
+      "description": "Deep petrol, wide banknote headlines and figures that cannot be misread. Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
+      "categories": [
+        "themes"
+      ],
+      "dependencies": [
+        "@fontsource-variable/atkinson-hyperlegible-next",
+        "@fontsource-variable/besley",
+        "@fontsource-variable/atkinson-hyperlegible-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-sunken": "var(--sunken)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-border-strong": "var(--border-strong)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-selection": "var(--selection)",
+          "color-brand": "var(--brand)",
+          "color-brand-hover": "var(--brand-hover)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-brand-text": "var(--brand-text)",
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-soft-hover": "var(--brand-soft-hover)",
+          "color-brand-line": "var(--brand-line)",
+          "color-active": "var(--active)",
+          "color-active-foreground": "var(--active-foreground)",
+          "color-success": "var(--success)",
+          "color-success-hover": "var(--success-hover)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-text": "var(--success-text)",
+          "color-success-soft": "var(--success-soft)",
+          "color-success-line": "var(--success-line)",
+          "color-warning": "var(--warning)",
+          "color-warning-hover": "var(--warning-hover)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-text": "var(--warning-text)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning-line": "var(--warning-line)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-text": "var(--destructive-text)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-destructive-line": "var(--destructive-line)",
+          "color-info": "var(--info)",
+          "color-info-hover": "var(--info-hover)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-text": "var(--info-text)",
+          "color-info-soft": "var(--info-soft)",
+          "color-info-line": "var(--info-line)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-panel": "var(--panel)",
+          "color-overlay": "var(--overlay)",
+          "shadow-xs": "var(--elevation-xs)",
+          "shadow-sm": "var(--elevation-sm)",
+          "shadow-md": "var(--elevation-md)",
+          "shadow-lg": "var(--elevation-lg)",
+          "shadow-panel": "var(--elevation-panel)",
+          "spacing-control-xs": "var(--control-xs)",
+          "spacing-control-sm": "var(--control-sm)",
+          "spacing-control-md": "var(--control-md)",
+          "spacing-control-lg": "var(--control-lg)",
+          "radius-xs": "0.1875rem",
+          "radius-sm": "0.2813rem",
+          "radius-md": "0.375rem",
+          "radius-lg": "0.4688rem",
+          "radius-xl": "0.6094rem",
+          "radius-2xl": "0.8438rem",
+          "spacing": "0.2656rem",
+          "font-sans": "\"Atkinson Hyperlegible Next Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Besley Variable\", ui-serif, Georgia, serif",
+          "font-mono": "\"Atkinson Hyperlegible Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "500",
+          "text-xs": "0.8125rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9063rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.125rem",
+          "text-lg--line-height": "1.445",
+          "text-lg--letter-spacing": "-0.0045em",
+          "text-xl": "1.3438rem",
+          "text-xl--line-height": "1.364",
+          "text-xl--letter-spacing": "-0.0083em",
+          "text-2xl": "1.625rem",
+          "text-2xl--line-height": "1.296",
+          "text-2xl--letter-spacing": "-0.0117em",
+          "text-3xl": "1.9375rem",
+          "text-3xl--line-height": "1.23",
+          "text-3xl--letter-spacing": "-0.015em",
+          "text-4xl": "clamp(1.875rem, 1.6916rem + 0.815vw, 2.3438rem)",
+          "text-4xl--line-height": "1.163",
+          "text-4xl--letter-spacing": "-0.0185em",
+          "text-5xl": "clamp(1.9125rem, 1.5603rem + 1.565vw, 2.8125rem)",
+          "text-5xl--line-height": "1.093",
+          "text-5xl--letter-spacing": "-0.0221em",
+          "text-6xl": "clamp(1.9394rem, 1.3898rem + 2.442vw, 3.3438rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.026em",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+        },
+        "light": {
+          "radius": "0.375rem",
+          "radius-xs": "0.1875rem",
+          "radius-sm": "0.2813rem",
+          "radius-md": "0.375rem",
+          "radius-lg": "0.4688rem",
+          "radius-xl": "0.6094rem",
+          "radius-2xl": "0.8438rem",
+          "spacing": "0.2656rem",
+          "control-xs": "1.875rem",
+          "control-sm": "2.1875rem",
+          "control-md": "2.5rem",
+          "control-lg": "3rem",
+          "font-sans": "\"Atkinson Hyperlegible Next Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Besley Variable\", ui-serif, Georgia, serif",
+          "font-mono": "\"Atkinson Hyperlegible Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "500",
+          "text-xs": "0.8125rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9063rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.125rem",
+          "text-lg--line-height": "1.445",
+          "text-lg--letter-spacing": "-0.0045em",
+          "text-xl": "1.3438rem",
+          "text-xl--line-height": "1.364",
+          "text-xl--letter-spacing": "-0.0083em",
+          "text-2xl": "1.625rem",
+          "text-2xl--line-height": "1.296",
+          "text-2xl--letter-spacing": "-0.0117em",
+          "text-3xl": "1.9375rem",
+          "text-3xl--line-height": "1.23",
+          "text-3xl--letter-spacing": "-0.015em",
+          "text-4xl": "clamp(1.875rem, 1.6916rem + 0.815vw, 2.3438rem)",
+          "text-4xl--line-height": "1.163",
+          "text-4xl--letter-spacing": "-0.0185em",
+          "text-5xl": "clamp(1.9125rem, 1.5603rem + 1.565vw, 2.8125rem)",
+          "text-5xl--line-height": "1.093",
+          "text-5xl--letter-spacing": "-0.0221em",
+          "text-6xl": "clamp(1.9394rem, 1.3898rem + 2.442vw, 3.3438rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.026em",
+          "duration-press": "114ms",
+          "duration-quick": "143ms",
+          "duration-base": "190ms",
+          "duration-panel": "247ms",
+          "duration-drawer": "380ms",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-bounce": "0",
+          "background": "oklch(1 0 95)",
+          "foreground": "oklch(0.2 0.0072 95)",
+          "sunken": "oklch(0.978 0.002 95)",
+          "card": "oklch(1 0 95)",
+          "card-foreground": "oklch(0.2 0.0072 95)",
+          "popover": "oklch(1 0 95)",
+          "popover-foreground": "oklch(0.2 0.0072 95)",
+          "primary": "oklch(0.42 0.076 218)",
+          "primary-hover": "oklch(0.375 0.0681 218)",
+          "primary-foreground": "oklch(0.995 0 0)",
+          "secondary": "oklch(0.962 0.0028 95)",
+          "secondary-hover": "oklch(0.94 0.0036 95)",
+          "secondary-foreground": "oklch(0.2 0.0072 95)",
+          "muted": "oklch(0.962 0.0028 95)",
+          "muted-foreground": "oklch(0.5047 0.008 95)",
+          "accent": "oklch(0.94 0.0036 95)",
+          "accent-foreground": "oklch(0.2 0.0072 95)",
+          "border": "oklch(0.905 0.004 95)",
+          "border-strong": "oklch(0.84 0.0048 95)",
+          "input": "oklch(0.6347 0.006 95)",
+          "ring": "oklch(0.4947 0.0718 218)",
+          "selection": "oklch(0.955 0.0172 218)",
+          "overlay": "oklch(0.2 0.0072 95 / 40%)",
+          "brand": "oklch(0.42 0.076 218)",
+          "brand-hover": "oklch(0.375 0.0681 218)",
+          "brand-foreground": "oklch(0.995 0 0)",
+          "brand-text": "oklch(0.4947 0.0718 218)",
+          "brand-soft": "oklch(0.955 0.0172 218)",
+          "brand-soft-hover": "oklch(0.925 0.0172 218)",
+          "brand-line": "oklch(0.7945 0.0348 218)",
+          "active": "oklch(0.42 0.076 218)",
+          "active-foreground": "oklch(0.995 0 0)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.4899 0.1196 150)",
+          "success-soft": "oklch(0.955 0.0286 150)",
+          "success-line": "oklch(0.8321 0.059 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.5043 0.107 75)",
+          "warning-soft": "oklch(0.955 0.0341 75)",
+          "warning-line": "oklch(0.9055 0.0704 75)",
+          "destructive": "oklch(0.55 0.2 27)",
+          "destructive-hover": "oklch(0.505 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.5204 0.184 27)",
+          "destructive-soft": "oklch(0.955 0.0224 27)",
+          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "info": "oklch(0.55 0.1264 240)",
+          "info-hover": "oklch(0.505 0.1162 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.4982 0.1147 240)",
+          "info-soft": "oklch(0.955 0.024 240)",
+          "info-line": "oklch(0.8335 0.0547 240)",
+          "chart-1": "oklch(0.582 0.1049 218)",
+          "chart-2": "oklch(0.534 0.1183 111.5)",
+          "chart-3": "oklch(0.622 0.162 297.3)",
+          "chart-4": "oklch(0.471 0.1062 65.3)",
+          "chart-5": "oklch(0.501 0.162 282.3)",
+          "sidebar": "oklch(0.978 0.002 95)",
+          "sidebar-foreground": "oklch(0.2 0.0072 95)",
+          "sidebar-primary": "oklch(0.42 0.076 218)",
+          "sidebar-primary-foreground": "oklch(0.995 0 0)",
+          "sidebar-accent": "oklch(0.94 0.0036 95)",
+          "sidebar-accent-foreground": "oklch(0.2 0.0072 95)",
+          "sidebar-border": "oklch(0.905 0.004 95)",
+          "sidebar-ring": "oklch(0.4947 0.0718 218)",
+          "elevation-xs": "0 1px 2px 0 oklch(0.22 0.008 95 / 6%)",
+          "elevation-sm": "0 0 0 1px oklch(0.22 0.008 95 / 7%), 0 1px 2px -1px oklch(0.22 0.008 95 / 7%), 0 2px 4px 0 oklch(0.22 0.008 95 / 4%)",
+          "elevation-md": "0 0 0 1px oklch(0.22 0.008 95 / 7%), 0 2px 4px -2px oklch(0.22 0.008 95 / 7%), 0 6px 16px -4px oklch(0.22 0.008 95 / 9%)",
+          "elevation-lg": "0 0 0 1px oklch(0.22 0.008 95 / 7%), 0 4px 8px -4px oklch(0.22 0.008 95 / 8%), 0 18px 40px -12px oklch(0.22 0.008 95 / 17%)",
+          "elevation-panel": "0 0 0 1px oklch(0.905 0.004 95)",
+          "panel": "oklch(1 0 95)"
+        },
+        "dark": {
+          "background": "oklch(0.175 0.0056 95)",
+          "foreground": "oklch(0.96 0.0024 95)",
+          "sunken": "oklch(0.145 0.0056 95)",
+          "card": "oklch(0.205 0.0056 95)",
+          "card-foreground": "oklch(0.96 0.0024 95)",
+          "popover": "oklch(0.23 0.0056 95)",
+          "popover-foreground": "oklch(0.96 0.0024 95)",
+          "primary": "oklch(0.48 0.078 218)",
+          "primary-hover": "oklch(0.435 0.078 218)",
+          "primary-foreground": "oklch(0.995 0 0)",
+          "secondary": "oklch(0.25 0.0064 95)",
+          "secondary-hover": "oklch(0.28 0.0068 95)",
+          "secondary-foreground": "oklch(0.96 0.0024 95)",
+          "muted": "oklch(0.25 0.0064 95)",
+          "muted-foreground": "oklch(0.7061 0.0072 95)",
+          "accent": "oklch(0.28 0.0068 95)",
+          "accent-foreground": "oklch(0.96 0.0024 95)",
+          "border": "oklch(0.3 0.0068 95)",
+          "border-strong": "oklch(0.385 0.0076 95)",
+          "input": "oklch(0.5326 0.008 95)",
+          "ring": "oklch(0.69 0.0718 218)",
+          "selection": "oklch(0.31 0.0273 218)",
+          "overlay": "oklch(0 0 0 / 60%)",
+          "brand": "oklch(0.48 0.078 218)",
+          "brand-hover": "oklch(0.435 0.078 218)",
+          "brand-foreground": "oklch(0.995 0 0)",
+          "brand-text": "oklch(0.69 0.0718 218)",
+          "brand-soft": "oklch(0.275 0.0273 218)",
+          "brand-soft-hover": "oklch(0.31 0.0273 218)",
+          "brand-line": "oklch(0.357 0.0476 218)",
+          "active": "oklch(0.96 0.0024 95)",
+          "active-foreground": "oklch(0.175 0.0056 95)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.6852 0.1196 150)",
+          "success-soft": "oklch(0.275 0.0455 150)",
+          "success-line": "oklch(0.3831 0.0793 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.697 0.1426 75)",
+          "warning-soft": "oklch(0.275 0.05 75)",
+          "warning-line": "oklch(0.481 0.092 75)",
+          "destructive": "oklch(0.5829 0.2 27)",
+          "destructive-hover": "oklch(0.5379 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.7091 0.1835 27)",
+          "destructive-soft": "oklch(0.275 0.05 27)",
+          "destructive-line": "oklch(0.3982 0.11 27)",
+          "info": "oklch(0.5542 0.1274 240)",
+          "info-hover": "oklch(0.5092 0.1171 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.6904 0.1196 240)",
+          "info-soft": "oklch(0.275 0.0455 240)",
+          "info-line": "oklch(0.3867 0.0793 240)",
+          "chart-1": "oklch(0.657 0.1183 218)",
+          "chart-2": "oklch(0.67 0.1481 111.5)",
+          "chart-3": "oklch(0.561 0.162 297.3)",
+          "chart-4": "oklch(0.585 0.1314 65.3)",
+          "chart-5": "oklch(0.683 0.162 282.3)",
+          "sidebar": "oklch(0.145 0.0056 95)",
+          "sidebar-foreground": "oklch(0.96 0.0024 95)",
+          "sidebar-primary": "oklch(0.48 0.078 218)",
+          "sidebar-primary-foreground": "oklch(0.995 0 0)",
+          "sidebar-accent": "oklch(0.28 0.0068 95)",
+          "sidebar-accent-foreground": "oklch(0.96 0.0024 95)",
+          "sidebar-border": "oklch(0.3 0.0068 95)",
+          "sidebar-ring": "oklch(0.69 0.0718 218)",
+          "elevation-xs": "0 1px 2px 0 oklch(0 0 0 / 25%)",
+          "elevation-sm": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%)",
+          "elevation-md": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%)",
+          "elevation-lg": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%)",
+          "elevation-panel": "0 0 0 1px oklch(0.3 0.0068 95)",
+          "panel": "oklch(0.205 0.0056 95)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/atkinson-hyperlegible-next\"": {},
+        "@import \"@fontsource-variable/besley\"": {},
+        "@import \"@fontsource-variable/atkinson-hyperlegible-mono\"": {},
+        "@layer base": {
+          "*, ::before, ::after": {
+            "border-color": "var(--border)"
+          },
+          "html": {
+            "-webkit-text-size-adjust": "100%",
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          "body": {
+            "background": "var(--background)",
+            "color": "var(--foreground)",
+            "font-family": "var(--font-sans)",
+            "font-size": "var(--text-base)",
+            "line-height": "var(--text-base--line-height)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale",
+            "font-synthesis": "none"
+          },
+          "#root, [data-app-root]": {
+            "isolation": "isolate"
+          },
+          "h1, h2, h3, h4": {
+            "text-wrap": "balance"
+          },
+          "p, li, figcaption": {
+            "text-wrap": "pretty"
+          },
+          "::selection": {
+            "background": "var(--selection)",
+            "color": "var(--foreground)"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--ring)",
+            "outline-offset": "2px"
+          },
+          "button, [role=\"button\"], summary, label[for]": {
+            "cursor": "pointer"
+          },
+          ":disabled, [data-disabled]": {
+            "cursor": "not-allowed"
+          },
+          "@media (pointer: coarse)": {
+            "input, select, textarea": {
+              "font-size": "max(1rem, 16px)"
+            }
+          }
+        },
+        "@utility type-display": {
+          "font-family": "var(--font-display)",
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
+        },
+        "@utility duration-press": {
+          "--tw-duration": "var(--duration-press)",
+          "transition-duration": "var(--duration-press)"
+        },
+        "@utility duration-quick": {
+          "--tw-duration": "var(--duration-quick)",
+          "transition-duration": "var(--duration-quick)"
+        },
+        "@utility duration-base": {
+          "--tw-duration": "var(--duration-base)",
+          "transition-duration": "var(--duration-base)"
+        },
+        "@utility duration-panel": {
+          "--tw-duration": "var(--duration-panel)",
+          "transition-duration": "var(--duration-panel)"
+        },
+        "@utility duration-drawer": {
+          "--tw-duration": "var(--duration-drawer)",
+          "transition-duration": "var(--duration-drawer)"
+        },
+        "@utility pressable": {
+          "--press-scale": "0.97",
+          "transition-property": "scale, background-color, border-color, color, box-shadow, opacity",
+          "transition-duration": "var(--duration-press)",
+          "transition-timing-function": "var(--ease-out)",
+          "@media (prefers-reduced-motion: reduce)": {
+            "--press-scale": "1"
+          },
+          "&:active:not(:disabled, [data-disabled], [aria-busy=\"true\"])": {
+            "scale": "var(--press-scale)"
+          }
+        },
+        "@utility hit-area": {
+          "--hit-min": "0px",
+          "position": "relative",
+          "@media (pointer: coarse)": {
+            "--hit-min": "44px"
+          },
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "top": "50%",
+            "left": "50%",
+            "width": "100%",
+            "height": "100%",
+            "min-width": "var(--hit-min)",
+            "min-height": "var(--hit-min)",
+            "translate": "-50% -50%"
+          }
+        },
+        "@utility image-edge": {
+          "outline": "1px solid oklch(0 0 0 / 0.1)",
+          "outline-offset": "-1px",
+          "&:where(.dark, .dark *)": {
+            "outline-color": "oklch(1 0 0 / 0.1)"
+          }
+        },
+        "@utility rounded-inner-*": {
+          "border-radius": "max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)))"
+        },
+        "@utility panel": {
+          "background": "var(--panel)",
+          "color": "var(--card-foreground)",
+          "box-shadow": "var(--elevation-panel)",
+          "border-radius": "var(--radius-xl)"
+        },
+        "@utility no-scrollbar": {
+          "scrollbar-width": "none",
+          "&::-webkit-scrollbar": {
+            "display": "none"
+          }
+        },
+        "@utility fade-x": {
+          "mask-image": "linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        "@utility fade-y": {
+          "mask-image": "linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        ".theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after": {
+          "transition": "none !important"
+        }
+      },
+      "docs": "Fonts are imported from @fontsource-variable/atkinson-hyperlegible-next, @fontsource-variable/besley, @fontsource-variable/atkinson-hyperlegible-mono. Put class=\"dark\" on <html> for dark mode."
+    },
+    {
+      "name": "theme-awning",
+      "type": "registry:theme",
+      "title": "Awning theme",
+      "description": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white. Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
+      "categories": [
+        "themes"
+      ],
+      "dependencies": [
+        "@fontsource-variable/cabin",
+        "@fontsource-variable/signika",
+        "@fontsource-variable/spline-sans-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-sunken": "var(--sunken)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-border-strong": "var(--border-strong)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-selection": "var(--selection)",
+          "color-brand": "var(--brand)",
+          "color-brand-hover": "var(--brand-hover)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-brand-text": "var(--brand-text)",
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-soft-hover": "var(--brand-soft-hover)",
+          "color-brand-line": "var(--brand-line)",
+          "color-active": "var(--active)",
+          "color-active-foreground": "var(--active-foreground)",
+          "color-success": "var(--success)",
+          "color-success-hover": "var(--success-hover)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-text": "var(--success-text)",
+          "color-success-soft": "var(--success-soft)",
+          "color-success-line": "var(--success-line)",
+          "color-warning": "var(--warning)",
+          "color-warning-hover": "var(--warning-hover)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-text": "var(--warning-text)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning-line": "var(--warning-line)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-text": "var(--destructive-text)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-destructive-line": "var(--destructive-line)",
+          "color-info": "var(--info)",
+          "color-info-hover": "var(--info-hover)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-text": "var(--info-text)",
+          "color-info-soft": "var(--info-soft)",
+          "color-info-line": "var(--info-line)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-panel": "var(--panel)",
+          "color-overlay": "var(--overlay)",
+          "shadow-xs": "var(--elevation-xs)",
+          "shadow-sm": "var(--elevation-sm)",
+          "shadow-md": "var(--elevation-md)",
+          "shadow-lg": "var(--elevation-lg)",
+          "shadow-panel": "var(--elevation-panel)",
+          "spacing-control-xs": "var(--control-xs)",
+          "spacing-control-sm": "var(--control-sm)",
+          "spacing-control-md": "var(--control-md)",
+          "spacing-control-lg": "var(--control-lg)",
+          "radius-xs": "0.3125rem",
+          "radius-sm": "0.4688rem",
+          "radius-md": "0.625rem",
+          "radius-lg": "0.7813rem",
+          "radius-xl": "1.0156rem",
+          "radius-2xl": "1.4063rem",
+          "spacing": "0.2656rem",
+          "font-sans": "\"Cabin Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Signika Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "660",
+          "text-xs": "0.8438rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9375rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1.0313rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.1563rem",
+          "text-lg--line-height": "1.471",
+          "text-lg--letter-spacing": "-0.0028em",
+          "text-xl": "1.5rem",
+          "text-xl--line-height": "1.391",
+          "text-xl--letter-spacing": "-0.0059em",
+          "text-2xl": "1.9063rem",
+          "text-2xl--line-height": "1.323",
+          "text-2xl--letter-spacing": "-0.0087em",
+          "text-3xl": "2.4375rem",
+          "text-3xl--line-height": "1.255",
+          "text-3xl--letter-spacing": "-0.0116em",
+          "text-4xl": "clamp(2.5rem, 2.2554rem + 1.087vw, 3.125rem)",
+          "text-4xl--line-height": "1.183",
+          "text-4xl--letter-spacing": "-0.0147em",
+          "text-5xl": "clamp(2.72rem, 2.2191rem + 2.226vw, 4rem)",
+          "text-5xl--line-height": "1.106",
+          "text-5xl--letter-spacing": "-0.0182em",
+          "text-6xl": "clamp(2.9544rem, 2.1172rem + 3.721vw, 5.0938rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.022em",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+        },
+        "light": {
+          "radius": "0.625rem",
+          "radius-xs": "0.3125rem",
+          "radius-sm": "0.4688rem",
+          "radius-md": "0.625rem",
+          "radius-lg": "0.7813rem",
+          "radius-xl": "1.0156rem",
+          "radius-2xl": "1.4063rem",
+          "spacing": "0.2656rem",
+          "control-xs": "2rem",
+          "control-sm": "2.3125rem",
+          "control-md": "2.625rem",
+          "control-lg": "3.125rem",
+          "font-sans": "\"Cabin Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Signika Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "660",
+          "text-xs": "0.8438rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9375rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1.0313rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.1563rem",
+          "text-lg--line-height": "1.471",
+          "text-lg--letter-spacing": "-0.0028em",
+          "text-xl": "1.5rem",
+          "text-xl--line-height": "1.391",
+          "text-xl--letter-spacing": "-0.0059em",
+          "text-2xl": "1.9063rem",
+          "text-2xl--line-height": "1.323",
+          "text-2xl--letter-spacing": "-0.0087em",
+          "text-3xl": "2.4375rem",
+          "text-3xl--line-height": "1.255",
+          "text-3xl--letter-spacing": "-0.0116em",
+          "text-4xl": "clamp(2.5rem, 2.2554rem + 1.087vw, 3.125rem)",
+          "text-4xl--line-height": "1.183",
+          "text-4xl--letter-spacing": "-0.0147em",
+          "text-5xl": "clamp(2.72rem, 2.2191rem + 2.226vw, 4rem)",
+          "text-5xl--line-height": "1.106",
+          "text-5xl--letter-spacing": "-0.0182em",
+          "text-6xl": "clamp(2.9544rem, 2.1172rem + 3.721vw, 5.0938rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.022em",
+          "duration-press": "126ms",
+          "duration-quick": "158ms",
+          "duration-base": "210ms",
+          "duration-panel": "273ms",
+          "duration-drawer": "420ms",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-bounce": "0.1",
+          "background": "oklch(1 0 60)",
+          "foreground": "oklch(0.2 0.009 60)",
+          "sunken": "oklch(0.978 0.0025 60)",
+          "card": "oklch(1 0 60)",
+          "card-foreground": "oklch(0.2 0.009 60)",
+          "popover": "oklch(1 0 60)",
+          "popover-foreground": "oklch(0.2 0.009 60)",
+          "primary": "oklch(0.72 0.17 55)",
+          "primary-hover": "oklch(0.755 0.1694 55)",
+          "primary-foreground": "oklch(0.18 0.03 55)",
+          "secondary": "oklch(0.942 0.0035 60)",
+          "secondary-hover": "oklch(0.92 0.0045 60)",
+          "secondary-foreground": "oklch(0.2 0.009 60)",
+          "muted": "oklch(0.942 0.0035 60)",
+          "muted-foreground": "oklch(0.4923 0.01 60)",
+          "accent": "oklch(0.92 0.0045 60)",
+          "accent-foreground": "oklch(0.2 0.009 60)",
+          "border": "oklch(0.885 0.005 60)",
+          "border-strong": "oklch(0.82 0.006 60)",
+          "input": "oklch(0.6213 0.0075 60)",
+          "ring": "oklch(0.4942 0.1231 55)",
+          "selection": "oklch(0.935 0.0374 55)",
+          "overlay": "oklch(0.2 0.009 60 / 40%)",
+          "brand": "oklch(0.72 0.17 55)",
+          "brand-hover": "oklch(0.755 0.1694 55)",
+          "brand-foreground": "oklch(0.18 0.03 55)",
+          "brand-text": "oklch(0.4942 0.1231 55)",
+          "brand-soft": "oklch(0.935 0.0374 55)",
+          "brand-soft-hover": "oklch(0.905 0.0374 55)",
+          "brand-line": "oklch(0.8705 0.0772 55)",
+          "active": "oklch(0.2 0.009 60)",
+          "active-foreground": "oklch(1 0 60)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.4763 0.1196 150)",
+          "success-soft": "oklch(0.935 0.0286 150)",
+          "success-line": "oklch(0.8181 0.059 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.4907 0.1042 75)",
+          "warning-soft": "oklch(0.935 0.0341 75)",
+          "warning-line": "oklch(0.8915 0.0704 75)",
+          "destructive": "oklch(0.55 0.2 27)",
+          "destructive-hover": "oklch(0.505 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.5051 0.184 27)",
+          "destructive-soft": "oklch(0.935 0.0329 27)",
+          "destructive-line": "oklch(0.8195 0.083 27)",
+          "info": "oklch(0.55 0.1264 240)",
+          "info-hover": "oklch(0.505 0.1162 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.4848 0.1116 240)",
+          "info-soft": "oklch(0.935 0.0286 240)",
+          "info-line": "oklch(0.8195 0.0579 240)",
+          "chart-1": "oklch(0.65 0.1614 55)",
+          "chart-2": "oklch(0.42 0.1199 250)",
+          "chart-3": "oklch(0.55 0.162 145)",
+          "chart-4": "oklch(0.42 0.162 5)",
+          "chart-5": "oklch(0.55 0.1285 118)",
+          "sidebar": "oklch(0.978 0.0025 60)",
+          "sidebar-foreground": "oklch(0.2 0.009 60)",
+          "sidebar-primary": "oklch(0.72 0.17 55)",
+          "sidebar-primary-foreground": "oklch(0.18 0.03 55)",
+          "sidebar-accent": "oklch(0.92 0.0045 60)",
+          "sidebar-accent-foreground": "oklch(0.2 0.009 60)",
+          "sidebar-border": "oklch(0.885 0.005 60)",
+          "sidebar-ring": "oklch(0.4942 0.1231 55)",
+          "elevation-xs": "0 1px 2px 0 oklch(0.22 0.01 60 / 6%)",
+          "elevation-sm": "0 0 0 1px oklch(0.22 0.01 60 / 7%), 0 1px 2px -1px oklch(0.22 0.01 60 / 7%), 0 2px 4px 0 oklch(0.22 0.01 60 / 4%)",
+          "elevation-md": "0 0 0 1px oklch(0.22 0.01 60 / 7%), 0 2px 4px -2px oklch(0.22 0.01 60 / 7%), 0 6px 16px -4px oklch(0.22 0.01 60 / 9%)",
+          "elevation-lg": "0 0 0 1px oklch(0.22 0.01 60 / 7%), 0 4px 8px -4px oklch(0.22 0.01 60 / 8%), 0 18px 40px -12px oklch(0.22 0.01 60 / 17%)",
+          "elevation-panel": "0 0 0 0 transparent",
+          "panel": "oklch(0.968 0.0035 60)"
+        },
+        "dark": {
+          "background": "oklch(0.175 0.007 60)",
+          "foreground": "oklch(0.96 0.003 60)",
+          "sunken": "oklch(0.145 0.007 60)",
+          "card": "oklch(0.205 0.007 60)",
+          "card-foreground": "oklch(0.96 0.003 60)",
+          "popover": "oklch(0.23 0.007 60)",
+          "popover-foreground": "oklch(0.96 0.003 60)",
+          "primary": "oklch(0.72 0.17 55)",
+          "primary-hover": "oklch(0.755 0.1694 55)",
+          "primary-foreground": "oklch(0.18 0.03 55)",
+          "secondary": "oklch(0.25 0.008 60)",
+          "secondary-hover": "oklch(0.28 0.0085 60)",
+          "secondary-foreground": "oklch(0.96 0.003 60)",
+          "muted": "oklch(0.25 0.008 60)",
+          "muted-foreground": "oklch(0.7043 0.009 60)",
+          "accent": "oklch(0.28 0.0085 60)",
+          "accent-foreground": "oklch(0.96 0.003 60)",
+          "border": "oklch(0.3 0.0085 60)",
+          "border-strong": "oklch(0.385 0.0095 60)",
+          "input": "oklch(0.5334 0.01 60)",
+          "ring": "oklch(0.702 0.1564 55)",
+          "selection": "oklch(0.31 0.05 55)",
+          "overlay": "oklch(0 0 0 / 60%)",
+          "brand": "oklch(0.72 0.17 55)",
+          "brand-hover": "oklch(0.755 0.1694 55)",
+          "brand-foreground": "oklch(0.18 0.03 55)",
+          "brand-text": "oklch(0.702 0.1564 55)",
+          "brand-soft": "oklch(0.275 0.05 55)",
+          "brand-soft-hover": "oklch(0.31 0.05 55)",
+          "brand-line": "oklch(0.453 0.098 55)",
+          "active": "oklch(0.72 0.17 55)",
+          "active-foreground": "oklch(0.18 0.03 55)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.6852 0.1196 150)",
+          "success-soft": "oklch(0.275 0.0455 150)",
+          "success-line": "oklch(0.3831 0.0793 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.697 0.1426 75)",
+          "warning-soft": "oklch(0.275 0.05 75)",
+          "warning-line": "oklch(0.481 0.092 75)",
+          "destructive": "oklch(0.5829 0.2 27)",
+          "destructive-hover": "oklch(0.5379 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.7091 0.1835 27)",
+          "destructive-soft": "oklch(0.275 0.05 27)",
+          "destructive-line": "oklch(0.3982 0.11 27)",
+          "info": "oklch(0.5542 0.1274 240)",
+          "info-hover": "oklch(0.5092 0.1171 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.6904 0.1196 240)",
+          "info-soft": "oklch(0.275 0.0455 240)",
+          "info-line": "oklch(0.3867 0.0793 240)",
+          "chart-1": "oklch(0.72 0.17 55)",
+          "chart-2": "oklch(0.6 0.162 250)",
+          "chart-3": "oklch(0.75 0.162 145)",
+          "chart-4": "oklch(0.6 0.162 5)",
+          "chart-5": "oklch(0.78 0.162 118)",
+          "sidebar": "oklch(0.145 0.007 60)",
+          "sidebar-foreground": "oklch(0.96 0.003 60)",
+          "sidebar-primary": "oklch(0.72 0.17 55)",
+          "sidebar-primary-foreground": "oklch(0.18 0.03 55)",
+          "sidebar-accent": "oklch(0.28 0.0085 60)",
+          "sidebar-accent-foreground": "oklch(0.96 0.003 60)",
+          "sidebar-border": "oklch(0.3 0.0085 60)",
+          "sidebar-ring": "oklch(0.702 0.1564 55)",
+          "elevation-xs": "0 1px 2px 0 oklch(0 0 0 / 25%)",
+          "elevation-sm": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%)",
+          "elevation-md": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%)",
+          "elevation-lg": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%)",
+          "elevation-panel": "inset 0 1px 0 0 oklch(1 0 0 / 4%)",
+          "panel": "oklch(0.205 0.007 60)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/cabin\"": {},
+        "@import \"@fontsource-variable/signika\"": {},
+        "@import \"@fontsource-variable/spline-sans-mono\"": {},
+        "@layer base": {
+          "*, ::before, ::after": {
+            "border-color": "var(--border)"
+          },
+          "html": {
+            "-webkit-text-size-adjust": "100%",
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          "body": {
+            "background": "var(--background)",
+            "color": "var(--foreground)",
+            "font-family": "var(--font-sans)",
+            "font-size": "var(--text-base)",
+            "line-height": "var(--text-base--line-height)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale",
+            "font-synthesis": "none"
+          },
+          "#root, [data-app-root]": {
+            "isolation": "isolate"
+          },
+          "h1, h2, h3, h4": {
+            "text-wrap": "balance"
+          },
+          "p, li, figcaption": {
+            "text-wrap": "pretty"
+          },
+          "::selection": {
+            "background": "var(--selection)",
+            "color": "var(--foreground)"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--ring)",
+            "outline-offset": "2px"
+          },
+          "button, [role=\"button\"], summary, label[for]": {
+            "cursor": "pointer"
+          },
+          ":disabled, [data-disabled]": {
+            "cursor": "not-allowed"
+          },
+          "@media (pointer: coarse)": {
+            "input, select, textarea": {
+              "font-size": "max(1rem, 16px)"
+            }
+          }
+        },
+        "@utility type-display": {
+          "font-family": "var(--font-display)",
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
+        },
+        "@utility duration-press": {
+          "--tw-duration": "var(--duration-press)",
+          "transition-duration": "var(--duration-press)"
+        },
+        "@utility duration-quick": {
+          "--tw-duration": "var(--duration-quick)",
+          "transition-duration": "var(--duration-quick)"
+        },
+        "@utility duration-base": {
+          "--tw-duration": "var(--duration-base)",
+          "transition-duration": "var(--duration-base)"
+        },
+        "@utility duration-panel": {
+          "--tw-duration": "var(--duration-panel)",
+          "transition-duration": "var(--duration-panel)"
+        },
+        "@utility duration-drawer": {
+          "--tw-duration": "var(--duration-drawer)",
+          "transition-duration": "var(--duration-drawer)"
+        },
+        "@utility pressable": {
+          "--press-scale": "0.97",
+          "transition-property": "scale, background-color, border-color, color, box-shadow, opacity",
+          "transition-duration": "var(--duration-press)",
+          "transition-timing-function": "var(--ease-out)",
+          "@media (prefers-reduced-motion: reduce)": {
+            "--press-scale": "1"
+          },
+          "&:active:not(:disabled, [data-disabled], [aria-busy=\"true\"])": {
+            "scale": "var(--press-scale)"
+          }
+        },
+        "@utility hit-area": {
+          "--hit-min": "0px",
+          "position": "relative",
+          "@media (pointer: coarse)": {
+            "--hit-min": "44px"
+          },
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "top": "50%",
+            "left": "50%",
+            "width": "100%",
+            "height": "100%",
+            "min-width": "var(--hit-min)",
+            "min-height": "var(--hit-min)",
+            "translate": "-50% -50%"
+          }
+        },
+        "@utility image-edge": {
+          "outline": "1px solid oklch(0 0 0 / 0.1)",
+          "outline-offset": "-1px",
+          "&:where(.dark, .dark *)": {
+            "outline-color": "oklch(1 0 0 / 0.1)"
+          }
+        },
+        "@utility rounded-inner-*": {
+          "border-radius": "max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)))"
+        },
+        "@utility panel": {
+          "background": "var(--panel)",
+          "color": "var(--card-foreground)",
+          "box-shadow": "var(--elevation-panel)",
+          "border-radius": "var(--radius-xl)"
+        },
+        "@utility no-scrollbar": {
+          "scrollbar-width": "none",
+          "&::-webkit-scrollbar": {
+            "display": "none"
+          }
+        },
+        "@utility fade-x": {
+          "mask-image": "linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        "@utility fade-y": {
+          "mask-image": "linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        ".theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after": {
+          "transition": "none !important"
+        }
+      },
+      "docs": "Fonts are imported from @fontsource-variable/cabin, @fontsource-variable/signika, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
+    },
+    {
+      "name": "theme-decal",
+      "type": "registry:theme",
+      "title": "Decal theme",
+      "description": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers. Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
+      "categories": [
+        "themes"
+      ],
+      "dependencies": [
+        "@fontsource-variable/nunito",
+        "@fontsource-variable/sour-gummy",
+        "@fontsource-variable/spline-sans-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-sunken": "var(--sunken)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-border-strong": "var(--border-strong)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-selection": "var(--selection)",
+          "color-brand": "var(--brand)",
+          "color-brand-hover": "var(--brand-hover)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-brand-text": "var(--brand-text)",
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-soft-hover": "var(--brand-soft-hover)",
+          "color-brand-line": "var(--brand-line)",
+          "color-active": "var(--active)",
+          "color-active-foreground": "var(--active-foreground)",
+          "color-success": "var(--success)",
+          "color-success-hover": "var(--success-hover)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-text": "var(--success-text)",
+          "color-success-soft": "var(--success-soft)",
+          "color-success-line": "var(--success-line)",
+          "color-warning": "var(--warning)",
+          "color-warning-hover": "var(--warning-hover)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-text": "var(--warning-text)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning-line": "var(--warning-line)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-text": "var(--destructive-text)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-destructive-line": "var(--destructive-line)",
+          "color-info": "var(--info)",
+          "color-info-hover": "var(--info-hover)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-text": "var(--info-text)",
+          "color-info-soft": "var(--info-soft)",
+          "color-info-line": "var(--info-line)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-panel": "var(--panel)",
+          "color-overlay": "var(--overlay)",
+          "shadow-xs": "var(--elevation-xs)",
+          "shadow-sm": "var(--elevation-sm)",
+          "shadow-md": "var(--elevation-md)",
+          "shadow-lg": "var(--elevation-lg)",
+          "shadow-panel": "var(--elevation-panel)",
+          "spacing-control-xs": "var(--control-xs)",
+          "spacing-control-sm": "var(--control-sm)",
+          "spacing-control-md": "var(--control-md)",
+          "spacing-control-lg": "var(--control-lg)",
+          "radius-xs": "0.3125rem",
+          "radius-sm": "0.5625rem",
+          "radius-md": "0.75rem",
+          "radius-lg": "0.9375rem",
+          "radius-xl": "1.2188rem",
+          "radius-2xl": "1.6875rem",
+          "spacing": "0.25rem",
+          "font-sans": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Sour Gummy Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "740",
+          "text-xs": "0.8125rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9063rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.125rem",
+          "text-lg--line-height": "1.476",
+          "text-lg--letter-spacing": "-0.0014em",
+          "text-xl": "1.4688rem",
+          "text-xl--line-height": "1.397",
+          "text-xl--letter-spacing": "-0.0031em",
+          "text-2xl": "1.9063rem",
+          "text-2xl--line-height": "1.329",
+          "text-2xl--letter-spacing": "-0.0046em",
+          "text-3xl": "2.4688rem",
+          "text-3xl--line-height": "1.261",
+          "text-3xl--letter-spacing": "-0.0062em",
+          "text-4xl": "clamp(2.575rem, 2.3231rem + 1.120vw, 3.2188rem)",
+          "text-4xl--line-height": "1.188",
+          "text-4xl--letter-spacing": "-0.0079em",
+          "text-5xl": "clamp(2.8475rem, 2.3232rem + 2.330vw, 4.1875rem)",
+          "text-5xl--line-height": "1.109",
+          "text-5xl--letter-spacing": "-0.0098em",
+          "text-6xl": "clamp(3.1537rem, 2.2601rem + 3.972vw, 5.4375rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.012em",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+        },
+        "light": {
+          "radius": "0.75rem",
+          "radius-xs": "0.3125rem",
+          "radius-sm": "0.5625rem",
+          "radius-md": "0.75rem",
+          "radius-lg": "0.9375rem",
+          "radius-xl": "1.2188rem",
+          "radius-2xl": "1.6875rem",
+          "spacing": "0.25rem",
+          "control-xs": "2.125rem",
+          "control-sm": "2.4375rem",
+          "control-md": "2.75rem",
+          "control-lg": "3.25rem",
+          "font-sans": "\"Nunito Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Sour Gummy Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "740",
+          "text-xs": "0.8125rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.9063rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "1rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.125rem",
+          "text-lg--line-height": "1.476",
+          "text-lg--letter-spacing": "-0.0014em",
+          "text-xl": "1.4688rem",
+          "text-xl--line-height": "1.397",
+          "text-xl--letter-spacing": "-0.0031em",
+          "text-2xl": "1.9063rem",
+          "text-2xl--line-height": "1.329",
+          "text-2xl--letter-spacing": "-0.0046em",
+          "text-3xl": "2.4688rem",
+          "text-3xl--line-height": "1.261",
+          "text-3xl--letter-spacing": "-0.0062em",
+          "text-4xl": "clamp(2.575rem, 2.3231rem + 1.120vw, 3.2188rem)",
+          "text-4xl--line-height": "1.188",
+          "text-4xl--letter-spacing": "-0.0079em",
+          "text-5xl": "clamp(2.8475rem, 2.3232rem + 2.330vw, 4.1875rem)",
+          "text-5xl--line-height": "1.109",
+          "text-5xl--letter-spacing": "-0.0098em",
+          "text-6xl": "clamp(3.1537rem, 2.2601rem + 3.972vw, 5.4375rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.012em",
+          "duration-press": "108ms",
+          "duration-quick": "135ms",
+          "duration-base": "180ms",
+          "duration-panel": "234ms",
+          "duration-drawer": "360ms",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-bounce": "0.35",
+          "background": "oklch(0.978 0.006 215)",
+          "foreground": "oklch(0.2 0.0216 215)",
+          "sunken": "oklch(0.962 0.006 215)",
+          "card": "oklch(1 0 215)",
+          "card-foreground": "oklch(0.2 0.0216 215)",
+          "popover": "oklch(1 0 215)",
+          "popover-foreground": "oklch(0.2 0.0216 215)",
+          "primary": "oklch(0.8 0.135 190)",
+          "primary-hover": "oklch(0.835 0.135 190)",
+          "primary-foreground": "oklch(0.18 0.03 190)",
+          "secondary": "oklch(0.952 0.0084 215)",
+          "secondary-hover": "oklch(0.93 0.0108 215)",
+          "secondary-foreground": "oklch(0.2 0.0216 215)",
+          "muted": "oklch(0.952 0.0084 215)",
+          "muted-foreground": "oklch(0.4982 0.024 215)",
+          "accent": "oklch(0.93 0.0108 215)",
+          "accent-foreground": "oklch(0.2 0.0216 215)",
+          "border": "oklch(0.895 0.012 215)",
+          "border-strong": "oklch(0.83 0.0144 215)",
+          "input": "oklch(0.6278 0.018 215)",
+          "ring": "oklch(0.2 0.0216 215)",
+          "selection": "oklch(0.945 0.0297 190)",
+          "overlay": "oklch(0.2 0.0216 215 / 40%)",
+          "brand": "oklch(0.8 0.135 190)",
+          "brand-hover": "oklch(0.835 0.135 190)",
+          "brand-foreground": "oklch(0.18 0.03 190)",
+          "brand-text": "oklch(0.487 0.0845 190)",
+          "brand-soft": "oklch(0.945 0.0297 190)",
+          "brand-soft-hover": "oklch(0.915 0.0297 190)",
+          "brand-line": "oklch(0.9015 0.0613 190)",
+          "active": "oklch(0.2 0.0216 215)",
+          "active-foreground": "oklch(1 0 215)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.4831 0.1196 150)",
+          "success-soft": "oklch(0.945 0.0286 150)",
+          "success-line": "oklch(0.8251 0.059 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.4962 0.1053 75)",
+          "warning-soft": "oklch(0.945 0.0341 75)",
+          "warning-line": "oklch(0.8985 0.0704 75)",
+          "destructive": "oklch(0.55 0.2 27)",
+          "destructive-hover": "oklch(0.505 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.5132 0.184 27)",
+          "destructive-soft": "oklch(0.945 0.0276 27)",
+          "destructive-line": "oklch(0.8265 0.0793 27)",
+          "info": "oklch(0.55 0.1264 240)",
+          "info-hover": "oklch(0.505 0.1162 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.4915 0.1131 240)",
+          "info-soft": "oklch(0.945 0.0286 240)",
+          "info-line": "oklch(0.8265 0.0579 240)",
+          "chart-1": "oklch(0.602 0.1042 190)",
+          "chart-2": "oklch(0.534 0.1102 83.5)",
+          "chart-3": "oklch(0.622 0.162 269.3)",
+          "chart-4": "oklch(0.461 0.1544 37.3)",
+          "chart-5": "oklch(0.501 0.1619 254.3)",
+          "sidebar": "oklch(0.962 0.006 215)",
+          "sidebar-foreground": "oklch(0.2 0.0216 215)",
+          "sidebar-primary": "oklch(0.8 0.135 190)",
+          "sidebar-primary-foreground": "oklch(0.18 0.03 190)",
+          "sidebar-accent": "oklch(0.93 0.0108 215)",
+          "sidebar-accent-foreground": "oklch(0.2 0.0216 215)",
+          "sidebar-border": "oklch(0.895 0.012 215)",
+          "sidebar-ring": "oklch(0.2 0.0216 215)",
+          "elevation-xs": "0 1px 2px 0 oklch(0.22 0.024 215 / 6%)",
+          "elevation-sm": "0 0 0 1px oklch(0.22 0.024 215 / 7%), 0 1px 2px -1px oklch(0.22 0.024 215 / 7%), 0 2px 4px 0 oklch(0.22 0.024 215 / 4%)",
+          "elevation-md": "0 0 0 1px oklch(0.22 0.024 215 / 7%), 0 2px 4px -2px oklch(0.22 0.024 215 / 7%), 0 6px 16px -4px oklch(0.22 0.024 215 / 9%)",
+          "elevation-lg": "0 0 0 1px oklch(0.22 0.024 215 / 7%), 0 4px 8px -4px oklch(0.22 0.024 215 / 8%), 0 18px 40px -12px oklch(0.22 0.024 215 / 17%)",
+          "elevation-panel": "0 0 0 1px oklch(0.22 0.024 215 / 7%), 0 1px 2px -1px oklch(0.22 0.024 215 / 7%), 0 2px 4px 0 oklch(0.22 0.024 215 / 4%)",
+          "panel": "oklch(1 0 215)"
+        },
+        "dark": {
+          "background": "oklch(0.175 0.0168 215)",
+          "foreground": "oklch(0.96 0.0072 215)",
+          "sunken": "oklch(0.145 0.0168 215)",
+          "card": "oklch(0.205 0.0168 215)",
+          "card-foreground": "oklch(0.96 0.0072 215)",
+          "popover": "oklch(0.23 0.0168 215)",
+          "popover-foreground": "oklch(0.96 0.0072 215)",
+          "primary": "oklch(0.8 0.135 190)",
+          "primary-hover": "oklch(0.835 0.135 190)",
+          "primary-foreground": "oklch(0.18 0.03 190)",
+          "secondary": "oklch(0.25 0.0192 215)",
+          "secondary-hover": "oklch(0.28 0.0204 215)",
+          "secondary-foreground": "oklch(0.96 0.0072 215)",
+          "muted": "oklch(0.25 0.0192 215)",
+          "muted-foreground": "oklch(0.7044 0.0216 215)",
+          "accent": "oklch(0.28 0.0204 215)",
+          "accent-foreground": "oklch(0.96 0.0072 215)",
+          "border": "oklch(0.3 0.0204 215)",
+          "border-strong": "oklch(0.385 0.0228 215)",
+          "input": "oklch(0.5296 0.024 215)",
+          "ring": "oklch(0.6846 0.1184 190)",
+          "selection": "oklch(0.31 0.0473 190)",
+          "overlay": "oklch(0 0 0 / 60%)",
+          "brand": "oklch(0.8 0.135 190)",
+          "brand-hover": "oklch(0.835 0.135 190)",
+          "brand-foreground": "oklch(0.18 0.03 190)",
+          "brand-text": "oklch(0.6846 0.1184 190)",
+          "brand-soft": "oklch(0.275 0.0473 190)",
+          "brand-soft-hover": "oklch(0.31 0.0473 190)",
+          "brand-line": "oklch(0.485 0.0823 190)",
+          "active": "oklch(0.8 0.135 190)",
+          "active-foreground": "oklch(0.18 0.03 190)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.6852 0.1196 150)",
+          "success-soft": "oklch(0.275 0.0455 150)",
+          "success-line": "oklch(0.3831 0.0793 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.697 0.1426 75)",
+          "warning-soft": "oklch(0.275 0.05 75)",
+          "warning-line": "oklch(0.481 0.092 75)",
+          "destructive": "oklch(0.5829 0.2 27)",
+          "destructive-hover": "oklch(0.5379 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.7091 0.1835 27)",
+          "destructive-soft": "oklch(0.275 0.05 27)",
+          "destructive-line": "oklch(0.3982 0.11 27)",
+          "info": "oklch(0.5542 0.1274 240)",
+          "info-hover": "oklch(0.5092 0.1171 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.6904 0.1196 240)",
+          "info-soft": "oklch(0.275 0.0455 240)",
+          "info-line": "oklch(0.3867 0.0793 240)",
+          "chart-1": "oklch(0.657 0.1137 190)",
+          "chart-2": "oklch(0.67 0.138 83.5)",
+          "chart-3": "oklch(0.561 0.162 269.3)",
+          "chart-4": "oklch(0.585 0.162 37.3)",
+          "chart-5": "oklch(0.683 0.162 254.3)",
+          "sidebar": "oklch(0.145 0.0168 215)",
+          "sidebar-foreground": "oklch(0.96 0.0072 215)",
+          "sidebar-primary": "oklch(0.8 0.135 190)",
+          "sidebar-primary-foreground": "oklch(0.18 0.03 190)",
+          "sidebar-accent": "oklch(0.28 0.0204 215)",
+          "sidebar-accent-foreground": "oklch(0.96 0.0072 215)",
+          "sidebar-border": "oklch(0.3 0.0204 215)",
+          "sidebar-ring": "oklch(0.6846 0.1184 190)",
+          "elevation-xs": "0 1px 2px 0 oklch(0 0 0 / 25%)",
+          "elevation-sm": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%)",
+          "elevation-md": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%)",
+          "elevation-lg": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%)",
+          "elevation-panel": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%)",
+          "panel": "oklch(0.205 0.0168 215)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/nunito\"": {},
+        "@import \"@fontsource-variable/sour-gummy\"": {},
+        "@import \"@fontsource-variable/spline-sans-mono\"": {},
+        "@layer base": {
+          "*, ::before, ::after": {
+            "border-color": "var(--border)"
+          },
+          "html": {
+            "-webkit-text-size-adjust": "100%",
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          "body": {
+            "background": "var(--background)",
+            "color": "var(--foreground)",
+            "font-family": "var(--font-sans)",
+            "font-size": "var(--text-base)",
+            "line-height": "var(--text-base--line-height)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale",
+            "font-synthesis": "none"
+          },
+          "#root, [data-app-root]": {
+            "isolation": "isolate"
+          },
+          "h1, h2, h3, h4": {
+            "text-wrap": "balance"
+          },
+          "p, li, figcaption": {
+            "text-wrap": "pretty"
+          },
+          "::selection": {
+            "background": "var(--selection)",
+            "color": "var(--foreground)"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--ring)",
+            "outline-offset": "2px"
+          },
+          "button, [role=\"button\"], summary, label[for]": {
+            "cursor": "pointer"
+          },
+          ":disabled, [data-disabled]": {
+            "cursor": "not-allowed"
+          },
+          "@media (pointer: coarse)": {
+            "input, select, textarea": {
+              "font-size": "max(1rem, 16px)"
+            }
+          }
+        },
+        "@utility type-display": {
+          "font-family": "var(--font-display)",
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
+        },
+        "@utility duration-press": {
+          "--tw-duration": "var(--duration-press)",
+          "transition-duration": "var(--duration-press)"
+        },
+        "@utility duration-quick": {
+          "--tw-duration": "var(--duration-quick)",
+          "transition-duration": "var(--duration-quick)"
+        },
+        "@utility duration-base": {
+          "--tw-duration": "var(--duration-base)",
+          "transition-duration": "var(--duration-base)"
+        },
+        "@utility duration-panel": {
+          "--tw-duration": "var(--duration-panel)",
+          "transition-duration": "var(--duration-panel)"
+        },
+        "@utility duration-drawer": {
+          "--tw-duration": "var(--duration-drawer)",
+          "transition-duration": "var(--duration-drawer)"
+        },
+        "@utility pressable": {
+          "--press-scale": "0.97",
+          "transition-property": "scale, background-color, border-color, color, box-shadow, opacity",
+          "transition-duration": "var(--duration-press)",
+          "transition-timing-function": "var(--ease-out)",
+          "@media (prefers-reduced-motion: reduce)": {
+            "--press-scale": "1"
+          },
+          "&:active:not(:disabled, [data-disabled], [aria-busy=\"true\"])": {
+            "scale": "var(--press-scale)"
+          }
+        },
+        "@utility hit-area": {
+          "--hit-min": "0px",
+          "position": "relative",
+          "@media (pointer: coarse)": {
+            "--hit-min": "44px"
+          },
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "top": "50%",
+            "left": "50%",
+            "width": "100%",
+            "height": "100%",
+            "min-width": "var(--hit-min)",
+            "min-height": "var(--hit-min)",
+            "translate": "-50% -50%"
+          }
+        },
+        "@utility image-edge": {
+          "outline": "1px solid oklch(0 0 0 / 0.1)",
+          "outline-offset": "-1px",
+          "&:where(.dark, .dark *)": {
+            "outline-color": "oklch(1 0 0 / 0.1)"
+          }
+        },
+        "@utility rounded-inner-*": {
+          "border-radius": "max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)))"
+        },
+        "@utility panel": {
+          "background": "var(--panel)",
+          "color": "var(--card-foreground)",
+          "box-shadow": "var(--elevation-panel)",
+          "border-radius": "var(--radius-xl)"
+        },
+        "@utility no-scrollbar": {
+          "scrollbar-width": "none",
+          "&::-webkit-scrollbar": {
+            "display": "none"
+          }
+        },
+        "@utility fade-x": {
+          "mask-image": "linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        "@utility fade-y": {
+          "mask-image": "linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        ".theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after": {
+          "transition": "none !important"
+        }
+      },
+      "docs": "Fonts are imported from @fontsource-variable/nunito, @fontsource-variable/sour-gummy, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
+    },
+    {
+      "name": "theme-plumb",
+      "type": "registry:theme",
+      "title": "Plumb theme",
+      "description": "Black, white and true grey with square corners, light headlines and a small touch of brass. Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
+      "categories": [
+        "themes"
+      ],
+      "dependencies": [
+        "@fontsource-variable/familjen-grotesk",
+        "@fontsource-variable/spline-sans-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-sunken": "var(--sunken)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-popover": "var(--popover)",
+          "color-popover-foreground": "var(--popover-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-hover": "var(--primary-hover)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-secondary": "var(--secondary)",
+          "color-secondary-hover": "var(--secondary-hover)",
+          "color-secondary-foreground": "var(--secondary-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-accent": "var(--accent)",
+          "color-accent-foreground": "var(--accent-foreground)",
+          "color-border": "var(--border)",
+          "color-border-strong": "var(--border-strong)",
+          "color-input": "var(--input)",
+          "color-ring": "var(--ring)",
+          "color-selection": "var(--selection)",
+          "color-brand": "var(--brand)",
+          "color-brand-hover": "var(--brand-hover)",
+          "color-brand-foreground": "var(--brand-foreground)",
+          "color-brand-text": "var(--brand-text)",
+          "color-brand-soft": "var(--brand-soft)",
+          "color-brand-soft-hover": "var(--brand-soft-hover)",
+          "color-brand-line": "var(--brand-line)",
+          "color-active": "var(--active)",
+          "color-active-foreground": "var(--active-foreground)",
+          "color-success": "var(--success)",
+          "color-success-hover": "var(--success-hover)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-text": "var(--success-text)",
+          "color-success-soft": "var(--success-soft)",
+          "color-success-line": "var(--success-line)",
+          "color-warning": "var(--warning)",
+          "color-warning-hover": "var(--warning-hover)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-text": "var(--warning-text)",
+          "color-warning-soft": "var(--warning-soft)",
+          "color-warning-line": "var(--warning-line)",
+          "color-destructive": "var(--destructive)",
+          "color-destructive-hover": "var(--destructive-hover)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-text": "var(--destructive-text)",
+          "color-destructive-soft": "var(--destructive-soft)",
+          "color-destructive-line": "var(--destructive-line)",
+          "color-info": "var(--info)",
+          "color-info-hover": "var(--info-hover)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-info-text": "var(--info-text)",
+          "color-info-soft": "var(--info-soft)",
+          "color-info-line": "var(--info-line)",
+          "color-chart-1": "var(--chart-1)",
+          "color-chart-2": "var(--chart-2)",
+          "color-chart-3": "var(--chart-3)",
+          "color-chart-4": "var(--chart-4)",
+          "color-chart-5": "var(--chart-5)",
+          "color-sidebar": "var(--sidebar)",
+          "color-sidebar-foreground": "var(--sidebar-foreground)",
+          "color-sidebar-primary": "var(--sidebar-primary)",
+          "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+          "color-sidebar-accent": "var(--sidebar-accent)",
+          "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+          "color-sidebar-border": "var(--sidebar-border)",
+          "color-sidebar-ring": "var(--sidebar-ring)",
+          "color-panel": "var(--panel)",
+          "color-overlay": "var(--overlay)",
+          "shadow-xs": "var(--elevation-xs)",
+          "shadow-sm": "var(--elevation-sm)",
+          "shadow-md": "var(--elevation-md)",
+          "shadow-lg": "var(--elevation-lg)",
+          "shadow-panel": "var(--elevation-panel)",
+          "spacing-control-xs": "var(--control-xs)",
+          "spacing-control-sm": "var(--control-sm)",
+          "spacing-control-md": "var(--control-md)",
+          "spacing-control-lg": "var(--control-lg)",
+          "radius-xs": "0rem",
+          "radius-sm": "0rem",
+          "radius-md": "0rem",
+          "radius-lg": "0rem",
+          "radius-xl": "0rem",
+          "radius-2xl": "0rem",
+          "spacing": "0.2813rem",
+          "font-sans": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "420",
+          "text-xs": "0.7813rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.875rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "0.9688rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.0938rem",
+          "text-lg--line-height": "1.445",
+          "text-lg--letter-spacing": "-0.0051em",
+          "text-xl": "1.3125rem",
+          "text-xl--line-height": "1.364",
+          "text-xl--letter-spacing": "-0.0095em",
+          "text-2xl": "1.5625rem",
+          "text-2xl--line-height": "1.296",
+          "text-2xl--letter-spacing": "-0.0135em",
+          "text-3xl": "1.875rem",
+          "text-3xl--line-height": "1.23",
+          "text-3xl--letter-spacing": "-0.0173em",
+          "text-4xl": "clamp(1.8rem, 1.6239rem + 0.783vw, 2.25rem)",
+          "text-4xl--line-height": "1.163",
+          "text-4xl--letter-spacing": "-0.0213em",
+          "text-5xl": "clamp(1.8488rem, 1.5083rem + 1.513vw, 2.7188rem)",
+          "text-5xl--line-height": "1.093",
+          "text-5xl--letter-spacing": "-0.0255em",
+          "text-6xl": "clamp(1.885rem, 1.3509rem + 2.374vw, 3.25rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.03em",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
+        },
+        "light": {
+          "radius": "0rem",
+          "radius-xs": "0rem",
+          "radius-sm": "0rem",
+          "radius-md": "0rem",
+          "radius-lg": "0rem",
+          "radius-xl": "0rem",
+          "radius-2xl": "0rem",
+          "spacing": "0.2813rem",
+          "control-xs": "1.5rem",
+          "control-sm": "1.8125rem",
+          "control-md": "2.125rem",
+          "control-lg": "2.625rem",
+          "font-sans": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-display": "\"Familjen Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight-display": "420",
+          "text-xs": "0.7813rem",
+          "text-xs--line-height": "1.55",
+          "text-xs--letter-spacing": "0.008em",
+          "text-sm": "0.875rem",
+          "text-sm--line-height": "1.55",
+          "text-sm--letter-spacing": "0.004em",
+          "text-base": "0.9688rem",
+          "text-base--line-height": "1.55",
+          "text-base--letter-spacing": "0em",
+          "text-lg": "1.0938rem",
+          "text-lg--line-height": "1.445",
+          "text-lg--letter-spacing": "-0.0051em",
+          "text-xl": "1.3125rem",
+          "text-xl--line-height": "1.364",
+          "text-xl--letter-spacing": "-0.0095em",
+          "text-2xl": "1.5625rem",
+          "text-2xl--line-height": "1.296",
+          "text-2xl--letter-spacing": "-0.0135em",
+          "text-3xl": "1.875rem",
+          "text-3xl--line-height": "1.23",
+          "text-3xl--letter-spacing": "-0.0173em",
+          "text-4xl": "clamp(1.8rem, 1.6239rem + 0.783vw, 2.25rem)",
+          "text-4xl--line-height": "1.163",
+          "text-4xl--letter-spacing": "-0.0213em",
+          "text-5xl": "clamp(1.8488rem, 1.5083rem + 1.513vw, 2.7188rem)",
+          "text-5xl--line-height": "1.093",
+          "text-5xl--letter-spacing": "-0.0255em",
+          "text-6xl": "clamp(1.885rem, 1.3509rem + 2.374vw, 3.25rem)",
+          "text-6xl--line-height": "1.02",
+          "text-6xl--letter-spacing": "-0.03em",
+          "duration-press": "150ms",
+          "duration-quick": "188ms",
+          "duration-base": "250ms",
+          "duration-panel": "325ms",
+          "duration-drawer": "500ms",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "spring-bounce": "0",
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.2 0 0)",
+          "sunken": "oklch(0.978 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.2 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.2 0 0)",
+          "primary": "oklch(0.2 0 0)",
+          "primary-hover": "oklch(0.31 0 0)",
+          "primary-foreground": "oklch(1 0 0)",
+          "secondary": "oklch(0.962 0 0)",
+          "secondary-hover": "oklch(0.94 0 0)",
+          "secondary-foreground": "oklch(0.2 0 0)",
+          "muted": "oklch(0.962 0 0)",
+          "muted-foreground": "oklch(0.505 0 0)",
+          "accent": "oklch(0.94 0 0)",
+          "accent-foreground": "oklch(0.2 0 0)",
+          "border": "oklch(0.905 0 0)",
+          "border-strong": "oklch(0.84 0 0)",
+          "input": "oklch(0.6351 0 0)",
+          "ring": "oklch(0.5017 0.0966 90)",
+          "selection": "oklch(0.955 0.0231 90)",
+          "overlay": "oklch(0.2 0 0 / 40%)",
+          "brand": "oklch(0.5584 0.105 90)",
+          "brand-hover": "oklch(0.5134 0.105 90)",
+          "brand-foreground": "oklch(0.995 0 0)",
+          "brand-text": "oklch(0.5017 0.0966 90)",
+          "brand-soft": "oklch(0.955 0.0231 90)",
+          "brand-soft-hover": "oklch(0.925 0.0231 90)",
+          "brand-line": "oklch(0.836 0.0477 90)",
+          "active": "oklch(0.5584 0.105 90)",
+          "active-foreground": "oklch(0.995 0 0)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.4899 0.1196 150)",
+          "success-soft": "oklch(0.955 0.0286 150)",
+          "success-line": "oklch(0.8321 0.059 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.5043 0.107 75)",
+          "warning-soft": "oklch(0.955 0.0341 75)",
+          "warning-line": "oklch(0.9055 0.0704 75)",
+          "destructive": "oklch(0.55 0.2 27)",
+          "destructive-hover": "oklch(0.505 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.5204 0.184 27)",
+          "destructive-soft": "oklch(0.955 0.0224 27)",
+          "destructive-line": "oklch(0.8335 0.0757 27)",
+          "info": "oklch(0.55 0.1264 240)",
+          "info-hover": "oklch(0.505 0.1162 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.4982 0.1147 240)",
+          "info-soft": "oklch(0.955 0.024 240)",
+          "info-line": "oklch(0.8335 0.0547 240)",
+          "chart-1": "oklch(0.562 0.1153 90)",
+          "chart-2": "oklch(0.534 0.162 343.5)",
+          "chart-3": "oklch(0.622 0.1244 169.3)",
+          "chart-4": "oklch(0.461 0.162 297.3)",
+          "chart-5": "oklch(0.501 0.1261 154.3)",
+          "sidebar": "oklch(0.978 0 0)",
+          "sidebar-foreground": "oklch(0.2 0 0)",
+          "sidebar-primary": "oklch(0.2 0 0)",
+          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-accent": "oklch(0.94 0 0)",
+          "sidebar-accent-foreground": "oklch(0.2 0 0)",
+          "sidebar-border": "oklch(0.905 0 0)",
+          "sidebar-ring": "oklch(0.5017 0.0966 90)",
+          "elevation-xs": "0 1px 2px 0 oklch(0.22 0 0 / 6%)",
+          "elevation-sm": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 1px 2px -1px oklch(0.22 0 0 / 7%), 0 2px 4px 0 oklch(0.22 0 0 / 4%)",
+          "elevation-md": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 2px 4px -2px oklch(0.22 0 0 / 7%), 0 6px 16px -4px oklch(0.22 0 0 / 9%)",
+          "elevation-lg": "0 0 0 1px oklch(0.22 0 0 / 7%), 0 4px 8px -4px oklch(0.22 0 0 / 8%), 0 18px 40px -12px oklch(0.22 0 0 / 17%)",
+          "elevation-panel": "0 0 0 1px oklch(0.905 0 0)",
+          "panel": "oklch(1 0 0)"
+        },
+        "dark": {
+          "background": "oklch(0.175 0 0)",
+          "foreground": "oklch(0.96 0 0)",
+          "sunken": "oklch(0.145 0 0)",
+          "card": "oklch(0.205 0 0)",
+          "card-foreground": "oklch(0.96 0 0)",
+          "popover": "oklch(0.23 0 0)",
+          "popover-foreground": "oklch(0.96 0 0)",
+          "primary": "oklch(0.96 0 0)",
+          "primary-hover": "oklch(0.88 0 0)",
+          "primary-foreground": "oklch(0.175 0 0)",
+          "secondary": "oklch(0.25 0 0)",
+          "secondary-hover": "oklch(0.28 0 0)",
+          "secondary-foreground": "oklch(0.96 0 0)",
+          "muted": "oklch(0.25 0 0)",
+          "muted-foreground": "oklch(0.7009 0 0)",
+          "accent": "oklch(0.28 0 0)",
+          "accent-foreground": "oklch(0.96 0 0)",
+          "border": "oklch(0.3 0 0)",
+          "border-strong": "oklch(0.385 0 0)",
+          "input": "oklch(0.533 0 0)",
+          "ring": "oklch(0.6957 0.0966 90)",
+          "selection": "oklch(0.31 0.0367 90)",
+          "overlay": "oklch(0 0 0 / 60%)",
+          "brand": "oklch(0.5584 0.105 90)",
+          "brand-hover": "oklch(0.5134 0.105 90)",
+          "brand-foreground": "oklch(0.995 0 0)",
+          "brand-text": "oklch(0.6957 0.0966 90)",
+          "brand-soft": "oklch(0.275 0.0367 90)",
+          "brand-soft-hover": "oklch(0.31 0.0367 90)",
+          "brand-line": "oklch(0.3884 0.064 90)",
+          "active": "oklch(0.5584 0.105 90)",
+          "active-foreground": "oklch(0.995 0 0)",
+          "success": "oklch(0.5452 0.13 150)",
+          "success-hover": "oklch(0.5002 0.13 150)",
+          "success-foreground": "oklch(0.995 0 0)",
+          "success-text": "oklch(0.6852 0.1196 150)",
+          "success-soft": "oklch(0.275 0.0455 150)",
+          "success-line": "oklch(0.3831 0.0793 150)",
+          "warning": "oklch(0.79 0.155 75)",
+          "warning-hover": "oklch(0.825 0.1533 75)",
+          "warning-foreground": "oklch(0.18 0.03 75)",
+          "warning-text": "oklch(0.697 0.1426 75)",
+          "warning-soft": "oklch(0.275 0.05 75)",
+          "warning-line": "oklch(0.481 0.092 75)",
+          "destructive": "oklch(0.5829 0.2 27)",
+          "destructive-hover": "oklch(0.5379 0.2 27)",
+          "destructive-foreground": "oklch(0.995 0 0)",
+          "destructive-text": "oklch(0.7091 0.1835 27)",
+          "destructive-soft": "oklch(0.275 0.05 27)",
+          "destructive-line": "oklch(0.3982 0.11 27)",
+          "info": "oklch(0.5542 0.1274 240)",
+          "info-hover": "oklch(0.5092 0.1171 240)",
+          "info-foreground": "oklch(0.995 0 0)",
+          "info-text": "oklch(0.6904 0.1196 240)",
+          "info-soft": "oklch(0.275 0.0455 240)",
+          "info-line": "oklch(0.3867 0.0793 240)",
+          "chart-1": "oklch(0.657 0.12 90)",
+          "chart-2": "oklch(0.67 0.162 343.5)",
+          "chart-3": "oklch(0.561 0.1123 169.3)",
+          "chart-4": "oklch(0.585 0.162 297.3)",
+          "chart-5": "oklch(0.683 0.162 154.3)",
+          "sidebar": "oklch(0.145 0 0)",
+          "sidebar-foreground": "oklch(0.96 0 0)",
+          "sidebar-primary": "oklch(0.96 0 0)",
+          "sidebar-primary-foreground": "oklch(0.175 0 0)",
+          "sidebar-accent": "oklch(0.28 0 0)",
+          "sidebar-accent-foreground": "oklch(0.96 0 0)",
+          "sidebar-border": "oklch(0.3 0 0)",
+          "sidebar-ring": "oklch(0.6957 0.0966 90)",
+          "elevation-xs": "0 1px 2px 0 oklch(0 0 0 / 25%)",
+          "elevation-sm": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%)",
+          "elevation-md": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%)",
+          "elevation-lg": "inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%)",
+          "elevation-panel": "0 0 0 1px oklch(0.3 0 0)",
+          "panel": "oklch(0.205 0 0)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/familjen-grotesk\"": {},
+        "@import \"@fontsource-variable/spline-sans-mono\"": {},
+        "@layer base": {
+          "*, ::before, ::after": {
+            "border-color": "var(--border)"
+          },
+          "html": {
+            "-webkit-text-size-adjust": "100%",
+            "-webkit-tap-highlight-color": "transparent"
+          },
+          "body": {
+            "background": "var(--background)",
+            "color": "var(--foreground)",
+            "font-family": "var(--font-sans)",
+            "font-size": "var(--text-base)",
+            "line-height": "var(--text-base--line-height)",
+            "-webkit-font-smoothing": "antialiased",
+            "-moz-osx-font-smoothing": "grayscale",
+            "font-synthesis": "none"
+          },
+          "#root, [data-app-root]": {
+            "isolation": "isolate"
+          },
+          "h1, h2, h3, h4": {
+            "text-wrap": "balance"
+          },
+          "p, li, figcaption": {
+            "text-wrap": "pretty"
+          },
+          "::selection": {
+            "background": "var(--selection)",
+            "color": "var(--foreground)"
+          },
+          ":focus-visible": {
+            "outline": "2px solid var(--ring)",
+            "outline-offset": "2px"
+          },
+          "button, [role=\"button\"], summary, label[for]": {
+            "cursor": "pointer"
+          },
+          ":disabled, [data-disabled]": {
+            "cursor": "not-allowed"
+          },
+          "@media (pointer: coarse)": {
+            "input, select, textarea": {
+              "font-size": "max(1rem, 16px)"
+            }
+          }
+        },
+        "@utility type-display": {
+          "font-family": "var(--font-display)",
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
+        },
+        "@utility duration-press": {
+          "--tw-duration": "var(--duration-press)",
+          "transition-duration": "var(--duration-press)"
+        },
+        "@utility duration-quick": {
+          "--tw-duration": "var(--duration-quick)",
+          "transition-duration": "var(--duration-quick)"
+        },
+        "@utility duration-base": {
+          "--tw-duration": "var(--duration-base)",
+          "transition-duration": "var(--duration-base)"
+        },
+        "@utility duration-panel": {
+          "--tw-duration": "var(--duration-panel)",
+          "transition-duration": "var(--duration-panel)"
+        },
+        "@utility duration-drawer": {
+          "--tw-duration": "var(--duration-drawer)",
+          "transition-duration": "var(--duration-drawer)"
+        },
+        "@utility pressable": {
+          "--press-scale": "0.97",
+          "transition-property": "scale, background-color, border-color, color, box-shadow, opacity",
+          "transition-duration": "var(--duration-press)",
+          "transition-timing-function": "var(--ease-out)",
+          "@media (prefers-reduced-motion: reduce)": {
+            "--press-scale": "1"
+          },
+          "&:active:not(:disabled, [data-disabled], [aria-busy=\"true\"])": {
+            "scale": "var(--press-scale)"
+          }
+        },
+        "@utility hit-area": {
+          "--hit-min": "0px",
+          "position": "relative",
+          "@media (pointer: coarse)": {
+            "--hit-min": "44px"
+          },
+          "&::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "top": "50%",
+            "left": "50%",
+            "width": "100%",
+            "height": "100%",
+            "min-width": "var(--hit-min)",
+            "min-height": "var(--hit-min)",
+            "translate": "-50% -50%"
+          }
+        },
+        "@utility image-edge": {
+          "outline": "1px solid oklch(0 0 0 / 0.1)",
+          "outline-offset": "-1px",
+          "&:where(.dark, .dark *)": {
+            "outline-color": "oklch(1 0 0 / 0.1)"
+          }
+        },
+        "@utility rounded-inner-*": {
+          "border-radius": "max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)))"
+        },
+        "@utility panel": {
+          "background": "var(--panel)",
+          "color": "var(--card-foreground)",
+          "box-shadow": "var(--elevation-panel)",
+          "border-radius": "var(--radius-xl)"
+        },
+        "@utility no-scrollbar": {
+          "scrollbar-width": "none",
+          "&::-webkit-scrollbar": {
+            "display": "none"
+          }
+        },
+        "@utility fade-x": {
+          "mask-image": "linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        "@utility fade-y": {
+          "mask-image": "linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent)"
+        },
+        ".theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after": {
+          "transition": "none !important"
+        }
+      },
+      "docs": "Fonts are imported from @fontsource-variable/familjen-grotesk, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
+    },
+    {
       "name": "action-bar",
       "type": "registry:ui",
       "title": "Action bar",
@@ -2976,6 +4936,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/spinner"
       ],
@@ -3291,6 +5252,7 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/empty",
         "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table"
       ],
@@ -3426,6 +5388,193 @@
           "path": "registry/components/ui/tree.tsx",
           "type": "registry:ui",
           "target": "@ui/tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "build-steps",
+      "type": "registry:ui",
+      "title": "Build steps",
+      "description": "The steps of one run with their times and folded output. The step that failed is open and can be retried.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/build-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/build-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree-diff",
+      "type": "registry:ui",
+      "title": "Changed files",
+      "description": "The files a change touches, in their folders, with lines added and removed and which ones were viewed.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/file-tree-diff.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-tree-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "install-command",
+      "type": "registry:ui",
+      "title": "Install command",
+      "description": "One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/install-command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/install-command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-view",
+      "type": "registry:ui",
+      "title": "JSON view",
+      "description": "Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/json-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/json-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-values",
+      "type": "registry:ui",
+      "title": "Key values",
+      "description": "Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/key-values.tsx",
+          "type": "registry:ui",
+          "target": "@ui/key-values.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log viewer",
+      "description": "Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/log-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/log-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/resizable-panels.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A recorded session as text: prompt, command and output, where copy takes only the commands.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/terminal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/terminal.tsx"
         }
       ]
     },
@@ -4324,6 +6473,30 @@
       ]
     },
     {
+      "name": "image-crop",
+      "type": "registry:ui",
+      "title": "Image crop",
+      "description": "Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/image-crop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-crop.tsx"
+        }
+      ]
+    },
+    {
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
@@ -4384,6 +6557,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/dropdown-menu"
       ],
@@ -4472,6 +6646,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4540,7 +6715,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/app-link",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4586,6 +6762,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet",
@@ -4875,6 +7052,366 @@
       ]
     },
     {
+      "name": "action-sheet",
+      "type": "registry:ui",
+      "title": "Action sheet",
+      "description": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/action-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "Floating action button",
+      "description": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/tab-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/fab.tsx",
+          "type": "registry:ui",
+          "target": "@ui/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grouped-list",
+      "type": "registry:ui",
+      "title": "Grouped list",
+      "description": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/spinner",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/grouped-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/grouped-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:ui",
+      "title": "Pull refresh",
+      "description": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/pull-refresh.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pull-refresh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safe-area",
+      "type": "registry:ui",
+      "title": "Safe area",
+      "description": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+      "categories": [
+        "phone"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/safe-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/safe-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "screen-header",
+      "type": "registry:ui",
+      "title": "Screen header",
+      "description": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/screen-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/screen-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe row",
+      "description": "A list row that slides aside to show its actions, with the same actions in a menu.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/swipe-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swipe-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "annotation",
+      "type": "registry:ui",
+      "title": "Annotation",
+      "description": "Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.",
+      "categories": [
+        "writing"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/annotation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/annotation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.",
+      "categories": [
+        "writing"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/prose"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/markdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/markdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown-editor",
+      "type": "registry:ui",
+      "title": "Markdown editor",
+      "description": "A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/markdown",
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/toolbar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/markdown-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/markdown-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/mention-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mention-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/popover",
+        "MehulKumars/keyline/toggle",
+        "MehulKumars/keyline/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/reactions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-status",
+      "type": "registry:ui",
+      "title": "Save status",
+      "description": "One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/save-status.tsx",
+          "type": "registry:ui",
+          "target": "@ui/save-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "version-history",
+      "type": "registry:ui",
+      "title": "Version history",
+      "description": "The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/diff-view",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/version-history.tsx",
+          "type": "registry:ui",
+          "target": "@ui/version-history.tsx"
+        }
+      ]
+    },
+    {
       "name": "expand-card",
       "type": "registry:component",
       "title": "Expand card",
@@ -5079,7 +7616,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/swap"
       ],
@@ -5362,6 +7899,25 @@
       ]
     },
     {
+      "name": "nothing-yet",
+      "type": "registry:component",
+      "title": "Nothing yet",
+      "description": "A pot with a name tag in it, and nothing growing so far.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/nothing-yet.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/nothing-yet.tsx"
+        }
+      ]
+    },
+    {
       "name": "all-done",
       "type": "registry:component",
       "title": "All done",
@@ -5377,6 +7933,158 @@
           "path": "registry/components/illustrations/all-done.tsx",
           "type": "registry:component",
           "target": "@components/illustrations/all-done.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-sent",
+      "type": "registry:component",
+      "title": "Message sent",
+      "description": "A letter with a stamp and a fresh postmark.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/message-sent.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/message-sent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-received",
+      "type": "registry:component",
+      "title": "Payment received",
+      "description": "A card reader with a tick on it, and the receipt coming out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/payment-received.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/payment-received.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trash-emptied",
+      "type": "registry:component",
+      "title": "Trash emptied",
+      "description": "A bin turned over, and the last ball of paper that fell out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/trash-emptied.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/trash-emptied.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pattern-tiles",
+      "type": "registry:component",
+      "title": "Pattern tiles",
+      "description": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+      "categories": [
+        "patterns"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/pattern-tiles.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/pattern-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-shelf-scene",
+      "type": "registry:component",
+      "title": "Game shelf scene",
+      "description": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/game-shelf-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/game-shelf-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lecture-desk-scene",
+      "type": "registry:component",
+      "title": "Lecture desk scene",
+      "description": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/lecture-desk-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/lecture-desk-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-front-scene",
+      "type": "registry:component",
+      "title": "Shop front scene",
+      "description": "A small shop at evening. The window, the door and the street lamp are lit.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/shop-front-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/shop-front-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workbench-scene",
+      "type": "registry:component",
+      "title": "Workbench scene",
+      "description": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/workbench-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/workbench-scene.tsx"
         }
       ]
     },
@@ -5438,6 +8146,25 @@
       ]
     },
     {
+      "name": "reading-file",
+      "type": "registry:component",
+      "title": "Reading a file",
+      "description": "A sheet with a pair of glasses halfway down. The lines below them are not read yet.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/reading-file.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/reading-file.tsx"
+        }
+      ]
+    },
+    {
       "name": "something-broke",
       "type": "registry:component",
       "title": "Something broke",
@@ -5476,6 +8203,25 @@
       ]
     },
     {
+      "name": "waiting-approval",
+      "type": "registry:component",
+      "title": "Waiting for approval",
+      "description": "A sheet with an open ring where the stamp will go, and the stamp beside it.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/waiting-approval.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/waiting-approval.tsx"
+        }
+      ]
+    },
+    {
       "name": "activity-feed",
       "type": "registry:block",
       "title": "Activity feed",
@@ -5487,6 +8233,7 @@
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/textarea"
       ],
       "files": [
@@ -5532,6 +8279,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/breadcrumb",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
@@ -5615,7 +8363,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/code-block",
-        "MehulKumars/keyline/copy-button"
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/kbd"
       ],
       "files": [
         {
@@ -5716,6 +8465,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/popover"
       ],
       "files": [
@@ -5840,6 +8590,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/popover",
@@ -5897,6 +8648,25 @@
           "path": "registry/components/blocks/page-header.tsx",
           "type": "registry:component",
           "target": "@components/blocks/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-stage",
+      "type": "registry:block",
+      "title": "Phone stage",
+      "description": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/phone-stage.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/phone-stage.tsx"
         }
       ]
     },
@@ -6039,6 +8809,313 @@
       ]
     },
     {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers \"what has access, and is it still needed?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/api-keys.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/api-keys.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit log",
+      "description": "Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers \"who changed this?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/filter-bar",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/audit-log.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/audit-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delete-account",
+      "type": "registry:block",
+      "title": "Delete account",
+      "description": "Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers \"what do I lose, and can I still come back?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/delete-account.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/delete-account.tsx"
+        }
+      ]
+    },
+    {
+      "name": "export-dialog",
+      "type": "registry:block",
+      "title": "Export dialog",
+      "description": "Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers \"what exactly will be in this file?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/file-drop",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/select"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/export-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/export-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "import-wizard",
+      "type": "registry:block",
+      "title": "Import wizard",
+      "description": "A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers \"how do I bring my list with me?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/file-drop",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/stepper"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/import-wizard.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/import-wizard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invite-accept",
+      "type": "registry:block",
+      "title": "Invite accept",
+      "description": "The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers \"what am I joining, and as whom?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/invite-accept.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invite-accept.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passkey-setup",
+      "type": "registry:block",
+      "title": "Passkey setup",
+      "description": "Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers \"how do I stop typing a password, and what if I lose this phone?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/passkey-setup.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/passkey-setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-change",
+      "type": "registry:block",
+      "title": "Plan change",
+      "description": "Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers \"what happens to my money and my things if I press this?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/plan-change.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/plan-change.tsx"
+        }
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "type": "registry:block",
+      "title": "Share dialog",
+      "description": "One thing shared with people by email and role, and with a link that has limits and an end. Answers \"who can open this right now?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/share-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/share-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "two-factor-setup",
+      "type": "registry:block",
+      "title": "Two-factor setup",
+      "description": "Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers \"how do I lock my account without locking myself out?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/csv",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/otp-field"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/two-factor-setup.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/two-factor-setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers \"why did my server not hear about it?\"",
+      "categories": [
+        "app-flows"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/webhooks.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/webhooks.tsx"
+        }
+      ]
+    },
+    {
       "name": "booking-summary",
       "type": "registry:block",
       "title": "Booking summary",
@@ -6073,7 +9150,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/calendar",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/money"
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/skeleton"
       ],
       "files": [
         {
@@ -6117,6 +9195,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/badge",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money",
         "MehulKumars/keyline/table"
       ],
       "files": [
@@ -6124,6 +9203,56 @@
           "path": "registry/components/blocks/invoice.tsx",
           "type": "registry:component",
           "target": "@components/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-reference",
+      "type": "registry:block",
+      "title": "API reference",
+      "description": "One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers \"what do I send, and what comes back?\"",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/api-reference.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/api-reference.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:block",
+      "title": "Comment thread",
+      "description": "One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.",
+      "categories": [
+        "discussion"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/markdown",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/comment-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/comment-thread.tsx"
         }
       ]
     },
@@ -6165,6 +9294,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/media-strip",
         "MehulKumars/keyline/platform-links"
       ],
       "files": [
@@ -6198,6 +9329,26 @@
       ]
     },
     {
+      "name": "game-settings",
+      "type": "registry:block",
+      "title": "Game settings",
+      "description": "Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.",
+      "categories": [
+        "game"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/game-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/game-settings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/game-settings.tsx"
+        }
+      ]
+    },
+    {
       "name": "hud-bars",
       "type": "registry:block",
       "title": "HUD bars",
@@ -6217,6 +9368,102 @@
       ]
     },
     {
+      "name": "inventory-grid",
+      "type": "registry:block",
+      "title": "Inventory grid",
+      "description": "What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/inventory-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/inventory-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-bindings",
+      "type": "registry:block",
+      "title": "Key bindings",
+      "description": "Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/key-bindings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/key-bindings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "level-select",
+      "type": "registry:block",
+      "title": "Level select",
+      "description": "All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/level-select.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/level-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading-screen",
+      "type": "registry:block",
+      "title": "Loading screen",
+      "description": "Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/loading-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/loading-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "media-strip",
       "type": "registry:block",
       "title": "Media strip",
@@ -6230,13 +9477,41 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/dialog"
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/surface"
       ],
       "files": [
         {
           "path": "registry/components/blocks/media-strip.tsx",
           "type": "registry:component",
           "target": "@components/blocks/media-strip.tsx"
+        },
+        {
+          "path": "registry/components/blocks/art-to-come.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/art-to-come.tsx"
+        }
+      ]
+    },
+    {
+      "name": "objective-tracker",
+      "type": "registry:block",
+      "title": "Objective tracker",
+      "description": "What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/objective-tracker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/objective-tracker.tsx"
         }
       ]
     },
@@ -6252,7 +9527,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6279,6 +9554,255 @@
           "path": "registry/components/blocks/release-timeline.tsx",
           "type": "registry:component",
           "target": "@components/blocks/release-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "result-screen",
+      "type": "registry:block",
+      "title": "Result screen",
+      "description": "The end of a round, won or lost: what happened, one number to compare, and the next step one press away.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/result-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/result-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-slots",
+      "type": "registry:block",
+      "title": "Save slots",
+      "description": "Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/save-slots.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/save-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subtitles",
+      "type": "registry:block",
+      "title": "Subtitles",
+      "description": "Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/subtitles.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/subtitles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "algorithm-view",
+      "type": "registry:block",
+      "title": "Algorithm view",
+      "description": "A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/step-through"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/algorithm-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/algorithm-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "certificate",
+      "type": "registry:block",
+      "title": "Certificate",
+      "description": "A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/certificate.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/certificate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-exercise",
+      "type": "registry:block",
+      "title": "Code exercise",
+      "description": "A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/code-exercise.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/code-exercise.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-map",
+      "type": "registry:block",
+      "title": "Course map",
+      "description": "The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/course-map.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/course-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flash-cards",
+      "type": "registry:block",
+      "title": "Flash cards",
+      "description": "One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/flash-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/flash-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-card",
+      "type": "registry:block",
+      "title": "Progress card",
+      "description": "What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/progress-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/progress-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-result",
+      "type": "registry:block",
+      "title": "Quiz result",
+      "description": "What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/quiz-result.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/quiz-result.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-through",
+      "type": "registry:block",
+      "title": "Step through",
+      "description": "Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/step-through.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/step-through.tsx"
         }
       ]
     },
@@ -6312,6 +9836,7 @@
         "reading"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6353,6 +9878,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/kbd",
@@ -6405,6 +9931,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/progress",
@@ -6621,6 +10148,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6661,6 +10189,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6699,6 +10228,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6743,6 +10273,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/checkbox",
         "MehulKumars/keyline/cn",
@@ -6770,12 +10301,14 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/password-field",
+        "MehulKumars/keyline/unwired",
         "MehulKumars/keyline/verify-code"
       ],
       "files": [
@@ -6802,7 +10335,8 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/password-field",
-        "MehulKumars/keyline/sign-in"
+        "MehulKumars/keyline/sign-in",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -6848,6 +10382,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn"
       ],
@@ -7024,7 +10559,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Hero statement",
-      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
       "categories": [
         "site"
       ],
@@ -7198,6 +10733,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet"
@@ -7407,7 +10943,8 @@
         "MehulKumars/keyline/sheet",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table",
-        "MehulKumars/keyline/toast"
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7439,7 +10976,8 @@
         "MehulKumars/keyline/split-inbox",
         "MehulKumars/keyline/textarea",
         "MehulKumars/keyline/toast",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7569,7 +11107,8 @@
         "MehulKumars/keyline/switch",
         "MehulKumars/keyline/tabs",
         "MehulKumars/keyline/toast",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7594,7 +11133,8 @@
         "MehulKumars/keyline/site-footer",
         "MehulKumars/keyline/site-header",
         "MehulKumars/keyline/slot-picker",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7645,7 +11185,8 @@
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/link",
         "MehulKumars/keyline/radio-group",
-        "MehulKumars/keyline/textarea"
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7762,7 +11303,8 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
         "MehulKumars/keyline/form",
-        "MehulKumars/keyline/input"
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7842,7 +11384,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/feature-pair",
@@ -7870,7 +11412,7 @@
         "landing-pages"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/gallery",
         "MehulKumars/keyline/hero-statement",
@@ -7903,7 +11445,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/code-block",
         "MehulKumars/keyline/comparison",
@@ -7920,6 +11462,259 @@
           "path": "registry/components/pages/landing-tool.tsx",
           "type": "registry:component",
           "target": "@components/pages/landing-tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-page",
+      "type": "registry:block",
+      "title": "Course page",
+      "description": "The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.",
+      "categories": [
+        "learning-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/course-map",
+        "MehulKumars/keyline/exercise",
+        "MehulKumars/keyline/prose",
+        "MehulKumars/keyline/step-through",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/course-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/course-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "practice-page",
+      "type": "registry:block",
+      "title": "Practice page",
+      "description": "A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.",
+      "categories": [
+        "learning-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/algorithm-view",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-exercise",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/run-code",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/practice-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/practice-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-camera",
+      "type": "registry:block",
+      "title": "Phone camera",
+      "description": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-camera.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-detail",
+      "type": "registry:block",
+      "title": "Phone detail",
+      "description": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-onboarding",
+      "type": "registry:block",
+      "title": "Phone onboarding",
+      "description": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/hold-button",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-onboarding.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-onboarding.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-paywall",
+      "type": "registry:block",
+      "title": "Phone paywall",
+      "description": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-paywall.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-paywall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-profile",
+      "type": "registry:block",
+      "title": "Phone profile",
+      "description": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-profile.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-screenshots",
+      "type": "registry:block",
+      "title": "Phone screenshots",
+      "description": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-screenshots.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-screenshots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-search",
+      "type": "registry:block",
+      "title": "Phone search",
+      "description": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/label",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-search.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-search.tsx"
         }
       ]
     },
@@ -7979,8 +11774,8 @@
         "reading"
       ],
       "dependencies": [
-        "@phosphor-icons/react",
-        "larder"
+        "@example/larder",
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
@@ -8041,12 +11836,14 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/money",
         "MehulKumars/keyline/product-detail",
         "MehulKumars/keyline/product-list",
         "MehulKumars/keyline/sheet",
         "MehulKumars/keyline/site-footer",
         "MehulKumars/keyline/site-header",
-        "MehulKumars/keyline/toast"
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8183,7 +11980,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sign-in",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8253,11 +12051,65 @@
       "categories": [
         "hooks"
       ],
+      "registryDependencies": [
+        "MehulKumars/keyline/theme-script"
+      ],
       "files": [
         {
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "csv",
+      "type": "registry:lib",
+      "title": "CSV",
+      "description": "Reads and writes CSV text, and hands the person a text file.",
+      "categories": [
+        "app-flows"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/csv.ts",
+          "type": "registry:lib",
+          "target": "@lib/csv.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:lib",
+      "title": "App link",
+      "description": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/app-link.tsx",
+          "type": "registry:lib",
+          "target": "@lib/app-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:lib",
+      "title": "Button variants",
+      "description": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/button-variants.ts",
+          "type": "registry:lib",
+          "target": "@lib/button-variants.ts"
         }
       ]
     },
@@ -8304,7 +12156,7 @@
       "name": "money",
       "type": "registry:lib",
       "title": "money",
-      "description": "Writes a price the way its country does, without empty decimals.",
+      "description": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
       "categories": [
         "helpers"
       ],
@@ -8336,6 +12188,41 @@
       ]
     },
     {
+      "name": "run-code",
+      "type": "registry:lib",
+      "title": "Run code",
+      "description": "Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/run-code.ts",
+          "type": "registry:lib",
+          "target": "@lib/run-code.ts"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:lib",
+      "title": "Scene",
+      "description": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+      "categories": [
+        "helpers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/scene.tsx",
+          "type": "registry:lib",
+          "target": "@lib/scene.tsx"
+        }
+      ]
+    },
+    {
       "name": "surface",
       "type": "registry:lib",
       "title": "Surface",
@@ -8351,6 +12238,38 @@
           "path": "registry/lib/surface.ts",
           "type": "registry:lib",
           "target": "@lib/surface.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme script",
+      "description": "One line of script for the head that sets light or dark before the first paint.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme-script.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-script.ts"
+        }
+      ]
+    },
+    {
+      "name": "unwired",
+      "type": "registry:lib",
+      "title": "unwired",
+      "description": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/unwired.ts",
+          "type": "registry:lib",
+          "target": "@lib/unwired.ts"
         }
       ]
     },
