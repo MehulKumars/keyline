@@ -6,7 +6,8 @@ export interface ArticleListPost {
   href: string
   summary?: ReactNode
   date: string
-  dateTime: string
+  /** Machine readable date, such as 2027-03-14. Leave it out for a post that has none yet. */
+  dateTime?: string
   readingTime?: string
   topic?: string
 }
@@ -25,7 +26,10 @@ export interface ArticleListProps extends Omit<ComponentProps<'section'>, 'title
 
 function When({ post }: { post: ArticleListPost }) {
   return (
-    <time dateTime={post.dateTime} className="whitespace-nowrap text-muted-foreground text-sm tabular-nums">
+    <time
+      dateTime={post.dateTime || undefined}
+      className="whitespace-nowrap text-muted-foreground text-sm tabular-nums"
+    >
       {post.date}
     </time>
   )

@@ -10,6 +10,8 @@ Keyline gives you themes, finished parts and rules, so that your effort goes int
 
 The tools below come from the `keyline` MCP server. Without it, read `references/parts.md` for the index and get a part with `npx shadcn@latest add MehulKumars/keyline/<name>`.
 
+`${CLAUDE_PLUGIN_ROOT}` below is the folder of this plugin. In a plain clone of the repository it is the clone. Keep that clone outside the project you are working on.
+
 ## 1. Settle who it is for
 
 Before any layout, write three lines: who is looking, what they came to do, what they must see first. Take them from the request and the project (README, existing pages, real data). `plan_page` gives the questions for each kind of page. The same recipes are in `references/pages.md`.
