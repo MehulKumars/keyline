@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { existsSync, readFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { Resvg } from '@resvg/resvg-js'
 import { describe, expect, it } from 'vitest'
@@ -301,5 +302,30 @@ describe('marks', () => {
       expect(m.box.width / m.box.height, style).toBeGreaterThan(0.35)
       expect(m.box.width / m.box.height, style).toBeLessThan(1.9)
     }
+  })
+})
+
+describe("Keyline's own files", () => {
+  const home = `${import.meta.dirname}/../`
+  const config = JSON.parse(readFileSync(`${home}packages/brand/keyline/brand.json`, 'utf8'))
+  const { files } = makeKit({
+    ...config,
+    mark: readFileSync(`${home}packages/brand/keyline/mark.svg`, 'utf8'),
+    og: { layout: config.og, title: config.title },
+  })
+
+  it('are what the kit makes today', () => {
+    // Pictures are only checked for being there, because their bytes can differ between computers.
+    for (const [file, content] of files) {
+      if (file === 'head.html') continue
+      const path = `${home}apps/docs/public/${file}`
+      expect(existsSync(path), file).toBe(true)
+      if (typeof content === 'string') expect(readFileSync(path, 'utf8'), file).toBe(content)
+    }
+  })
+
+  it('are linked from the docs page', () => {
+    const page = readFileSync(`${home}apps/docs/index.html`, 'utf8')
+    for (const tag of (files.get('head.html') as string).trim().split('\n')) expect(page).toContain(tag)
   })
 })

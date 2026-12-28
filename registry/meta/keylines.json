@@ -1,0 +1,23 @@
+{
+  "name": "keylines",
+  "title": "Keylines",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+  "useWhen": [
+    "The top of a site about design, tools, type or building things",
+    "Showing how a logo or icon is made: put it inside as the child",
+    "An empty panel that should look prepared, not forgotten"
+  ],
+  "avoidWhen": [
+    "Subjects that have nothing to do with drawing or making: use Contours for places, or nothing",
+    "Apps people work in all day: use no background",
+    "Behind text without calm set to that side"
+  ],
+  "rules": [
+    "The parent needs relative and isolate, except when it has a child",
+    "One per page",
+    "Set draw to false when the page already has a Reveal"
+  ],
+  "keywords": ["grid", "guides", "construction", "logo", "blueprint", "geometry", "hero background"]
+}

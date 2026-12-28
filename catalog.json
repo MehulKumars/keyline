@@ -96,6 +96,53 @@
       ]
     },
     {
+      "name": "logo",
+      "title": "Logo",
+      "kind": "ui",
+      "group": "Brand",
+      "summary": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "useWhen": [
+        "The product's own name in a header, sidebar, footer or on a sign-in page",
+        "Only the mark fits, such as a collapsed sidebar: pass markOnly, the name stays for screen readers"
+      ],
+      "avoidWhen": [
+        "Outside a web page, such as a README, email or PDF: use lockup-light.svg from the brand kit",
+        "A person or a workspace picture: use Avatar",
+        "Icons beside labels in menus and buttons: use a Phosphor icon"
+      ],
+      "rules": [
+        "The mark is an inline SVG that draws with currentColor and has no empty space in its viewBox",
+        "On a coloured surface use tone=\"plain\"",
+        "In a header, wrap it in the link to the home page",
+        "Once per screen, twice if the footer repeats it"
+      ],
+      "keywords": [
+        "brand",
+        "mark",
+        "wordmark",
+        "lockup",
+        "header",
+        "name"
+      ],
+      "source": "registry/components/ui/logo.tsx",
+      "demo": "registry/demos/logo.tsx",
+      "demos": [
+        "Names",
+        "InHeader",
+        "Sizes",
+        "OnColor"
+      ],
+      "exports": [
+        "Logo"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
       "name": "area-chart",
       "title": "Area chart",
       "kind": "ui",
@@ -863,6 +910,47 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "loop-video",
+      "title": "Loop video",
+      "kind": "ui",
+      "group": "Display",
+      "summary": "A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.",
+      "useWhen": [
+        "Showing how something moves in a few seconds: a game, an interaction, a product",
+        "Moving pictures inside Project grid, Project index or a hero"
+      ],
+      "avoidWhen": [
+        "Video with sound or a story: use a normal video with controls",
+        "Movement you can draw: use CSS or an illustration"
+      ],
+      "rules": [
+        "Keep clips under ten seconds and two megabytes",
+        "The label says what happens, not what the file is"
+      ],
+      "keywords": [
+        "gif",
+        "clip",
+        "autoplay",
+        "background video",
+        "media"
+      ],
+      "source": "registry/components/ui/loop-video.tsx",
+      "demo": "registry/demos/loop-video.tsx",
+      "demos": [
+        "Pendulums"
+      ],
+      "exports": [
+        "LoopVideo"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "prose",
@@ -3377,6 +3465,262 @@
       ]
     },
     {
+      "name": "contours",
+      "title": "Contours",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+      "useWhen": [
+        "Travel, outdoors, maps, weather, land",
+        "Telling several places apart when there is no photo: one seed for each"
+      ],
+      "avoidWhen": [
+        "A real map or a real photo exists: show that",
+        "Data with real heights: draw a chart",
+        "Behind body text without calm"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Use the same seed for the same thing every time",
+        "Brand tone only on small areas"
+      ],
+      "keywords": [
+        "topographic",
+        "map",
+        "lines",
+        "terrain",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/contours.tsx",
+      "demo": "registry/demos/contours.tsx",
+      "demos": [
+        "RouteHeader",
+        "Places"
+      ],
+      "exports": [
+        "Contours"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "crop-marks",
+      "title": "Crop marks",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+      "useWhen": [
+        "Previews of something that will be printed: posters, cards, labels, books",
+        "Framing one picture on a page about design or print"
+      ],
+      "avoidWhen": [
+        "Around ordinary cards or sections",
+        "More than one per screen"
+      ],
+      "rules": [
+        "The parent needs relative and isolate and padding of at least the bleed"
+      ],
+      "keywords": [
+        "print",
+        "registration",
+        "proof",
+        "frame",
+        "bleed"
+      ],
+      "source": "registry/components/backgrounds/crop-marks.tsx",
+      "demo": "registry/demos/crop-marks.tsx",
+      "demos": [
+        "PrintProof"
+      ],
+      "exports": [
+        "CropMarks"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "dimensions",
+      "title": "Dimensions",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+      "useWhen": [
+        "Planners and configurators: shelves, prints, windows, rooms",
+        "Documentation that shows how large a part is"
+      ],
+      "avoidWhen": [
+        "Sizes that are known but not drawn to scale: write them in a table",
+        "Decoration around things nobody measures"
+      ],
+      "rules": [
+        "Say the size in text as well when it matters, the lines are hidden from screen readers",
+        "Use format to turn pixels into the unit of the reader"
+      ],
+      "keywords": [
+        "blueprint",
+        "measure",
+        "size",
+        "ruler",
+        "width",
+        "height"
+      ],
+      "source": "registry/components/backgrounds/dimensions.tsx",
+      "demo": "registry/demos/dimensions.tsx",
+      "demos": [
+        "ShelfPlanner"
+      ],
+      "exports": [
+        "Dimensions"
+      ],
+      "needs": [
+        "cn",
+        "use-box"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hatching",
+      "title": "Hatching",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+      "useWhen": [
+        "Marking what is not available: sold, closed, no data, blocked days",
+        "A narrow strip or margin that should read as empty on purpose",
+        "Real section drawings and material keys"
+      ],
+      "avoidWhen": [
+        "Whole pages or anything larger than a panel",
+        "Meaning that is only in the pattern: add a word",
+        "A loading state: use Skeleton"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Give text on top a plain background of its own",
+        "Use plain unless the material is meant"
+      ],
+      "keywords": [
+        "pattern",
+        "stripes",
+        "unavailable",
+        "diagonal lines",
+        "section"
+      ],
+      "source": "registry/components/backgrounds/hatching.tsx",
+      "demo": "registry/demos/hatching.tsx",
+      "demos": [
+        "Plots",
+        "WallSection"
+      ],
+      "exports": [
+        "Hatching"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "keylines",
+      "title": "Keylines",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+      "useWhen": [
+        "The top of a site about design, tools, type or building things",
+        "Showing how a logo or icon is made: put it inside as the child",
+        "An empty panel that should look prepared, not forgotten"
+      ],
+      "avoidWhen": [
+        "Subjects that have nothing to do with drawing or making: use Contours for places, or nothing",
+        "Apps people work in all day: use no background",
+        "Behind text without calm set to that side"
+      ],
+      "rules": [
+        "The parent needs relative and isolate, except when it has a child",
+        "One per page",
+        "Set draw to false when the page already has a Reveal"
+      ],
+      "keywords": [
+        "grid",
+        "guides",
+        "construction",
+        "logo",
+        "blueprint",
+        "geometry",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/keylines.tsx",
+      "demo": "registry/demos/keylines.tsx",
+      "demos": [
+        "OpeningScreen",
+        "AroundAMark",
+        "AroundAButton"
+      ],
+      "exports": [
+        "Keylines"
+      ],
+      "needs": [
+        "cn",
+        "surface",
+        "use-box"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "relief",
+      "title": "Relief",
+      "kind": "background",
+      "group": "Surfaces",
+      "summary": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+      "useWhen": [
+        "One closing band or one cover that should feel like an object",
+        "Paper, print, packaging, jewellery, music"
+      ],
+      "avoidWhen": [
+        "More than two on a page: each one is a running canvas",
+        "Behind long text: use a plain bg-sunken",
+        "Screens people work in"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Move the centre away from the text with at, and keep depth under 0.4 there"
+      ],
+      "keywords": [
+        "shader",
+        "webgl",
+        "emboss",
+        "paper",
+        "texture",
+        "3d"
+      ],
+      "source": "registry/components/backgrounds/relief.tsx",
+      "demo": "registry/demos/relief.tsx",
+      "demos": [
+        "ClosingBand",
+        "Papers"
+      ],
+      "exports": [
+        "Relief"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "article-header",
       "title": "Article header",
       "kind": "block",
@@ -3679,6 +4023,273 @@
       ]
     },
     {
+      "name": "case-section",
+      "title": "Case section",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?",
+      "useWhen": [
+        "Case studies and project write-ups",
+        "Showing a redesign"
+      ],
+      "avoidWhen": [
+        "Long running text: use Prose",
+        "Features of a product: use a features block"
+      ],
+      "rules": [
+        "One decision per section",
+        "No numbers unless you measured them",
+        "Before and after must show the same content at the same size"
+      ],
+      "keywords": [
+        "before after",
+        "case study",
+        "problem",
+        "result",
+        "redesign"
+      ],
+      "source": "registry/components/blocks/case-section.tsx",
+      "demo": "registry/demos/case-section.tsx",
+      "demos": [
+        "BakeryOrder"
+      ],
+      "exports": [
+        "CaseSection"
+      ],
+      "needs": [
+        "cn",
+        "compare"
+      ],
+      "packages": []
+    },
+    {
+      "name": "contact-panel",
+      "title": "Contact panel",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?",
+      "useWhen": [
+        "The end of a portfolio or a small studio site"
+      ],
+      "avoidWhen": [
+        "Support with categories: use Form",
+        "A sign-up: use a closing action block"
+      ],
+      "rules": [
+        "One main way in. The rest goes in the list with what it is for",
+        "Promise only the answer time you keep"
+      ],
+      "keywords": [
+        "email",
+        "contact",
+        "hire",
+        "reach"
+      ],
+      "source": "registry/components/blocks/contact-panel.tsx",
+      "demo": "registry/demos/contact-panel.tsx",
+      "demos": [
+        "WriteToMe"
+      ],
+      "exports": [
+        "ContactPanel"
+      ],
+      "needs": [
+        "cn",
+        "copy-button"
+      ],
+      "packages": []
+    },
+    {
+      "name": "experience-list",
+      "title": "Experience list",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Jobs or studies with the years in one column. Answers: where has this person learned their trade?",
+      "useWhen": [
+        "Résumés and about pages"
+      ],
+      "avoidWhen": [
+        "Events in an app: use Timeline",
+        "Releases: use Changelog entry"
+      ],
+      "rules": [
+        "Newest first",
+        "Points say what came out of it, starting with a verb"
+      ],
+      "keywords": [
+        "resume",
+        "cv",
+        "jobs",
+        "work history",
+        "education"
+      ],
+      "source": "registry/components/blocks/experience-list.tsx",
+      "demo": "registry/demos/experience-list.tsx",
+      "demos": [
+        "Jobs"
+      ],
+      "exports": [
+        "ExperienceList"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "person-intro",
+      "title": "Person intro",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
+      "useWhen": [
+        "The top of a personal site or portfolio"
+      ],
+      "avoidWhen": [
+        "The top of a product site: use a hero block",
+        "A profile inside an app: use Avatar with Description list"
+      ],
+      "rules": [
+        "The sentence names what you make and for whom, not a job title",
+        "Keep the availability line true or leave it out"
+      ],
+      "keywords": [
+        "portfolio",
+        "about",
+        "hire",
+        "freelance",
+        "hero"
+      ],
+      "source": "registry/components/blocks/person-intro.tsx",
+      "demo": "registry/demos/person-intro.tsx",
+      "demos": [
+        "Developer",
+        "Busy"
+      ],
+      "exports": [
+        "PersonIntro"
+      ],
+      "needs": [
+        "cn",
+        "copy-button",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-grid",
+      "title": "Project grid",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?",
+      "useWhen": [
+        "Games, films, illustration, anything judged by eye",
+        "Four to nine projects"
+      ],
+      "avoidWhen": [
+        "Names and descriptions matter more: use Project index",
+        "Products for sale or search results: use Item or Card"
+      ],
+      "rules": [
+        "Put the strongest picture first, it gets the most room",
+        "Use Loop video for clips"
+      ],
+      "keywords": [
+        "portfolio",
+        "gallery",
+        "work",
+        "masonry",
+        "bento"
+      ],
+      "source": "registry/components/blocks/project-grid.tsx",
+      "demo": "registry/demos/project-grid.tsx",
+      "demos": [
+        "GamesAndToys"
+      ],
+      "exports": [
+        "ProjectGrid"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-hero",
+      "title": "Project hero",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?",
+      "useWhen": [
+        "The top of a case study or a project page"
+      ],
+      "avoidWhen": [
+        "A list of projects: use Project index or Project grid",
+        "The front page of a product: use a hero block",
+        "An article: use Article header"
+      ],
+      "rules": [
+        "Show the real thing, not a phone floating in the air",
+        "Say what you did yourself, by name"
+      ],
+      "keywords": [
+        "case study",
+        "portfolio",
+        "title",
+        "cover"
+      ],
+      "source": "registry/components/blocks/project-hero.tsx",
+      "demo": "registry/demos/project-hero.tsx",
+      "demos": [
+        "WebApp",
+        "SmallGame"
+      ],
+      "exports": [
+        "ProjectHero"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-index",
+      "title": "Project index",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?",
+      "useWhen": [
+        "Three to eight projects with good names",
+        "A portfolio of a developer or designer whose work is hard to judge from thumbnails"
+      ],
+      "avoidWhen": [
+        "Pictures say more than names: use Project grid",
+        "One project in depth: use Case section"
+      ],
+      "rules": [
+        "Names carry this, so keep them short",
+        "Media fills a 4 by 3 frame"
+      ],
+      "keywords": [
+        "portfolio",
+        "work",
+        "projects",
+        "hover list"
+      ],
+      "source": "registry/components/blocks/project-index.tsx",
+      "demo": "registry/demos/project-index.tsx",
+      "demos": [
+        "FourProjects"
+      ],
+      "exports": [
+        "ProjectIndex"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "article-page",
       "title": "Article page",
       "kind": "page",
@@ -3857,6 +4468,91 @@
       "packages": []
     },
     {
+      "name": "portfolio-page",
+      "title": "Portfolio page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "useWhen": [
+        "The site of a developer, designer or game maker",
+        "PortfolioPage for tools and web work, GamePortfolioPage for anything visual"
+      ],
+      "avoidWhen": [
+        "A single project in depth: use Case study page",
+        "A page to print or attach: use Resume page",
+        "The site of one game: use Game page"
+      ],
+      "rules": [
+        "Replace the content object at the top, not the layout",
+        "Three to six projects. Leave weak ones out",
+        "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
+      ],
+      "keywords": [
+        "portfolio",
+        "personal site",
+        "about",
+        "freelance",
+        "developer",
+        "game developer"
+      ],
+      "files": [
+        "components/pages/project-pictures.tsx",
+        "components/pages/game-scenes.tsx"
+      ],
+      "source": "registry/components/pages/portfolio-page.tsx",
+      "demo": "registry/demos/portfolio-page.tsx",
+      "demos": [
+        "Developer",
+        "GameDeveloper"
+      ],
+      "exports": [
+        "PortfolioPage",
+        "GamePortfolioPage"
+      ],
+      "needs": [
+        "article-list",
+        "avatar",
+        "badge",
+        "button",
+        "cn",
+        "contact-panel",
+        "experience-list",
+        "link",
+        "person-intro",
+        "project-grid",
+        "project-index"
+      ],
+      "packages": []
+    },
+    {
+      "name": "use-box",
+      "title": "useBox",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "The width, height and corner radius of an element, kept up to date.",
+      "useWhen": [
+        "Drawing something that must fit the real size of an element"
+      ],
+      "avoidWhen": [
+        "Changing layout by size: use container queries in CSS"
+      ],
+      "keywords": [
+        "resize",
+        "measure",
+        "size",
+        "resizeobserver"
+      ],
+      "source": "registry/hooks/use-box.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useBox"
+      ],
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "use-theme",
       "title": "useTheme",
       "kind": "hook",
@@ -3948,6 +4644,37 @@
       "needs": [],
       "packages": [
         "motion"
+      ]
+    },
+    {
+      "name": "surface",
+      "title": "Surface",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+      "useWhen": [
+        "Writing your own background so it behaves like the others"
+      ],
+      "avoidWhen": [
+        "Using a background: they already include it"
+      ],
+      "keywords": [
+        "background",
+        "tone",
+        "mask",
+        "seed",
+        "random"
+      ],
+      "source": "registry/lib/surface.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "surface",
+        "random"
+      ],
+      "needs": [],
+      "packages": [
+        "class-variance-authority"
       ]
     },
     {

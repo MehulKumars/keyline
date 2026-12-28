@@ -2914,6 +2914,28 @@
       ]
     },
     {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "categories": [
+        "brand"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/logo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/logo.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-chart",
       "type": "registry:ui",
       "title": "Area chart",
@@ -3345,6 +3367,29 @@
           "path": "registry/components/ui/description-list.tsx",
           "type": "registry:ui",
           "target": "@ui/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loop-video",
+      "type": "registry:ui",
+      "title": "Loop video",
+      "description": "A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/loop-video.tsx",
+          "type": "registry:ui",
+          "target": "@ui/loop-video.tsx"
         }
       ]
     },
@@ -4759,6 +4804,134 @@
       ]
     },
     {
+      "name": "contours",
+      "type": "registry:component",
+      "title": "Contours",
+      "description": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/contours.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/contours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crop-marks",
+      "type": "registry:component",
+      "title": "Crop marks",
+      "description": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+      "categories": [
+        "drawn"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/crop-marks.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/crop-marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dimensions",
+      "type": "registry:component",
+      "title": "Dimensions",
+      "description": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+      "categories": [
+        "drawn"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/dimensions.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/dimensions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hatching",
+      "type": "registry:component",
+      "title": "Hatching",
+      "description": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/hatching.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/hatching.tsx"
+        }
+      ]
+    },
+    {
+      "name": "keylines",
+      "type": "registry:component",
+      "title": "Keylines",
+      "description": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/keylines.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/keylines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "relief",
+      "type": "registry:component",
+      "title": "Relief",
+      "description": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/relief.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/relief.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-header",
       "type": "registry:block",
       "title": "Article header",
@@ -4919,6 +5092,143 @@
       ]
     },
     {
+      "name": "case-section",
+      "type": "registry:block",
+      "title": "Case section",
+      "description": "One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/compare"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/case-section.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/case-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-panel",
+      "type": "registry:block",
+      "title": "Contact panel",
+      "description": "One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/contact-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/contact-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "experience-list",
+      "type": "registry:block",
+      "title": "Experience list",
+      "description": "Jobs or studies with the years in one column. Answers: where has this person learned their trade?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/experience-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/experience-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-intro",
+      "type": "registry:block",
+      "title": "Person intro",
+      "description": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/person-intro.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/person-intro.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-grid",
+      "type": "registry:block",
+      "title": "Project grid",
+      "description": "Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-hero",
+      "type": "registry:block",
+      "title": "Project hero",
+      "description": "The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-index",
+      "type": "registry:block",
+      "title": "Project index",
+      "description": "Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-index.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-index.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-page",
       "type": "registry:block",
       "title": "Article page",
@@ -5021,6 +5331,61 @@
       ]
     },
     {
+      "name": "portfolio-page",
+      "type": "registry:block",
+      "title": "Portfolio page",
+      "description": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/article-list",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/contact-panel",
+        "MehulKumars/keyline/experience-list",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/person-intro",
+        "MehulKumars/keyline/project-grid",
+        "MehulKumars/keyline/project-index"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/portfolio-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/portfolio-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/project-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/project-pictures.tsx"
+        },
+        {
+          "path": "registry/components/pages/game-scenes.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/game-scenes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-box",
+      "type": "registry:hook",
+      "title": "useBox",
+      "description": "The width, height and corner radius of an element, kept up to date.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-box.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-box.ts"
+        }
+      ]
+    },
+    {
       "name": "use-theme",
       "type": "registry:hook",
       "title": "useTheme",
@@ -5072,6 +5437,25 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:lib",
+      "title": "Surface",
+      "description": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/surface.ts",
+          "type": "registry:lib",
+          "target": "@lib/surface.ts"
         }
       ]
     },

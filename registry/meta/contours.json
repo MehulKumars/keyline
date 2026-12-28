@@ -1,0 +1,22 @@
+{
+  "name": "contours",
+  "title": "Contours",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+  "useWhen": [
+    "Travel, outdoors, maps, weather, land",
+    "Telling several places apart when there is no photo: one seed for each"
+  ],
+  "avoidWhen": [
+    "A real map or a real photo exists: show that",
+    "Data with real heights: draw a chart",
+    "Behind body text without calm"
+  ],
+  "rules": [
+    "The parent needs relative and isolate",
+    "Use the same seed for the same thing every time",
+    "Brand tone only on small areas"
+  ],
+  "keywords": ["topographic", "map", "lines", "terrain", "hero background"]
+}
