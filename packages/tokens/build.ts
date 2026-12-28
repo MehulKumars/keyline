@@ -16,6 +16,7 @@ import {
   scopedThemeCss,
   themeCss,
 } from './src/export.ts'
+import { pointsCss } from './src/points.ts'
 import { type ThemeSpec, themes } from './src/themes.ts'
 
 const out = join(import.meta.dirname, 'dist')
@@ -33,7 +34,10 @@ rmSync(out, { recursive: true, force: true })
 themes.forEach((spec) => {
   write(`css/${spec.id}.css`, `${banner}${themeCss(spec)}`)
 })
-write('css/themes.css', `${banner}${themes.map((spec, i) => scopedThemeCss(spec, i === 0)).join('\n\n')}\n`)
+write(
+  'css/themes.css',
+  `${banner}${pointsCss}\n\n${themes.map((spec, i) => scopedThemeCss(spec, i === 0)).join('\n\n')}\n`,
+)
 
 // 2. The Tailwind side: which utilities exist and which variable each one reads.
 const primer = buildTheme(themes[0] as ThemeSpec)

@@ -1,0 +1,22 @@
+{
+  "name": "dialogue-box",
+  "title": "Dialogue box",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Talk in a game: typed letter by letter, finished with a press, with answers to choose from.",
+  "useWhen": ["Characters in a game, visual novels, a guided intro told by someone"],
+  "avoidWhen": [
+    "Chat between people",
+    "A question in an app: use Dialog",
+    "Teaching steps in an app: use Onboarding steps"
+  ],
+  "rules": [
+    "Keep a line under 140 letters",
+    "Two to four answers, each something a person would say",
+    "Nothing important may depend on reading speed: the box always waits"
+  ],
+  "keywords": ["conversation", "visual novel", "typewriter", "choices", "npc"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

@@ -254,7 +254,7 @@ export function SidebarItem({
             <span
               className={
                 collapsed
-                  ? 'absolute top-1.5 right-2 size-1.5 rounded-full bg-brand'
+                  ? 'absolute top-1.5 right-2 size-1.5 rounded-full bg-active'
                   : 'text-muted-foreground text-xs tabular-nums'
               }
             >

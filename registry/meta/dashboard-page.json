@@ -1,0 +1,21 @@
+{
+  "name": "dashboard-page",
+  "title": "Dashboard page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.",
+  "useWhen": [
+    "The first screen of a monitoring, operations or admin tool",
+    "A list where a few rows need attention and the rest should stay quiet"
+  ],
+  "avoidWhen": [
+    "States that are read from across the room: use Monitor page",
+    "A public site: use a site page",
+    "Only the summary: use Overview"
+  ],
+  "rules": ["Best in Chalkline", "Sort by trouble first, never by name, when people open it in the morning"],
+  "keywords": ["admin", "operations", "jobs", "cron", "table", "monitoring"],
+  "looks": {
+    "*": "chalkline"
+  }
+}

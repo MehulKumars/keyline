@@ -1,0 +1,14 @@
+{
+  "name": "platform-links",
+  "title": "Platform links",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?",
+  "useWhen": ["Game and app pages, in the hero as a row and at the end as a list"],
+  "avoidWhen": ["One plain call to action: use Button", "Site navigation: use Site header"],
+  "rules": ["Labels are actions: Wishlist on Steam, Play the demo", "Only stores where the page exists"],
+  "keywords": ["steam", "store", "download", "app store", "google play", "wishlist"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

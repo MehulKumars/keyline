@@ -3,7 +3,6 @@
   "title": "Lesson page",
   "kind": "page",
   "group": "Reading",
-  "theme": "folio",
   "summary": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
   "useWhen": [
     "A learning platform or an online course",

@@ -216,7 +216,7 @@ export function Quiz({ title, questions, after, className, ...props }: QuizProps
             key={x.id}
             className={cn(
               'h-1 flex-1 rounded-full transition-colors duration-panel',
-              i < round.at || (i === round.at && results[x.id]) ? 'bg-brand' : 'bg-muted',
+              i < round.at || (i === round.at && results[x.id]) ? 'bg-active' : 'bg-muted',
             )}
           />
         ))}

@@ -3,7 +3,6 @@
   "title": "Docs page",
   "kind": "page",
   "group": "Reading",
-  "theme": "primer",
   "summary": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
   "useWhen": ["Documentation of a library, API or command line tool", "A help centre"],
   "avoidWhen": [

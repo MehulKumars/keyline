@@ -361,6 +361,30 @@
         "hex": "#a9ceba"
       }
     },
+    "active": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5,
+          0.105,
+          162
+        ],
+        "alpha": 1,
+        "hex": "#107550"
+      }
+    },
+    "active-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.995,
+          0,
+          0
+        ],
+        "alpha": 1,
+        "hex": "#fdfdfd"
+      }
+    },
     "success": {
       "$value": {
         "colorSpace": "oklch",

@@ -13,7 +13,7 @@ export function Checkbox({
       className={cn(
         'hit-area inline-grid size-4.5 shrink-0 place-items-center rounded-xs border border-input bg-background',
         'transition-[background-color,border-color,scale] duration-quick hover:border-muted-foreground active:scale-95',
-        'data-checked:border-brand data-indeterminate:border-brand data-checked:bg-brand data-indeterminate:bg-brand',
+        'data-checked:border-active data-indeterminate:border-active data-checked:bg-active data-indeterminate:bg-active',
         'data-invalid:border-destructive aria-invalid:border-destructive',
         'data-disabled:opacity-45',
         className,
@@ -22,7 +22,7 @@ export function Checkbox({
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-items-center text-brand-foreground transition-[opacity,scale] duration-quick ease-out data-ending-style:scale-50 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
+        className="grid place-items-center text-active-foreground transition-[opacity,scale] duration-quick ease-out data-ending-style:scale-50 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
         render={(indicator, state) => (
           <span {...indicator}>
             {state.indeterminate ? (

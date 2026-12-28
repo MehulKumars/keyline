@@ -16,5 +16,8 @@
     "Put it in a max-w-5xl container, so the facts line up with Table of contents beside the text below",
     "The summary says what the reader gets, it does not repeat the title"
   ],
-  "keywords": ["blog", "post", "byline", "title", "author", "essay"]
+  "keywords": ["blog", "post", "byline", "title", "author", "essay"],
+  "looks": {
+    "*": "folio"
+  }
 }

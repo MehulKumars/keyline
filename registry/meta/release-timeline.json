@@ -1,0 +1,21 @@
+{
+  "name": "release-timeline",
+  "title": "Release timeline",
+  "kind": "block",
+  "group": "Game",
+  "summary": "The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?",
+  "useWhen": ["Games in development, early access, any product with a public plan"],
+  "avoidWhen": [
+    "A log of what happened: use Timeline",
+    "Releases with details: use Changelog entry",
+    "Steps a person has to do: use Stepper"
+  ],
+  "rules": [
+    "Three to five points",
+    "Write When it is ready if you do not know. A missed date costs more than no date"
+  ],
+  "keywords": ["roadmap", "early access", "milestones", "plan"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

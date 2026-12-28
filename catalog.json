@@ -4175,6 +4175,9 @@
         "dashboard shell",
         "admin"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/app-shell.tsx",
       "demo": "registry/demos/app-shell.tsx",
       "demos": [
@@ -4268,6 +4271,9 @@
         "stages",
         "pipeline"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/board.tsx",
       "demo": "registry/demos/board.tsx",
       "demos": [
@@ -4592,6 +4598,9 @@
         "alerts",
         "metrics"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/overview.tsx",
       "demo": "registry/demos/overview.tsx",
       "demos": [
@@ -4821,6 +4830,315 @@
       ]
     },
     {
+      "name": "dialogue-box",
+      "title": "Dialogue box",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Talk in a game: typed letter by letter, finished with a press, with answers to choose from.",
+      "useWhen": [
+        "Characters in a game, visual novels, a guided intro told by someone"
+      ],
+      "avoidWhen": [
+        "Chat between people",
+        "A question in an app: use Dialog",
+        "Teaching steps in an app: use Onboarding steps"
+      ],
+      "rules": [
+        "Keep a line under 140 letters",
+        "Two to four answers, each something a person would say",
+        "Nothing important may depend on reading speed: the box always waits"
+      ],
+      "keywords": [
+        "conversation",
+        "visual novel",
+        "typewriter",
+        "choices",
+        "npc"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/dialogue-box.tsx",
+      "demo": "registry/demos/dialogue-box.tsx",
+      "demos": [
+        "AtTheHarbour"
+      ],
+      "exports": [
+        "DialogueBox"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "game-hero",
+      "title": "Game hero",
+      "kind": "block",
+      "group": "Game",
+      "summary": "The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?",
+      "useWhen": [
+        "The top of a site for one game"
+      ],
+      "avoidWhen": [
+        "Films, places, music: use Hero media",
+        "A list of games: use Project grid"
+      ],
+      "rules": [
+        "Sound never starts by itself",
+        "The first platform link is the one that counts, usually the wishlist",
+        "Say what is hard to take in plain words"
+      ],
+      "keywords": [
+        "game",
+        "trailer",
+        "key art",
+        "steam",
+        "title screen"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/game-hero.tsx",
+      "demo": "registry/demos/game-hero.tsx",
+      "demos": [
+        "HerringRun"
+      ],
+      "exports": [
+        "GameHero"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "platform-links"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "game-menu",
+      "title": "Game menu",
+      "kind": "block",
+      "group": "Game",
+      "summary": "A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.",
+      "useWhen": [
+        "Browser games and game prototypes",
+        "Interfaces on a television, used from a distance"
+      ],
+      "avoidWhen": [
+        "Menus in an app: use Dropdown menu",
+        "Settings of an app: use Form"
+      ],
+      "rules": [
+        "One menu on screen at a time takes the gamepad",
+        "Give each line a hint, it is where the save or the warning is told",
+        "Leave out onClose on a main menu"
+      ],
+      "keywords": [
+        "pause",
+        "main menu",
+        "controller",
+        "gamepad",
+        "settings"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/game-menu.tsx",
+      "demo": "registry/demos/game-menu.tsx",
+      "demos": [
+        "MainMenu",
+        "PauseMenu"
+      ],
+      "exports": [
+        "GameMenu"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "kbd",
+        "use-gamepad"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hud-bars",
+      "title": "HUD bars",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.",
+      "useWhen": [
+        "Readouts over a canvas or a 3D scene",
+        "Game prototypes and screenshots of one"
+      ],
+      "avoidWhen": [
+        "Storage or quota in an app: use Meter",
+        "How far a task has got: use Progress"
+      ],
+      "rules": [
+        "Show only what the player can act on",
+        "Put them in Hud, which keeps the middle of the screen free and lets clicks through"
+      ],
+      "keywords": [
+        "health bar",
+        "ammo",
+        "stamina",
+        "hud",
+        "overlay"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/hud-bars.tsx",
+      "demo": "registry/demos/hud-bars.tsx",
+      "demos": [
+        "OverTheGame"
+      ],
+      "exports": [
+        "HudBar",
+        "HudCount",
+        "Hud"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "media-strip",
+      "title": "Media strip",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?",
+      "useWhen": [
+        "Game and app pages with four or more pictures"
+      ],
+      "avoidWhen": [
+        "Two or three pictures: put them in the page at full size",
+        "Projects with their own pages: use Project grid"
+      ],
+      "rules": [
+        "Set --edge to the page's side padding, so the first picture lines up with the text",
+        "Labels say what is happening, not Screenshot 3"
+      ],
+      "keywords": [
+        "gallery",
+        "screenshots",
+        "lightbox",
+        "carousel",
+        "trailer"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/media-strip.tsx",
+      "demo": "registry/demos/media-strip.tsx",
+      "demos": [
+        "PicturesAndAClip"
+      ],
+      "exports": [
+        "MediaStrip"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "dialog"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "platform-links",
+      "title": "Platform links",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?",
+      "useWhen": [
+        "Game and app pages, in the hero as a row and at the end as a list"
+      ],
+      "avoidWhen": [
+        "One plain call to action: use Button",
+        "Site navigation: use Site header"
+      ],
+      "rules": [
+        "Labels are actions: Wishlist on Steam, Play the demo",
+        "Only stores where the page exists"
+      ],
+      "keywords": [
+        "steam",
+        "store",
+        "download",
+        "app store",
+        "google play",
+        "wishlist"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/platform-links.tsx",
+      "demo": "registry/demos/platform-links.tsx",
+      "demos": [
+        "Row",
+        "List"
+      ],
+      "exports": [
+        "PlatformLinks"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "release-timeline",
+      "title": "Release timeline",
+      "kind": "block",
+      "group": "Game",
+      "summary": "The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?",
+      "useWhen": [
+        "Games in development, early access, any product with a public plan"
+      ],
+      "avoidWhen": [
+        "A log of what happened: use Timeline",
+        "Releases with details: use Changelog entry",
+        "Steps a person has to do: use Stepper"
+      ],
+      "rules": [
+        "Three to five points",
+        "Write When it is ready if you do not know. A missed date costs more than no date"
+      ],
+      "keywords": [
+        "roadmap",
+        "early access",
+        "milestones",
+        "plan"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/release-timeline.tsx",
+      "demo": "registry/demos/release-timeline.tsx",
+      "demos": [
+        "PuzzleGame"
+      ],
+      "exports": [
+        "ReleaseTimeline"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "article-header",
       "title": "Article header",
       "kind": "block",
@@ -4846,6 +5164,9 @@
         "author",
         "essay"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/article-header.tsx",
       "demo": "registry/demos/article-header.tsx",
       "demos": [
@@ -4888,6 +5209,9 @@
         "news",
         "notes"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/article-list.tsx",
       "demo": "registry/demos/article-list.tsx",
       "demos": [
@@ -5014,6 +5338,9 @@
         "multiple choice",
         "practice"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/exercise.tsx",
       "demo": "registry/demos/exercise.tsx",
       "demos": [
@@ -5061,6 +5388,9 @@
         "progress",
         "curriculum"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/lesson-layout.tsx",
       "demo": "registry/demos/lesson-layout.tsx",
       "demos": [
@@ -5811,6 +6141,9 @@
         "two columns",
         "highlight"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/feature-pair.tsx",
       "demo": "registry/demos/feature-pair.tsx",
       "demos": [
@@ -5979,6 +6312,9 @@
         "film",
         "cover"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/hero-media.tsx",
       "demo": "registry/demos/hero-media.tsx",
       "demos": [
@@ -6183,6 +6519,9 @@
         "tiers",
         "billing"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/pricing.tsx",
       "demo": "registry/demos/pricing.tsx",
       "demos": [
@@ -6444,6 +6783,662 @@
       "packages": []
     },
     {
+      "name": "cookie-notice",
+      "title": "Cookie notice",
+      "kind": "block",
+      "group": "System",
+      "summary": "Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.",
+      "useWhen": [
+        "Sites with analytics or embeds that need consent"
+      ],
+      "avoidWhen": [
+        "You store only what the site needs to work: then ask nothing",
+        "Other announcements: use Announcement bar"
+      ],
+      "rules": [
+        "Start nothing before onChoice says yes",
+        "Do not make one answer prettier than the other",
+        "Put a link to change the answer in the footer"
+      ],
+      "keywords": [
+        "consent",
+        "gdpr",
+        "privacy",
+        "tracking",
+        "banner"
+      ],
+      "source": "registry/components/blocks/cookie-notice.tsx",
+      "demo": "registry/demos/cookie-notice.tsx",
+      "demos": [
+        "TwoPurposes"
+      ],
+      "exports": [
+        "CookieNotice"
+      ],
+      "needs": [
+        "button",
+        "checkbox",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "error-page",
+      "title": "Error page",
+      "kind": "block",
+      "group": "System",
+      "summary": "When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?",
+      "useWhen": [
+        "A whole page or panel that could not load or save",
+        "The fallback of an error boundary"
+      ],
+      "avoidWhen": [
+        "One field is wrong: use Field",
+        "A short message about one action: use Toast or Alert",
+        "A missing page: use Missing page"
+      ],
+      "rules": [
+        "Start with what happened to their work",
+        "Name the thing that failed, not the code",
+        "Give an id only if someone can look it up"
+      ],
+      "keywords": [
+        "500",
+        "crash",
+        "failed",
+        "retry",
+        "error boundary"
+      ],
+      "source": "registry/components/blocks/error-page.tsx",
+      "demo": "registry/demos/error-page.tsx",
+      "demos": [
+        "CouldNotSave"
+      ],
+      "exports": [
+        "ErrorPage"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "copy-button"
+      ],
+      "packages": []
+    },
+    {
+      "name": "maintenance",
+      "title": "Maintenance",
+      "kind": "block",
+      "group": "System",
+      "summary": "Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?",
+      "useWhen": [
+        "Planned work on a site or app",
+        "A longer outage, without a time"
+      ],
+      "avoidWhen": [
+        "Something broke for one person: use Error page",
+        "No connection: use Offline notice"
+      ],
+      "rules": [
+        "Give a time you will keep, or none",
+        "List what still works, it is usually more than people think"
+      ],
+      "keywords": [
+        "downtime",
+        "503",
+        "closed",
+        "outage",
+        "status"
+      ],
+      "source": "registry/components/blocks/maintenance.tsx",
+      "demo": "registry/demos/maintenance.tsx",
+      "demos": [
+        "PlannedHour",
+        "NoTimeYet"
+      ],
+      "exports": [
+        "Maintenance"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "missing-page",
+      "title": "Missing page",
+      "kind": "block",
+      "group": "System",
+      "summary": "Says which address is missing, works out which page was meant from the spelling, and leaves one way home.",
+      "useWhen": [
+        "The 404 page of any site or app"
+      ],
+      "avoidWhen": [
+        "Something broke on your side: use Error page",
+        "A list with no results: use Empty"
+      ],
+      "rules": [
+        "Pass the real list of pages, so the guess can be right",
+        "No jokes that hide what happened"
+      ],
+      "keywords": [
+        "not found",
+        "404",
+        "missing",
+        "lost",
+        "broken link"
+      ],
+      "source": "registry/components/blocks/missing-page.tsx",
+      "demo": "registry/demos/missing-page.tsx",
+      "demos": [
+        "NearlyRight",
+        "WithSearch"
+      ],
+      "exports": [
+        "MissingPage"
+      ],
+      "needs": [
+        "cn",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "offline-notice",
+      "title": "Offline notice",
+      "kind": "block",
+      "group": "System",
+      "summary": "A small bar while there is no connection, that says what is safe and leaves by itself when it is back.",
+      "useWhen": [
+        "Apps that keep changes on the device and send them later"
+      ],
+      "avoidWhen": [
+        "The server failed but the connection is fine: use Error page",
+        "Other short messages: use Toast"
+      ],
+      "rules": [
+        "Only say changes are kept if they are",
+        "Place it once, near the root"
+      ],
+      "keywords": [
+        "network",
+        "connection",
+        "pwa",
+        "sync"
+      ],
+      "source": "registry/components/blocks/offline-notice.tsx",
+      "demo": "registry/demos/offline-notice.tsx",
+      "demos": [
+        "LostAndBack"
+      ],
+      "exports": [
+        "OfflineNotice"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "chat-page",
+      "title": "Chat page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.",
+      "useWhen": [
+        "Asking documents, manuals or records",
+        "Answers people have to be able to check"
+      ],
+      "avoidWhen": [
+        "A small helper inside another page: use Chat",
+        "Mail between people: use Inbox page"
+      ],
+      "rules": [
+        "Best in Primer",
+        "Show where an answer is from next to it, not in another tab"
+      ],
+      "keywords": [
+        "ai",
+        "assistant",
+        "rag",
+        "sources",
+        "citations",
+        "history",
+        "knowledge base"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/chat-page.tsx",
+      "demo": "registry/demos/chat-page.tsx",
+      "demos": [
+        "CooperativeMinutes",
+        "FirstQuestion",
+        "Loading",
+        "AnswersDown"
+      ],
+      "exports": [
+        "chatContent",
+        "ChatPage"
+      ],
+      "needs": [
+        "alert",
+        "avatar",
+        "button",
+        "chat",
+        "cn",
+        "sidebar",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "dashboard-page",
+      "title": "Dashboard page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.",
+      "useWhen": [
+        "The first screen of a monitoring, operations or admin tool",
+        "A list where a few rows need attention and the rest should stay quiet"
+      ],
+      "avoidWhen": [
+        "States that are read from across the room: use Monitor page",
+        "A public site: use a site page",
+        "Only the summary: use Overview"
+      ],
+      "rules": [
+        "Best in Chalkline",
+        "Sort by trouble first, never by name, when people open it in the morning"
+      ],
+      "keywords": [
+        "admin",
+        "operations",
+        "jobs",
+        "cron",
+        "table",
+        "monitoring"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/pages/dashboard-page.tsx",
+      "demo": "registry/demos/dashboard-page.tsx",
+      "demos": [
+        "ScheduledJobs",
+        "Loading",
+        "FirstVisit",
+        "CannotReachServer"
+      ],
+      "exports": [
+        "dashboardContent",
+        "DashboardPage"
+      ],
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "badge",
+        "bar-chart",
+        "button",
+        "cn",
+        "code-block",
+        "description-list",
+        "empty",
+        "filter-bar",
+        "overview",
+        "page-header",
+        "sheet",
+        "skeleton",
+        "table",
+        "toast"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "inbox-page",
+      "title": "Inbox page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.",
+      "useWhen": [
+        "A team answers messages, reviews or reports one after the other"
+      ],
+      "avoidWhen": [
+        "A chat that is live on both sides: use Chat page",
+        "Notifications of the system: use Notifications"
+      ],
+      "rules": [
+        "Finishing one opens the next one",
+        "Everything that moves away can be undone"
+      ],
+      "keywords": [
+        "support",
+        "helpdesk",
+        "mail",
+        "tickets",
+        "triage",
+        "keyboard"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/pages/inbox-page.tsx",
+      "demo": "registry/demos/inbox-page.tsx",
+      "demos": [
+        "MapEditorMail",
+        "Loading",
+        "AllAnswered",
+        "DidNotLoad"
+      ],
+      "exports": [
+        "inboxContent",
+        "InboxPage"
+      ],
+      "needs": [
+        "app-shell",
+        "avatar",
+        "badge",
+        "button",
+        "description-list",
+        "empty",
+        "kbd",
+        "split-inbox",
+        "textarea",
+        "toast",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "monitor-page",
+      "title": "Monitor page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.",
+      "useWhen": [
+        "A screen that hangs on a wall or stays open all day",
+        "Ten to sixty things of one kind, each with one value that matters"
+      ],
+      "avoidWhen": [
+        "A list people edit: use Dashboard page",
+        "A few figures with their history: use Overview"
+      ],
+      "rules": [
+        "Best in Chalkline, dark",
+        "When readings stop, say so and show how old the values are",
+        "Fill with colour only what needs a person"
+      ],
+      "keywords": [
+        "status wall",
+        "live",
+        "noc",
+        "kiosk",
+        "alarms",
+        "sensors",
+        "dark"
+      ],
+      "looks": {
+        "*": "chalkline dark"
+      },
+      "source": "registry/components/pages/monitor-page.tsx",
+      "demo": "registry/demos/monitor-page.tsx",
+      "demos": [
+        "BreweryCellar",
+        "NoReadings",
+        "Loading",
+        "NoTanks"
+      ],
+      "exports": [
+        "monitorContent",
+        "MonitorPage"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "description-list",
+        "empty",
+        "sheet",
+        "skeleton",
+        "sparkline",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-app",
+      "title": "Phone app",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+      "useWhen": [
+        "An app or web app that is used on a phone, with one thumb",
+        "Consumer products with two to four areas"
+      ],
+      "avoidWhen": [
+        "Dense tools on a desk: use App shell",
+        "A website that also has to work on phones: use site blocks"
+      ],
+      "rules": [
+        "Best in Lino",
+        "Rows are at least 52px high",
+        "Use PhoneApp in the product and PhoneScreens to show it"
+      ],
+      "keywords": [
+        "mobile",
+        "ios",
+        "android",
+        "tab bar",
+        "bottom sheet",
+        "safe area",
+        "consumer"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-app.tsx",
+      "demo": "registry/demos/phone-app.tsx",
+      "demos": [
+        "ThreeScreens",
+        "OnAPhone",
+        "NothingPlanned",
+        "Loading",
+        "Offline"
+      ],
+      "exports": [
+        "phoneContent",
+        "PhoneApp",
+        "PhoneScreens"
+      ],
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "input",
+        "label",
+        "skeleton",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "settings-page",
+      "title": "Settings page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.",
+      "useWhen": [
+        "Account, workspace or device settings with two to six topics"
+      ],
+      "avoidWhen": [
+        "Three switches or fewer: use a Popover or Sheet with Settings rows",
+        "First set-up: use Onboarding steps"
+      ],
+      "rules": [
+        "Edits survive a change of topic",
+        "Say on every setting what it changes"
+      ],
+      "keywords": [
+        "preferences",
+        "account",
+        "tabs",
+        "save",
+        "billing",
+        "team"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/settings-page.tsx",
+      "demo": "registry/demos/settings-page.tsx",
+      "demos": [
+        "BoatSettings",
+        "SavingFails",
+        "CrewList",
+        "Loading",
+        "DidNotLoad"
+      ],
+      "exports": [
+        "settingsContent",
+        "SettingsPage"
+      ],
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "billing",
+        "button",
+        "danger-zone",
+        "field",
+        "input",
+        "members",
+        "number-field",
+        "page-header",
+        "select",
+        "settings-section",
+        "skeleton",
+        "switch",
+        "tabs",
+        "toast",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "game-page",
+      "title": "Game page",
+      "kind": "page",
+      "group": "Game",
+      "summary": "The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.",
+      "useWhen": [
+        "A game with a store page or a demo",
+        "Horror, mystery and other moody games"
+      ],
+      "avoidWhen": [
+        "Several games by one person: use Portfolio page",
+        "Material for writers: use Press kit page"
+      ],
+      "rules": [
+        "Drawn for Nightshift in dark mode",
+        "Replace the scenes with your key art. Keep one light in the picture",
+        "Say what may be too much. It brings more people in than it keeps out"
+      ],
+      "keywords": [
+        "horror",
+        "steam",
+        "indie",
+        "launch",
+        "trailer"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/game-page.tsx",
+      "demo": "registry/demos/game-page.tsx",
+      "demos": [
+        "LampOil"
+      ],
+      "exports": [
+        "GamePage"
+      ],
+      "needs": [
+        "description-list",
+        "dialogue-box",
+        "game-hero",
+        "hud-bars",
+        "link",
+        "media-strip",
+        "platform-links",
+        "portfolio-page",
+        "release-timeline"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "press-kit-page",
+      "title": "Press kit page",
+      "kind": "page",
+      "group": "Game",
+      "summary": "Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.",
+      "useWhen": [
+        "Games, apps, books and bands that others write about"
+      ],
+      "avoidWhen": [
+        "Selling to players: use Game page",
+        "A portfolio: use Portfolio page"
+      ],
+      "rules": [
+        "No form in front of the download",
+        "Write every text so it can be pasted as it is",
+        "Say plainly whether people may stream it"
+      ],
+      "keywords": [
+        "press",
+        "media kit",
+        "download",
+        "presskit",
+        "logo"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/press-kit-page.tsx",
+      "demo": "registry/demos/press-kit-page.tsx",
+      "demos": [
+        "GamePressKit"
+      ],
+      "exports": [
+        "PressKitPage"
+      ],
+      "needs": [
+        "button",
+        "copy-button",
+        "description-list",
+        "link",
+        "portfolio-page"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "landing-app",
       "title": "Landing page: app",
       "kind": "page",
@@ -6615,7 +7610,6 @@
       "title": "Article page",
       "kind": "page",
       "group": "Reading",
-      "theme": "folio",
       "summary": "A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.",
       "useWhen": [
         "A blog post, essay or technical write-up",
@@ -6661,7 +7655,6 @@
       "title": "Changelog page",
       "kind": "page",
       "group": "Reading",
-      "theme": "primer",
       "summary": "All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.",
       "useWhen": [
         "The changelog or What is new page of a product"
@@ -6705,7 +7698,6 @@
       "title": "Docs page",
       "kind": "page",
       "group": "Reading",
-      "theme": "primer",
       "summary": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
       "useWhen": [
         "Documentation of a library, API or command line tool",
@@ -6756,7 +7748,6 @@
       "title": "Lesson page",
       "kind": "page",
       "group": "Reading",
-      "theme": "folio",
       "summary": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
       "useWhen": [
         "A learning platform or an online course",
@@ -6805,7 +7796,6 @@
       "title": "Case study page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "One project told through its decisions, each beside a picture that can be compared before and after.",
       "useWhen": [
         "Showing how you work, for a portfolio",
@@ -6852,7 +7842,6 @@
       "title": "Open source page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "enamel",
       "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
       "useWhen": [
         "The site of a library, command line tool or small app",
@@ -6899,7 +7888,6 @@
       "title": "Portfolio page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
       "useWhen": [
         "The site of a developer, designer or game maker",
@@ -6961,7 +7949,6 @@
       "title": "Resume page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
       "useWhen": [
         "A CV or résumé with its own address",
@@ -7046,6 +8033,44 @@
       "packages": []
     },
     {
+      "name": "not-found-page",
+      "title": "Not found page",
+      "kind": "page",
+      "group": "System",
+      "summary": "A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.",
+      "useWhen": [
+        "The 404 page of a site"
+      ],
+      "avoidWhen": [
+        "Inside an app with its own frame: use Missing page"
+      ],
+      "rules": [
+        "Pass your real pages",
+        "One drawing that has to do with your subject"
+      ],
+      "keywords": [
+        "404",
+        "missing page",
+        "error"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/not-found-page.tsx",
+      "demo": "registry/demos/not-found-page.tsx",
+      "demos": [
+        "BirdingLog"
+      ],
+      "exports": [
+        "NotFoundPage"
+      ],
+      "needs": [
+        "link",
+        "missing-page"
+      ],
+      "packages": []
+    },
+    {
       "name": "use-box",
       "title": "useBox",
       "kind": "hook",
@@ -7068,6 +8093,36 @@
       "demos": [],
       "exports": [
         "useBox"
+      ],
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "use-gamepad",
+      "title": "useGamepad",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.",
+      "useWhen": [
+        "Making a menu, a dialogue or a small game work with a controller"
+      ],
+      "avoidWhen": [
+        "Reading analogue values for movement: use the Gamepad API directly"
+      ],
+      "rules": [
+        "Pass false as the second argument while the screen is hidden, so two menus do not both answer"
+      ],
+      "keywords": [
+        "controller",
+        "xbox",
+        "playstation",
+        "input"
+      ],
+      "source": "registry/hooks/use-gamepad.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useGamepad"
       ],
       "needs": [],
       "packages": []

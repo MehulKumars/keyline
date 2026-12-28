@@ -3,7 +3,6 @@
   "title": "Article page",
   "kind": "page",
   "group": "Reading",
-  "theme": "folio",
   "summary": "A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.",
   "useWhen": ["A blog post, essay or technical write-up", "A studio or project blog"],
   "avoidWhen": [

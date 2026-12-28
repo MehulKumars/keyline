@@ -13,5 +13,8 @@
     "Only the main feature gets a large picture",
     "Give one or both of the others something small and real, such as a number or a message, never an icon"
   ],
-  "keywords": ["features", "bento", "two columns", "highlight"]
+  "keywords": ["features", "bento", "two columns", "highlight"],
+  "looks": {
+    "*": "lino"
+  }
 }

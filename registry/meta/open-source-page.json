@@ -3,7 +3,6 @@
   "title": "Open source page",
   "kind": "page",
   "group": "Showcase",
-  "theme": "enamel",
   "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
   "useWhen": [
     "The site of a library, command line tool or small app",

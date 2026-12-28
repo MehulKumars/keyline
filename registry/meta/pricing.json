@@ -15,5 +15,8 @@
     "No \"most popular\" mark unless it is true and you can show it",
     "Leave yearly out when there is no yearly price"
   ],
-  "keywords": ["plans", "price", "subscription", "tiers", "billing"]
+  "keywords": ["plans", "price", "subscription", "tiers", "billing"],
+  "looks": {
+    "*": "lino"
+  }
 }

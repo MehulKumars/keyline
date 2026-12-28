@@ -8,6 +8,7 @@ export const TEXT_PAIRS: [text: string, surfaces: string[]][] = [
   ['primary-foreground', ['primary', 'primary-hover']],
   ['secondary-foreground', ['secondary', 'secondary-hover']],
   ['brand-foreground', ['brand', 'brand-hover']],
+  ['active-foreground', ['active']],
   ['brand-text', ['background', 'sunken', 'card', 'panel', 'brand-soft', 'brand-soft-hover']],
   ...['success', 'warning', 'destructive', 'info'].flatMap((s): [string, string[]][] => [
     [`${s}-foreground`, [s, `${s}-hover`]],
@@ -19,6 +20,7 @@ export const TEXT_PAIRS: [text: string, surfaces: string[]][] = [
 export const LINE_PAIRS: [line: string, surfaces: string[]][] = [
   ['input', ['background', 'card', 'panel']],
   ['ring', ['background', 'card', 'panel']],
+  ['active', ['background', 'card', 'panel']],
 ]
 
 export function readColor(v: string | undefined): Oklch {

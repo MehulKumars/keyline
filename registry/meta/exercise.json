@@ -11,5 +11,8 @@
     "The explanation says why it is right, even when it was solved",
     "Use Quiz for two to six questions"
   ],
-  "keywords": ["quiz", "question", "test", "learning", "multiple choice", "practice"]
+  "keywords": ["quiz", "question", "test", "learning", "multiple choice", "practice"],
+  "looks": {
+    "*": "folio"
+  }
 }

@@ -1,0 +1,20 @@
+{
+  "name": "media-strip",
+  "title": "Media strip",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?",
+  "useWhen": ["Game and app pages with four or more pictures"],
+  "avoidWhen": [
+    "Two or three pictures: put them in the page at full size",
+    "Projects with their own pages: use Project grid"
+  ],
+  "rules": [
+    "Set --edge to the page's side padding, so the first picture lines up with the text",
+    "Labels say what is happening, not Screenshot 3"
+  ],
+  "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

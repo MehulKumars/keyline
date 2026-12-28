@@ -3,7 +3,6 @@
   "title": "Portfolio page",
   "kind": "page",
   "group": "Showcase",
-  "theme": "primer",
   "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
   "useWhen": [
     "The site of a developer, designer or game maker",

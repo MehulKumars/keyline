@@ -30,6 +30,8 @@
     "brand-soft": "#ffeaef",
     "brand-soft-hover": "#f5e0e5",
     "brand-line": "#f4b4c4",
+    "active": "#c62468",
+    "active-foreground": "#fdfdfd",
     "success": "#278445",
     "success-hover": "#137738",
     "success-foreground": "#fdfdfd",
@@ -99,6 +101,8 @@
     "brand-soft": "#3c1c26",
     "brand-soft-hover": "#45252e",
     "brand-line": "#752843",
+    "active": "#d33373",
+    "active-foreground": "#fdfdfd",
     "success": "#278445",
     "success-hover": "#137738",
     "success-foreground": "#fdfdfd",
@@ -139,7 +143,7 @@
     "panel": "#1b1518"
   },
   "px": {
-    "radius-xs": 8,
+    "radius-xs": 5,
     "radius-sm": 12,
     "radius-md": 16,
     "radius-lg": 20,

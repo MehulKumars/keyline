@@ -4,6 +4,7 @@
  */
 import { buildTheme, type Mode, type Tokens } from './build-theme.ts'
 import { toHex } from './color.ts'
+import { needsPoints, pointsCss } from './points.ts'
 import type { ThemeSpec } from './themes.ts'
 
 type Json = Record<string, unknown>
@@ -19,7 +20,7 @@ export const cssLines = (t: Tokens, pad = '  ') =>
 /** One theme for a whole site: `:root` for light and `.dark` for dark. */
 export function themeCss(spec: ThemeSpec) {
   const t = buildTheme(spec)
-  return `/* ${spec.title}: ${spec.look} */\n:root {\n  color-scheme: light;\n${cssLines(t.shape)}\n${cssLines(t.light)}\n}\n\n.dark {\n  color-scheme: dark;\n${cssLines(t.dark)}\n}\n`
+  return `/* ${spec.title}: ${spec.look} */\n${needsPoints(spec) ? `${pointsCss}\n\n` : ''}:root {\n  color-scheme: light;\n${cssLines(t.shape)}\n${cssLines(t.light)}\n}\n\n.dark {\n  color-scheme: dark;\n${cssLines(t.dark)}\n}\n`
 }
 
 /** One theme among others, chosen with `data-theme`. The default one also answers without it. */
@@ -43,6 +44,8 @@ const parse = (v: string) => {
   return { l, c, h, alpha: m[4] ? Number(m[4]) / 100 : 1 }
 }
 const pick = (t: Tokens, re: RegExp) => Object.entries(t).filter(([k]) => re.test(k))
+/** Without the punctuation helper, which only means something in CSS. */
+const realFonts = (stack: string) => stack.replace('"Keyline Points", ', '')
 const rem = (v: string) => ({ value: Number.parseFloat(v), unit: 'rem' })
 
 /** Colours of one mode in the 2025.10 community format. */
@@ -87,7 +90,11 @@ export function baseTokens(spec: ThemeSpec): Json {
       ['$type', 'fontFamily'],
       ...pick(shape, /^font-(sans|display|mono)$/).map(([k, v]) => [
         k.slice(5),
-        { $value: v.split(', ').map((f) => f.replaceAll('"', '')) },
+        {
+          $value: realFonts(v)
+            .split(', ')
+            .map((f) => f.replaceAll('"', '')),
+        },
       ]),
     ]),
   }
@@ -151,7 +158,7 @@ export function nativeTokens(spec: ThemeSpec): Json {
     font: Object.fromEntries(
       pick(t.shape, /^font-(sans|display|mono)$/).map(([k, v]) => [
         k.slice(5),
-        (v.split(',')[0] as string).replaceAll('"', '').replace(' Variable', ''),
+        (realFonts(v).split(',')[0] as string).replaceAll('"', '').replace(' Variable', ''),
       ]),
     ),
   }

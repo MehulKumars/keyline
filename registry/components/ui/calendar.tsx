@@ -213,7 +213,7 @@ export function Calendar(props: CalendarProps) {
                         'hover:bg-accent aria-[current=date]:font-semibold aria-[current=date]:text-brand-text aria-[current=date]:underline aria-[current=date]:underline-offset-4',
                         between && 'hover:bg-brand-soft-hover',
                         picked &&
-                          'bg-brand text-brand-foreground hover:bg-brand-hover aria-[current=date]:text-brand-foreground',
+                          'bg-active text-active-foreground hover:bg-brand-hover aria-[current=date]:text-active-foreground',
                         off &&
                           'cursor-not-allowed text-muted-foreground line-through opacity-45 hover:bg-transparent',
                       )}

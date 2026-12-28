@@ -3,7 +3,6 @@
   "title": "Changelog page",
   "kind": "page",
   "group": "Reading",
-  "theme": "primer",
   "summary": "All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.",
   "useWhen": ["The changelog or What is new page of a product"],
   "avoidWhen": ["Activity of people inside an app: use Timeline", "One announcement: use Announcement bar"],
