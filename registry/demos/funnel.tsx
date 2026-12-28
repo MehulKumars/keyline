@@ -8,9 +8,9 @@ export function BikeRental() {
       unit="visitors"
       steps={[
         { name: 'Searched for dates', value: 4820, lost: 'saw no free bike' },
-        { name: 'Picked a bike', value: 3390, lost: 'left at the deposit' },
-        { name: 'Paid the deposit', value: 1614, lost: 'cancelled' },
-        { name: 'Collected the bike', value: 1502 },
+        { name: 'Picked a bike', value: 3390, lost: 'left at the deposit', reached: 'picked a bike' },
+        { name: 'Paid the deposit', value: 1614, lost: 'cancelled', reached: 'paid the deposit' },
+        { name: 'Collected the bike', value: 1502, reached: 'rode off on a bike' },
       ]}
     />
   )

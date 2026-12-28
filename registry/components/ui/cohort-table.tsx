@@ -51,7 +51,7 @@ export function CohortTable({ label, cohorts, period, unit, className }: CohortT
 
   return (
     <ChartFigure data-slot="cohort-table" label={label} empty={!columns} className={className}>
-      <div className="overflow-x-auto p-0.5">
+      <div className="relative overflow-x-auto p-0.5">
         <table
           // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: arrow keys move from cell to cell
           role="grid"

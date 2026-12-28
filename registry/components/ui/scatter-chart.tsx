@@ -115,7 +115,7 @@ export function ScatterChart({
             .map((p) => (
               <span
                 key={p.name}
-                className="absolute whitespace-nowrap font-medium text-xs"
+                className="absolute whitespace-nowrap bg-background px-0.5 font-medium text-xs"
                 style={{
                   left: `${x(p)}%`,
                   top: `${y(p)}%`,

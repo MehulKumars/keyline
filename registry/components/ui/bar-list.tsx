@@ -47,8 +47,8 @@ export function BarList({ label, items, unit, limit, format = plainNumber, class
         {...(row.href && { href: row.href, onFocus: () => setAt(i), onBlur: () => setAt(null) })}
         onPointerEnter={() => setAt(i)}
         className={cn(
-          '-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 rounded-sm px-2 py-2 text-sm @lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] @lg:py-1.5',
-          at === i && 'bg-muted',
+          'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 rounded-sm py-2 text-sm @lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto] @lg:py-1.5',
+          row.href && at === i && 'underline decoration-border-strong underline-offset-4',
         )}
       >
         <span className={cn('truncate', row.rest && 'text-muted-foreground')} title={row.name}>
@@ -62,6 +62,7 @@ export function BarList({ label, items, unit, limit, format = plainNumber, class
             className={cn(
               'block h-full min-w-0.5 rounded-r-sm',
               row.rest ? 'bg-muted-foreground/40' : 'bg-chart-1',
+              at === i && 'outline-2 outline-foreground outline-offset-1',
             )}
             style={{ width: `${(row.value / peak) * 100}%` }}
           />

@@ -32,7 +32,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `donut-chart`: Shares of one total, with the total in the middle.
   - DonutChart: label, data: {name, value}[], format?, totalLabel?, height?
 - `funnel`: Steps people go through, with the loss between them said in words.
-  - Funnel: label, steps: {name, value, lost?}[], unit, format?
+  - Funnel: label, steps: {name, value, lost?, reached?}[], unit, format?
 - `heatmap`: Activity per day as a calendar of weeks.
   - Heatmap: label, data: {date, value}[], unit
 - `line-chart`: Change over time for up to five series.

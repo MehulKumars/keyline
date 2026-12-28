@@ -447,7 +447,7 @@
       "exports": [
         "Funnel"
       ],
-      "props": "Funnel: label, steps: {name, value, lost?}[], unit, format?",
+      "props": "Funnel: label, steps: {name, value, lost?, reached?}[], unit, format?",
       "needs": [
         "chart-base",
         "cn"

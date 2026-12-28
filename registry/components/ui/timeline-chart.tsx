@@ -33,8 +33,52 @@ export interface TimelineChartProps {
 }
 
 const ROW = 34
+const BAR = 26
 const ZOOM = [1, 2, 4, 8]
 const WORD = { done: '', planned: 'planned', failed: 'failed' }
+
+type Side = 'inside' | 'after' | 'before' | 'none'
+
+/** About how wide a name is at `text-xs`, a little too wide rather than too narrow. */
+const nameWidth = (span: TimelineSpan) =>
+  [...span.name].reduce(
+    (n, c) => n + (/[iltfrjI .,:'|]/.test(c) ? 3.8 : /[mwMW@]/.test(c) ? 11 : /[A-Z]/.test(c) ? 8.6 : 7.3),
+    0,
+  ) + (span.state === 'failed' ? 18 : 0)
+
+/**
+ * Gives every span in a lane a row, and its name a place where it covers nothing: inside the bar, after it,
+ * before it, or beside it on a row of its own. Only when none of that fits is the name left to the readout.
+ */
+function arrange(spans: TimelineSpan[], px: (time: number) => number, wide: number) {
+  /** How far each row is taken, names included. */
+  const ends: number[] = []
+  const places = spans.map((span) => {
+    const from = px(span.start)
+    const to = px(span.end)
+    const name = nameWidth(span) + 14
+    const free = ends.flatMap((end, row) => (end <= from + 0.5 ? row : []))
+    if (!free.length) free.push(ends.length)
+    const next = spans.find((s) => s !== span && s.start >= span.end)
+    const limit = Math.min(wide, next ? px(next.start) : wide)
+    const room = free.find((row) => (ends[row] ?? 0) + name <= from)
+    let row = free[0] as number
+    let side: Side = 'none'
+    if (to - from >= name + 6) side = 'inside'
+    else if (to + name <= limit) side = 'after'
+    else if (room !== undefined) {
+      side = 'before'
+      row = room
+    } else if (to + name <= wide) side = 'after'
+    else if (name <= from) {
+      side = 'before'
+      row = ends.length
+    }
+    ends[row] = side === 'after' ? to + name : to
+    return { span, row, side }
+  })
+  return { places, rows: ends.length }
+}
 
 /** What ran when, on which lane, and what overlapped. Plus and minus zoom, arrow keys go from span to span. */
 export function TimelineChart({
@@ -60,30 +104,25 @@ export function TimelineChart({
   )
   const x = (time: number) => ((time - low) / (high - low)) * 100
 
-  // Spans that overlap inside one lane go on rows of their own.
+  const wide = box?.width ?? 640
+  const px = (time: number) => (x(time) / 100) * wide
   const names = [...new Set(spans.map((s) => s.lane))]
   const lanes = names.map((name) => {
-    const ends: number[] = []
-    const rows = new Map<TimelineSpan, number>()
-    for (const span of sorted.filter((s) => s.lane === name)) {
-      const free = ends.findIndex((end) => end <= span.start)
-      const row = free < 0 ? ends.length : free
-      ends[row] = span.end
-      rows.set(span, row)
-    }
-    return { name, rows, height: ends.length * ROW + 10 }
+    const own = sorted.filter((s) => s.lane === name)
+    const { places, rows } = arrange(own, px, wide)
+    return { name, places, height: rows * ROW + 10 }
   })
 
   const step = tick / zoom
   const ticks = Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) => low + i * step)
-  const every = Math.max(1, Math.ceil((ticks.length * 64) / (box?.width || 640)))
+  const every = Math.max(1, Math.ceil((ticks.length * 64) / (wide || 640)))
   const span = at === null ? undefined : sorted[at]
   const say = (s?: TimelineSpan) =>
     s
       ? `${s.name} on ${s.lane}, ${formatTime(s.start)} to ${formatTime(s.end)}, ${formatLength(s.end - s.start)}${s.state && s.state !== 'done' ? `, ${WORD[s.state]}` : ''}`
       : ''
   // The word on the now line needs the room of the date under it.
-  const nearNow = (t: number) => !!now && (Math.abs(x(t) - x(now.at)) / 100) * (box?.width ?? 640) < 56
+  const nearNow = (t: number) => !!now && (Math.abs(x(t) - x(now.at)) / 100) * wide < 56
   const change = (by: number) => setLevel((l) => clamp(l + by, 0, ZOOM.length - 1))
 
   // Keep the span being read in the middle while moving or zooming.
@@ -190,6 +229,17 @@ export function TimelineChart({
                 )}
               </span>
             ))}
+            {/* Before the lanes, so bars and names lie on top of it. */}
+            {now && (
+              <span
+                className="-translate-x-1/2 absolute top-0 bottom-7 w-0.5 bg-foreground"
+                style={{ left: `${x(now.at)}%` }}
+              >
+                <span className="-translate-x-1/2 absolute top-full left-1/2 mt-1 whitespace-nowrap rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+                  {now.name}
+                </span>
+              </span>
+            )}
             {lanes.map((lane) => (
               <div
                 key={lane.name}
@@ -200,12 +250,8 @@ export function TimelineChart({
                   {lane.name}
                 </span>
                 <div className="relative h-full">
-                  {[...lane.rows].map(([s, row]) => {
+                  {lane.places.map(({ span: s, row, side }) => {
                     const i = sorted.indexOf(s)
-                    const width = ((x(s.end) - x(s.start)) / 100) * (box?.width ?? 640)
-                    // A name goes inside only when it fits with air on both sides, else after the bar.
-                    const inside = width > s.name.length * 7.2 + 20
-                    const failed = s.state === 'failed'
                     return (
                       <div
                         key={`${s.name}${s.start}`}
@@ -213,30 +259,33 @@ export function TimelineChart({
                         onPointerEnter={() => setAt(i)}
                         style={{
                           left: `${x(s.start)}%`,
-                          width: `${x(s.end) - x(s.start)}%`,
-                          top: 5 + row * ROW + (ROW - 26) / 2,
-                          height: 26,
+                          // Two pixels of page between bars that touch.
+                          width: `calc(${x(s.end) - x(s.start)}% - 2px)`,
+                          top: 5 + row * ROW + (ROW - BAR) / 2,
+                          height: BAR,
                         }}
                       >
-                        <span
-                          className={cn(
-                            'flex h-full w-full min-w-1 items-center rounded-sm border text-xs',
-                            inside && 'px-2',
-                            s.state === 'planned'
-                              ? 'border-muted-foreground border-dashed bg-background'
-                              : failed
-                                ? 'border-destructive bg-destructive/20'
-                                : 'border-chart-1 bg-chart-1/25',
-                            at === i && 'outline-2 outline-foreground outline-offset-1',
-                          )}
-                        >
-                          {inside && <Name span={s} />}
-                        </span>
-                        {!inside && (
+                        <span className="h-full w-full min-w-1 rounded-sm bg-background">
                           <span
                             className={cn(
-                              'pointer-events-none absolute bg-background px-1.5 text-xs',
-                              x(s.end) > 80 ? 'right-full' : 'left-full',
+                              'flex h-full items-center rounded-sm border text-xs',
+                              side === 'inside' && 'px-2',
+                              s.state === 'planned'
+                                ? 'border-muted-foreground border-dashed'
+                                : s.state === 'failed'
+                                  ? 'border-destructive bg-destructive/20'
+                                  : 'border-chart-1 bg-chart-1/25',
+                              at === i && 'outline-2 outline-foreground outline-offset-1',
+                            )}
+                          >
+                            {side === 'inside' && <Name span={s} />}
+                          </span>
+                        </span>
+                        {(side === 'after' || side === 'before') && (
+                          <span
+                            className={cn(
+                              'pointer-events-none absolute mx-1 bg-background px-0.5 text-xs',
+                              side === 'before' ? 'right-full' : 'left-full',
                             )}
                           >
                             <Name span={s} />
@@ -248,16 +297,6 @@ export function TimelineChart({
                 </div>
               </div>
             ))}
-            {now && (
-              <span
-                className="absolute top-0 bottom-7 border-foreground border-l-2"
-                style={{ left: `${x(now.at)}%` }}
-              >
-                <span className="-translate-x-1/2 absolute top-full mt-1 rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
-                  {now.name}
-                </span>
-              </span>
-            )}
           </ChartPlot>
         </div>
       </div>

@@ -9,6 +9,8 @@ export interface FunnelStep {
   value: number
   /** What happened to those who went no further, such as "closed the page". Reads after the number. */
   lost?: string
+  /** What people did to be counted here, such as "paid the deposit". Reads after "33% of all visitors". */
+  reached?: string
 }
 
 export interface FunnelProps {
@@ -37,8 +39,11 @@ export function Funnel({ label, steps, unit, format = plainNumber, className }: 
     if (lost <= 0) return `All ${unit} went on`
     return `${format(lost)} ${step.lost ?? 'stopped here'}, ${percent(lost, step.value)} of this step`
   }
-  const reach = (i: number) =>
-    `${percent(steps[i]?.value ?? 0, first)} of all ${unit} got to ${steps[i]?.name}`
+  const reach = (i: number) => {
+    const share = `${percent(steps[i]?.value ?? 0, first)} of all ${unit}`
+    if (steps[i]?.reached) return `${share} ${steps[i]?.reached}`
+    return i === steps.length - 1 ? `${share} got to the end` : `${steps[i]?.name}: ${share}`
+  }
 
   return (
     <ChartFigure

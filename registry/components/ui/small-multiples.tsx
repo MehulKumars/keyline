@@ -63,7 +63,8 @@ export function SmallMultiples({
           const color = loud ? 'var(--chart-1)' : 'var(--muted-foreground)'
           const value = s.data[read]
           return (
-            <div key={s.name} className="min-w-0">
+            // The padding holds the half of the last dot that sticks out.
+            <div key={s.name} className="min-w-0 pr-1">
               <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span
                   className={cn('truncate', loud ? 'font-semibold' : 'text-muted-foreground')}

@@ -44,27 +44,30 @@ export function ChartFigure({
         <>
           {children}
           {table && (
-            <table className="sr-only">
-              <caption>{label}</caption>
-              <thead>
-                <tr>
-                  {table.head.map((h) => (
-                    <th key={h} scope="col">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row, i) => (
-                  <tr key={i}>
-                    {row.map((cell, j) => (
-                      <td key={j}>{cell}</td>
+            // A table ignores a width smaller than its words, so the hiding is done by a box around it.
+            <div className="sr-only">
+              <table>
+                <caption>{label}</caption>
+                <thead>
+                  <tr>
+                    {table.head.map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {table.rows.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((cell, j) => (
+                        <td key={j}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}
