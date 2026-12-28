@@ -302,9 +302,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?
 - `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
   - Exercise: question, onDone?, after?
-  - Quiz: title?, questions, after?
+  - Quiz: title?, questions, after?, onFinish?
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
-  - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?
+  - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
   - TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'
 

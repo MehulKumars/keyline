@@ -5502,7 +5502,7 @@
         "Exercise",
         "Quiz"
       ],
-      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?",
+      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?, onFinish?",
       "needs": [
         "button",
         "cn",
@@ -5550,7 +5550,7 @@
       "exports": [
         "LessonLayout"
       ],
-      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
+      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
         "button",
         "cn",
