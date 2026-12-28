@@ -2914,6 +2914,28 @@
       ]
     },
     {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "categories": [
+        "brand"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/logo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/logo.tsx"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",

@@ -5,6 +5,7 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Logo](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/logo.tsx): A mark and a name on one line, lined up and spaced the same way at every size.
 - [Sparkline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
 - [Data table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
 - [Item](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
