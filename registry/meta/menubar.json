@@ -1,0 +1,22 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.",
+  "useWhen": [
+    "Desktop-like editors with more than about fifteen commands",
+    "People need to find a command and learn its shortcut"
+  ],
+  "avoidWhen": [
+    "Links to pages of a site: use Navigation menu",
+    "One button with a few actions: use Dropdown menu",
+    "The commands used all the time: put them in a Toolbar"
+  ],
+  "rules": [
+    "Name menus with one word",
+    "Bind the shortcuts yourself, showing them does not",
+    "Keep a command disabled in its place, do not hide it"
+  ],
+  "keywords": ["menu", "file edit view", "editor", "commands", "desktop"]
+}

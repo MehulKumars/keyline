@@ -1,0 +1,23 @@
+{
+  "name": "tool-call",
+  "title": "Tool call",
+  "kind": "ui",
+  "group": "Assistant",
+  "summary": "One step an agent took: running, done or failed, with the input and output folded under it.",
+  "useWhen": [
+    "An assistant uses tools and people may want to check what it did",
+    "Steps arrive live while work goes on"
+  ],
+  "avoidWhen": [
+    "The assistant's own thoughts: use Reasoning",
+    "Changes to a file: use Diff view",
+    "A history of what people did: use Timeline or Activity feed",
+    "Steps the person has to take: use Stepper"
+  ],
+  "rules": [
+    "Word the title as what happened, not as the function name",
+    "A failed step says why in error, without opening it",
+    "Leave steps folded unless the result is what was asked for"
+  ],
+  "keywords": ["agent", "ai", "function call", "step", "trace", "mcp", "log"]
+}

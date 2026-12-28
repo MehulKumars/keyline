@@ -1,0 +1,20 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "kind": "ui",
+  "group": "Media",
+  "summary": "Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.",
+  "useWhen": ["Pictures of one thing, such as a room or a product", "Swiping through a few cards on a phone"],
+  "avoidWhen": [
+    "Anything people must not miss: only the first slide is sure to be seen, so put it on the page",
+    "Many pictures to choose from: use Gallery",
+    "Clips and screens of a game: use Media strip",
+    "Switching between views: use Tabs"
+  ],
+  "rules": [
+    "Up to about eight slides",
+    "Let the next slide peek in when slides are cards",
+    "Name the slides in slideLabels"
+  ],
+  "keywords": ["slider", "slideshow", "swipe", "slides", "pictures", "snap"]
+}

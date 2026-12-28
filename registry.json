@@ -2952,6 +2952,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/spinner"
       ],
@@ -2960,6 +2961,120 @@
           "path": "registry/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Diff view",
+      "description": "Added and removed lines of a text or a file, one under the other, with accept and reject for each change.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/diff-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/diff-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/file-drop"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "What an assistant thought before its answer, folded to one quiet line with the time it took.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/reasoning.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "source-list",
+      "type": "registry:ui",
+      "title": "Source list",
+      "description": "Where an answer comes from: numbered links with the place and the words it rests on.",
+      "categories": [
+        "assistant"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/source-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "One step an agent took: running, done or failed, with the input and output folded under it.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tool-call.tsx"
         }
       ]
     },
@@ -3655,6 +3770,29 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -3931,6 +4069,29 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "One to five stars to choose with mouse or arrow keys, and a version to read in half steps.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -3995,6 +4156,29 @@
           "path": "registry/components/ui/switch.tsx",
           "type": "registry:ui",
           "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tag-input.tsx"
         }
       ]
     },
@@ -4065,6 +4249,80 @@
           "path": "registry/components/ui/toggle-group.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/video-player"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/audio-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video player",
+      "description": "A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/video-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/video-player.tsx"
         }
       ]
     },
@@ -4202,6 +4460,29 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ]
+    },
+    {
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation menu",
@@ -4236,7 +4517,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4775,7 +5056,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/swap"
       ],
@@ -5567,6 +5848,95 @@
       ]
     },
     {
+      "name": "booking-summary",
+      "type": "registry:block",
+      "title": "Booking summary",
+      "description": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/booking-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/booking-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-picker",
+      "type": "registry:block",
+      "title": "Slot picker",
+      "description": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/calendar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/slot-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/slot-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "week-view",
+      "type": "registry:block",
+      "title": "Week view",
+      "description": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/week-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/week-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.",
+      "categories": [
+        "company"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/table"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/invoice.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialogue-box",
       "type": "registry:block",
       "title": "Dialogue box",
@@ -5699,7 +6069,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -5886,6 +6256,136 @@
           "path": "registry/components/blocks/table-of-contents.tsx",
           "type": "registry:component",
           "target": "@components/blocks/table-of-contents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basket",
+      "type": "registry:block",
+      "title": "Basket",
+      "description": "What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers \"what am I paying, and for what?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/number-field",
+        "MehulKumars/keyline/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/basket.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/basket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers \"what do you need from me, and what will it cost in the end?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/basket",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/checkout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/checkout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-status",
+      "type": "registry:block",
+      "title": "Order status",
+      "description": "An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers \"where is it, and do I have to do something?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/order-status.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/order-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:block",
+      "title": "Product detail",
+      "description": "One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers \"is this the right one, and when do I have it?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/number-field"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/product-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/product-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-list",
+      "type": "registry:block",
+      "title": "Product list",
+      "description": "Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers \"what do you have, and what would you pick?\"",
+      "categories": [
+        "shop"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/filter-bar",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/product-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/product-list.tsx"
         }
       ]
     },
@@ -6865,6 +7365,199 @@
       ]
     },
     {
+      "name": "booking-page",
+      "type": "registry:block",
+      "title": "Booking page",
+      "description": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/booking-summary",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/slot-picker",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/booking-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/booking-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-pictures.tsx"
+        }
+      ]
+    },
+    {
+      "name": "about-page",
+      "type": "registry:block",
+      "title": "About page",
+      "description": "Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers \"are these people I want to rely on?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/about-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/about-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-page",
+      "type": "registry:block",
+      "title": "Contact page",
+      "description": "Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers \"how do I reach the right person?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/contact-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/contact-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "help-page",
+      "type": "registry:block",
+      "title": "Help page",
+      "description": "Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers \"how do I fix this now?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/help-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/help-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal page",
+      "description": "Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers \"what am I agreeing to, and what changed?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/legal-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/legal-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-page",
+      "type": "registry:block",
+      "title": "Pricing page",
+      "description": "A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers \"what will this really cost me?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        ",\n      },\n      {\n        what: "
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/pricing",
+        "MehulKumars/keyline/questions",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/pricing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/pricing-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status page",
+      "description": "Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers \"is it broken, or is it me?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/status-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/status-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-page",
+      "type": "registry:block",
+      "title": "Waitlist page",
+      "description": "One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers \"what am I signing up for, and when?\"",
+      "categories": [
+        "company-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/waitlist-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/waitlist-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "game-page",
       "type": "registry:block",
       "title": "Game page",
@@ -6934,7 +7627,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/feature-pair",
@@ -6962,7 +7655,7 @@
         "landing-pages"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/gallery",
         "MehulKumars/keyline/hero-statement",
@@ -6995,7 +7688,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/code-block",
         "MehulKumars/keyline/comparison",
@@ -7114,6 +7807,42 @@
           "path": "registry/components/pages/lesson-page.tsx",
           "type": "registry:component",
           "target": "@components/pages/lesson-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-page",
+      "type": "registry:block",
+      "title": "Shop page",
+      "description": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/basket",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/product-detail",
+        "MehulKumars/keyline/product-list",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/shop-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/shop-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/shop-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/shop-pictures.tsx"
         }
       ]
     },
@@ -7309,11 +8038,33 @@
       "categories": [
         "hooks"
       ],
+      "registryDependencies": [
+        "MehulKumars/keyline/theme-script"
+      ],
       "files": [
         {
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:lib",
+      "title": "Button variants",
+      "description": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/button-variants.ts",
+          "type": "registry:lib",
+          "target": "@lib/button-variants.ts"
         }
       ]
     },
@@ -7357,6 +8108,22 @@
       ]
     },
     {
+      "name": "money",
+      "type": "registry:lib",
+      "title": "money",
+      "description": "Writes a price the way its country does, without empty decimals.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/money.ts",
+          "type": "registry:lib",
+          "target": "@lib/money.ts"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "Motion presets",
@@ -7391,6 +8158,22 @@
           "path": "registry/lib/surface.ts",
           "type": "registry:lib",
           "target": "@lib/surface.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme script",
+      "description": "One line of script for the head that sets light or dark before the first paint.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme-script.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-script.ts"
         }
       ]
     },

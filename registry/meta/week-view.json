@@ -1,0 +1,21 @@
+{
+  "name": "week-view",
+  "title": "Week view",
+  "kind": "block",
+  "group": "Booking",
+  "summary": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+  "useWhen": [
+    "Rooms, shifts or lessons that people look at every day",
+    "Events with a start and an end within one day"
+  ],
+  "avoidWhen": [
+    "Choosing one free time: use Slot picker",
+    "Choosing a date: use Calendar",
+    "Work without fixed hours: use Board"
+  ],
+  "rules": [
+    "Use the strong tone only for the person's own events",
+    "Set the hours to when the place is open"
+  ],
+  "keywords": ["calendar", "agenda", "schedule", "timetable", "planner", "events"]
+}

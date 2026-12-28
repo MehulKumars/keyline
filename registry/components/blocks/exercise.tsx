@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckCircleIcon, LightbulbIcon, XCircleIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useId, useState } from 'react'
 import { Button } from '@/components/ui/button'

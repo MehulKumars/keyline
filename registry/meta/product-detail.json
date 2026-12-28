@@ -1,0 +1,22 @@
+{
+  "name": "product-detail",
+  "title": "Product detail",
+  "kind": "block",
+  "group": "Shop",
+  "summary": "One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers \"is this the right one, and when do I have it?\"",
+  "useWhen": [
+    "The page of one physical product with a few options",
+    "The one product a small shop wants to lead with"
+  ],
+  "avoidWhen": [
+    "Software plans: use Pricing",
+    "Renting something by the hour: use Slot picker",
+    "Many products at once: use Product list"
+  ],
+  "rules": [
+    "Keep sold out options visible and say when they are back",
+    "Give the delivery as a fact with a day or a price",
+    "Say what the price includes"
+  ],
+  "keywords": ["product page", "pdp", "shop", "buy", "variants", "add to basket", "ecommerce"]
+}

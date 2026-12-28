@@ -1,3 +1,5 @@
+'use client'
+
 import { PlayIcon, SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import { ArtToCome } from '@/components/blocks/art-to-come'

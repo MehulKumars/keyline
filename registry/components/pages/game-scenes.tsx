@@ -1,3 +1,5 @@
+'use client'
+
 import { type CSSProperties, useEffect, useId, useRef } from 'react'
 import { cn } from '@/lib/cn'
 

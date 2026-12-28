@@ -1,0 +1,21 @@
+{
+  "name": "invoice",
+  "title": "Invoice",
+  "kind": "block",
+  "group": "Company",
+  "summary": "One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.",
+  "useWhen": ["Showing, printing or saving one invoice or receipt"],
+  "avoidWhen": [
+    "The list of past invoices and the current plan: use Billing",
+    "A short thank you after a payment by email: use the receipt in packages/email"
+  ],
+  "rules": [
+    "Pass prices without tax. The sums are worked out",
+    "A paid invoice says when, and hides the account number",
+    "Put window.print() on a button in actions"
+  ],
+  "keywords": ["invoice", "receipt", "bill", "tax", "VAT", "print", "PDF"],
+  "looks": {
+    "*": "primer"
+  }
+}

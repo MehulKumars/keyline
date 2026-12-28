@@ -1,3 +1,5 @@
+'use client'
+
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Alert, AlertActions, AlertDescription, AlertTitle } from '@/components/ui/alert'

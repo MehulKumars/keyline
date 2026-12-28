@@ -9,6 +9,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
   - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 
+**Assistant**
+- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+  - DiffView: hunks: {id, oldStart, newStart, lines: {type: 'same'|'added'|'removed', text}[], title?, decision?: 'accepted'|'rejected'}[], filename?, onAccept?, onReject?, onUndo?, wrap?
+- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+  - PromptInput: onSend, running?, onStop?, value?, defaultValue?, onValueChange?, draftKey?, accept?, maxSize?, tools?, label?, placeholder?, disabled?, ref?
+- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
+  - Reasoning: thinking?, seconds?, defaultOpen?, open?, onOpenChange?
+- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
+  - SourceList: sources: {title, href, from?, quote?}[], label?, limit?
+- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
+  - ToolCall: title, status: 'running'|'done'|'failed', detail?, time?, input?, output?, error?, defaultOpen?, open?, onOpenChange?
+
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
   - Logo: size?: 'sm'|'md'|'lg'|'xl', tone?: 'brand'|'plain', mark, name, markOnly?
@@ -61,7 +73,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
   - CodeBlock: code, filename?, highlight?: number[], defaultWrap?
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
-  - CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?
 - `description-list`: Names and values of one record, as rows or a grid.
   - DescriptionList: layout?: 'rows'|'grid'
   - DescriptionItem: term
@@ -87,6 +98,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Forms**
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
+- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
+  - ColorPicker: value?, defaultValue?, onValueChange?, alpha?, saved?: {name, hex}[], label?
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
@@ -96,22 +109,36 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `form`: A form that names each problem under its field and focuses the first after submit.
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
-  - InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 - `label`: The words that name a control outside a Field.
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
   - RadioCard: value, title, description?, aside?, disabled?
+- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
+  - Rating: label, value?, defaultValue?, onValueChange?, max?, words?: string[], name?, required?, disabled?
+  - RatingValue: value, max?, size?
 - `select`: Pick one from a short known list that opens on click.
   - SelectTrigger: placeholder?
   - SelectGroupLabel: + SelectPrimitive props
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
+- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
+  - TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
   - ToggleGroupItem: value
+
+**Media**
+- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+  - AudioPlayer: src, title, detail?, peaks: number[], length?
+- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+  - Carousel: label, slideClassName?, slideLabels?: string[]
+- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
+  - Scrubber: time, length, onSeek, label?
+  - SpeedMenu: speed, speeds?: number[], onSpeedChange
+  - VideoPlayer: src, title, captions?: {src, lang, label}, ratio?
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
@@ -124,6 +151,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
   - Link: render?, external?, variant?: 'inline'|'quiet'
+- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
+  - MenubarTrigger: + DropdownMenuTrigger props
+  - MenubarContent: + DropdownMenuContent props
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
   - Pagination: page, count, onPageChange?, hrefFor?
@@ -132,7 +162,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
-  - SidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
   - SidebarGroup: label?
   - SidebarItem: render?, icon, count?, active?
 - `tabs`: Switches between a few views of the same thing, with an indicator that slides.
@@ -272,6 +301,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
   - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
 
+**Booking**
+- `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
+  - BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?
+- `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
+  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?
+- `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
+  - WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?
+
+**Company**
+- `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+  - Invoice: number, from: {name, address: string[], taxId?}, to: {name, address: string[], taxId?}, issued, due, paid?, lines: {what, detail?, quantity, price, tax}[], currency?, locale?, taxName?, payTo?: {label, value}[], actions?, overdue?, note?
+
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
   - DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?
@@ -307,6 +348,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
   - TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'
+
+**Shop**
+- `basket`: What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers "what am I paying, and for what?"
+  - Basket: lines: {id, name, detail?, price, quantity, max?, media?, href?}[], onLinesChange, title?, delivery?, note?, action, emptyAction?, currency?, locale?
+- `checkout`: Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers "what do you need from me, and what will it cost in the end?"
+  - Checkout: title?, lines: {id, name, detail?, price, quantity, max?, media?, href?}[], deliveries: {value, label, when, price, noAddress?}[], payment, onOrder, postcode?: {label, pattern, example}, note?, currency?, locale?
+- `order-status`: An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers "where is it, and do I have to do something?"
+  - OrderStatus: title, now, steps: {title, time?, dateTime?, detail?}[], current, trouble?, facts?: {label, value}[], action?
+- `product-detail`: One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers "is this the right one, and when do I have it?"
+  - ProductDetail: name, line, price, priceNote?, pictures: {id, label, media}[], options?: {id, label, values}[], delivery, onAdd, basketAction?, headingLevel?: 'h1'|'h2', currency?, locale?
+- `product-list`: Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers "what do you have, and what would you pick?"
+  - ProductList: title?, products: {id, name, href, price, line?, media, featured?, note?, is?}[], filters?: {id, label, options: {value, label}[]}[], nouns?, currency?, locale?
 
 **Showcase**
 - `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
@@ -408,6 +461,22 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
   - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
 
+**Booking**
+- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+
+**Company pages**
+- `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
+- `contact-page`: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
+  - ContactPage: about?, onSend?
+- `help-page`: Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers "how do I fix this now?"
+  - HelpPage: search?
+- `legal-page`: Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers "what am I agreeing to, and what changed?"
+- `pricing-page`: A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers "what will this really cost me?"
+- `status-page`: Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers "is it broken, or is it me?"
+  - StatusPage: services?: {name, does, state: 'working'|'slow'|'down', now?}[], checked?
+- `waitlist-page`: One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers "what am I signing up for, and when?"
+  - WaitlistPage: onJoin?
+
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
 - `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
@@ -423,6 +492,11 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Shop**
+- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+  - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
+  - CoatHookSide: height?
 
 **Showcase**
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
@@ -452,11 +526,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 ### Helpers
 
 **Helpers**
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
+- `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

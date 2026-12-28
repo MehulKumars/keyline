@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import { type ExerciseQuestion, Quiz } from '@/components/blocks/exercise'
 import { type Lesson, LessonLayout } from '@/components/blocks/lesson-layout'

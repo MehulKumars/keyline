@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretLeftIcon, CaretRightIcon, PlayIcon, XIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useRef, useState } from 'react'
 import { ArtToCome } from '@/components/blocks/art-to-come'
