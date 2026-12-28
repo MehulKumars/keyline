@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon, WifiSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'

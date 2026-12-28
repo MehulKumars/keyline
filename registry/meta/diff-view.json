@@ -1,0 +1,22 @@
+{
+  "name": "diff-view",
+  "title": "Diff view",
+  "kind": "ui",
+  "group": "Assistant",
+  "summary": "Added and removed lines of a text or a file, one under the other, with accept and reject for each change.",
+  "useWhen": [
+    "An assistant proposes changes that a person has to agree to",
+    "Showing what changed between two versions of a file or text"
+  ],
+  "avoidWhen": [
+    "Code without changes: use Code block",
+    "Two pictures: use Compare",
+    "A list of what is new in a release: use Changelog entry"
+  ],
+  "rules": [
+    "Pass parsePatch the diff of one file, one Diff view per file",
+    "Keep decided changes visible and offer onUndo",
+    "Send two or three unchanged lines around each change"
+  ],
+  "keywords": ["diff", "patch", "changes", "review", "git", "hunk", "accept", "reject"]
+}

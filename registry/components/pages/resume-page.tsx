@@ -1,3 +1,5 @@
+'use client'
+
 import { PrinterIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { type Experience, ExperienceList } from '@/components/blocks/experience-list'

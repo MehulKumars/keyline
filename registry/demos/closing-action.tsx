@@ -1,5 +1,5 @@
 import { ClosingAction } from '@/components/blocks/closing-action'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 
 export function CronWatcher() {
   return (

@@ -1,3 +1,5 @@
+'use client'
+
 import { TrashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'

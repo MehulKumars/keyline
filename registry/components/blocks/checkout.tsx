@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { type BasketLine, basketTotal } from '@/components/blocks/basket'

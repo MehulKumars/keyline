@@ -2952,6 +2952,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/spinner"
       ],
@@ -2960,6 +2961,120 @@
           "path": "registry/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Diff view",
+      "description": "Added and removed lines of a text or a file, one under the other, with accept and reject for each change.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/diff-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/diff-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/file-drop"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "description": "What an assistant thought before its answer, folded to one quiet line with the time it took.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/reasoning.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "source-list",
+      "type": "registry:ui",
+      "title": "Source list",
+      "description": "Where an answer comes from: numbered links with the place and the words it rests on.",
+      "categories": [
+        "assistant"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/source-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool call",
+      "description": "One step an agent took: running, done or failed, with the input and output folded under it.",
+      "categories": [
+        "assistant"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tool-call.tsx"
         }
       ]
     },
@@ -3655,6 +3770,29 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -3931,6 +4069,29 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "One to five stars to choose with mouse or arrow keys, and a version to read in half steps.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -3995,6 +4156,29 @@
           "path": "registry/components/ui/switch.tsx",
           "type": "registry:ui",
           "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tag-input.tsx"
         }
       ]
     },
@@ -4069,6 +4253,80 @@
       ]
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/video-player"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/audio-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video player",
+      "description": "A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/video-player.tsx",
+          "type": "registry:ui",
+          "target": "@ui/video-player.tsx"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -4103,6 +4361,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/dropdown-menu"
       ],
@@ -4191,6 +4450,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4198,6 +4458,29 @@
           "path": "registry/components/ui/link.tsx",
           "type": "registry:ui",
           "target": "@ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
         }
       ]
     },
@@ -4236,7 +4519,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/app-link",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4282,6 +4566,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet",
@@ -4775,7 +5060,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/swap"
       ],
@@ -5205,6 +5490,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/breadcrumb",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
@@ -5418,6 +5704,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/popover",
@@ -5781,7 +6068,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -5841,6 +6128,7 @@
         "reading"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -5882,6 +6170,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/kbd",
@@ -5934,6 +6223,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/progress",
@@ -6150,6 +6440,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6190,6 +6481,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6228,6 +6520,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6272,6 +6565,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/checkbox",
         "MehulKumars/keyline/cn",
@@ -6299,6 +6593,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
@@ -6377,6 +6672,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn"
       ],
@@ -6727,6 +7023,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet"
@@ -7339,7 +7636,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/feature-pair",
@@ -7367,7 +7664,7 @@
         "landing-pages"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/gallery",
         "MehulKumars/keyline/hero-statement",
@@ -7400,7 +7697,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/code-block",
         "MehulKumars/keyline/comparison",
@@ -7750,11 +8047,49 @@
       "categories": [
         "hooks"
       ],
+      "registryDependencies": [
+        "MehulKumars/keyline/theme-script"
+      ],
       "files": [
         {
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:lib",
+      "title": "App link",
+      "description": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/app-link.tsx",
+          "type": "registry:lib",
+          "target": "@lib/app-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:lib",
+      "title": "Button variants",
+      "description": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/button-variants.ts",
+          "type": "registry:lib",
+          "target": "@lib/button-variants.ts"
         }
       ]
     },
@@ -7848,6 +8183,22 @@
           "path": "registry/lib/surface.ts",
           "type": "registry:lib",
           "target": "@lib/surface.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme script",
+      "description": "One line of script for the head that sets light or dark before the first paint.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme-script.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-script.ts"
         }
       ]
     },

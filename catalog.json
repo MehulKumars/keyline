@@ -83,17 +83,251 @@
         "Loading"
       ],
       "exports": [
-        "buttonVariants",
         "Button"
       ],
       "props": "Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
       "needs": [
+        "button-variants",
         "cn",
         "spinner"
       ],
       "packages": [
         "@base-ui/react",
         "class-variance-authority"
+      ]
+    },
+    {
+      "name": "diff-view",
+      "title": "Diff view",
+      "kind": "ui",
+      "group": "Assistant",
+      "summary": "Added and removed lines of a text or a file, one under the other, with accept and reject for each change.",
+      "useWhen": [
+        "An assistant proposes changes that a person has to agree to",
+        "Showing what changed between two versions of a file or text"
+      ],
+      "avoidWhen": [
+        "Code without changes: use Code block",
+        "Two pictures: use Compare",
+        "A list of what is new in a release: use Changelog entry"
+      ],
+      "rules": [
+        "Pass parsePatch the diff of one file, one Diff view per file",
+        "Keep decided changes visible and offer onUndo",
+        "Send two or three unchanged lines around each change"
+      ],
+      "keywords": [
+        "diff",
+        "patch",
+        "changes",
+        "review",
+        "git",
+        "hunk",
+        "accept",
+        "reject"
+      ],
+      "source": "registry/components/ui/diff-view.tsx",
+      "demo": "registry/demos/diff-view.tsx",
+      "demos": [
+        "Review",
+        "Wording"
+      ],
+      "exports": [
+        "parsePatch",
+        "DiffView"
+      ],
+      "props": "DiffView: hunks: {id, oldStart, newStart, lines: {type: 'same'|'added'|'removed', text}[], title?, decision?: 'accepted'|'rejected'}[], filename?, onAccept?, onReject?, onUndo?, wrap?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "title": "Prompt input",
+      "kind": "ui",
+      "group": "Assistant",
+      "summary": "The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.",
+      "useWhen": [
+        "Your own conversation layout needs the writing box alone",
+        "One prompt starts a job, such as making an image or a report"
+      ],
+      "avoidWhen": [
+        "A whole conversation with messages: use the Chat block, it has its own box",
+        "Long text in a form: use Textarea",
+        "Looking something up: use Input group or Command"
+      ],
+      "rules": [
+        "Pass onStop whenever running can be true",
+        "Return false from onSend when sending failed, so the words stay",
+        "Give each conversation its own draftKey"
+      ],
+      "keywords": [
+        "ai",
+        "composer",
+        "prompt",
+        "chat input",
+        "attach",
+        "model picker",
+        "llm"
+      ],
+      "source": "registry/components/ui/prompt-input.tsx",
+      "demo": "registry/demos/prompt-input.tsx",
+      "demos": [
+        "WithDepth",
+        "LongDraft"
+      ],
+      "exports": [
+        "PromptInput"
+      ],
+      "props": "PromptInput: onSend, running?, onStop?, value?, defaultValue?, onValueChange?, draftKey?, accept?, maxSize?, tools?, label?, placeholder?, disabled?, ref?",
+      "needs": [
+        "button",
+        "cn",
+        "file-drop"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "reasoning",
+      "title": "Reasoning",
+      "kind": "ui",
+      "group": "Assistant",
+      "summary": "What an assistant thought before its answer, folded to one quiet line with the time it took.",
+      "useWhen": [
+        "A model gives its thinking apart from its answer",
+        "Waiting is long enough that people wonder if it still works"
+      ],
+      "avoidWhen": [
+        "Steps with an input and a result: use Tool call",
+        "Text everyone should read: put it in the answer",
+        "Folding ordinary page content: use Collapsible or Accordion"
+      ],
+      "rules": [
+        "Leave it folded by default",
+        "Put it above the answer, never after"
+      ],
+      "keywords": [
+        "thinking",
+        "chain of thought",
+        "ai",
+        "assistant",
+        "llm",
+        "thought"
+      ],
+      "source": "registry/components/ui/reasoning.tsx",
+      "demo": "registry/demos/reasoning.tsx",
+      "demos": [
+        "BeforeAnAnswer",
+        "WhileThinking"
+      ],
+      "exports": [
+        "wordTime",
+        "Reasoning"
+      ],
+      "props": "Reasoning: thinking?, seconds?, defaultOpen?, open?, onOpenChange?",
+      "needs": [
+        "cn",
+        "collapsible"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "source-list",
+      "title": "Source list",
+      "kind": "ui",
+      "group": "Assistant",
+      "summary": "Where an answer comes from: numbered links with the place and the words it rests on.",
+      "useWhen": [
+        "An assistant's answer uses documents or pages",
+        "A text needs its references at the end"
+      ],
+      "avoidWhen": [
+        "Inside the Chat block: pass sources to the message, it draws them",
+        "Search results or files to open: use Item or File browser",
+        "A preview of one link in running text: use Preview card"
+      ],
+      "rules": [
+        "Keep the order the same as the numbers in the text",
+        "Leave the list out when there are no sources"
+      ],
+      "keywords": [
+        "citations",
+        "references",
+        "sources",
+        "ai",
+        "links",
+        "footnotes"
+      ],
+      "source": "registry/components/ui/source-list.tsx",
+      "demo": "registry/demos/source-list.tsx",
+      "demos": [
+        "UnderAnAnswer"
+      ],
+      "exports": [
+        "SourceList"
+      ],
+      "props": "SourceList: sources: {title, href, from?, quote?}[], label?, limit?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "tool-call",
+      "title": "Tool call",
+      "kind": "ui",
+      "group": "Assistant",
+      "summary": "One step an agent took: running, done or failed, with the input and output folded under it.",
+      "useWhen": [
+        "An assistant uses tools and people may want to check what it did",
+        "Steps arrive live while work goes on"
+      ],
+      "avoidWhen": [
+        "The assistant's own thoughts: use Reasoning",
+        "Changes to a file: use Diff view",
+        "A history of what people did: use Timeline or Activity feed",
+        "Steps the person has to take: use Stepper"
+      ],
+      "rules": [
+        "Word the title as what happened, not as the function name",
+        "A failed step says why in error, without opening it",
+        "Leave steps folded unless the result is what was asked for"
+      ],
+      "keywords": [
+        "agent",
+        "ai",
+        "function call",
+        "step",
+        "trace",
+        "mcp",
+        "log"
+      ],
+      "source": "registry/components/ui/tool-call.tsx",
+      "demo": "registry/demos/tool-call.tsx",
+      "demos": [
+        "Steps"
+      ],
+      "exports": [
+        "ToolCall",
+        "ToolCallList"
+      ],
+      "props": "ToolCall: title, status: 'running'|'done'|'failed', detail?, time?, input?, output?, error?, defaultOpen?, open?, onOpenChange?",
+      "needs": [
+        "cn",
+        "collapsible",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -892,7 +1126,7 @@
       "exports": [
         "CopyButton"
       ],
-      "props": "CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?",
+      "props": "",
       "needs": [
         "button",
         "cn"
@@ -1369,6 +1603,53 @@
       ]
     },
     {
+      "name": "color-picker",
+      "title": "Color picker",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.",
+      "useWhen": [
+        "Editors and settings where any colour is allowed",
+        "People bring a colour code from somewhere else"
+      ],
+      "avoidWhen": [
+        "A few fixed colours: use Radio group with a swatch in each choice",
+        "Choosing light or dark: use Theme toggle"
+      ],
+      "rules": [
+        "Put it in a Popover when it belongs to one field of a form",
+        "Offer the colours in use as saved"
+      ],
+      "keywords": [
+        "colour",
+        "hex",
+        "hue",
+        "swatch",
+        "palette",
+        "alpha",
+        "opacity"
+      ],
+      "source": "registry/components/ui/color-picker.tsx",
+      "demo": "registry/demos/color-picker.tsx",
+      "demos": [
+        "MapInk",
+        "WithOpacity"
+      ],
+      "exports": [
+        "readHex",
+        "writeHex",
+        "ColorPicker"
+      ],
+      "props": "ColorPicker: value?, defaultValue?, onValueChange?, alpha?, saved?: {name, hex}[], label?",
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "combobox",
       "title": "Combobox",
       "kind": "ui",
@@ -1648,7 +1929,7 @@
         "InputGroupAddon",
         "InputGroupButton"
       ],
-      "props": "InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
+      "props": "",
       "needs": [
         "button",
         "cn",
@@ -1843,6 +2124,51 @@
       ]
     },
     {
+      "name": "rating",
+      "title": "Rating",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "One to five stars to choose with mouse or arrow keys, and a version to read in half steps.",
+      "useWhen": [
+        "Asking how good something was, right after it happened",
+        "Showing a score people really gave"
+      ],
+      "avoidWhen": [
+        "Yes or no: use two Buttons",
+        "An exact number: use Number field or Slider",
+        "How full or how far something is: use Meter or Progress"
+      ],
+      "rules": [
+        "Give words, people read stars differently",
+        "Never show a score that nobody gave"
+      ],
+      "keywords": [
+        "stars",
+        "score",
+        "review",
+        "feedback",
+        "rate"
+      ],
+      "source": "registry/components/ui/rating.tsx",
+      "demo": "registry/demos/rating.tsx",
+      "demos": [
+        "AfterASession",
+        "InAList"
+      ],
+      "exports": [
+        "Rating",
+        "RatingValue"
+      ],
+      "props": "Rating: label, value?, defaultValue?, onValueChange?, max?, words?: string[], name?, required?, disabled?\nRatingValue: value, max?, size?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "select",
       "title": "Select",
       "kind": "ui",
@@ -1957,6 +2283,52 @@
       ]
     },
     {
+      "name": "tag-input",
+      "title": "Tag input",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.",
+      "useWhen": [
+        "Free tags, keywords or email addresses, any number of them",
+        "People paste lists from somewhere else"
+      ],
+      "avoidWhen": [
+        "The choices are known: use Combobox, it can take several",
+        "Two to five fixed choices: use Checkbox or Toggle group",
+        "One value: use Input"
+      ],
+      "rules": [
+        "Say in the description how to add one",
+        "Write reasons in check as a sentence that helps to correct it"
+      ],
+      "keywords": [
+        "tags",
+        "chips",
+        "keywords",
+        "emails",
+        "tokens",
+        "multi"
+      ],
+      "source": "registry/components/ui/tag-input.tsx",
+      "demo": "registry/demos/tag-input.tsx",
+      "demos": [
+        "Birds",
+        "Addresses"
+      ],
+      "exports": [
+        "addTags",
+        "TagInput"
+      ],
+      "props": "TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "textarea",
       "title": "Textarea",
       "kind": "ui",
@@ -2068,6 +2440,154 @@
       ]
     },
     {
+      "name": "audio-player",
+      "title": "Audio player",
+      "kind": "ui",
+      "group": "Media",
+      "summary": "Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.",
+      "useWhen": [
+        "Recordings, voice notes, episodes and game music",
+        "People look for a place in the sound and not only the start"
+      ],
+      "avoidWhen": [
+        "Anything with a picture: use Video player",
+        "A sound that belongs to a click: play it without a player"
+      ],
+      "rules": [
+        "Make the peaks once with peaksFrom and store them, not in every visitor's browser",
+        "Put a transcript next to speech",
+        "It never starts by itself"
+      ],
+      "keywords": [
+        "audio",
+        "sound",
+        "music",
+        "podcast",
+        "waveform",
+        "voice",
+        "player",
+        "media"
+      ],
+      "source": "registry/components/ui/audio-player.tsx",
+      "demo": "registry/demos/audio-player.tsx",
+      "demos": [
+        "Recording"
+      ],
+      "exports": [
+        "peaksFrom",
+        "squeeze",
+        "AudioPlayer"
+      ],
+      "props": "AudioPlayer: src, title, detail?, peaks: number[], length?",
+      "needs": [
+        "button",
+        "cn",
+        "video-player"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "kind": "ui",
+      "group": "Media",
+      "summary": "Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.",
+      "useWhen": [
+        "Pictures of one thing, such as a room or a product",
+        "Swiping through a few cards on a phone"
+      ],
+      "avoidWhen": [
+        "Anything people must not miss: only the first slide is sure to be seen, so put it on the page",
+        "Many pictures to choose from: use Gallery",
+        "Clips and screens of a game: use Media strip",
+        "Switching between views: use Tabs"
+      ],
+      "rules": [
+        "Up to about eight slides",
+        "Let the next slide peek in when slides are cards",
+        "Name the slides in slideLabels"
+      ],
+      "keywords": [
+        "slider",
+        "slideshow",
+        "swipe",
+        "slides",
+        "pictures",
+        "snap"
+      ],
+      "source": "registry/components/ui/carousel.tsx",
+      "demo": "registry/demos/carousel.tsx",
+      "demos": [
+        "Walks"
+      ],
+      "exports": [
+        "Carousel"
+      ],
+      "props": "Carousel: label, slideClassName?, slideLabels?: string[]",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "video-player",
+      "title": "Video player",
+      "kind": "ui",
+      "group": "Media",
+      "summary": "A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.",
+      "useWhen": [
+        "Trailers, lessons and talks people choose to watch",
+        "A film longer than about 20 seconds, or with speech"
+      ],
+      "avoidWhen": [
+        "A short silent clip that repeats: use Loop video",
+        "Sound without a picture: use Audio player",
+        "Videos hosted by another site: use their own player"
+      ],
+      "rules": [
+        "Give captions whenever people speak",
+        "Set ratio to the shape of the film so the page does not jump",
+        "It never starts by itself"
+      ],
+      "keywords": [
+        "video",
+        "player",
+        "film",
+        "trailer",
+        "captions",
+        "subtitles",
+        "media"
+      ],
+      "source": "registry/components/ui/video-player.tsx",
+      "demo": "registry/demos/video-player.tsx",
+      "demos": [
+        "WithCaptions"
+      ],
+      "exports": [
+        "clock",
+        "Scrubber",
+        "SpeedMenu",
+        "VideoPlayer"
+      ],
+      "props": "Scrubber: time, length, onSeek, label?\nSpeedMenu: speed, speeds?: number[], onSpeedChange\nVideoPlayer: src, title, captions?: {src, lang, label}, ratio?",
+      "needs": [
+        "button",
+        "cn",
+        "dropdown-menu",
+        "slider"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "accordion",
       "title": "Accordion",
       "kind": "ui",
@@ -2136,6 +2656,7 @@
       ],
       "props": "Breadcrumb: items: {label, href}[], max?",
       "needs": [
+        "app-link",
         "cn",
         "dropdown-menu"
       ],
@@ -2283,11 +2804,58 @@
       ],
       "props": "Link: render?, external?, variant?: 'inline'|'quiet'",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": [
         "@base-ui/react",
         "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.",
+      "useWhen": [
+        "Desktop-like editors with more than about fifteen commands",
+        "People need to find a command and learn its shortcut"
+      ],
+      "avoidWhen": [
+        "Links to pages of a site: use Navigation menu",
+        "One button with a few actions: use Dropdown menu",
+        "The commands used all the time: put them in a Toolbar"
+      ],
+      "rules": [
+        "Name menus with one word",
+        "Bind the shortcuts yourself, showing them does not",
+        "Keep a command disabled in its place, do not hide it"
+      ],
+      "keywords": [
+        "menu",
+        "file edit view",
+        "editor",
+        "commands",
+        "desktop"
+      ],
+      "source": "registry/components/ui/menubar.tsx",
+      "demo": "registry/demos/menubar.tsx",
+      "demos": [
+        "MapEditor"
+      ],
+      "exports": [
+        "Menubar",
+        "MenubarTrigger",
+        "MenubarContent"
+      ],
+      "props": "MenubarTrigger: + DropdownMenuTrigger props\nMenubarContent: + DropdownMenuContent props",
+      "needs": [
+        "cn",
+        "dropdown-menu"
+      ],
+      "packages": [
+        "@base-ui/react"
       ]
     },
     {
@@ -2367,7 +2935,8 @@
       ],
       "props": "Pagination: page, count, onPageChange?, hrefFor?",
       "needs": [
-        "button",
+        "app-link",
+        "button-variants",
         "cn"
       ],
       "packages": [
@@ -2451,8 +3020,9 @@
         "SidebarGroup",
         "SidebarItem"
       ],
-      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
+      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet",
@@ -3424,7 +3994,7 @@
       ],
       "props": "HoldButton: onConfirm, duration?, size?, hint?, done?",
       "needs": [
-        "button",
+        "button-variants",
         "cn",
         "swap"
       ],
@@ -3531,7 +4101,7 @@
         "A page that only works in one mode: set the class on html and leave the button out"
       ],
       "rules": [
-        "Put themeScript from use-theme in the head so the page does not flash",
+        "Put themeScript from theme-script in the head so the page does not flash",
         "One per screen"
       ],
       "keywords": [
@@ -4299,6 +4869,7 @@
       ],
       "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
+        "app-link",
         "breadcrumb",
         "button",
         "cn",
@@ -4683,6 +5254,7 @@
       ],
       "props": "Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "popover",
@@ -5405,7 +5977,7 @@
       ],
       "props": "PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'",
       "needs": [
-        "button",
+        "button-variants",
         "cn"
       ],
       "packages": [
@@ -5539,6 +6111,7 @@
       ],
       "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -5619,6 +6192,7 @@
       ],
       "props": "DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "kbd",
@@ -5721,6 +6295,7 @@
       ],
       "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "progress",
@@ -6128,6 +6703,7 @@
       ],
       "props": "ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6208,6 +6784,7 @@
       ],
       "props": "ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6285,6 +6862,7 @@
       ],
       "props": "ProjectIndex: title, projects: {name, href, line, note?, media}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6369,6 +6947,7 @@
       "props": "ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?\nNewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "checkbox",
         "cn",
@@ -6423,6 +7002,7 @@
       "props": "SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "cn",
         "field",
@@ -6564,6 +7144,7 @@
       ],
       "props": "AnnouncementBar: link?: {label, href}, remember?",
       "needs": [
+        "app-link",
         "button",
         "cn"
       ],
@@ -7292,6 +7873,7 @@
       ],
       "props": "SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet"
@@ -8481,7 +9063,7 @@
       "needs": [
         "avatar",
         "badge",
-        "button",
+        "button-variants",
         "closing-action",
         "cn",
         "feature-pair",
@@ -8537,7 +9119,7 @@
       ],
       "props": "LandingLaunch: onSubscribe?",
       "needs": [
-        "button",
+        "button-variants",
         "cn",
         "gallery",
         "hero-statement",
@@ -8593,7 +9175,7 @@
       "props": "",
       "needs": [
         "badge",
-        "button",
+        "button-variants",
         "closing-action",
         "code-block",
         "comparison",
@@ -9213,7 +9795,7 @@
         "A framework that ships its own theme provider: use one or the other"
       ],
       "rules": [
-        "Put themeScript in the head, before the styles"
+        "Put themeScript from theme-script in the head, before the styles"
       ],
       "keywords": [
         "dark mode",
@@ -9225,12 +9807,81 @@
       "demo": null,
       "demos": [],
       "exports": [
-        "useTheme",
-        "themeScript"
+        "useTheme"
+      ],
+      "props": "",
+      "needs": [
+        "theme-script"
+      ],
+      "packages": []
+    },
+    {
+      "name": "app-link",
+      "title": "App link",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "useWhen": [
+        "Next, React Router or another router: put LinkProvider once around the app",
+        "Writing your own part that links to pages of the app: use AppLink in place of a"
+      ],
+      "avoidWhen": [
+        "A site of plain pages without a router",
+        "Styled links in text: use Link, which already includes it"
+      ],
+      "rules": [
+        "The router's link must take href. Wrap one that takes to",
+        "Pass navigate as well, for places that open a page without a link, such as the search in AppShell"
+      ],
+      "keywords": [
+        "router",
+        "next",
+        "navigation",
+        "href",
+        "provider",
+        "spa"
+      ],
+      "source": "registry/lib/app-link.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "LinkProvider",
+        "useLinks",
+        "AppLink"
+      ],
+      "props": "LinkProvider: component?, navigate?",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "button-variants",
+      "title": "Button variants",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "useWhen": [
+        "A link must look like a button and the file is not a client component"
+      ],
+      "avoidWhen": [
+        "Inside a client component: use Button with render"
+      ],
+      "keywords": [
+        "link button",
+        "server component",
+        "astro",
+        "class names"
+      ],
+      "source": "registry/lib/button-variants.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "buttonVariants"
       ],
       "props": "",
       "needs": [],
-      "packages": []
+      "packages": [
+        "class-variance-authority"
+      ]
     },
     {
       "name": "cn",
@@ -9388,6 +10039,41 @@
       "packages": [
         "class-variance-authority"
       ]
+    },
+    {
+      "name": "theme-script",
+      "title": "Theme script",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "One line of script for the head that sets light or dark before the first paint.",
+      "useWhen": [
+        "Any page where people can choose light or dark, together with useTheme or Theme toggle"
+      ],
+      "avoidWhen": [
+        "The site has one mode only: put class=\"dark\" on <html> or leave it out"
+      ],
+      "rules": [
+        "In Next.js: import it in app/layout.tsx, and set suppressHydrationWarning on <html>"
+      ],
+      "keywords": [
+        "flash",
+        "dark mode",
+        "next",
+        "layout",
+        "head",
+        "fouc"
+      ],
+      "source": "registry/lib/theme-script.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "KEY",
+        "DARK",
+        "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
     },
     {
       "name": "menu-styles",

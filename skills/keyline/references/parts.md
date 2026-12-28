@@ -9,6 +9,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
   - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 
+**Assistant**
+- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+  - DiffView: hunks: {id, oldStart, newStart, lines: {type: 'same'|'added'|'removed', text}[], title?, decision?: 'accepted'|'rejected'}[], filename?, onAccept?, onReject?, onUndo?, wrap?
+- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+  - PromptInput: onSend, running?, onStop?, value?, defaultValue?, onValueChange?, draftKey?, accept?, maxSize?, tools?, label?, placeholder?, disabled?, ref?
+- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
+  - Reasoning: thinking?, seconds?, defaultOpen?, open?, onOpenChange?
+- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
+  - SourceList: sources: {title, href, from?, quote?}[], label?, limit?
+- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
+  - ToolCall: title, status: 'running'|'done'|'failed', detail?, time?, input?, output?, error?, defaultOpen?, open?, onOpenChange?
+
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
   - Logo: size?: 'sm'|'md'|'lg'|'xl', tone?: 'brand'|'plain', mark, name, markOnly?
@@ -61,7 +73,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
   - CodeBlock: code, filename?, highlight?: number[], defaultWrap?
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
-  - CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?
 - `description-list`: Names and values of one record, as rows or a grid.
   - DescriptionList: layout?: 'rows'|'grid'
   - DescriptionItem: term
@@ -87,6 +98,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Forms**
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
+- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
+  - ColorPicker: value?, defaultValue?, onValueChange?, alpha?, saved?: {name, hex}[], label?
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
@@ -96,22 +109,36 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `form`: A form that names each problem under its field and focuses the first after submit.
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
-  - InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 - `label`: The words that name a control outside a Field.
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
   - RadioCard: value, title, description?, aside?, disabled?
+- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
+  - Rating: label, value?, defaultValue?, onValueChange?, max?, words?: string[], name?, required?, disabled?
+  - RatingValue: value, max?, size?
 - `select`: Pick one from a short known list that opens on click.
   - SelectTrigger: placeholder?
   - SelectGroupLabel: + SelectPrimitive props
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
+- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
+  - TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
   - ToggleGroupItem: value
+
+**Media**
+- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+  - AudioPlayer: src, title, detail?, peaks: number[], length?
+- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+  - Carousel: label, slideClassName?, slideLabels?: string[]
+- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
+  - Scrubber: time, length, onSeek, label?
+  - SpeedMenu: speed, speeds?: number[], onSpeedChange
+  - VideoPlayer: src, title, captions?: {src, lang, label}, ratio?
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
@@ -124,6 +151,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
   - Link: render?, external?, variant?: 'inline'|'quiet'
+- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
+  - MenubarTrigger: + DropdownMenuTrigger props
+  - MenubarContent: + DropdownMenuContent props
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
   - Pagination: page, count, onPageChange?, hrefFor?
@@ -132,7 +162,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
-  - SidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
   - SidebarGroup: label?
   - SidebarItem: render?, icon, count?, active?
 - `tabs`: Switches between a few views of the same thing, with an indicator that slides.
@@ -496,12 +525,16 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+  - LinkProvider: component?, navigate?
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

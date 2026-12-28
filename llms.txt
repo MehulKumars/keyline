@@ -5,6 +5,11 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Diff view](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/diff-view.tsx): Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+- [Prompt input](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/prompt-input.tsx): The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+- [Reasoning](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/reasoning.tsx): What an assistant thought before its answer, folded to one quiet line with the time it took.
+- [Source list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/source-list.tsx): Where an answer comes from: numbered links with the place and the words it rests on.
+- [Tool call](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tool-call.tsx): One step an agent took: running, done or failed, with the input and output folded under it.
 - [Logo](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/logo.tsx): A mark and a name on one line, lined up and spaced the same way at every size.
 - [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
 - [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
@@ -37,6 +42,7 @@
 - [Spinner](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
 - [Calendar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/calendar.tsx): A month of days that picks one date or a range, with full keyboard support.
 - [Checkbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
+- [Color picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/color-picker.tsx): Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
 - [Combobox](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
 - [Date picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/date-picker.tsx): A date field that takes typed text or a pick from a calendar.
 - [Field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
@@ -49,18 +55,24 @@
 - [OTP field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/otp-field.tsx): Separate boxes for a one-time code, filled by typing or pasting.
 - [Password field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/password-field.tsx): A password box with show and hide, and an optional length and variety hint.
 - [Radio group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
+- [Rating](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/rating.tsx): One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
 - [Select](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/select.tsx): Pick one from a short known list that opens on click.
 - [Slider](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/slider.tsx): Drag to set a rough number or a range.
 - [Switch](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
+- [Tag input](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tag-input.tsx): A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
 - [Textarea](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
 - [Toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
 - [Toggle group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
+- [Audio player](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/audio-player.tsx): Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+- [Carousel](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/carousel.tsx): Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- [Video player](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/video-player.tsx): A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 - [Accordion](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
 - [Breadcrumb](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
 - [Collapsible](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
 - [Command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/command.tsx): A search box over actions, inline or as a Ctrl K palette.
 - [Kbd](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
 - [Link](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
+- [Menubar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/menubar.tsx): The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
 - [Navigation menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
 - [Pagination](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
 - [Scroll area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
@@ -236,9 +248,12 @@
 
 ## Helpers
 
+- [App link](https://github.com/MehulKumars/keyline/blob/main/registry/lib/app-link.tsx): Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, without empty decimals.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- [Theme script](https://github.com/MehulKumars/keyline/blob/main/registry/lib/theme-script.ts): One line of script for the head that sets light or dark before the first paint.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

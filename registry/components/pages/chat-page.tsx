@@ -1,3 +1,5 @@
+'use client'
+
 import { ChatCircleIcon, FileTextIcon, NotePencilIcon, XIcon } from '@phosphor-icons/react'
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { Chat, type ChatMessage, type ChatProps } from '@/components/blocks/chat'

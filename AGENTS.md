@@ -68,6 +68,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Actions**
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 
+**Assistant**
+- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
+- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
+- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
+
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
 
@@ -111,6 +118,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Forms**
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
+- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
@@ -123,12 +131,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
+- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
 - `select`: Pick one from a short known list that opens on click.
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
+- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+
+**Media**
+- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
@@ -137,6 +152,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `command`: A search box over actions, inline or as a Ctrl K palette.
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
@@ -369,11 +385,14 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

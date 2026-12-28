@@ -162,6 +162,27 @@ describe('other projects', () => {
     expect(r.out).toContain('pnpm install')
     expect(r.out).toContain('Make @/ point at the project')
   })
+  it('Next gets the theme script, the router links and popups above the page, once', () => {
+    const p = project({
+      'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0', tailwindcss: '4.1.0' } }),
+      'tsconfig.json': '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }',
+      'src/app/globals.css': '@import "tailwindcss";\n:root {\n  --background: white;\n}\n',
+      'src/app/layout.tsx':
+        'import "./globals.css";\n\nexport default function Layout({ children }) {\n  return (\n    <html lang="en" className={`${a.b} x`}>\n      <body className={cn("p", { m: 1 > 0 })}>{children}</body>\n    </html>\n  );\n}\n',
+    })
+    const first = p.setup('--theme', 'primer')
+    const layout = p.read('src/app/layout.tsx')
+    expect(layout).toContain('className={`${a.b} x`} suppressHydrationWarning>')
+    expect(layout).toContain('<script dangerouslySetInnerHTML={{ __html: themeScript }} />')
+    expect(layout).toContain('<body className={`isolate ${cn("p", { m: 1 > 0 })}`}>')
+    expect(layout).toContain('<KeylineProvider>{children}</KeylineProvider>')
+    expect(p.read('src/app/keyline-provider.tsx')).toContain("from '../lib/app-link'")
+    expect(p.has('src/lib/app-link.tsx')).toBe(true)
+    expect(p.read('src/app/keyline/theme-script.ts')).toContain('keyline-theme')
+    expect(first.out).toContain('sets --background after Keyline')
+    p.setup('--theme', 'primer')
+    expect(p.read('src/app/layout.tsx')).toBe(layout)
+  })
   it('Next without Tailwind gets the plain theme in its layout', () => {
     const p = project({
       'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0' } }),
@@ -169,7 +190,7 @@ describe('other projects', () => {
     })
     const r = p.setup('--theme', 'primer')
     expect(p.read('src/app/layout.tsx')).toMatch(
-      /^'use client'\n\/\/ keyline:start\nimport '\.\/keyline\/theme\.css'/,
+      /^'use client'\n\/\/ keyline:start\nimport '\.\/keyline\/fonts\.css'/,
     )
     expect(p.has('components.json')).toBe(false)
     expect(r.out).toContain('need Tailwind 4')
@@ -184,7 +205,7 @@ describe('other projects', () => {
     })
     for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'folio').code).toBe(0)
     const layout = p.read('src/layouts/base.astro')
-    expect(layout).toMatch(/^---\n\/\/ keyline:start\nimport '\.\.\/keyline\/theme\.css'/)
+    expect(layout).toMatch(/^---\n\/\/ keyline:start\nimport '\.\.\/keyline\/fonts\.css'/)
     expect(count(layout, 'keyline:start')).toBe(1)
     expect(p.read('src/pages/index.astro')).not.toContain('keyline')
     expect(p.read('src/keyline/base.css')).not.toContain('@utility')
@@ -198,7 +219,11 @@ describe('other projects', () => {
     })
     for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'enamel').code).toBe(0)
     const html = p.read('index.html')
-    expect(html.indexOf('./keyline/theme.css')).toBeLessThan(html.indexOf('site.css'))
+    const order = ['theme.css', 'base.css', 'classes.css', 'site.css'].map((f) => html.indexOf(f))
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(order[0]).toBeGreaterThan(0)
+    expect(p.read('keyline/classes.css')).toContain('.k-button')
+    expect(p.read('AGENTS.md')).toContain('k-button')
     expect(count(html, 'keyline:start')).toBe(1)
     expect(p.read('about/index.html')).toContain('href="../keyline/theme.css"')
     expect(p.has('package.json')).toBe(false)
@@ -215,6 +240,89 @@ describe('other projects', () => {
     })
     expect(p.setup('--theme', 'primer').out).toContain('Tailwind 3')
     expect(p.read('src/index.css')).toBe('@tailwind base;\n')
+  })
+})
+
+describe('Astro, from plain to Tailwind', () => {
+  const p = project({
+    'package.json': json({ dependencies: { astro: '6.0.0' } }),
+    'tsconfig.json': json({ extends: 'astro/tsconfigs/strict' }),
+    'src/layouts/base.astro': '---\n---\n<html lang="en"><head>\n<title>Hi</title>\n</head></html>\n',
+  })
+  it('sets light or dark inline, before the page is drawn', () => {
+    p.setup('--theme', 'primer')
+    p.setup('--theme', 'primer')
+    const layout = p.read('src/layouts/base.astro')
+    expect(count(layout, '<script is:inline>')).toBe(1)
+    expect(layout.indexOf('is:inline')).toBeGreaterThan(layout.indexOf('<head>'))
+    expect(layout.indexOf('is:inline')).toBeLessThan(layout.indexOf('</head>'))
+    expect(layout).toContain("import '../keyline/classes.css'")
+  })
+  it('takes the plain files away again and says what to import', () => {
+    writeFileSync(
+      join(p.dir, 'package.json'),
+      json({ dependencies: { astro: '6.0.0', react: '19.0.0', tailwindcss: '4.1.0' } }),
+    )
+    mkdirSync(join(p.dir, 'src/styles'))
+    writeFileSync(join(p.dir, 'src/styles/global.css'), '@import "tailwindcss";\n')
+    const r = p.setup()
+    expect(r.code, r.out).toBe(0)
+    expect(p.read('src/layouts/base.astro')).not.toContain('keyline/theme.css')
+    expect(p.has('src/keyline/classes.css')).toBe(false)
+    expect(p.has('src/keyline/theme.css')).toBe(false)
+    expect(p.has('src/styles/keyline/theme.css')).toBe(true)
+    expect(r.out).toContain("import '../styles/global.css'")
+  })
+  it('gets .tsx parts and the @/ path', () => {
+    expect(JSON.parse(p.read('components.json')).tsx).toBe(true)
+    expect(JSON.parse(p.read('tsconfig.json'))).toEqual({
+      extends: 'astro/tsconfigs/strict',
+      compilerOptions: { paths: { '@/*': ['./src/*'] } },
+    })
+  })
+})
+
+it('brings the font files and their licence to a plain page', () => {
+  const p = project({ 'index.html': '<html><head></head><body></body></html>' })
+  const r = p.setup('--theme', 'lino')
+  const css = p.read('keyline/fonts.css')
+  const files = [...css.matchAll(/url\(\.\/([^)]+)\)/g)].map((m) => m[1] as string)
+  expect(files.length).toBeGreaterThan(3)
+  for (const f of files) {
+    expect(p.has(`keyline/${f}`), f).toBe(true)
+    expect(p.has(`keyline/${dirname(f)}/LICENSE`)).toBe(true)
+  }
+  expect(p.read('index.html')).toContain('keyline/fonts.css')
+  expect(r.out + css).not.toContain('https://cdn')
+  expect(p.setup().out).not.toMatch(/^ {2}(new|changed) /m)
+})
+
+describe('another repository inside the project', () => {
+  const sheet = '@import "tailwindcss";\n'
+  it.each([
+    ['its own .git', { 'a-clone/.git/HEAD': 'ref' }],
+    ['the name keyline', { 'a-clone/package.json': '{ "name": "keyline" }' }],
+  ])('is left alone when it has %s', (_, mark) => {
+    const p = project({
+      'package.json': json({ dependencies: { react: '19.0.0' }, devDependencies: { vite: '8.0.0' } }),
+      'src/index.css': sheet,
+      'a-clone/apps/docs/index.css': sheet,
+      'a-clone/index.html': '<html><head></head></html>',
+      ...(mark as Record<string, string>),
+    })
+    expect(p.setup('--theme', 'primer').code).toBe(0)
+    expect(p.read('src/index.css')).toContain('keyline/theme.css')
+    expect(p.read('a-clone/apps/docs/index.css')).toBe(sheet)
+    expect(p.read('a-clone/index.html')).not.toContain('keyline')
+  })
+  it('src wins over other folders', () => {
+    const p = project({
+      'package.json': json({ devDependencies: { vite: '8.0.0' } }),
+      'examples/index.css': sheet,
+      'src/index.css': sheet,
+    })
+    p.setup('--theme', 'primer')
+    expect(p.read('examples/index.css')).toBe(sheet)
   })
 })
 

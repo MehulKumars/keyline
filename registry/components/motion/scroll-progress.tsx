@@ -1,3 +1,5 @@
+'use client'
+
 import { type HTMLMotionProps, motion, useScroll } from 'motion/react'
 import type { RefObject } from 'react'
 import { cn } from '@/lib/cn'
