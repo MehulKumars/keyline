@@ -89,6 +89,13 @@
 - [Sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
+- [Annotation](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/annotation.tsx): Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
+- [Markdown](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/markdown.tsx): Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
+- [Markdown editor](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/markdown-editor.tsx): A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
+- [Mention input](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/mention-input.tsx): A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
+- [Reactions](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/reactions.tsx): A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
+- [Save status](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/save-status.tsx): One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
+- [Version history](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/version-history.tsx): The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
 
 ## Motion
 
@@ -150,6 +157,7 @@
 - [Slot picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/slot-picker.tsx): A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
 - [Week view](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/week-view.tsx): Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
 - [Invoice](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/invoice.tsx): One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+- [Comment thread](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/comment-thread.tsx): One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
 - [Dialogue box](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/dialogue-box.tsx): Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - [Game hero](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-hero.tsx): The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
 - [Game menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-menu.tsx): A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.

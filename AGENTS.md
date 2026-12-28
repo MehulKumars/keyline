@@ -172,6 +172,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
 - `tooltip`: A short label that appears on hover or keyboard focus.
 
+**Writing**
+- `annotation`: Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
+- `markdown`: Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
+- `markdown-editor`: A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
+- `mention-input`: A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
+- `reactions`: A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
+- `save-status`: One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
+- `version-history`: The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
+
 ### Motion
 
 **Lists**
@@ -252,6 +261,9 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+
+**Discussion**
+- `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
 
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.

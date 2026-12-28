@@ -1,0 +1,14 @@
+{
+  "name": "annotation",
+  "title": "Annotation",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.",
+  "useWhen": ["Explaining a contract, poem, law or piece of code in words", "Remarks of an editor on a text"],
+  "avoidWhen": [
+    "People should answer each other: use Comment thread",
+    "A short meaning of one word: use Tooltip or Preview card"
+  ],
+  "rules": ["Mark the few words that matter, not whole paragraphs", "Keep a note under about 40 words"],
+  "keywords": ["margin note", "sidenote", "footnote", "highlight", "comment", "explain"]
+}

@@ -4851,6 +4851,174 @@
       ]
     },
     {
+      "name": "annotation",
+      "type": "registry:ui",
+      "title": "Annotation",
+      "description": "Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.",
+      "categories": [
+        "writing"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/annotation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/annotation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.",
+      "categories": [
+        "writing"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/prose"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/markdown.tsx",
+          "type": "registry:ui",
+          "target": "@ui/markdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown-editor",
+      "type": "registry:ui",
+      "title": "Markdown editor",
+      "description": "A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/markdown",
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/toolbar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/markdown-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/markdown-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/mention-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mention-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/popover",
+        "MehulKumars/keyline/toggle",
+        "MehulKumars/keyline/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/reactions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-status",
+      "type": "registry:ui",
+      "title": "Save status",
+      "description": "One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/save-status.tsx",
+          "type": "registry:ui",
+          "target": "@ui/save-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "version-history",
+      "type": "registry:ui",
+      "title": "Version history",
+      "description": "The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.",
+      "categories": [
+        "writing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/diff-view",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/version-history.tsx",
+          "type": "registry:ui",
+          "target": "@ui/version-history.tsx"
+        }
+      ]
+    },
+    {
       "name": "expand-card",
       "type": "registry:component",
       "title": "Expand card",
@@ -5932,6 +6100,34 @@
           "path": "registry/components/blocks/invoice.tsx",
           "type": "registry:component",
           "target": "@components/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:block",
+      "title": "Comment thread",
+      "description": "One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.",
+      "categories": [
+        "discussion"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/markdown",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/comment-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/comment-thread.tsx"
         }
       ]
     },
