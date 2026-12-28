@@ -83,7 +83,7 @@ export function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 px-2 py-1 text-sm outline-none',
+        'flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 py-1 pr-[calc(--spacing(2)-1px)] pl-[calc(--spacing(2)+1px)] text-sm outline-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-45',
         'pointer-coarse:min-h-11',
         className,
@@ -111,7 +111,10 @@ export function SelectGroupLabel({
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-group-label"
-      className={cn('px-2 pt-2 pb-1 font-medium text-muted-foreground text-xs', className)}
+      className={cn(
+        'pt-2 pr-2 pb-1 pl-[calc(--spacing(2)+1px)] font-medium text-muted-foreground text-xs',
+        className,
+      )}
       {...props}
     />
   )

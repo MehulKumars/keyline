@@ -52,9 +52,9 @@ export function TabsTab({ className, ...props }: Styled<TabsPrimitive.Tab.Props>
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
       className={cn(
-        'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap px-3 font-medium text-muted-foreground text-sm transition-colors duration-quick',
+        'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap px-3 font-medium text-muted-foreground text-sm -outline-offset-2 transition-colors duration-quick',
         'hover:text-foreground data-active:text-foreground data-disabled:opacity-45 [&_svg]:size-4',
-        look === 'underline' ? 'h-control-md -outline-offset-2' : 'h-full rounded-sm',
+        look === 'underline' ? 'h-control-md' : 'h-full rounded-sm',
         'pointer-coarse:min-h-11',
         className,
       )}

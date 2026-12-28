@@ -121,7 +121,7 @@ export function Combobox({
                 <ComboboxPrimitive.Item
                   key={item.value}
                   value={item}
-                  className="flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 px-2 py-1 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
+                  className="flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 py-1 pr-[calc(--spacing(2)-1px)] pl-[calc(--spacing(2)+1px)] text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
                 >
                   <span className="min-w-0 flex-1">{item.label}</span>
                   <span className="grid size-4 shrink-0 place-items-center text-brand-text">

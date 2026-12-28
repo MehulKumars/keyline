@@ -195,7 +195,9 @@ export function Calendar(props: CalendarProps) {
                     aria-selected={picked || between}
                     className={cn(
                       'p-0 text-center',
-                      between && 'bg-brand-soft',
+                      between && 'bg-brand-soft first:rounded-l-md last:rounded-r-md',
+                      between && date.getDate() === 1 && 'rounded-l-md',
+                      between && !sameMonth(addDays(date, 1), month) && 'rounded-r-md',
                       lo && hi && !same(lo, hi) && isFrom && 'rounded-l-md bg-brand-soft',
                       lo && hi && !same(lo, hi) && isTo && 'rounded-r-md bg-brand-soft',
                     )}
