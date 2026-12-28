@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** node check.mjs [paths] [--json] [--rules] */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { check, EXTENSIONS, passed, report, rules } from '../src/index.ts'
 
@@ -26,6 +26,8 @@ const UI = [
 const foreign = (path: string) => path !== '.' && existsSync(join(path, '.git'))
 
 function walk(path: string, found: string[], top = true) {
+  // A link to nothing is no file, and a linked folder can lead back here.
+  if (!top && lstatSync(path).isSymbolicLink() && (!existsSync(path) || statSync(path).isDirectory())) return
   if (statSync(path).isDirectory()) {
     if (!top && foreign(path)) return
     for (const name of readdirSync(path).sort()) if (!SKIP.test(name)) walk(join(path, name), found, false)
@@ -46,10 +48,13 @@ function chosen(dir: string): string[] {
 
 /** Looks upwards from a file for the folder that holds the project's own parts. */
 const known = new Map<string, string[]>()
+/** Folders that hold the project's own parts. Raw elements have to live somewhere. */
+const homes = new Set<string>()
 function partsNear(dir: string): string[] {
   const hit = known.get(dir)
   if (hit) return hit
   const ui = [...chosen(dir), ...UI.map((p) => join(dir, p))].find(existsSync)
+  if (ui) homes.add(resolve(ui))
   const up = dirname(dir)
   const parts = ui
     ? readdirSync(ui).map((f) => f.replace(/\.\w+$/, ''))
@@ -85,9 +90,17 @@ for (const p of paths.length ? paths : ['.']) {
   }
   walk(p, files)
 }
-const results = [...new Set(files)].map((f) =>
-  check(readFileSync(f, 'utf8'), relative('.', f) || f, { parts: partsNear(dirname(resolve(f))) }),
-)
+if (!files.length) {
+  console.error(
+    `Nothing to check: there are no ${EXTENSIONS.join(', ')} files in ${paths.join(', ') || 'this folder'}.`,
+  )
+  process.exit(2)
+}
+const results = [...new Set(files)].map((f) => {
+  const dir = dirname(resolve(f))
+  const parts = partsNear(dir)
+  return check(readFileSync(f, 'utf8'), relative('.', f) || f, { parts: homes.has(dir) ? [] : parts })
+})
 if (flags.includes('--json'))
   console.log(
     JSON.stringify(

@@ -21,6 +21,7 @@ import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Textarea } from '@/components/ui/textarea'
 import { Toaster, toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { unwired } from '@/lib/unwired'
 
 interface Message {
   who: string
@@ -175,11 +176,19 @@ export interface InboxPageProps {
   content?: typeof inboxContent
   state?: 'ready' | 'loading' | 'empty' | 'error'
   onRetry?: () => void
+  /** Sends the reply. Throw when it did not go out, and the text stays in the box. */
+  onReply?: (id: string, text: string) => Promise<unknown>
   className?: string
 }
 
 /** Mail from the people who use the product. Up and down read, E marks as done, R goes to the reply. */
-export function InboxPage({ content = inboxContent, state = 'ready', onRetry, className }: InboxPageProps) {
+export function InboxPage({
+  content = inboxContent,
+  state = 'ready',
+  onRetry = () => location.reload(),
+  onReply,
+  className,
+}: InboxPageProps) {
   const [all, setAll] = useState(
     state === 'empty' ? [] : content.conversations.map((c, i) => (i === 0 ? { ...c, unread: false } : c)),
   )
@@ -188,6 +197,8 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
     state === 'ready' ? (content.conversations[0]?.id ?? null) : null,
   )
   const [draft, setDraft] = useState<Record<string, string>>({})
+  const [found, setFound] = useState(0)
+  const [sending, setSending] = useState(false)
 
   const list = all.filter((c) => Boolean(c.done) === (show === 'done'))
   const open = list.find((c) => c.id === selected)
@@ -218,17 +229,26 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
     })
   }
 
-  function reply(event: FormEvent) {
+  async function reply(event: FormEvent) {
     event.preventDefault()
     const text = open && draft[open.id]?.trim()
-    if (!open || !text) return
+    if (!open || !text || sending) return
+    if (!onReply) return toast.error(unwired('InboxPage', 'onReply'))
+    setSending(true)
+    try {
+      await onReply(open.id, text)
+    } catch {
+      return toast.error(`The reply to ${open.from} was not sent. Your text is still there.`)
+    } finally {
+      setSending(false)
+    }
     change(open.id, {
       messages: [
         ...open.messages,
         { who: content.you, time: 'Just now', ours: true, text: text.split(/\n{2,}/) },
       ],
     })
-    setDraft({ ...draft, [open.id]: '' })
+    setDraft((now) => ({ ...now, [open.id]: '' }))
     toast.success(`Reply sent to ${open.from}`)
   }
 
@@ -263,7 +283,6 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
       ]}
       footerNav={[{ id: 'settings', label: 'Settings', icon: <GearIcon />, href: '#settings' }]}
       current="inbox"
-      onNavigate={() => {}}
       crumbs={[{ label: 'Inbox', href: '#inbox' }]}
       commands={[
         {
@@ -276,6 +295,7 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
             onSelect: () => {
               setShow(c.done ? 'done' : 'open')
               select(c.id)
+              setFound((n) => n + 1)
             },
           })),
         },
@@ -300,6 +320,7 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
         <SplitInbox
           label="Inbox"
           loading={state === 'loading'}
+          opened={found}
           items={items}
           selected={open ? selected : null}
           onSelect={select}
@@ -348,7 +369,7 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
           detail={
             open && (
               <div className="flex min-h-full flex-col">
-                <header className="sticky top-0 z-10 flex min-h-13 items-center gap-3 border-b bg-background px-5 py-2 max-lg:top-12">
+                <header className="sticky top-12 z-10 flex min-h-13 items-center gap-3 border-b bg-background px-5 py-2 @3xl:top-0">
                   <h1 className="min-w-0 flex-1 truncate font-semibold text-base" title={open.title}>
                     {open.title}
                   </h1>
@@ -384,7 +405,7 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
                                 <span className="text-muted-foreground text-xs">{m.time}</span>
                               </p>
                               {m.text.map((p) => (
-                                <p key={p} className="wrap-break-word max-w-[62ch]">
+                                <p key={p} className="wrap-anywhere max-w-[62ch]">
                                   {p}
                                 </p>
                               ))}
@@ -408,7 +429,12 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
                           }}
                         />
                         <div className="flex items-center gap-3">
-                          <Button size="sm" type="submit" disabled={!draft[open.id]?.trim()}>
+                          <Button
+                            size="sm"
+                            type="submit"
+                            loading={sending}
+                            disabled={!draft[open.id]?.trim()}
+                          >
                             Send reply
                           </Button>
                           <KbdGroup className="max-sm:hidden pointer-coarse:hidden">

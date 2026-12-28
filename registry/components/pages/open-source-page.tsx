@@ -16,7 +16,7 @@ const content = {
   ],
   headline: 'Share the log, not the password in it',
   line: 'Blot reads a log file and covers keys, addresses and names before you paste it anywhere. It runs on your machine and sends nothing.',
-  install: 'npm install --global @you/blot',
+  install: 'npm install --global @example/blot',
   sample: `14:02:11 POST /login user=mira.olsen@example.com 200
 14:02:12 db connect postgres://app:hunter2@10.0.4.17/prod
 14:02:15 GET /cart token=tk-9fK2xQ71bLmZ 500
@@ -84,7 +84,7 @@ function LiveProof() {
   const parts = blot(log)
   const covered = parts.filter((p) => p.as).length
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-background text-foreground shadow-lg lg:grid-cols-2">
+    <div className="panel grid overflow-hidden lg:grid-cols-2">
       <div className="flex min-w-0 flex-col p-5 sm:p-6">
         <label htmlFor="blot-log" className="font-semibold">
           Your log
@@ -116,7 +116,7 @@ function LiveProof() {
             className="text-background hover:bg-background/15"
           />
         </div>
-        <pre className="wrap-break-word mt-4 min-h-52 flex-1 whitespace-pre-wrap py-2 font-mono text-sm leading-relaxed">
+        <pre className="wrap-break-word mt-4 min-h-52 flex-1 whitespace-pre-wrap py-2 font-mono text-sm">
           {parts.map((p, i) =>
             p.as ? (
               <span
@@ -148,68 +148,74 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
 export function OpenSourcePage() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <div className="bg-brand text-brand-foreground">
-        <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-4 sm:px-6">
-          <a href="#top" className="type-display rounded-sm text-2xl">
-            {content.name}
-          </a>
-          <nav aria-label="Main" className="flex gap-5 font-medium text-sm">
-            {content.nav.map((l) => (
-              <a key={l.href} href={l.href} className="rounded-sm py-2.5 underline-offset-4 hover:underline">
-                {l.label}
-              </a>
-            ))}
-          </nav>
-        </header>
-        <div className="mx-auto max-w-6xl px-4 pt-14 pb-64 sm:px-6 lg:pt-20">
-          <h1 className="type-display max-w-[14ch] text-6xl">{content.headline}</h1>
-          <p className="mt-6 max-w-[50ch] text-lg">{content.line}</p>
-          <div className="mt-8 flex w-fit max-w-full items-center gap-2 rounded-lg bg-foreground py-1.5 pr-1.5 pl-4 text-background">
-            <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-sm">
-              {content.install}
-            </code>
-            <CopyButton
-              value={content.install}
-              label="Copy the install command"
-              className="text-background hover:bg-background/15"
-            />
+      <main>
+        <div className="bg-brand text-brand-foreground">
+          <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-4 sm:px-6">
+            <a href="#top" className="type-display rounded-sm text-2xl">
+              {content.name}
+            </a>
+            <nav aria-label="Main" className="flex gap-5 font-medium text-sm">
+              {content.nav.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="rounded-sm py-2.5 underline-offset-4 hover:underline"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          </header>
+          <div className="mx-auto max-w-6xl px-4 pt-14 pb-64 sm:px-6 lg:pt-20">
+            <h1 className="type-display max-w-[14ch] text-6xl">{content.headline}</h1>
+            <p className="mt-6 max-w-[50ch] text-lg">{content.line}</p>
+            <div className="mt-8 flex w-fit max-w-full items-center gap-2 rounded-lg bg-foreground py-1.5 pr-1.5 pl-4 text-background">
+              <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-sm">
+                {content.install}
+              </code>
+              <CopyButton
+                value={content.install}
+                label="Copy the install command"
+                className="text-background hover:bg-background/15"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <section aria-label="Try it" className="-mt-48">
-          <LiveProof />
-        </section>
-        <div className="mt-28 grid gap-24">
-          <Part title="What it covers">
-            <dl className="divide-y border-y">
-              {content.covers.map((c) => (
-                <div key={c.what} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)]">
-                  <dt className="font-semibold">{c.what}</dt>
-                  <dd className="max-w-[56ch] text-muted-foreground">{c.how}</dd>
-                </div>
-              ))}
-            </dl>
-          </Part>
-          <Part title="Two ways to use it">
-            <div className="grid gap-4">
-              <CodeBlock filename="One file" code={'blot server.log > safe.log'} />
-              <CodeBlock filename="Whatever you just copied" code={'pbpaste | blot | pbcopy'} />
-            </div>
-          </Part>
-          <Part title="Read on">
-            <ul className="grid gap-5">
-              {content.docs.map((d) => (
-                <li key={d.href}>
-                  <Link href={d.href} className="font-semibold text-lg">
-                    {d.label}
-                  </Link>
-                  <p className="text-muted-foreground">{d.text}</p>
-                </li>
-              ))}
-            </ul>
-          </Part>
+        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+          <section aria-label="Try it" className="-mt-48">
+            <LiveProof />
+          </section>
+          <div className="mt-28 grid gap-24">
+            <Part title="What it covers">
+              <dl className="divide-y border-y">
+                {content.covers.map((c) => (
+                  <div key={c.what} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)]">
+                    <dt className="font-semibold">{c.what}</dt>
+                    <dd className="max-w-[56ch] text-muted-foreground">{c.how}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Part>
+            <Part title="Two ways to use it">
+              <div className="grid gap-4">
+                <CodeBlock filename="One file" code={'blot server.log > safe.log'} />
+                <CodeBlock filename="Whatever you just copied" code={'pbpaste | blot | pbcopy'} />
+              </div>
+            </Part>
+            <Part title="Read on">
+              <ul className="grid gap-5">
+                {content.docs.map((d) => (
+                  <li key={d.href}>
+                    <Link href={d.href} className="font-semibold text-lg">
+                      {d.label}
+                    </Link>
+                    <p className="text-muted-foreground">{d.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Part>
+          </div>
         </div>
       </main>
       <footer className="border-t">

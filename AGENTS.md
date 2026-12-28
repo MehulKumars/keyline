@@ -425,11 +425,12 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

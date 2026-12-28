@@ -85,6 +85,8 @@
 @utility type-display {
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
+  /* A word that is wider than a phone breaks instead of making the page scroll sideways. */
+  overflow-wrap: break-word;
 }
 
 /* Durations. Named by what moves, so pace can change per theme. */

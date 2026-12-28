@@ -4,7 +4,7 @@
       "id": "primer",
       "title": "Primer",
       "look": "White surfaces, ink buttons and a deep evergreen that only marks what is active.",
-      "goodFor": "The safe start: product sites, web apps, developer tools, anything without a brand yet.",
+      "goodFor": "The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
       "notFor": "Products that need to be loud in the first second.",
       "leads": "light"
     },
@@ -20,8 +20,8 @@
       "id": "folio",
       "title": "Folio",
       "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
-      "goodFor": "Reading: courses, docs, blogs, case studies, long explanations.",
-      "notFor": "Data tables and settings screens.",
+      "goodFor": "Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
+      "notFor": "Data tables, settings screens, and docs people search in.",
       "leads": "light"
     },
     {
@@ -29,7 +29,7 @@
       "title": "Enamel",
       "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
       "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
-      "notFor": "Calm products, health, finance.",
+      "notFor": "Calm products, health, finance, and games, which want Nightshift.",
       "leads": "light"
     },
     {
@@ -47,6 +47,38 @@
       "goodFor": "Games, films, music and media sites where pictures and video do the talking.",
       "notFor": "Text-heavy pages read in daylight.",
       "leads": "dark"
+    },
+    {
+      "id": "assay",
+      "title": "Assay",
+      "look": "Deep petrol, wide banknote headlines and figures that cannot be misread.",
+      "goodFor": "Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
+      "notFor": "Playful brands and pages that sell with big pictures.",
+      "leads": "light"
+    },
+    {
+      "id": "awning",
+      "title": "Awning",
+      "look": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.",
+      "goodFor": "Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
+      "notFor": "Banks, clinics, and screens full of warnings, which its orange would drown.",
+      "leads": "light"
+    },
+    {
+      "id": "decal",
+      "title": "Decal",
+      "look": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.",
+      "goodFor": "Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
+      "notFor": "Formal products, long reading and anything about money.",
+      "leads": "light"
+    },
+    {
+      "id": "plumb",
+      "title": "Plumb",
+      "look": "Black, white and true grey with square corners, light headlines and a small touch of brass.",
+      "goodFor": "Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
+      "notFor": "Products that need energy, and forms that need a loud button.",
+      "leads": "light"
     }
   ],
   "parts": [
@@ -2300,7 +2332,8 @@
       ],
       "rules": [
         "Say in the description how to add one",
-        "Write reasons in check as a sentence that helps to correct it"
+        "Write reasons in check as a sentence that helps to correct it",
+        "Put name on Tag input, not on the Field, and read the tags from FormData or onValueChange: onFormSubmit does not see them"
       ],
       "keywords": [
         "tags",
@@ -6103,7 +6136,7 @@
       "exports": [
         "Members"
       ],
-      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?",
+      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?",
       "needs": [
         "avatar",
         "badge",
@@ -6460,7 +6493,7 @@
       "exports": [
         "SplitInbox"
       ],
-      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?",
+      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?",
       "needs": [
         "button",
         "cn",
@@ -6648,6 +6681,7 @@
       "needs": [
         "badge",
         "cn",
+        "money",
         "table"
       ],
       "packages": []
@@ -7965,6 +7999,7 @@
         "form",
         "input",
         "password-field",
+        "unwired",
         "verify-code"
       ],
       "packages": []
@@ -8011,7 +8046,8 @@
         "form",
         "input",
         "password-field",
-        "sign-in"
+        "sign-in",
+        "unwired"
       ],
       "packages": []
     },
@@ -9224,7 +9260,7 @@
         "dashboardContent",
         "DashboardPage"
       ],
-      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?",
+      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?",
       "needs": [
         "alert",
         "app-shell",
@@ -9242,7 +9278,8 @@
         "sheet",
         "skeleton",
         "table",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9288,7 +9325,7 @@
         "inboxContent",
         "InboxPage"
       ],
-      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?",
+      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?",
       "needs": [
         "app-shell",
         "avatar",
@@ -9300,7 +9337,8 @@
         "split-inbox",
         "textarea",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9466,7 +9504,7 @@
         "settingsContent",
         "SettingsPage"
       ],
-      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?",
+      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?",
       "needs": [
         "alert",
         "app-shell",
@@ -9485,7 +9523,8 @@
         "switch",
         "tabs",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9531,7 +9570,7 @@
       "exports": [
         "BookingPage"
       ],
-      "props": "",
+      "props": "BookingPage: onBook?",
       "needs": [
         "booking-summary",
         "button",
@@ -9539,7 +9578,8 @@
         "site-footer",
         "site-header",
         "slot-picker",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": []
     },
@@ -9637,7 +9677,8 @@
         "input",
         "link",
         "radio-group",
-        "textarea"
+        "textarea",
+        "unwired"
       ],
       "packages": []
     },
@@ -9878,7 +9919,8 @@
         "cn",
         "field",
         "form",
-        "input"
+        "input",
+        "unwired"
       ],
       "packages": []
     },
@@ -10681,8 +10723,8 @@
         "tabs"
       ],
       "packages": [
-        "@phosphor-icons/react",
-        "larder"
+        "@example/larder",
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -10773,18 +10815,20 @@
       "exports": [
         "ShopPage"
       ],
-      "props": "CoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
+      "props": "ShopPage: onCheckout?\nCoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
       "needs": [
         "basket",
         "button",
         "cn",
         "description-list",
+        "money",
         "product-detail",
         "product-list",
         "sheet",
         "site-footer",
         "site-header",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -11032,7 +11076,8 @@
       "needs": [
         "cn",
         "sign-in",
-        "skeleton"
+        "skeleton",
+        "unwired"
       ],
       "packages": []
     },
@@ -11303,9 +11348,10 @@
       "title": "money",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Writes a price the way its country does, without empty decimals.",
+      "summary": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
       "useWhen": [
-        "Any price, total or fee on a screen"
+        "Any price, total or fee on a screen",
+        "Adding prices, tax or quantities: addUp, or toMinor and fromMinor for more than a sum"
       ],
       "avoidWhen": [
         "Bookkeeping, where every amount needs its decimals to line up"
@@ -11314,12 +11360,20 @@
         "currency",
         "price",
         "format",
-        "intl"
+        "intl",
+        "rounding",
+        "cents",
+        "total",
+        "tax"
       ],
       "source": "registry/lib/money.ts",
       "demo": null,
       "demos": [],
       "exports": [
+        "toMinor",
+        "fromMinor",
+        "percentOf",
+        "addUp",
         "money"
       ],
       "props": "",
@@ -11457,6 +11511,35 @@
         "KEY",
         "DARK",
         "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "unwired",
+      "title": "unwired",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+      "useWhen": [
+        "A page or block with an optional onSend, onSave or similar, before it is connected"
+      ],
+      "avoidWhen": [
+        "A real failure: say what happened and what to do next"
+      ],
+      "keywords": [
+        "handler",
+        "missing",
+        "development",
+        "callback",
+        "warning"
+      ],
+      "source": "registry/lib/unwired.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "unwired"
       ],
       "props": "",
       "needs": [],

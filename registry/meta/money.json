@@ -3,8 +3,11 @@
   "title": "money",
   "kind": "lib",
   "group": "Helpers",
-  "summary": "Writes a price the way its country does, without empty decimals.",
-  "useWhen": ["Any price, total or fee on a screen"],
+  "summary": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
+  "useWhen": [
+    "Any price, total or fee on a screen",
+    "Adding prices, tax or quantities: addUp, or toMinor and fromMinor for more than a sum"
+  ],
   "avoidWhen": ["Bookkeeping, where every amount needs its decimals to line up"],
-  "keywords": ["currency", "price", "format", "intl"]
+  "keywords": ["currency", "price", "format", "intl", "rounding", "cents", "total", "tax"]
 }

@@ -233,7 +233,9 @@ function useReadings(first: Tank[], live: boolean) {
       () =>
         setTanks((now) =>
           now.map((t) => {
-            const pull = t.mode === 'cooling' ? -0.05 : t.mode === 'alarm' ? 0.04 : 0
+            const off = t.temperature - t.target
+            // Stops near the goal, so a wall that stays on does not freeze or boil.
+            const pull = t.mode === 'cooling' && off > 0 ? -0.05 : t.mode === 'alarm' && off < 8 ? 0.04 : 0
             const next = t.temperature + pull + (Math.random() - 0.5) * 0.08
             return { ...t, temperature: next, history: [...t.history.slice(1), next] }
           }),
@@ -272,7 +274,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
   const [show, setShow] = useState('all')
   const [open, setOpen] = useState<string | null>(null)
   const [events, setEvents] = useState(content.events)
-  const root = useRef<HTMLDivElement>(null)
   const wall = useRef<HTMLUListElement>(null)
   const rows = state === 'empty' || state === 'loading' ? [] : tanks
   const alarms = rows.filter((t) => t.mode === 'alarm')
@@ -316,7 +317,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
 
   return (
     <div
-      ref={root}
       className={cn(
         'flex min-h-dvh flex-col bg-background text-foreground lg:h-dvh lg:overflow-hidden',
         className,
@@ -357,7 +357,8 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
             variant="ghost"
             aria-label="Fill the screen"
             className="max-sm:hidden"
-            onClick={() => root.current?.requestFullscreen?.()}
+            // The whole document, because the sheet with the details is drawn in the body.
+            onClick={() => document.documentElement.requestFullscreen?.()}
           >
             <ArrowsOutIcon />
           </Button>
