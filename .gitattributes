@@ -4,3 +4,4 @@ llms.txt linguist-generated
 packages/tokens/dist/** linguist-generated
 pnpm-lock.yaml linguist-generated
 packages/check/dist/** linguist-generated
+packages/mcp/dist/** linguist-generated

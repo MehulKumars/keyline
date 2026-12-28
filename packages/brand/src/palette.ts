@@ -16,8 +16,10 @@ export interface Palette {
   line: string
   brand: string
   onBrand: string
-  /** The brand colour where it can be seen on paper, otherwise ink. */
+  /** The readable shade of the brand colour, or ink where the brand is too pale for paper. */
   mark: string
+  /** The brand colour cannot be seen on paper, so it needs a tile behind the mark. */
+  pale: boolean
 }
 
 const read = (css: string | undefined): Oklch => {
@@ -40,7 +42,8 @@ export function palettes(spec: ThemeSpec): { light: Palette; dark: Palette } {
       line: hex('border-strong'),
       brand: hex('brand'),
       onBrand: hex('brand-foreground'),
-      mark: visible ? hex('brand') : hex('foreground'),
+      mark: visible ? hex('brand-text') : hex('foreground'),
+      pale: !visible,
     }
   }
   return { light: pick('light'), dark: pick('dark') }
