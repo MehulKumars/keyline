@@ -180,7 +180,7 @@ export function WeekView({
                 style={{ height: `${HOUR}rem` }}
               >
                 {i > 0 && (
-                  <span className="absolute top-0 right-full -translate-y-1/2 pr-2 text-muted-foreground text-xs tabular-nums">
+                  <span className="absolute top-0 right-full -translate-y-1/2 whitespace-nowrap pr-2 text-muted-foreground text-xs tabular-nums">
                     {new Intl.DateTimeFormat(locale, { hour: 'numeric' }).format(
                       new Date(2026, 0, 1, from + i),
                     )}
