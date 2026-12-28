@@ -1,0 +1,23 @@
+{
+  "name": "hatching",
+  "title": "Hatching",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+  "useWhen": [
+    "Marking what is not available: sold, closed, no data, blocked days",
+    "A narrow strip or margin that should read as empty on purpose",
+    "Real section drawings and material keys"
+  ],
+  "avoidWhen": [
+    "Whole pages or anything larger than a panel",
+    "Meaning that is only in the pattern: add a word",
+    "A loading state: use Skeleton"
+  ],
+  "rules": [
+    "The parent needs relative and isolate",
+    "Give text on top a plain background of its own",
+    "Use plain unless the material is meant"
+  ],
+  "keywords": ["pattern", "stripes", "unavailable", "diagonal lines", "section"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "dimensions",
+  "title": "Dimensions",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+  "useWhen": [
+    "Planners and configurators: shelves, prints, windows, rooms",
+    "Documentation that shows how large a part is"
+  ],
+  "avoidWhen": [
+    "Sizes that are known but not drawn to scale: write them in a table",
+    "Decoration around things nobody measures"
+  ],
+  "rules": [
+    "Say the size in text as well when it matters, the lines are hidden from screen readers",
+    "Use format to turn pixels into the unit of the reader"
+  ],
+  "keywords": ["blueprint", "measure", "size", "ruler", "width", "height"]
+}
