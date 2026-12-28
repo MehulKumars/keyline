@@ -1,0 +1,14 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "Switches between a few views of the same thing, with an indicator that slides.",
+  "useWhen": ["Two to six views at one level", "A pill switch for day, week, month"],
+  "avoidWhen": [
+    "Steps that must be done in order: use a numbered flow",
+    "Moving between pages of a site: use Navigation menu or Sidebar",
+    "Picking a value in a form: use Radio group"
+  ],
+  "keywords": ["tab", "segmented", "views"]
+}

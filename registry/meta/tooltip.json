@@ -1,0 +1,15 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A short label that appears on hover or keyboard focus.",
+  "useWhen": ["Naming an icon-only button, with its keyboard shortcut"],
+  "avoidWhen": [
+    "Anything a touch user needs: show it on the page",
+    "Buttons or links inside: use Popover",
+    "A preview of a link: use Preview card"
+  ],
+  "rules": ["Wrap the app in one TooltipProvider", "The trigger still needs its own aria-label"],
+  "keywords": ["hint", "label", "hover"]
+}

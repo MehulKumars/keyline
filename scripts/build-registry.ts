@@ -30,7 +30,7 @@ export interface Part extends PartMeta {
   packages: string[]
 }
 
-const OWNER = 'MehulKumars/millwork'
+const OWNER = 'MehulKumars/keyline'
 const root = join(import.meta.dirname, '..')
 const at = (...p: string[]) => join(root, ...p)
 const read = (p: string) => readFileSync(at(p), 'utf8')
@@ -159,8 +159,8 @@ const target = (f: string) => {
 const extra = existsSync(at('registry/items.gen.json')) ? JSON.parse(read('registry/items.gen.json')) : []
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'millwork',
-  homepage: 'https://mehulkumars.github.io/millwork',
+  name: 'keyline',
+  homepage: 'https://mehulkumars.github.io/keyline',
   items: [
     ...extra,
     ...parts.map((p) => ({
@@ -218,7 +218,7 @@ const index = ORDER.map((kind) => {
   .filter(Boolean)
   .join('\n\n')
 
-for (const file of ['AGENTS.md', 'skills/millwork/references/parts.md']) {
+for (const file of ['AGENTS.md', 'skills/keyline/references/parts.md']) {
   if (!existsSync(at(file))) continue
   const text = read(file)
   const next = text.replace(/(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/, `$1\n${index}\n$2`)
@@ -227,7 +227,7 @@ for (const file of ['AGENTS.md', 'skills/millwork/references/parts.md']) {
 
 writeFileSync(
   at('llms.txt'),
-  `# Millwork
+  `# Keyline
 
 > A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with \`npx shadcn@latest add ${OWNER}/<name>\`. Read DESIGN.md for the design rules first.
 

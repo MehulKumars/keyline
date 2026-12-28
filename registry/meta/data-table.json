@@ -1,0 +1,18 @@
+{
+  "name": "data-table",
+  "title": "Data table",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+  "useWhen": [
+    "An admin list the person searches and acts on",
+    "Up to a few thousand rows already in the browser"
+  ],
+  "avoidWhen": [
+    "A small fixed table: use Table",
+    "Server side paging or virtual rows: build on Table",
+    "Browsing on a phone first: use Item"
+  ],
+  "rules": ["The first column names the row and stays pinned on phones"],
+  "keywords": ["datagrid", "sort", "filter", "pagination", "admin"]
+}

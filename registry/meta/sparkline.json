@@ -1,0 +1,10 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "A tiny line of a series with a hover readout, drawn without a chart library.",
+  "useWhen": ["Beside a figure or in a table row to show its shape"],
+  "avoidWhen": ["The person needs to read values or dates: use Line chart"],
+  "keywords": ["trend", "mini chart"]
+}

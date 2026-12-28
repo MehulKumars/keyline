@@ -1,0 +1,15 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A list of actions or view settings under a button, with shortcuts, ticks and submenus.",
+  "useWhen": ["Secondary actions for a row, card or page", "View settings such as sort and visibility"],
+  "avoidWhen": [
+    "Picking a form value: use Select",
+    "Site navigation: use Navigation menu",
+    "Actions on right click: use Context menu as well as a visible button"
+  ],
+  "rules": ["Destructive items go last, after a separator"],
+  "keywords": ["menu", "actions", "overflow", "more"]
+}

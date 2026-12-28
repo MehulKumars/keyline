@@ -1,0 +1,11 @@
+{
+  "name": "toolbar",
+  "title": "Toolbar",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "A row of controls for the thing you are working on, one stop for Tab.",
+  "useWhen": ["Editors, canvases and table actions"],
+  "avoidWhen": ["One or two buttons: use Button", "Switching views: use Tabs"],
+  "rules": ["Icon buttons need aria-label"],
+  "keywords": ["actions", "editor", "formatting"]
+}
