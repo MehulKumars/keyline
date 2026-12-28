@@ -117,10 +117,14 @@ type Tab = 'dinners' | 'shopping' | 'you'
 function useApp(content: typeof phoneContent) {
   const [dinners, setDinners] = useState(content.dinners)
   const [shopping, setShopping] = useState(content.shopping)
+  // Here and not in the screen, which leaves the page when the tab changes.
+  const [eat, setEat] = useState<Record<string, boolean>>({ 'No meat': true })
   return {
     content,
     dinners,
     shopping,
+    eat,
+    setEat,
     bring: (dinner: string, dish: string, what: string, buy: string[]) => {
       setDinners((now) =>
         now.map((d) =>
@@ -143,6 +147,16 @@ function useApp(content: typeof phoneContent) {
         ),
       )
       setShopping((now) => now.filter((s) => s.dish !== dish.what))
+    },
+    /** Sets an empty table and returns its id, so it can be opened at once. */
+    plan: () => {
+      const id = `${Date.now()}`
+      const dishes = ['Main', 'Something green', 'Dessert'].map((wish) => ({ id: wish, wish }))
+      setDinners((now) => [
+        ...now,
+        { id, title: 'New dinner', when: 'No day yet', time: '19:00', where: 'At your place', dishes },
+      ])
+      return id
     },
     toggle: (id: string) =>
       setShopping((now) => now.map((s) => (s.id === id ? { ...s, bought: !s.bought } : s))),
@@ -226,7 +240,9 @@ function Dinners({ app, onOpen }: { app: App; onOpen: (id: string) => void }) {
           <EmptyTitle as="h2">No dinner planned</EmptyTitle>
           <EmptyDescription>Pick a day and invite people. Everyone says what they bring.</EmptyDescription>
           <EmptyActions>
-            <Button size="lg">Plan a dinner</Button>
+            <Button size="lg" onClick={() => onOpen(app.plan())}>
+              Plan a dinner
+            </Button>
           </EmptyActions>
         </Empty>
       </Screen>
@@ -484,7 +500,7 @@ function Shopping({ app }: { app: App }) {
 }
 
 function You({ app }: { app: App }) {
-  const [eat, setEat] = useState<Record<string, boolean>>({ 'No meat': true })
+  const { eat, setEat } = app
   return (
     <Screen title="You">
       <div className="flex items-center gap-4 pb-7">
@@ -555,7 +571,7 @@ function Phone({
               Your shopping list still works. Dinners come back with the connection.
             </EmptyDescription>
             <EmptyActions>
-              <Button size="lg" variant="secondary">
+              <Button size="lg" variant="secondary" onClick={() => location.reload()}>
                 Try again
               </Button>
             </EmptyActions>

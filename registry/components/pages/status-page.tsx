@@ -81,10 +81,7 @@ function sentence(services: Service[]) {
     : parts.join('. ')
 }
 
-export function StatusPage({
-  services = content.services,
-  checked = 'less than a minute ago',
-}: StatusPageProps) {
+export function StatusPage({ services = content.services, checked }: StatusPageProps) {
   const worst: State = services.some((s) => s.state === 'down')
     ? 'down'
     : services.some((s) => s.state === 'slow')
@@ -99,7 +96,7 @@ export function StatusPage({
             <a href="/" className="rounded-sm font-semibold">
               {content.name}
             </a>
-            <span className="text-foreground">Checked {checked}</span>
+            {checked && <span className="text-foreground">Checked {checked}</span>}
           </p>
           <look.icon
             aria-hidden
@@ -138,6 +135,7 @@ export function StatusPage({
         </p>
 
         <h2 className="type-display mt-20 text-3xl">What went wrong before</h2>
+        <p className="mt-2 text-muted-foreground text-sm">Invented examples. Put in your own.</p>
         <div className="mt-8 grid gap-12">
           {content.incidents.map((i) => (
             <article key={i.title} className="grid gap-x-10 gap-y-2 sm:grid-cols-[8rem_minmax(0,1fr)]">

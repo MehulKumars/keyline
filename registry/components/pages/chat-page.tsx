@@ -117,6 +117,9 @@ export const chatContent = {
       ],
     },
   ] as Talk[],
+  waiting: 'Reading the minutes',
+  placeholder: 'Ask about a decision',
+  footer: 'Check the passage before you rely on an answer.',
   /** What the stand-in answers to anything new. */
   reply:
     'I could not find a decision about that in the minutes. The nearest thing is the lift, which is replaced from 2 March 2026 [1].\n\nTry a year or the name of a room, or ask the board to put it on the list for the next meeting.',
@@ -152,6 +155,8 @@ export function ChatPage({
     state === 'empty' ? null : (content.talks[0]?.id ?? null),
   )
   const [status, setStatus] = useState<ChatProps['status']>('idle')
+  // Counts visits, so the chat is rebuilt when another one is opened, but not by the first question.
+  const [visit, setVisit] = useState(0)
   const [passage, setPassage] = useState(content.passages.find((p) => p.id === defaultPassage))
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -201,6 +206,7 @@ export function ChatPage({
   function open(id: string | null) {
     stop()
     setPassage(undefined)
+    setVisit((n) => n + 1)
     setCurrent(id)
     // A new question starts with typing.
     if (id === null) requestAnimationFrame(() => main.current?.querySelector('textarea')?.focus())
@@ -286,7 +292,7 @@ export function ChatPage({
                 Answers are not available right now. You can still read earlier ones.
               </AlertTitle>
               <AlertActions className="mt-0 shrink-0">
-                <Button size="sm" variant="outline">
+                <Button size="sm" variant="outline" onClick={() => location.reload()}>
                   Try again
                 </Button>
               </AlertActions>
@@ -310,7 +316,7 @@ export function ChatPage({
             </div>
           ) : (
             <Chat
-              key={current ?? 'new'}
+              key={visit}
               messages={talk?.messages ?? []}
               status={status}
               onSend={send}
@@ -326,8 +332,8 @@ export function ChatPage({
                     ),
                   ))
               }
-              waitingLabel="Looking through 148 minutes"
-              placeholder="Ask about a decision"
+              waitingLabel={content.waiting}
+              placeholder={content.placeholder}
               empty={
                 <div className="grid gap-1.5">
                   <h2 className="type-display text-3xl">{content.greeting}</h2>
@@ -335,13 +341,14 @@ export function ChatPage({
                 </div>
               }
               suggestions={content.suggestions}
-              footer="Check the passage before you rely on an answer."
+              footer={content.footer}
               openSource={passage && `#passage-${passage.id}`}
             />
           )}
           {passage && (
             <aside
               aria-label="Passage"
+              onKeyDown={(event) => event.key === 'Escape' && setPassage(undefined)}
               className="flex w-full max-w-88 shrink-0 flex-col border-l bg-sunken transition-[opacity,translate] duration-base ease-out max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-40 max-lg:bg-background max-lg:shadow-lg starting:translate-x-2 starting:opacity-0 motion-reduce:starting:translate-x-0"
             >
               <header className="flex items-start gap-3 p-4 pb-3">
@@ -354,6 +361,8 @@ export function ChatPage({
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Close the passage"
+                  // biome-ignore lint/a11y/noAutofocus: opened by a press, and it covers what was pressed
+                  autoFocus
                   className="-mt-1 -mr-1"
                   onClick={() => setPassage(undefined)}
                 >

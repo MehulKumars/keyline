@@ -75,7 +75,10 @@ const tiles = {
         if (i % 5 !== 2) return <circle key={i} cx={x} cy={y} r={0.9} fill="currentColor" stroke="none" />
         const r = at(4 + next() * 2)
         const a = next() * 6.28
-        const p = [0, 2.2, 4.1].map((t) => `${x + r * Math.cos(a + t)} ${y + r * Math.sin(a + t)}`)
+        const tenth = (v: number) => Math.round(v * 10) / 10
+        const p = [0, 2.2, 4.1].map(
+          (t) => `${tenth(x + r * Math.cos(a + t))} ${tenth(y + r * Math.sin(a + t))}`,
+        )
         return <path key={i} d={`M${p.join('L')}Z`} strokeLinejoin="round" />
       })
     },

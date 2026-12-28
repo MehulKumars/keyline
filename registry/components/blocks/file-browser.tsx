@@ -12,7 +12,7 @@ import {
   ListIcon,
   SquaresFourIcon,
 } from '@phosphor-icons/react'
-import { type KeyboardEvent, type MouseEvent, type ReactNode, useRef, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Breadcrumb } from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -83,6 +83,14 @@ export function FileBrowser({
   const [at, setAt] = useState(0)
   const anchor = useRef(0)
   const list = useRef<HTMLDivElement>(null)
+  const entered = useRef<BrowserFile[] | null>(null)
+
+  // The row that had the focus is gone after a folder was opened with Enter.
+  useEffect(() => {
+    if (!entered.current || entered.current === files || loading) return
+    entered.current = null
+    list.current?.querySelector<HTMLElement>('[role=option]')?.focus()
+  }, [files, loading])
 
   const sorted = [...files].sort((a, b) => {
     // Folders stay on top, whatever the order.
@@ -146,6 +154,7 @@ export function FileBrowser({
       list.current?.querySelectorAll<HTMLElement>('[role=option]')[to]?.focus()
     } else if (event.key === 'Enter' && file) {
       event.preventDefault()
+      if (file.kind === 'folder') entered.current = files
       onOpen(file)
     } else if (event.key === ' ' && file) {
       event.preventDefault()

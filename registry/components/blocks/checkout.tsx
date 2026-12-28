@@ -67,6 +67,12 @@ export function Checkout({
   ...props
 }: CheckoutProps) {
   const [way, setWay] = useState(deliveries[0]?.value ?? '')
+  // Kept here, because the fields leave the page while collecting is chosen.
+  const [address, setAddress] = useState({ street: '', city: '', postcode: '' })
+  const part = (name: keyof typeof address) => ({
+    value: address[name],
+    onValueChange: (value: string) => setAddress((now) => ({ ...now, [name]: value })),
+  })
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string>()
   const show = (amount: number) => (amount === 0 ? 'Free' : money(amount, currency, locale))
@@ -176,18 +182,23 @@ export function Checkout({
               <>
                 <Field name="street">
                   <FieldLabel>House and street</FieldLabel>
-                  <Input required autoComplete="street-address" />
+                  <Input required autoComplete="street-address" {...part('street')} />
                   <FieldError match="valueMissing">Enter the house number and the street.</FieldError>
                 </Field>
                 <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]">
                   <Field name="city">
                     <FieldLabel>City</FieldLabel>
-                    <Input required autoComplete="address-level2" />
+                    <Input required autoComplete="address-level2" {...part('city')} />
                     <FieldError match="valueMissing">Enter the city.</FieldError>
                   </Field>
                   <Field name="postcode">
                     <FieldLabel>{postcode.label}</FieldLabel>
-                    <Input required pattern={postcode.pattern} autoComplete="postal-code" />
+                    <Input
+                      required
+                      pattern={postcode.pattern}
+                      autoComplete="postal-code"
+                      {...part('postcode')}
+                    />
                     <FieldError match="valueMissing">Enter the {postcode.label}.</FieldError>
                     <FieldError match="patternMismatch">It looks like {postcode.example}.</FieldError>
                   </Field>
@@ -206,7 +217,7 @@ export function Checkout({
               </Alert>
             )}
             <Button type="submit" size="lg" loading={busy} className="w-full">
-              Pay {show(total)}
+              {total === 0 ? 'Place the order' : `Pay ${show(total)}`}
             </Button>
             {note && <p className="text-muted-foreground text-sm">{note}</p>}
           </div>

@@ -161,7 +161,7 @@ function Composer({
 
   useEffect(() => {
     if (!draft.at) return
-    setText(draft.text)
+    setText((now) => (now.trim() ? `${now.trimEnd()}\n${draft.text}` : draft.text))
     box.current?.focus()
   }, [draft])
 
@@ -245,6 +245,8 @@ function Composer({
           onKeyDown={(event) => {
             // Enter also confirms a word in Japanese, Chinese and Korean typing.
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            // A phone keyboard has no Shift Enter. There Enter starts a line and the button sends.
+            if (window.matchMedia('(pointer: coarse)').matches) return
             event.preventDefault()
             send()
           }}
@@ -445,7 +447,7 @@ export function Chat({
           <Button
             variant="outline"
             size="sm"
-            className="-translate-x-1/2 absolute bottom-3 left-1/2 rounded-full shadow-md"
+            className="-translate-x-1/2 absolute bottom-3 left-1/2"
             onClick={() => toEnd('smooth')}
           >
             <ArrowDownIcon weight="bold" /> Newest

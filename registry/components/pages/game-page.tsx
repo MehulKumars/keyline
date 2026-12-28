@@ -1,7 +1,7 @@
 'use client'
 
 import { DropIcon, FireIcon } from '@phosphor-icons/react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { DialogueBox, type DialogueLine } from '@/components/blocks/dialogue-box'
 import { GameHero } from '@/components/blocks/game-hero'
 import { Hud, HudBar, HudCount } from '@/components/blocks/hud-bars'
@@ -181,6 +181,15 @@ function Shot({
 /** Wind, made in the browser from noise, so there is no file to load. Returns a switch for it. */
 function useWind() {
   const wind = useRef<{ context: AudioContext; volume: GainNode } | null>(null)
+  const rest = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(
+    () => () => {
+      clearTimeout(rest.current)
+      wind.current?.context.close()
+      wind.current = null
+    },
+    [],
+  )
   return (on: boolean) => {
     if (on && !wind.current) {
       const context = new AudioContext()
@@ -204,7 +213,10 @@ function useWind() {
     }
     const w = wind.current
     if (!w) return
+    clearTimeout(rest.current)
     if (on) w.context.resume()
+    // After the fade there is nothing left to compute.
+    else rest.current = setTimeout(() => w.context.suspend(), 800)
     w.volume.gain.setTargetAtTime(on ? 0.5 : 0, w.context.currentTime, on ? 0.9 : 0.12)
   }
 }

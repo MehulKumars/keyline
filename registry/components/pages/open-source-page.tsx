@@ -84,7 +84,7 @@ function LiveProof() {
   const parts = blot(log)
   const covered = parts.filter((p) => p.as).length
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-background text-foreground shadow-lg lg:grid-cols-2">
+    <div className="panel grid overflow-hidden lg:grid-cols-2">
       <div className="flex min-w-0 flex-col p-5 sm:p-6">
         <label htmlFor="blot-log" className="font-semibold">
           Your log
@@ -116,7 +116,7 @@ function LiveProof() {
             className="text-background hover:bg-background/15"
           />
         </div>
-        <pre className="wrap-break-word mt-4 min-h-52 flex-1 whitespace-pre-wrap py-2 font-mono text-sm leading-relaxed">
+        <pre className="wrap-break-word mt-4 min-h-52 flex-1 whitespace-pre-wrap py-2 font-mono text-sm">
           {parts.map((p, i) =>
             p.as ? (
               <span
