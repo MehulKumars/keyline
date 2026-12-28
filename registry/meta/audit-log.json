@@ -1,0 +1,15 @@
+{
+  "name": "audit-log",
+  "title": "Audit log",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers \"who changed this?\"",
+  "useWhen": ["Workspaces where people must be able to prove who did something"],
+  "avoidWhen": ["The history of one thing with comments: use Activity feed"],
+  "rules": [
+    "Write what was done as a sentence, and keep before and after",
+    "Include keys and the system itself, not only people",
+    "Export what the filters show"
+  ],
+  "keywords": ["audit", "history", "compliance", "security log", "events", "who changed"]
+}
