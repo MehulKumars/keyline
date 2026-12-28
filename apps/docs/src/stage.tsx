@@ -78,10 +78,15 @@ export function Frame({
     if (pad) doc.body.style.padding = '1.5rem'
     const root = doc.getElementById('root')
     if (!root) return
-    const measure = () =>
-      setTall(Math.min(max, Math.ceil(root.getBoundingClientRect().height) + (pad ? 48 : 0)))
+    const measure = () => {
+      const content = Math.ceil(root.getBoundingClientRect().height)
+      // Small parts get spare room, so their menus and popovers can open inside the frame.
+      setTall(pad ? Math.max(360, content + 48) : Math.min(max, content))
+    }
     watcher.current?.disconnect()
-    watcher.current = new ResizeObserver(measure)
+    // Must be the frame's own observer: one from this window never reports on another document.
+    const Observer = (doc.defaultView as typeof window).ResizeObserver
+    watcher.current = new Observer(measure)
     watcher.current.observe(root)
     measure()
   }

@@ -1,6 +1,7 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
 import { kindTitle, type PartLine, parts, search, shelves } from './lib/catalog'
 
@@ -68,24 +69,26 @@ export function PartsIndex({ className, hotkey }: { className?: string; hotkey?:
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: arrow keys are a shortcut on top of real links
     <div ref={box} onKeyDown={walk} className={cn('flex flex-col', className)}>
-      <div className="relative shrink-0 px-3 pt-4 pb-3">
-        <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-5.5 size-4 -translate-y-[calc(50%-0.125rem)] text-muted-foreground" />
-        <input
-          ref={input}
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Find in ${parts.length} parts`}
-          aria-label="Find a part"
-          autoComplete="off"
-          spellCheck={false}
-          className="h-control-md w-full rounded-md border border-input bg-background pr-8 pl-8.5 text-foreground text-sm placeholder:text-muted-foreground"
-        />
-        {hotkey && !query && (
-          <kbd className="absolute top-1/2 right-5.5 -translate-y-[calc(50%-0.125rem)] font-mono text-muted-foreground text-xs">
-            /
-          </kbd>
-        )}
+      <div className="shrink-0 px-3 pt-4 pb-3">
+        <InputGroup>
+          <InputGroupAddon>
+            <MagnifyingGlassIcon />
+          </InputGroupAddon>
+          <InputGroupInput
+            ref={input}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Find in ${parts.length} parts`}
+            aria-label="Find a part"
+            autoComplete="off"
+            spellCheck={false}
+          />
+          {hotkey && !query && (
+            <InputGroupAddon>
+              <kbd className="font-mono text-xs">/</kbd>
+            </InputGroupAddon>
+          )}
+        </InputGroup>
       </div>
       <nav
         data-list
@@ -116,7 +119,7 @@ export function PartsIndex({ className, hotkey }: { className?: string; hotkey?:
               </h2>
               {shelf.groups.map(({ group, parts }) => (
                 <div key={group} className="mt-2">
-                  {shelf.groups.length > 1 && (
+                  {shelf.groups.length > 1 && group !== shelf.title && (
                     <h3 className="px-2 py-1 text-muted-foreground text-xs">{group}</h3>
                   )}
                   {parts.map((p) => (

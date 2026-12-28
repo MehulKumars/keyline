@@ -1,8 +1,8 @@
-import { Dialog } from '@base-ui/react/dialog'
-import { GithubLogoIcon, ListIcon, MoonIcon, SunIcon, XIcon } from '@phosphor-icons/react'
+import { GithubLogoIcon, ListIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
 import { repoUrl } from './lib/catalog'
 import { setLook, useLook } from './lib/theme'
@@ -32,38 +32,26 @@ function IndexSheet({ className }: { className?: string }) {
   // A new page is the reason to close.
   useEffect(() => setOpen(false), [pathname])
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
         render={<Button variant="ghost" size="icon" aria-label="Open the menu" className={className} />}
       >
         <ListIcon />
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 bg-overlay transition-opacity duration-panel ease-out data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup
-          className={cn(
-            'fixed inset-y-0 left-0 flex w-80 max-w-[calc(100vw-3rem)] flex-col bg-popover text-popover-foreground shadow-lg outline-none',
-            'transition-transform duration-drawer ease-drawer data-ending-style:-translate-x-full data-starting-style:-translate-x-full',
-            'motion-reduce:transition-opacity motion-reduce:data-ending-style:translate-x-0 motion-reduce:data-starting-style:translate-x-0 motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0',
-          )}
-        >
-          <div className="flex h-14 shrink-0 items-center justify-between pr-2 pl-5">
-            <Dialog.Title className="type-display text-lg">Keyline</Dialog.Title>
-            <Dialog.Close render={<Button variant="ghost" size="icon" aria-label="Close the menu" />}>
-              <XIcon />
-            </Dialog.Close>
-          </div>
-          <nav aria-label="Pages" className="grid border-b px-3 pb-3 md:hidden">
-            {PLACES.map(([to, name]) => (
-              <Link key={to} to={to} className="rounded-md px-2 py-2.5 font-medium hover:bg-accent">
-                {name}
-              </Link>
-            ))}
-          </nav>
-          <PartsIndex className="min-h-0 flex-1" />
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+      </SheetTrigger>
+      <SheetContent side="left">
+        <SheetHeader>
+          <SheetTitle className="type-display">Keyline</SheetTitle>
+        </SheetHeader>
+        <nav aria-label="Pages" className="grid border-b px-3 pb-3 md:hidden">
+          {PLACES.map(([to, name]) => (
+            <Link key={to} to={to} className="rounded-md px-2 py-2.5 font-medium hover:bg-accent">
+              {name}
+            </Link>
+          ))}
+        </nav>
+        <PartsIndex className="min-h-0 flex-1" />
+      </SheetContent>
+    </Sheet>
   )
 }
 

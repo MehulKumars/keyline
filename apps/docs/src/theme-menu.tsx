@@ -1,7 +1,13 @@
-import { Menu } from '@base-ui/react/menu'
-import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react'
+import { CaretDownIcon } from '@phosphor-icons/react'
 import { themes } from '@tokens/themes'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/cn'
 import { setLook, useThemeSpec } from './lib/theme'
 
@@ -25,34 +31,22 @@ export function ThemeChip({ theme, className }: { theme: string; className?: str
 export function ThemeMenu() {
   const spec = useThemeSpec()
   return (
-    <Menu.Root modal={false}>
-      <Menu.Trigger render={<Button variant="ghost" aria-label={`Theme: ${spec.title}`} />}>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger render={<Button variant="ghost" aria-label={`Theme: ${spec.title}`} />}>
         <ThemeChip theme={spec.id} />
         <span className="max-sm:hidden">{spec.title}</span>
         <CaretDownIcon weight="bold" className="size-3! text-muted-foreground" />
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner align="end" sideOffset={6} className="z-50">
-          <Menu.Popup className="w-60 origin-(--transform-origin) rounded-lg bg-popover p-1 text-popover-foreground shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press">
-            <Menu.RadioGroup value={spec.id} onValueChange={(theme: string) => setLook({ theme })}>
-              {themes.map((t) => (
-                <Menu.RadioItem
-                  key={t.id}
-                  value={t.id}
-                  closeOnClick={false}
-                  className="flex min-h-control-md cursor-default select-none items-center gap-3 rounded-inner-1 px-2 text-sm outline-none [--outer-radius:var(--radius-lg)] data-highlighted:bg-accent"
-                >
-                  <ThemeChip theme={t.id} />
-                  {t.title}
-                  <Menu.RadioItemIndicator className="ml-auto">
-                    <CheckIcon weight="bold" className="size-3.5" />
-                  </Menu.RadioItemIndicator>
-                </Menu.RadioItem>
-              ))}
-            </Menu.RadioGroup>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup value={spec.id} onValueChange={(theme: string) => setLook({ theme })}>
+          {themes.map((t) => (
+            <DropdownMenuRadioItem key={t.id} value={t.id} closeOnClick={false}>
+              {t.title}
+              <ThemeChip theme={t.id} className="ml-auto" />
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

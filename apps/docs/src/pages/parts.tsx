@@ -17,7 +17,7 @@ export default function PartsPage() {
             {shelf.groups.map(({ group, parts }) => (
               <div key={group} className="mt-6 border-t pt-4 md:grid md:grid-cols-[9rem_1fr] md:gap-6">
                 <h3 className="pb-2 text-muted-foreground text-sm md:pt-2">
-                  {shelf.groups.length > 1 ? group : ''}
+                  {shelf.groups.length > 1 && group !== shelf.title ? group : ''}
                 </h3>
                 <ul>
                   {parts.map((p) => (

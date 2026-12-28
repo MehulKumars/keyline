@@ -1,34 +1,11 @@
-import { CheckIcon, CopyIcon } from '@phosphor-icons/react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { CodeBlock } from '@/components/ui/code-block'
+import { CopyButton } from '@/components/ui/copy-button'
 import { cn } from '@/lib/cn'
 import type { Lang, Line } from './lib/highlight'
-import { useCopy } from './lib/hooks'
 
-export function CopyButton({
-  text,
-  label = 'Copy',
-  className,
-}: {
-  text: string
-  label?: string
-  className?: string
-}) {
-  const [copied, copy] = useCopy()
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-label={copied ? 'Copied' : label}
-      onClick={() => copy(text)}
-      className={className}
-    >
-      {copied ? <CheckIcon weight="bold" /> : <CopyIcon />}
-    </Button>
-  )
-}
-
-/** One line to paste in a terminal. The whole line copies. */
+/** One line to paste in a terminal. */
 export function Command({ children, className }: { children: string; className?: string }) {
   return (
     <div
@@ -40,7 +17,7 @@ export function Command({ children, className }: { children: string; className?:
       <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm">
         {children}
       </code>
-      <CopyButton text={children} label="Copy the command" />
+      <CopyButton value={children} label="Copy the command" />
     </div>
   )
 }
@@ -53,15 +30,14 @@ export function Code({
   name,
 }: {
   code: string
-  lang?: Lang | 'text'
+  lang?: Lang
   className?: string
-  name?: ReactNode
+  name?: string
 }) {
   const [lines, setLines] = useState<Line[] | null>(null)
   useEffect(() => {
     let live = true
     setLines(null)
-    if (lang === 'text') return
     import('./lib/highlight')
       .then((m) => m.highlight(code.trimEnd(), lang))
       .then((next) => live && setLines(next))
@@ -70,45 +46,32 @@ export function Code({
       live = false
     }
   }, [code, lang])
-  const shown: Line[] =
-    lines ??
-    code
-      .trimEnd()
-      .split('\n')
-      .map((content) => [{ content }])
   return (
-    <div className={cn('relative overflow-hidden rounded-xl bg-muted', className)}>
-      <div className="absolute top-2 right-2 z-10 rounded-md bg-muted">
-        <CopyButton text={code} label="Copy the code" />
-      </div>
-      {name && <p className="px-5 pt-4 font-mono text-muted-foreground text-xs">{name}</p>}
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard */}
-      <pre tabIndex={0} className="overflow-x-auto p-5 font-mono text-sm leading-relaxed">
-        <code className="block w-max min-w-full">
-          {shown.map((line, i) => (
-            <span key={i} className="block min-h-[1lh]">
-              {line.map((t, j) => (
-                <span key={j} style={t.color ? { color: t.color } : undefined}>
+    <CodeBlock code={code} filename={name} className={className}>
+      {lines?.map((line, i) => (
+        <span key={i} className="px-4">
+          {line.length
+            ? line.map((t, j) => (
+                <span key={j} style={{ color: t.color }}>
                   {t.content}
                 </span>
-              ))}
-            </span>
-          ))}
-        </code>
-      </pre>
-    </div>
+              ))
+            : ' '}
+        </span>
+      ))}
+    </CodeBlock>
   )
 }
 
 /** A long file, folded to its first lines until asked for. */
-export function LongCode({ code, name, lang }: { code: string; name: ReactNode; lang?: Lang }) {
+export function LongCode({ code, name, lang }: { code: string; name: string; lang?: Lang }) {
   const count = code.trimEnd().split('\n').length
   const [open, setOpen] = useState(count <= 32)
   return (
     <div className="relative">
       <Code code={code} name={name} lang={lang} className={open ? undefined : 'max-h-96'} />
       {!open && (
-        <div className="absolute inset-x-0 bottom-0 flex justify-center rounded-b-xl bg-linear-to-t from-40% from-muted to-transparent pt-20 pb-5">
+        <div className="absolute inset-x-px bottom-px flex justify-center rounded-b-lg bg-linear-to-t from-40% from-sunken to-transparent pt-20 pb-5">
           <Button variant="outline" onClick={() => setOpen(true)}>
             Show all {count} lines
           </Button>
