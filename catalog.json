@@ -1080,7 +1080,6 @@
       "source": "registry/components/ui/code-block.tsx",
       "demo": "registry/demos/code-block.tsx",
       "demos": [
-        "Storage",
         "Highlighted",
         "Command"
       ],
@@ -7598,9 +7597,7 @@
       "needs": [
         "cn"
       ],
-      "packages": [
-        ", "
-      ]
+      "packages": []
     },
     {
       "name": "newsletter",
@@ -8801,9 +8798,7 @@
         "site-footer",
         "site-header"
       ],
-      "packages": [
-        ",\n      },\n      {\n        what: "
-      ]
+      "packages": []
     },
     {
       "name": "status-page",
@@ -9170,9 +9165,7 @@
         "site-header",
         "toggle-group"
       ],
-      "packages": [
-        " items={content.reads.map((name) => ({ name }))} "
-      ]
+      "packages": []
     },
     {
       "name": "article-page",
@@ -9297,7 +9290,6 @@
         "LibraryDocs"
       ],
       "exports": [
-        "forecast",
         "DocsPage"
       ],
       "props": "",
@@ -9311,8 +9303,7 @@
         "tabs"
       ],
       "packages": [
-        "@phosphor-icons/react",
-        "larder"
+        "@phosphor-icons/react"
       ]
     },
     {

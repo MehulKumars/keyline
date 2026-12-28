@@ -6875,9 +6875,6 @@
       "categories": [
         "site"
       ],
-      "dependencies": [
-        ", "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/cn"
       ],
@@ -7484,9 +7481,6 @@
       "categories": [
         "company-pages"
       ],
-      "dependencies": [
-        ",\n      },\n      {\n        what: "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/link",
@@ -7675,9 +7669,6 @@
       "categories": [
         "landing-pages"
       ],
-      "dependencies": [
-        " items={content.reads.map((name) => ({ name }))} "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
         "MehulKumars/keyline/button-variants",
@@ -7756,8 +7747,7 @@
         "reading"
       ],
       "dependencies": [
-        "@phosphor-icons/react",
-        "larder"
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
