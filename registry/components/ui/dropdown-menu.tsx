@@ -1,3 +1,5 @@
+'use client'
+
 import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 import { CaretRightIcon, CheckIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
@@ -18,11 +20,15 @@ export function DropdownMenuContent({
   align = 'start',
   sideOffset = 6,
   alignOffset,
+  container,
   ...props
 }: Styled<MenuPrimitive.Popup.Props> &
-  Pick<MenuPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset'>) {
+  Pick<MenuPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset'> & {
+    /** Where the menu is drawn. Only needed inside something that fills the screen. */
+    container?: MenuPrimitive.Portal.Props['container']
+  }) {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Positioner
         className="z-50 outline-none"
         side={side}

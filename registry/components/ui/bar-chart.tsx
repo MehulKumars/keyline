@@ -1,3 +1,5 @@
+'use client'
+
 import { Bar, CartesianGrid, BarChart as Plot, XAxis, YAxis } from 'recharts'
 import {
   ChartContainer,

@@ -1,3 +1,5 @@
+'use client'
+
 import { Input } from '@base-ui/react/input'
 import { Popover } from '@base-ui/react/popover'
 import { CalendarBlankIcon } from '@phosphor-icons/react'

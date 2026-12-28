@@ -1,3 +1,5 @@
+'use client'
+
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'

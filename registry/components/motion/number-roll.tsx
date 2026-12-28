@@ -1,4 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
+'use client'
+
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { type ComponentProps, type CSSProperties, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { ease } from '@/lib/motion'
@@ -91,20 +93,22 @@ export function NumberRoll({
     >
       <span className="sr-only">{formatter.format(value)}</span>
       <span aria-hidden="true" className="inline-flex select-none">
-        <AnimatePresence initial={false}>
-          {signs.map((s) => (
-            <motion.span
-              key={s.key}
-              className="inline-block"
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 'auto', opacity: 1 }}
-              exit={{ width: 0, opacity: 0 }}
-              transition={{ duration: duration / 2000, ease: ease.out }}
-            >
-              {'digit' in s ? <Digit digit={s.digit as number} rising={rising} /> : s.text}
-            </motion.span>
-          ))}
-        </AnimatePresence>
+        <MotionConfig reducedMotion="user">
+          <AnimatePresence initial={false}>
+            {signs.map((s) => (
+              <motion.span
+                key={s.key}
+                className="inline-block"
+                initial={{ width: 0, opacity: 0 }}
+                animate={{ width: 'auto', opacity: 1 }}
+                exit={{ width: 0, opacity: 0 }}
+                transition={{ duration: duration / 2000, ease: ease.out }}
+              >
+                {'digit' in s ? <Digit digit={s.digit as number} rising={rising} /> : s.text}
+              </motion.span>
+            ))}
+          </AnimatePresence>
+        </MotionConfig>
       </span>
     </span>
   )

@@ -1,3 +1,5 @@
+'use client'
+
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { CaretDownIcon, PlusIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/cn'

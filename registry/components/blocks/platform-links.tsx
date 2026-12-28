@@ -1,3 +1,5 @@
+'use client'
+
 import {
   AndroidLogoIcon,
   AppleLogoIcon,
@@ -12,7 +14,7 @@ import {
   WindowsLogoIcon,
 } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 const ICONS = {
@@ -52,10 +54,7 @@ export function PlatformLinks({ links, layout = 'row', className, ...props }: Pl
           const Mark = ICONS[l.icon]
           return (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="group flex min-h-16 flex-wrap items-center gap-x-4 rounded-sm py-3 transition-colors duration-quick hover:bg-muted"
-              >
+              <a href={l.href} className="group flex min-h-16 flex-wrap items-center gap-x-4 rounded-sm py-3">
                 <Mark aria-hidden className="size-6 shrink-0" />
                 <span className="font-semibold text-lg decoration-brand-line underline-offset-4 group-hover:underline">
                   {l.label}

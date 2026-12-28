@@ -49,6 +49,14 @@ const FONTS: Record<string, string> = {
   Literata: 'literata',
   Onest: 'onest',
   'Big Shoulders': 'big-shoulders',
+  'Atkinson Hyperlegible Next': 'atkinson-hyperlegible-next',
+  'Atkinson Hyperlegible Mono': 'atkinson-hyperlegible-mono',
+  Besley: 'besley',
+  Cabin: 'cabin',
+  Signika: 'signika',
+  Nunito: 'nunito',
+  'Sour Gummy': 'sour-gummy',
+  'Familjen Grotesk': 'familjen-grotesk',
 }
 
 const rename = (t: Tokens) =>
