@@ -3218,6 +3218,25 @@
       ]
     },
     {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/prose.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prose.tsx"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",

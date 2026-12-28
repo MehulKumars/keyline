@@ -19,6 +19,7 @@
 - [Code block](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
 - [Copy button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
 - [Description list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Prose](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/prose.tsx): Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - [Separator](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
 - [Alert](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
 - [Empty](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
