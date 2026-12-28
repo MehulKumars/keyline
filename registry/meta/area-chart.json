@@ -1,0 +1,10 @@
+{
+  "name": "area-chart",
+  "title": "Area chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "A total over time, optionally stacked into what it is made of.",
+  "useWhen": ["Volume or a total and its parts over time"],
+  "avoidWhen": ["Comparing series that cross: use Line chart"],
+  "keywords": ["stacked", "volume", "graph"]
+}
