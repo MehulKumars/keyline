@@ -1,0 +1,10 @@
+{
+  "name": "menu-styles",
+  "title": "Menu styles",
+  "kind": "lib",
+  "group": "Overlays",
+  "summary": "Class names shared by the dropdown and context menus.",
+  "useWhen": ["Building another menu-like list that should match"],
+  "avoidWhen": ["Using a menu: use Dropdown menu or Context menu"],
+  "keywords": ["menu", "classes"]
+}

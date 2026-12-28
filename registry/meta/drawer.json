@@ -1,0 +1,14 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+  "useWhen": [
+    "Actions or choices on a phone, within reach of the thumb",
+    "A list that rests half open over a map or page"
+  ],
+  "avoidWhen": ["Desktop side panels: use Sheet", "A short list of actions on desktop: use Dropdown menu"],
+  "rules": ["Use full together with snapPoints"],
+  "keywords": ["bottom sheet", "mobile", "swipe", "snap"]
+}
