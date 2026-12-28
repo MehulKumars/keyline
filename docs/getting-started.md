@@ -114,6 +114,8 @@ Then say what you want, name Keyline, and name a theme:
 
 > Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
 
+For a whole project, take a [recipe](recipes.md): what to settle first, which parts in which order, and a prompt to paste. There are twelve, from a small shop to restyling a project you already have.
+
 Without the plugin, three files are there for it to read. [llms.txt](../llms.txt) lists every part in one line each. [catalog.json](../catalog.json) says when to use a part and when to use another one. [DESIGN.md](../DESIGN.md) holds the rules that keep a page from looking machine-made.
 
 ## When something looks wrong
