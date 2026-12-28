@@ -47,7 +47,7 @@ export function Certificate({
         aria-label={`Certificate for ${person}: ${course}`}
         className={cn(
           'bg-card p-3 text-card-foreground shadow-sm @3xl:aspect-[297/210] @3xl:p-5',
-          'print:aspect-auto print:h-[184mm] print:break-inside-avoid print:bg-transparent print:p-0 print:text-foreground print:shadow-none print:[color-scheme:light]',
+          'print:aspect-auto print:h-[180mm] print:break-inside-avoid print:bg-transparent print:p-0 print:text-foreground print:shadow-none print:[color-scheme:light]',
           'print:[--background:Canvas] print:[--border-strong:CanvasText] print:[--foreground:CanvasText] print:[--muted-foreground:color-mix(in_oklab,CanvasText_72%,Canvas)]',
           className,
         )}

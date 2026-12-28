@@ -112,7 +112,7 @@ const problems: Problem[] = [
     starter: 'function twoGifts(prices, voucher) {\n  \n}',
     cases: [
       { say: '15 is the 4 at place 0 and the 11 at place 2.', args: [[4, 7, 11, 20], 15], want: [0, 2] },
-      { say: 'The same gift cannot be taken twice.', args: [[5, 8, 2], 10], want: [] },
+      { say: 'The same gift cannot be taken twice.', args: [[5, 8, 3], 10], want: [] },
       { say: 'Two gifts may cost the same.', args: [[3, 6, 3], 6], want: [0, 2] },
     ],
     hints: [

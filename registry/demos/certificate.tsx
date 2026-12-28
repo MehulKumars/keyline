@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 /** For a programming course. Print it to see the sheet. */
 export function PythonCourse() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10 print:max-w-none print:p-0">
       <Certificate
         actions={
           <Button variant="secondary" onClick={() => window.print()}>
