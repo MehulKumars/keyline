@@ -6,14 +6,15 @@ export function Article() {
   return (
     <Prose size="lg">
       <p>
-        A lock on a canal does one thing: it lets a boat change height without the water running away. The hard
-        part is not the gates. It is knowing <a href="#levels">when both sides are level</a>, because a gate that
-        opens a hand’s width too early will not close again.
+        A lock on a canal does one thing: it lets a boat change height without the water running away. The
+        hard part is not the gates. It is knowing <a href="#levels">when both sides are level</a>, because a
+        gate that opens a hand’s width too early will not close again.
       </p>
       <h2 id="levels">Reading the levels</h2>
       <p>
-        We put a float on each side and compare them. The first version compared them exactly, which was wrong:
-        water is never still, so the two numbers were never equal.<sup>
+        We put a float on each side and compare them. The first version compared them exactly, which was
+        wrong: water is never still, so the two numbers were never equal.
+        <sup>
           <a href="#fn-1" id="ref-1" data-footnote-ref="">
             1
           </a>
@@ -66,8 +67,8 @@ if (level && since(level) > 4_000) gate.release()`}</code>
         <p>Never stand between the beam and the wall. The beam does not know you are there.</p>
       </blockquote>
       <p>
-        That line is painted on every gate we have worked on. It is a better specification than most of the ones
-        we were given.
+        That line is painted on every gate we have worked on. It is a better specification than most of the
+        ones we were given.
       </p>
       <section data-footnotes="">
         <ol>
@@ -110,8 +111,8 @@ export function Guide() {
       </ol>
       <h3>When a run is missed</h3>
       <p>
-        If the machine was asleep, the job runs <strong>once</strong> when it wakes, not once for every time it
-        missed. Turn that off with <code>catchUp: false</code>.
+        If the machine was asleep, the job runs <strong>once</strong> when it wakes, not once for every time
+        it missed. Turn that off with <code>catchUp: false</code>.
       </p>
     </Prose>
   )

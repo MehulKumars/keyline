@@ -1,0 +1,14 @@
+{
+  "name": "article-list",
+  "title": "Article list",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?",
+  "useWhen": ["A blog or notes index", "The latest writing on a home page or portfolio"],
+  "avoidWhen": [
+    "Projects with pictures: use Project index or Project grid",
+    "Release notes: use Changelog entry"
+  ],
+  "rules": ["Feature one post or none", "Leave summaries out when the titles already say enough"],
+  "keywords": ["blog", "posts", "writing", "index", "news", "notes"]
+}

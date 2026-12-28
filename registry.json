@@ -4296,6 +4296,166 @@
       ]
     },
     {
+      "name": "article-header",
+      "type": "registry:block",
+      "title": "Article header",
+      "description": "Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/article-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/article-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article-list",
+      "type": "registry:block",
+      "title": "Article list",
+      "description": "Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/article-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/article-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-entry",
+      "type": "registry:block",
+      "title": "Changelog entry",
+      "description": "One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/changelog-entry.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/changelog-entry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-layout",
+      "type": "registry:block",
+      "title": "Docs layout",
+      "description": "Docs screen with all pages on the left, one page of text, its sections on the right and search on top.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/docs-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/docs-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "exercise",
+      "type": "registry:block",
+      "title": "Exercise",
+      "description": "One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/exercise.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/exercise.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lesson-layout",
+      "type": "registry:block",
+      "title": "Lesson layout",
+      "description": "A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/lesson-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/lesson-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:block",
+      "title": "Table of contents",
+      "description": "The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/table-of-contents.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/table-of-contents.tsx"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",

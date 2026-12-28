@@ -68,6 +68,16 @@
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
+## Blocks (page sections)
+
+- [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- [Docs layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/docs-layout.tsx): Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- [Exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/exercise.tsx): One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- [Lesson layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/lesson-layout.tsx): A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- [Table of contents](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/table-of-contents.tsx): The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
