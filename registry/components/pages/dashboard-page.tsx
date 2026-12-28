@@ -10,7 +10,7 @@ import {
   TimerIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { type KeyboardEvent, useState } from 'react'
 import { AppShell } from '@/components/blocks/app-shell'
 import { FilterBar, type FilterValue, filterRows, type SavedView } from '@/components/blocks/filter-bar'
 import { Overview } from '@/components/blocks/overview'
@@ -175,6 +175,17 @@ const URGENCY = Object.keys(STATE)
 
 const took = (seconds: number) =>
   seconds < 90 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`
+
+/** Up and down go from job to job, Enter opens the one with focus. */
+function walk(event: KeyboardEvent<HTMLElement>) {
+  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key]
+  if (!step) return
+  const names = [...event.currentTarget.querySelectorAll('button')]
+  const next = names[names.indexOf(document.activeElement as HTMLButtonElement) + step]
+  if (!next) return
+  event.preventDefault()
+  next.focus()
+}
 
 /** The last runs of one job: height is how long it took, red failed, an outline never came. */
 function RunStrip({ runs, className }: { runs: number[]; className?: string }) {
@@ -425,7 +436,9 @@ export function DashboardPage({
               <Table
                 aria-label="Jobs"
                 aria-busy={state === 'loading' || undefined}
-                containerClassName="border-y"
+                className="border-y"
+                // The tint of a row reaches a little past the text, the lines do not.
+                containerClassName="-mx-3 w-[calc(100%+1.5rem)] px-3"
               >
                 <TableHeader>
                   <TableRow>
@@ -437,7 +450,7 @@ export function DashboardPage({
                     <TableHead className="pr-0 max-sm:hidden">Next</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody onKeyDown={walk}>
                   {state === 'loading'
                     ? Array.from({ length: 6 }, (_, i) => (
                         <TableRow key={i}>
@@ -463,13 +476,13 @@ export function DashboardPage({
                         </TableRow>
                       ))
                     : shown.map((j) => (
-                        <TableRow key={j.id} className="relative">
+                        <TableRow key={j.id} className="relative [tbody>&]:hover:*:bg-transparent">
                           <TableCell className="pl-0">
                             {/* design-ok: the name opens the row, and its area covers the whole row */}
                             <button
                               type="button"
                               onClick={() => setOpen(j.id)}
-                              className="grid text-left -outline-offset-2 after:absolute after:inset-0"
+                              className="grid text-left outline-none after:absolute after:-inset-x-3 after:inset-y-0 after:rounded-sm hover:after:bg-foreground/5 focus-visible:after:outline-2 focus-visible:after:outline-ring focus-visible:after:-outline-offset-2 active:after:bg-foreground/8"
                             >
                               <span className="font-medium">{j.name}</span>
                               <span className="font-mono text-muted-foreground text-xs">{j.server}</span>

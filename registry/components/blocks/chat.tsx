@@ -301,8 +301,21 @@ export function Chat({
   }, [lastText, messages.length, status])
 
   return (
-    <div data-slot="chat" className={cn('flex min-h-0 w-full flex-1 flex-col', className)}>
-      <div className="relative flex min-h-0 flex-1 flex-col">
+    <div
+      data-slot="chat"
+      className={cn(
+        'flex min-h-0 w-full flex-1 flex-col',
+        // Before the first message the box sits with the greeting. On a phone it stays by the thumb.
+        messages.length === 0 && 'sm:justify-center sm:pb-14',
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          'relative flex min-h-0 flex-1 flex-col',
+          messages.length === 0 && 'sm:flex-initial sm:*:flex-auto',
+        )}
+      >
         <div
           ref={view}
           role="log"
@@ -438,7 +451,7 @@ export function Chat({
         )}
       </div>
       <div className="shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto grid max-w-2xl gap-2">
+        <div className="group/composer mx-auto grid max-w-2xl gap-2">
           <Composer
             status={status}
             onSend={(text, files) => {
@@ -452,7 +465,7 @@ export function Chat({
           />
           <div className="flex items-center justify-between gap-4 px-1 text-muted-foreground text-xs">
             <div>{footer}</div>
-            <p className="flex shrink-0 items-center gap-1.5 max-sm:hidden pointer-coarse:hidden">
+            <p className="flex shrink-0 items-center gap-1.5 opacity-0 transition-opacity duration-quick group-focus-within/composer:opacity-100 max-sm:hidden pointer-coarse:hidden">
               <KbdGroup>
                 <Kbd>Shift</Kbd>
                 <Kbd>Enter</Kbd>

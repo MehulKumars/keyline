@@ -185,7 +185,7 @@ export function Members({
             const pending = m.status === 'pending'
             const who = m.name ?? m.email
             return (
-              <TableRow key={m.id}>
+              <TableRow key={m.id} className="[tbody>&]:hover:*:bg-transparent">
                 <TableCell className="pl-0">
                   <div className="flex items-center gap-3">
                     {pending ? (
