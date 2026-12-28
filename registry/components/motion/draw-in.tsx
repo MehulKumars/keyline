@@ -28,9 +28,12 @@ export function DrawIn({ duration = 1600, delay = 0, className, children, ...pro
       .filter((shape) => !shape.closest('defs, mask, clipPath'))
       .map((shape) => {
         const look = getComputedStyle(shape)
-        const line =
-          shape instanceof SVGGeometryElement && look.stroke !== 'none' && look.strokeDasharray === 'none'
-        return { shape, length: line ? shape.getTotalLength() : 0 }
+        const line = look.stroke !== 'none' && look.strokeDasharray === 'none'
+        // Text and groups have no length of their own.
+        return {
+          shape,
+          length: line && 'getTotalLength' in shape ? (shape as SVGPathElement).getTotalLength() : 0,
+        }
       })
     const total = shapes.reduce((sum, s) => sum + s.length, 0) || 1
 
