@@ -250,7 +250,11 @@ for (const [file, line] of [
 ] as const) {
   if (!existsSync(at(file))) continue
   const text = read(file)
-  const next = text.replace(/(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/, `$1\n${indexOf(line)}\n$2`)
+  // As a function, because a price such as $29 in a summary means something in a replacement text.
+  const next = text.replace(
+    /(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/,
+    (_, start, end) => `${start}\n${indexOf(line)}\n${end}`,
+  )
   if (next !== text) writeFileSync(at(file), next)
 }
 

@@ -1,0 +1,23 @@
+{
+  "name": "pattern-tiles",
+  "title": "Pattern tiles",
+  "kind": "illustration",
+  "group": "Patterns",
+  "summary": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+  "useWhen": [
+    "Covers of courses, notebooks, playlists or projects that have no picture of their own",
+    "Telling things in a list apart when colour alone is not enough"
+  ],
+  "avoidWhen": [
+    "There is a real picture: use it",
+    "Behind reading text or a whole page: use a Background",
+    "Marking something as unavailable: use Hatching"
+  ],
+  "rules": [
+    "The parent needs relative and isolate, and overflow-clip when it has round corners",
+    "Text goes beside the pattern or on a plain field of its own, never straight on it",
+    "Keep one pattern per thing, so people learn it. Take it from the id, not from chance",
+    "Quiet for many covers, soft for a few, brand for one"
+  ],
+  "keywords": ["cover", "pattern", "repeat", "tile", "thumbnail", "texture", "placeholder"]
+}

@@ -15,6 +15,12 @@ const STATUS: Record<'success' | 'warning' | 'destructive' | 'info', Oklch> = {
 }
 
 /**
+ * Lightness of the darkest thing a control can lie on in light mode: the page itself, the tinted
+ * page under lifted panels, or a panel that is held by its tone. Fills start a visible step below it.
+ */
+const GROUND: Record<ThemeSpec['edge'], number> = { line: 1, lift: 0.978, fill: 0.968 }
+
+/**
  * Twelve steps, each with one job:
  * 1 page, 2 sunken page, 3 to 5 fills at rest, hover and press, 6 hairline, 7 strong line,
  * 8 control outline (3:1), 9 solid, 10 solid hover, 11 quiet text (5:1), 12 main text.
@@ -24,19 +30,21 @@ export function neutralRamp(spec: ThemeSpec, mode: Mode): Ramp {
   const at = (l: number, k = 1): Oklch => ({ l, c: chroma * k, h })
   if (mode === 'light') {
     const page = at(1, 0)
-    const fill = at(0.962, 0.7)
+    const l = Math.min(0.962, GROUND[spec.edge] - 0.026)
+    const fill = at(l, 0.7)
+    const hover = at(l - 0.022, 0.9)
     return {
       1: page,
       2: at(0.978, 0.5),
       3: fill,
-      4: at(0.94, 0.9),
-      5: at(0.915, 1),
-      6: at(0.905, 1),
-      7: at(0.84, 1.2),
+      4: hover,
+      5: at(l - 0.047, 1),
+      6: at(l - 0.057, 1),
+      7: at(l - 0.122, 1.2),
       8: solveLightness(at(0.6, 1.5), fill, 3.05, 'darker'),
       9: at(0.52, 1.8),
       10: at(0.45, 1.8),
-      11: solveLightness(at(0.5, 2), at(0.94, 0.9), 4.9, 'darker'),
+      11: solveLightness(at(0.5, 2), hover, 4.9, 'darker'),
       12: at(0.2, 1.8),
     }
   }
@@ -86,11 +94,14 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
     solid = solveLightness(solid, onSolid, 4.6, preferInk ? 'lighter' : 'darker')
   }
   // Hover always moves away from the label, so contrast can only improve.
-  const solidHover = fitGamut({ ...solid, l: solid.l + (preferInk ? 0.035 : -0.045) })
+  const solidHover = fitGamut({
+    ...solid,
+    l: Math.min(1, Math.max(0, solid.l + (preferInk ? 0.035 : -0.045))),
+  })
 
   const soft =
     mode === 'light'
-      ? fitGamut({ l: 0.955, c: Math.min(seed.c * 0.22, 0.04), h: seed.h })
+      ? fitGamut({ l: fill.l - 0.007, c: Math.min(seed.c * 0.22, 0.04), h: seed.h })
       : fitGamut({ l: page.l + 0.1, c: Math.min(seed.c * 0.35, 0.05), h: seed.h })
   const softHover = fitGamut({ ...soft, l: soft.l + (mode === 'light' ? -0.03 : 0.035) })
   const line = fitGamut(mix(soft, solid, mode === 'light' ? 0.3 : 0.4))
@@ -105,19 +116,21 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
  * Five series colours. The first is the brand hue. The others sit at fixed turns from it, with
  * lightness varied so neighbours stay apart for colour blind readers, and every one reaches 3:1
  * on panels. The numbers were searched for across all themes; tests/charts.test.ts holds them.
+ * A theme can bring its own as `series`.
  */
 const SERIES = {
   turn: [0, 253.5, 79.3, 207.3, 64.3],
-  light: [0.562, 0.552, 0.646, 0.461, 0.501],
+  light: [0.562, 0.534, 0.622, 0.461, 0.501],
   dark: [0.657, 0.67, 0.561, 0.585, 0.683],
 }
 
 function chartColors(spec: ThemeSpec, mode: Mode): Oklch[] {
   const base = spec.brand.c < 0.09 || spec.brand.l > 0.8 ? { c: 0.12, h: spec.brand.h } : spec.brand
-  return SERIES.turn.map((turn, i) => {
+  const series = spec.series ?? SERIES
+  return series.turn.map((turn, i) => {
     const c = i === 0 ? Math.min(Math.max(base.c, 0.12), 0.17) : 0.162
     const h = (base.h + turn) % 360
-    let l = SERIES[mode][i] as number
+    let l = series[mode][i] as number
     let color = fitGamut({ l, c, h })
     // Some hues cannot be colourful when dark. Lift them until they stop reading as grey.
     for (let step = 0; step < 20 && color.c < 0.104; step++) {
@@ -138,12 +151,12 @@ export function colorTokens(spec: ThemeSpec, mode: Mode): Tokens {
   const dark = mode === 'dark'
   const brand = role(spec.brand, n, mode)
   const lift = spec.edge === 'lift'
-  const seen = contrast(brand.solid, step(1)) >= 3 && contrast(brand.solid, step(3)) >= 3
-
   const page = lift && !dark ? step(2) : step(1)
   const panel = dark ? { ...step(1), l: step(1).l + 0.03 } : step(1)
   const float = dark ? { ...step(1), l: step(1).l + 0.055 } : step(1)
-  const sunken = dark ? step(2) : lift ? step(3) : step(2)
+  const sunken = lift && !dark ? { ...step(2), l: step(2).l - 0.016 } : step(2)
+  const held = spec.edge === 'fill' && !dark ? { ...step(3), l: GROUND.fill } : panel
+  const seen = [step(1), held].every((under) => contrast(brand.solid, under) >= 3)
 
   const primary =
     spec.primary === 'ink'
@@ -231,7 +244,7 @@ export function colorTokens(spec: ThemeSpec, mode: Mode): Tokens {
     fill: dark ? `inset 0 1px 0 0 oklch(1 0 0 / 4%)` : '0 0 0 0 transparent',
   }
   tokens['shadow-panel'] = panelEdge[spec.edge] as string
-  tokens.panel = spec.edge === 'fill' ? (dark ? toCss(panel) : toCss(step(3))) : (tokens.card as string)
+  tokens.panel = toCss(held)
   return tokens
 }
 
@@ -244,7 +257,7 @@ export function typeScale(spec: ThemeSpec) {
     // Small sizes shrink slowly so labels stay readable whatever the ratio.
     const size =
       power < 0
-        ? Math.max(base + power * 1.5, 12)
+        ? Math.max(base + power * 1.5, 12 + (power + 2) * 0.5)
         : power === 0
           ? base
           : base * (1.125 * ratio ** (power - 1))
@@ -268,8 +281,8 @@ export function shapeTokens(spec: ThemeSpec): Tokens {
   const r = spec.radius
   t.radius = px(r)
   // Capped, or a round theme turns checkboxes into radio buttons.
-  t['radius-xs'] = px(Math.min(5, Math.max(2, r * 0.5)))
-  t['radius-sm'] = px(Math.max(2, r * 0.75))
+  t['radius-xs'] = px(Math.min(5, r, Math.max(2, r * 0.5)))
+  t['radius-sm'] = px(Math.min(r, Math.max(2, r * 0.75)))
   t['radius-md'] = px(r)
   t['radius-lg'] = px(r * 1.25)
   t['radius-xl'] = px(r * 1.625)

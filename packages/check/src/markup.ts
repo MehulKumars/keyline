@@ -53,7 +53,8 @@ const INLINE = /^\/?(?:b|strong|em|i|span|a|br|svg|kbd|code|small|sup|sub|mark|t
 const blank = (s: string) => s.replace(/[^\n]/g, ' ')
 
 export function stripComments(src: string, markup: boolean): string {
-  let out = src.replace(/<!--[\s\S]*?-->/g, blank).replace(/\/\*[\s\S]*?\*\//g, blank)
+  // "image/*" and "@/*" are strings, not the start of a comment.
+  let out = src.replace(/<!--[\s\S]*?-->/g, blank).replace(/(?<![\w"'`*@/])\/\*[\s\S]*?\*\//g, blank)
   if (!markup)
     out = out.replace(/(^|[\s;{}(),])\/\/[^\n]*/g, (m, lead: string) => lead + blank(m.slice(lead.length)))
   return out

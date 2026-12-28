@@ -11,11 +11,26 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource-variable/atkinson-hyperlegible-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/atkinson-hyperlegible-next':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/besley':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/big-shoulders':
         specifier: ^6.0.1
         version: 6.0.1
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource-variable/cabin':
+        specifier: ^6.0.0
+        version: 6.0.1
+      '@fontsource-variable/familjen-grotesk':
+        specifier: ^6.0.0
         version: 6.0.1
       '@fontsource-variable/hanken-grotesk':
         specifier: ^6.0.1
@@ -26,12 +41,21 @@ importers:
       '@fontsource-variable/martian-mono':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource-variable/nunito':
+        specifier: ^6.0.0
+        version: 6.0.1
       '@fontsource-variable/onest':
         specifier: ^6.0.1
         version: 6.0.1
       '@fontsource-variable/schibsted-grotesk':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource-variable/signika':
+        specifier: ^6.0.0
+        version: 6.0.1
+      '@fontsource-variable/sour-gummy':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/spline-sans-mono':
         specifier: ^6.0.1
         version: 6.0.1
@@ -560,11 +584,26 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
+  '@fontsource-variable/atkinson-hyperlegible-mono@6.0.0':
+    resolution: {integrity: sha512-APQCMD2UqhVzEke3OT5FBdYo6h3C9mfXcpWxZlZ0dwOe3fIOPl2Y77xS02H9oMhhkV7PHRhaEMSRj3icUCbWiQ==}
+
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0':
+    resolution: {integrity: sha512-M9xWukv2Kd9AdsxTAsU7DlKJxhOz2qFlGgrinkBxEWAD/IO0YUWUo3rHmQfWO+YWwPiNgd3YN9NsVs6/+NvN4w==}
+
+  '@fontsource-variable/besley@6.0.0':
+    resolution: {integrity: sha512-kNFyw4RbeskYAWcbOHU3XG3R37qHxjh389GRfEqTg0f1JmwFYaDQp6ae3IYjTx9lT0grQJmY6G0RG8iiYF17Nw==}
+
   '@fontsource-variable/big-shoulders@6.0.1':
     resolution: {integrity: sha512-Z1KmwNw6XAGj59Rpl6kQPfIUOZ/5HYCaGqbqtMQSfXC1SEa8Mr1VQqevQ3/zCV6Rk+LMGBE1cOrS0hHmzkQuIA==}
 
   '@fontsource-variable/bricolage-grotesque@6.0.1':
     resolution: {integrity: sha512-329Nr6FZzTYvsL07LhjmZIGAgT+ep3sDwHl1OAIyYPZ8HN7SAWDSIJili++NNrrNRYxFGKhnTHHq5lbvlOvYRA==}
+
+  '@fontsource-variable/cabin@6.0.1':
+    resolution: {integrity: sha512-NWnKQ8l0JvpYa18BmkIO8C2v4oba4Q+thGWvUfLJK6B6373Zx+RlvJmbpANrflvFwHQbn2McnO6Nvzppz5/1Ig==}
+
+  '@fontsource-variable/familjen-grotesk@6.0.1':
+    resolution: {integrity: sha512-fvXlAYb8KmmoxuDZdSZJ9cbRkh74eoymKKFHz4VouejAL5Ajvpas4pgMWZWe8DaMO/dWox9M2/0zP0nBIqzexg==}
 
   '@fontsource-variable/hanken-grotesk@6.0.1':
     resolution: {integrity: sha512-UEqBEkKoF7NM4wkTRtBJYsZAXkqSqa38mwwrQ0dY69eccSXn4m52SxEp7fPezRdn1u93+sv7DgLQHWBJQClyEg==}
@@ -575,11 +614,20 @@ packages:
   '@fontsource-variable/martian-mono@6.0.1':
     resolution: {integrity: sha512-ddggG0CK2/wTC8nTcGP2Q6jc2/D7WLOgcidx03Hq3hD8M9umJYE97JVSo/2WZTX1Q7hMy2/MTADQZ0tz7yuIfg==}
 
+  '@fontsource-variable/nunito@6.0.1':
+    resolution: {integrity: sha512-F6mASrzArPyGJWAeMdOsan5cLml6bpAsDKNBCK8MwHkbB9B1f4xfJRLDh4DRL1QDTxSU1tplFIFa3bYIpcvYpg==}
+
   '@fontsource-variable/onest@6.0.1':
     resolution: {integrity: sha512-ymKWxa6+mKh7KUeYizYFyLdnNVj0NiM/QdaYMpHNOS/ePFyw5lw8uFesgjWZ7LZiCzRWQQFX0wR0khcVhlzCUw==}
 
   '@fontsource-variable/schibsted-grotesk@6.0.1':
     resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
+
+  '@fontsource-variable/signika@6.0.1':
+    resolution: {integrity: sha512-wdxuKZpoPQy7NDXWe5dFgNbR/syQBk1uIeCrD+c56F4FffAz8n01CF9bxQdkW3z55W/ZjYPy41imoNGLCSMvCg==}
+
+  '@fontsource-variable/sour-gummy@6.0.0':
+    resolution: {integrity: sha512-ceOkZ/jqiB05WlCjfc/D9w5G4pirSl+XT9eLmdpePj66+F4nJKzrUIUao6bu3Nyv9c5J9nuGxw+71gmB1uM26A==}
 
   '@fontsource-variable/spline-sans-mono@6.0.1':
     resolution: {integrity: sha512-UJbWEMOmrYJa3h0aYTyJhmkBd2FVuESf14aGi2XDtECVjuJNKmPADD/UmlWdKrzi7Wbi6GTzOuZIkTPDUPqgJA==}
@@ -3294,9 +3342,19 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
+  '@fontsource-variable/atkinson-hyperlegible-mono@6.0.0': {}
+
+  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0': {}
+
+  '@fontsource-variable/besley@6.0.0': {}
+
   '@fontsource-variable/big-shoulders@6.0.1': {}
 
   '@fontsource-variable/bricolage-grotesque@6.0.1': {}
+
+  '@fontsource-variable/cabin@6.0.1': {}
+
+  '@fontsource-variable/familjen-grotesk@6.0.1': {}
 
   '@fontsource-variable/hanken-grotesk@6.0.1': {}
 
@@ -3304,9 +3362,15 @@ snapshots:
 
   '@fontsource-variable/martian-mono@6.0.1': {}
 
+  '@fontsource-variable/nunito@6.0.1': {}
+
   '@fontsource-variable/onest@6.0.1': {}
 
   '@fontsource-variable/schibsted-grotesk@6.0.1': {}
+
+  '@fontsource-variable/signika@6.0.1': {}
+
+  '@fontsource-variable/sour-gummy@6.0.0': {}
 
   '@fontsource-variable/spline-sans-mono@6.0.1': {}
 

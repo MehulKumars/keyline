@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'

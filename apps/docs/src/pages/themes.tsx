@@ -7,7 +7,7 @@ import { useTitle } from '../lib/hooks'
 import { setLook, useLook } from '../lib/theme'
 import { screens } from '../themes/screens'
 
-/** Six themes, each at work on the kind of product it was made for. */
+/** Every theme, each at work on the kind of product it was made for. */
 export default function ThemesPage() {
   useTitle('Themes')
   const { theme } = useLook()

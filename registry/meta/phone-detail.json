@@ -1,0 +1,24 @@
+{
+  "name": "phone-detail",
+  "title": "Phone detail",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+  "useWhen": [
+    "Something that can be booked, bought or borrowed",
+    "A page people reach from a list on a phone"
+  ],
+  "avoidWhen": [
+    "A record in a work tool: use Record detail",
+    "A finished project to look at: use Project hero"
+  ],
+  "rules": [
+    "One main action, and it says what is missing when it cannot be pressed",
+    "The bar at the bottom repeats the choice in words",
+    "The title moves into the top bar once it is scrolled away"
+  ],
+  "keywords": ["mobile", "product", "booking", "listing", "sticky bar", "item page"],
+  "looks": {
+    "*": "primer"
+  }
+}
