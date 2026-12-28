@@ -14,10 +14,13 @@ node keyline/packages/setup/dist/setup.mjs --theme lino --dir my-site
 It puts the files in `my-site/keyline` and links them in every HTML page, before your own styles:
 
 ```html
+<link rel="stylesheet" href="./keyline/fonts.css">
 <link rel="stylesheet" href="./keyline/theme.css">
 <link rel="stylesheet" href="./keyline/base.css">
 <link rel="stylesheet" href="./keyline/classes.css">
 ```
+
+The font files of the theme lie in the same folder with their licences, so the page asks no other server for anything.
 
 Then write the page.
 
@@ -41,10 +44,11 @@ Then write the page.
 
 ## Astro
 
-Run the same setup on the project. Without Tailwind it adds the three files and imports them in every layout that has an `<html>` tag. The classes work in `.astro` files as they do in HTML.
+Run the same setup on the project. Without Tailwind it adds the same files and imports them in every layout that has an `<html>` tag. The classes work in `.astro` files as they do in HTML.
 
 ```astro
 ---
+import '../keyline/fonts.css'
 import '../keyline/theme.css'
 import '../keyline/base.css'
 import '../keyline/classes.css'
