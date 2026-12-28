@@ -1,0 +1,21 @@
+{
+  "name": "swap",
+  "title": "Swap",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "Crossfades between two or more icons or short words in one place, without changing the width.",
+  "useWhen": [
+    "A button answers its own click: Copy link becomes Copied",
+    "Play and pause, sun and moon, mute and unmute"
+  ],
+  "avoidWhen": [
+    "The new content has a different size or more than a few words: use AutoHeight",
+    "A number that goes up or down: use NumberRoll",
+    "The change happens many times a minute, such as a live status: switch it with no animation"
+  ],
+  "rules": [
+    "Keep the words about the same length, the widest one sets the width",
+    "An icon-only button still needs aria-label that says what the next click does"
+  ],
+  "keywords": ["icon swap", "crossfade", "copy button", "morph", "toggle icon"]
+}
