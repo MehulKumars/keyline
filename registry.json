@@ -3371,6 +3371,25 @@
       ]
     },
     {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/prose.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prose.tsx"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
@@ -4890,6 +4909,166 @@
       ]
     },
     {
+      "name": "article-header",
+      "type": "registry:block",
+      "title": "Article header",
+      "description": "Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/article-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/article-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article-list",
+      "type": "registry:block",
+      "title": "Article list",
+      "description": "Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/article-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/article-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-entry",
+      "type": "registry:block",
+      "title": "Changelog entry",
+      "description": "One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/changelog-entry.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/changelog-entry.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-layout",
+      "type": "registry:block",
+      "title": "Docs layout",
+      "description": "Docs screen with all pages on the left, one page of text, its sections on the right and search on top.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/docs-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/docs-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "exercise",
+      "type": "registry:block",
+      "title": "Exercise",
+      "description": "One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/radio-group",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/exercise.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/exercise.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lesson-layout",
+      "type": "registry:block",
+      "title": "Lesson layout",
+      "description": "A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/lesson-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/lesson-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:block",
+      "title": "Table of contents",
+      "description": "The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/table-of-contents.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/table-of-contents.tsx"
+        }
+      ]
+    },
+    {
       "name": "onboarding-steps",
       "type": "registry:block",
       "title": "Onboarding steps",
@@ -5156,6 +5335,108 @@
           "path": "registry/components/blocks/site-header.tsx",
           "type": "registry:component",
           "target": "@components/blocks/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article-page",
+      "type": "registry:block",
+      "title": "Article page",
+      "description": "A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/article-header",
+        "MehulKumars/keyline/article-list",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/prose",
+        "MehulKumars/keyline/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/article-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/article-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-page",
+      "type": "registry:block",
+      "title": "Changelog page",
+      "description": "All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/changelog-entry",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/changelog-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/changelog-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-page",
+      "type": "registry:block",
+      "title": "Docs page",
+      "description": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
+      "categories": [
+        "reading"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "larder"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/command",
+        "MehulKumars/keyline/docs-layout",
+        "MehulKumars/keyline/prose",
+        "MehulKumars/keyline/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/docs-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/docs-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lesson-page",
+      "type": "registry:block",
+      "title": "Lesson page",
+      "description": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
+      "categories": [
+        "reading"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/exercise",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/lesson-layout",
+        "MehulKumars/keyline/prose"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/lesson-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/lesson-page.tsx"
         }
       ]
     },

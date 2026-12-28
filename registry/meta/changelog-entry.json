@@ -1,0 +1,17 @@
+{
+  "name": "changelog-entry",
+  "title": "Changelog entry",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?",
+  "useWhen": ["A changelog or release notes page", "A What is new panel, with one entry"],
+  "avoidWhen": [
+    "Activity in an app: use Timeline",
+    "Announcing one thing on every page: use Announcement bar"
+  ],
+  "rules": [
+    "The title says what people can do now, not the version number",
+    "List only the kinds that have something in them"
+  ],
+  "keywords": ["release notes", "version", "updates", "whats new", "history"]
+}

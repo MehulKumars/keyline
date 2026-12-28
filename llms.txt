@@ -26,6 +26,7 @@
 - [Code block](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
 - [Copy button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
 - [Description list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Prose](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/prose.tsx): Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - [Separator](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
 - [Alert](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
 - [Empty](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
@@ -103,6 +104,13 @@
 
 ## Blocks (page sections)
 
+- [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- [Docs layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/docs-layout.tsx): Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- [Exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/exercise.tsx): One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- [Lesson layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/lesson-layout.tsx): A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- [Table of contents](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/table-of-contents.tsx): The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
 - [Onboarding steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/onboarding-steps.tsx): A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
 - [Reset password](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/reset-password.tsx): Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
 - [Sign in](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-in.tsx): Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
@@ -118,6 +126,10 @@
 
 ## Pages (whole screens)
 
+- [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- [Lesson page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/lesson-page.tsx): One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
 - [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
 ## Hooks
