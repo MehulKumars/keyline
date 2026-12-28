@@ -55,7 +55,7 @@ export function Meter({
           {text}
         </span>
       </div>
-      <MeterPrimitive.Track className="relative h-2 overflow-hidden rounded-full bg-secondary-hover">
+      <MeterPrimitive.Track className="rtl:-scale-x-100 relative h-2 overflow-hidden rounded-full bg-secondary-hover">
         <span
           className={cn(
             'absolute inset-0 rounded-full transition-transform duration-panel ease-out',

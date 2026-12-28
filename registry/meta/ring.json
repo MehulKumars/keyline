@@ -1,0 +1,14 @@
+{
+  "name": "ring",
+  "title": "Ring",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "One share of one whole, with the figure inside.",
+  "useWhen": ["One goal or stock where the share is the news"],
+  "avoidWhen": [
+    "Three or more parts: use Donut chart",
+    "In a row or a list: use Meter",
+    "A task that is running: use Progress"
+  ],
+  "keywords": ["circle", "gauge", "percent", "goal", "radial"]
+}

@@ -97,7 +97,7 @@ export function RatingValue({
     <span
       data-slot="rating-value"
       role="img"
-      aria-label={`${value} of ${max} stars`}
+      aria-label={`${Math.round(value * 10) / 10} of ${max} stars`}
       className={cn('inline-flex shrink-0 gap-0.5', className)}
     >
       {Array.from({ length: max }, (_, i) => {

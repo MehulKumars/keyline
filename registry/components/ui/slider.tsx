@@ -5,16 +5,17 @@ import { cn } from '@/lib/cn'
 
 export type SliderProps = Omit<SliderPrimitive.Root.Props, 'className'> & {
   className?: string
-  /** Name for each thumb, read by screen readers. Two names make a range. */
+  /** Name for each thumb, read by screen readers. Not needed for one thumb inside a Field with a label. */
   thumbLabels?: string[]
   /** Wording for the bubble, such as `(n) => `₹${n}``. */
   formatValue?: (value: number) => string
 }
 
 /** Pick a rough number by dragging. The value shows above the thumb while it moves. */
-export function Slider({ className, thumbLabels = ['Value'], formatValue = String, ...props }: SliderProps) {
-  const range = Array.isArray(props.value ?? props.defaultValue)
-  const labels = range && thumbLabels.length < 2 ? ['Minimum', 'Maximum'] : thumbLabels
+export function Slider({ className, thumbLabels = [], formatValue = String, ...props }: SliderProps) {
+  const given = props.value ?? props.defaultValue
+  const range = Array.isArray(given) && given.length > 1
+  const labels = range && thumbLabels.length < 2 ? ['Minimum', 'Maximum'] : [thumbLabels[0], thumbLabels[1]]
   return (
     <SliderPrimitive.Root
       data-slot="slider"
@@ -27,9 +28,9 @@ export function Slider({ className, thumbLabels = ['Value'], formatValue = Strin
           <SliderPrimitive.Indicator className="rounded-full bg-active" />
           {labels.slice(0, range ? 2 : 1).map((label, index) => (
             <SliderPrimitive.Thumb
-              key={label}
+              key={index}
               index={index}
-              getAriaLabel={() => label}
+              getAriaLabel={label ? () => label : undefined}
               getAriaValueText={(_, value) => formatValue(value)}
               className="hit-area size-4.5 cursor-grab rounded-full border-2 border-active bg-background shadow-sm transition-[scale] duration-press active:cursor-grabbing has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 data-dragging:scale-110"
               render={(thumb, state) => (

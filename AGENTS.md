@@ -81,11 +81,20 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Charts**
 - `area-chart`: A total over time, optionally stacked into what it is made of.
 - `bar-chart`: Amounts across categories or periods, side by side or stacked.
+- `bar-list`: Names ranked by an amount, with the rest added up in one row.
 - `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- `chart-card`: A chart with the sentence it proves, a legend and a switch to the plain numbers.
+- `cohort-table`: Who came back, by when they joined, coloured by share.
 - `donut-chart`: Shares of one total, with the total in the middle.
+- `funnel`: Steps people go through, with the loss between them said in words.
 - `heatmap`: Activity per day as a calendar of weeks.
 - `line-chart`: Change over time for up to five series.
+- `range-chart`: The usual range as a band, with today's line on top.
+- `ring`: One share of one whole, with the figure inside.
+- `scatter-chart`: One dot per thing on two measures, with the few that matter named.
+- `small-multiples`: The same little line for many names on one scale, with one in colour.
 - `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
+- `timeline-chart`: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
 
 **Data**
 - `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
@@ -497,6 +506,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Helpers**
 - `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
+- `chart-base`: What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.

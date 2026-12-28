@@ -12,9 +12,9 @@ import { cn } from '@/lib/cn'
 export function Textarea({ className, rows = 3, ...props }: ComponentProps<'textarea'>) {
   return (
     <FieldPrimitive.Control
-      render={<textarea rows={rows} {...props} />}
+      {...(props as object)}
+      render={<textarea rows={rows} />}
       data-slot="textarea"
-      disabled={props.disabled}
       className={cn(
         controlClass,
         'field-sizing-content max-h-60 min-h-20 w-full min-w-0 resize-none px-3 py-2',

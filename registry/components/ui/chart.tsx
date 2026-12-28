@@ -210,7 +210,10 @@ export function xyParts({ data, x, series, format = formatValue }: XyChartProps)
     legend: five.length > 1 ? <ChartLegend items={five} /> : undefined,
     table: {
       head: [x, ...five.map((s) => s.label)],
-      rows: data.map((row) => [row[x] ?? '', ...five.map((s) => format(Number(row[s.key] ?? 0)))]),
+      rows: data.map((row) => [
+        row[x] ?? '',
+        ...five.map((s) => (row[s.key] === undefined ? 'No data' : format(Number(row[s.key])))),
+      ]),
     },
   }
 }

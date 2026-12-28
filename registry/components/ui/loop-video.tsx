@@ -1,7 +1,7 @@
 'use client'
 
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
-import { type ComponentProps, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
@@ -20,8 +20,17 @@ export interface LoopVideoProps
  * A silent clip that repeats. It plays only while it is on screen, waits for a press when the
  * person asked for less movement, and can always be stopped.
  */
-export function LoopVideo({ label, showButton = true, className, ...props }: LoopVideoProps) {
+export function LoopVideo({
+  label,
+  showButton = true,
+  className,
+  ref,
+  onPlay,
+  onPause,
+  ...props
+}: LoopVideoProps) {
   const video = useRef<HTMLVideoElement>(null)
+  useImperativeHandle(ref, () => video.current as HTMLVideoElement)
   /** null until the person decides, then their choice wins. */
   const [wanted, setWanted] = useState<boolean | null>(null)
   const [seen, setSeen] = useState(false)
@@ -51,8 +60,14 @@ export function LoopVideo({ label, showButton = true, className, ...props }: Loo
         loop
         playsInline
         preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPlay={(event) => {
+          setPlaying(true)
+          onPlay?.(event)
+        }}
+        onPause={(event) => {
+          setPlaying(false)
+          onPause?.(event)
+        }}
         className="absolute inset-0 size-full object-cover"
         {...props}
       />

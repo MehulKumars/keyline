@@ -36,6 +36,37 @@ export const REPO = 'MehulKumars/keyline'
 export const repoUrl = (path = '') => `https://github.com/${REPO}${path && `/blob/main/${path}`}`
 export const addCommand = (name: string) => `npx shadcn@latest add ${REPO}/${name}`
 
+const NOUN: Record<Kind, string> = {
+  ui: 'component',
+  block: 'section',
+  page: 'page',
+  motion: 'motion part',
+  background: 'background',
+  illustration: 'illustration',
+  hook: 'hook',
+  lib: 'helper',
+}
+/** Without the full stop, and small at the front unless it is a name like "OTP". */
+const clause = (text: string) =>
+  text.replace(/\.$/, '').replace(/^[A-Z](?=[a-z]|\s)/, (letter) => letter.toLowerCase())
+
+/** What to tell an AI agent to get this part into a project, ready to paste. */
+export function promptFor(part: Part) {
+  const noun = NOUN[part.kind]
+  const name = part.title.toLowerCase().includes(noun) ? part.title : `${part.title} ${noun}`
+  const [use] = part.useWhen
+  const [rule] = part.rules ?? []
+  const [avoid] = part.avoidWhen
+  return [
+    `Use the ${name} from Keyline (https://github.com/${REPO}).`,
+    `Add it with \`${addCommand(part.name)}\` and import it from the file that lands in the project.`,
+    use && `It is for this: ${clause(use)}.`,
+    rule ? `Keep to this rule: ${clause(rule)}.` : avoid && `It is not for this: ${clause(avoid)}.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
 export const parts = lines
 export const partByName = new Map(parts.map((p) => [p.name, p]))
 
@@ -51,11 +82,65 @@ export const KINDS: [Kind, string][] = [
 ]
 export const kindTitle = (kind: Kind) => KINDS.find(([k]) => k === kind)?.[1] ?? kind
 
-/** Parts by kind, then by group, in the order the catalog has them. Empty kinds are left out. */
+/**
+ * The order a person looks in: what a visitor meets first, then the product, then the odd corners.
+ * One list serves every kind. A group that is not here yet comes last, by name.
+ */
+const GROUPS = [
+  'Helpers',
+  'Landing pages',
+  'Site',
+  'Company pages',
+  'Company',
+  'Shop',
+  'Booking',
+  'Showcase',
+  'App pages',
+  'App',
+  'App flows',
+  'Phone pages',
+  'Sign in',
+  'Discussion',
+  'Learning pages',
+  'Learning',
+  'Reading',
+  'Game',
+  'Actions',
+  'Forms',
+  'Navigation',
+  'Overlays',
+  'Feedback',
+  'Display',
+  'Data',
+  'Charts',
+  'Writing',
+  'Media',
+  'Assistant',
+  'Developer',
+  'Phone',
+  'Brand',
+  'State changes',
+  'Lists',
+  'Pictures and pages',
+  'Rare moments',
+  'Surfaces',
+  'Drawn',
+  'Empty',
+  'System',
+  'Good moments',
+  'Scenes',
+  'Patterns',
+]
+const place = (group: string) => (GROUPS.indexOf(group) + 1 || GROUPS.length + 1) - 1
+const byPlace = (a: string, b: string) => place(a) - place(b) || a.localeCompare(b)
+
+/** Parts by kind, then by group. Empty kinds are left out. */
 export const shelves = KINDS.map(([kind, title]) => {
   const list = parts.filter((p) => p.kind === kind)
-  const groups = [...new Set(list.map((p) => p.group))].map((group) => ({
+  const groups = [...new Set(list.map((p) => p.group))].sort(byPlace).map((group) => ({
     group,
+    /** Where it is on the parts page. */
+    id: `${kind}-${group.toLowerCase().replaceAll(' ', '-')}`,
     parts: list.filter((p) => p.group === group),
   }))
   return { kind, title, count: list.length, groups }
