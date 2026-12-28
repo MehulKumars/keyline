@@ -1,0 +1,21 @@
+{
+  "name": "message-sent",
+  "title": "Message sent",
+  "kind": "illustration",
+  "group": "Good moments",
+  "summary": "A letter with a stamp and a fresh postmark.",
+  "useWhen": [
+    "A contact form, an application or an invitation is on its way, and the page has nothing else left to show"
+  ],
+  "avoidWhen": [
+    "A message in a chat: the message itself is the proof",
+    "Small things that were sent or saved: use Toast"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Say where the answer will come and how long it usually takes"
+  ],
+  "keywords": ["mail", "letter", "contact form", "success", "delivered", "postmark"]
+}

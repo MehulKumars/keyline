@@ -1,3 +1,5 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { FilterBar, type FilterField, type FilterValue, filterRows } from '@/components/blocks/filter-bar'
 import { Button } from '@/components/ui/button'

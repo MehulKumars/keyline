@@ -1,3 +1,5 @@
+'use client'
+
 import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field'
 import { ArrowsHorizontalIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { type ReactNode, useId } from 'react'

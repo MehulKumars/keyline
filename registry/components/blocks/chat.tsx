@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ArrowClockwiseIcon,
   ArrowDownIcon,
@@ -12,6 +14,7 @@ import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { CopyButton } from '@/components/ui/copy-button'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { cn } from '@/lib/cn'
 
 export interface ChatSource {
@@ -59,10 +62,12 @@ export interface ChatProps {
   footer?: ReactNode
   /** As on a file input. Leave it out to turn attachments off. */
   accept?: string
+  /** `href` of the source that is open beside the conversation. Its number is marked in the answer. */
+  openSource?: string
   className?: string
 }
 
-function inline(text: string, sources: ChatSource[]) {
+function inline(text: string, sources: ChatSource[], open?: string) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*| ?\[\d+\])/g).map((part, i) => {
     if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
       return (
@@ -85,7 +90,8 @@ function inline(text: string, sources: ChatSource[]) {
           <a
             href={source.href}
             title={source.title}
-            className="ml-1 inline-grid h-4.5 min-w-4.5 place-items-center rounded-xs bg-secondary px-1 align-[0.1em] text-xs tabular-nums hover:bg-secondary-hover"
+            aria-current={source.href === open || undefined}
+            className="ml-1 inline-grid h-4.5 min-w-4.5 place-items-center rounded-xs bg-secondary px-1 align-[0.1em] text-xs tabular-nums hover:bg-secondary-hover aria-current:bg-brand aria-current:text-brand-foreground"
           >
             {part.trim().slice(1, -1)}
           </a>
@@ -96,7 +102,7 @@ function inline(text: string, sources: ChatSource[]) {
 }
 
 /** Enough formatting for answers. For full Markdown, render it yourself and keep the rest. */
-function Answer({ text, sources = [] }: { text: string; sources?: ChatSource[] }) {
+function Answer({ text, sources = [], open }: { text: string; sources?: ChatSource[]; open?: string }) {
   // An odd number of fences means the last block is still arriving. It is drawn as code already.
   return (
     <div className="grid min-w-0 gap-3.5">
@@ -117,11 +123,11 @@ function Answer({ text, sources = [] }: { text: string; sources?: ChatSource[] }
                 {list ? (
                   <ul className="grid list-disc gap-1.5 pl-5 marker:text-muted-foreground">
                     {lines.map((l, k) => (
-                      <li key={k}>{inline(l.replace(/^-\s*/, ''), sources)}</li>
+                      <li key={k}>{inline(l.replace(/^-\s*/, ''), sources, open)}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="wrap-break-word">{inline(block, sources)}</p>
+                  <p className="wrap-break-word">{inline(block, sources, open)}</p>
                 )}
               </Fragment>
             )
@@ -280,6 +286,7 @@ export function Chat({
   placeholder = 'Ask something',
   footer,
   accept,
+  openSource,
   className,
 }: ChatProps) {
   const view = useRef<HTMLDivElement>(null)
@@ -296,8 +303,21 @@ export function Chat({
   }, [lastText, messages.length, status])
 
   return (
-    <div data-slot="chat" className={cn('flex min-h-0 w-full flex-1 flex-col', className)}>
-      <div className="relative flex min-h-0 flex-1 flex-col">
+    <div
+      data-slot="chat"
+      className={cn(
+        'flex min-h-0 w-full flex-1 flex-col',
+        // Before the first message the box sits with the greeting. On a phone it stays by the thumb.
+        messages.length === 0 && 'sm:justify-center sm:pb-14',
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          'relative flex min-h-0 flex-1 flex-col',
+          messages.length === 0 && 'sm:flex-initial sm:*:flex-auto',
+        )}
+      >
         <div
           ref={view}
           role="log"
@@ -322,7 +342,7 @@ export function Chat({
                       <button
                         type="button"
                         onClick={() => setDraft({ text, at: draft.at + i + 1 })}
-                        className="w-full px-1 py-2.5 text-left text-sm hover:bg-muted"
+                        className="-mx-3 w-[calc(100%+1.5rem)] rounded-sm px-3 py-2.5 text-left text-sm hover:bg-muted"
                       >
                         {text}
                       </button>
@@ -360,7 +380,7 @@ export function Chat({
                 return (
                   <li key={m.id} className="group/answer grid min-w-0 gap-3">
                     <span className="sr-only">Assistant:</span>
-                    <Answer text={m.text} sources={m.sources} />
+                    <Answer text={m.text} sources={m.sources} open={openSource} />
                     {m.error && (
                       <p role="alert" className="flex items-start gap-2 text-destructive-text text-sm">
                         <WarningCircleIcon aria-hidden weight="bold" className="mt-1 size-4 shrink-0" />
@@ -433,7 +453,7 @@ export function Chat({
         )}
       </div>
       <div className="shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto grid max-w-2xl gap-2">
+        <div className="group/composer mx-auto grid max-w-2xl gap-2">
           <Composer
             status={status}
             onSend={(text, files) => {
@@ -445,7 +465,16 @@ export function Chat({
             accept={accept}
             draft={draft}
           />
-          {footer && <div className="px-1 text-muted-foreground text-xs">{footer}</div>}
+          <div className="flex items-center justify-between gap-4 px-1 text-muted-foreground text-xs">
+            <div>{footer}</div>
+            <p className="flex shrink-0 items-center gap-1.5 opacity-0 transition-opacity duration-quick group-focus-within/composer:opacity-100 max-sm:hidden pointer-coarse:hidden">
+              <KbdGroup>
+                <Kbd>Shift</Kbd>
+                <Kbd>Enter</Kbd>
+              </KbdGroup>
+              for a new line
+            </p>
+          </div>
         </div>
       </div>
     </div>

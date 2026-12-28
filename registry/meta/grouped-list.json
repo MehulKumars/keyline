@@ -1,0 +1,17 @@
+{
+  "name": "grouped-list",
+  "title": "Grouped list",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+  "useWhen": ["Settings of a phone app", "Facts about one thing where some rows open another screen"],
+  "avoidWhen": ["Settings on a wide screen: use Settings section", "Search results or people: use Item"],
+  "rules": [
+    "Switches apply at once, without a save button",
+    "A chevron means another screen opens. Turn it off for actions that happen here"
+  ],
+  "keywords": ["settings", "table view", "cells", "preferences", "ios"],
+  "looks": {
+    "*": "lino"
+  }
+}

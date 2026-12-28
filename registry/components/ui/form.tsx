@@ -1,3 +1,5 @@
+'use client'
+
 import { Form as FormPrimitive } from '@base-ui/react/form'
 import { CheckCircleIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
