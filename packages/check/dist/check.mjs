@@ -2,7 +2,7 @@
 // Keyline design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.
 
 // packages/check/bin/check.ts
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 
 // packages/check/src/markup.ts
@@ -14,7 +14,7 @@ var VOID = new Set(
 var INLINE = /^\/?(?:b|strong|em|i|span|a|br|svg|kbd|code|small|sup|sub|mark|time|abbr)$/;
 var blank = (s) => s.replace(/[^\n]/g, " ");
 function stripComments(src, markup) {
-  let out = src.replace(/<!--[\s\S]*?-->/g, blank).replace(/\/\*[\s\S]*?\*\//g, blank);
+  let out = src.replace(/<!--[\s\S]*?-->/g, blank).replace(/(?<![\w"'`*@/])\/\*[\s\S]*?\*\//g, blank);
   if (!markup)
     out = out.replace(/(^|[\s;{}(),])\/\/[^\n]*/g, (m, lead) => lead + blank(m.slice(lead.length)));
   return out;
@@ -268,6 +268,10 @@ var isLink = (e) => /^(a|Link|NavLink)$/.test(e.name);
 var isHeading = (e) => /^h[1-6]$/.test(e.name);
 var isIcon = (e) => e.name === "svg" || /Icon$/.test(e.name) || e.name === "Icon";
 var isPanel = (e) => /^(Card|Panel)$/.test(e.name) || /(?<![\w:-])panel(?![\w-])/.test(classes(e));
+var pictures = (c) => {
+  const icon = /import\s*\{[^}]*\bImage\b(?!\s+as)[^}]*\}\s*from\s*['"][^'"]*(?:icon|lucide)/i.test(c.code);
+  return c.elements.filter((e) => e.name === "img" || e.name === "Image" && !icon);
+};
 var isPopup = (e) => /(Dialog|Sheet|Drawer|Popover|Menu|Tooltip|Portal|Popup|Toast|Select|HoverCard)\w*$/.test(e.name);
 function every(text, re, hit) {
   const out = [];
@@ -340,14 +344,24 @@ var rules = [
     fix: "Use a named colour: bg-primary, text-muted-foreground, border-border, or var(--brand) in CSS.",
     find: (c) => {
       const raw = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])|(?<![\w-])(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(\s*[\d.]/gi;
-      return every(c.code, raw, (m) => {
+      const named = /(?<=[:\s,('"])(?:white|black|red|blue|green|purple|violet|indigo|orange|pink|yellow|teal|gr[ae]y)(?=['"\s;,)}!])/g;
+      const says = "is a raw colour, so it will not follow the theme or dark mode.";
+      const words = every(c.code, named, (m) => {
+        const before = c.code.slice(Math.max(0, m.index - 300), m.index);
+        const style = /style=(?:\{\{([^}]*)|"([^"]*))$/.exec(before)?.slice(1).join("");
+        const prop = c.ext === "css" ? property(c.code, m.index) : /(?:^|[;,{])\s*([\w-]+)\s*:[^;:]*$/.exec(style ?? "")?.[1];
+        return /^(?:color|background|fill|stroke|border|outline)(?![\w-]*(?:image|style|width))/i.test(prop ?? "") ? { pos: m.index, message: `${m[0]} ${says}` } : null;
+      });
+      const values = every(c.code, raw, (m) => {
         const pos = m.index;
         const before = c.code.slice(Math.max(0, pos - 60), pos);
         const css = c.ext === "css" || property(c.code, pos) !== "";
         const prop = property(c.code, pos);
         if (prop.startsWith("--") || /mask/i.test(prop) || /mask-\[[^\]\s]*$/.test(before)) return null;
         if (m[0][0] === "#") {
-          if (/(?:href|to|id|xlinkHref|xlink:href)=\{?["'`]?$|url\(["']?$/.test(before)) return null;
+          const address = /(?:(?:href|to|id|xlinkHref|xlink:href)=\{?|\b(?:href|id|hash)\s*:\s*|(?:querySelector(?:All)?|closest|matches)\(\s*)["'`]?$|url\(["']?$/;
+          if (address.test(before)) return null;
+          if (c.ext === "css" && !prop) return null;
           const colored = /(?:color|fill|stroke|background|border|shadow|gradient|outline)[\w-]*["']?\s*[=:({][^;\n]*$/i;
           const inClass = /-\[[^\]\s]*$/.test(before);
           if (/^#\d+$/.test(m[0]) && !colored.test(before) && !inClass) return null;
@@ -357,8 +371,9 @@ var rules = [
         const line = c.code.slice(c.code.lastIndexOf("\n", pos) + 1, pos);
         if (/theme-color|themeColor/.test(line)) return null;
         const shown = m[0][0] === "#" ? m[0] : `${m[0].split("(")[0]}(...)`;
-        return { pos, message: `${shown} is a raw colour, so it will not follow the theme or dark mode.` };
+        return { pos, message: `${shown} ${says}` };
       });
+      return [...values, ...words];
     }
   },
   {
@@ -370,7 +385,7 @@ var rules = [
       new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, "g"),
       (m) => ({
         pos: m.index,
-        message: `${m[0]} is from Tailwind's own palette, which is switched off here. It draws nothing.`
+        message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Keyline switched that palette off, it draws nothing.`
       })
     )
   },
@@ -378,7 +393,7 @@ var rules = [
     id: "black-white",
     level: "error",
     fix: "Use bg-background, bg-card or text-foreground, or the partner of the fill, such as text-primary-foreground.",
-    find: (c) => every(c.code, new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])`, "g"), (m) => ({
+    find: (c) => every(c.code, new RegExp(`${EDGE}(?:(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])|text-(?:white|black)/\\d+)`, "g"), (m) => ({
       pos: m.index,
       message: `${m[0]} stays the same in dark mode.`
     }))
@@ -444,18 +459,23 @@ var rules = [
     id: "image-alt",
     level: "error",
     fix: 'Say what the picture shows in alt. Use alt="" when it is only decoration.',
-    find: (c) => c.elements.filter((e) => /^(img|Image)$/.test(e.name) && !e.spread && !has(e, "alt", ":alt", "[alt]")).map((e) => ({ pos: e.pos, message: "This picture has no alt text." }))
+    find: (c) => pictures(c).filter((e) => !e.spread && !has(e, "alt", ":alt", "[alt]")).map((e) => ({ pos: e.pos, message: "This picture has no alt text." }))
   },
   {
     id: "image-size",
     level: "error",
     fix: "Give width and height, or a class such as aspect-video or size-10.",
-    find: (c) => c.elements.filter((e) => /^(img|Image)$/.test(e.name) && !e.spread && !has(e, "fill", "style", ":style")).filter((e) => !(has(e, "width", ":width") && has(e, "height", ":height"))).filter((e) => {
+    find: (c) => pictures(c).filter((e) => !e.spread && !has(e, "fill", "style", ":style")).filter((e) => {
+      const src = attr(e, "src");
+      return !(e.name === "Image" && src?.kind === "code" && /^\s*\w+\s*$/.test(src.value));
+    }).filter((e) => !(has(e, "width", ":width") && has(e, "height", ":height"))).filter((e) => {
       const cl = classes(e);
       if (/(?<![\w-])(?:size|h|min-h|aspect|inset)-/.test(cl)) return false;
       const p = e.parent;
       const styled = p && /(?<![\w-])(?:size|h|aspect)-/.test(classes(p));
-      return !styled && !(c.ext === "html" && has(e, "class"));
+      const elsewhere = (c.ext === "html" || /<style\b/.test(c.code)) && has(e, "class");
+      const module = /^\s*\w*styles?[.[]/i.test(attr(e, "className")?.value ?? "");
+      return !styled && !elsewhere && !module;
     }).map((e) => ({ pos: e.pos, message: "This picture has no size, so the page jumps when it loads." }))
   },
   {
@@ -521,7 +541,7 @@ var rules = [
     fix: "Write the real thing. If you do not have it, write a clear placeholder and say so.",
     find: (c) => every(
       c.code,
-      /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|\bAcme(?: Inc| Corp)?\b/gi,
+      /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|(?<![\w@./-])Acme(?: Inc| Corp)?\b(?![-/.]\w)/gi,
       (m) => ({
         pos: m.index,
         message: `${quote(m[0])} is filler text.`
@@ -674,10 +694,10 @@ var rules = [
         c.elements.flatMap((e) => e.name === "title" || !skip.test(e.name) ? e.texts : []).map((t) => t.pos)
       );
       const titled = (pos) => /(document\.title\s*=|<title>)[^;\n<]*$/.test(c.code.slice(0, pos));
-      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))].filter((t) => !titled(t.pos));
+      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))];
       return all.filter(
         (t) => /(?:^|\S\s?)[·•](?:\s?\S|$)/.test(t.text) && !/^[•·]{2,}$/.test(t.text.replace(/\s/g, ""))
-      ).map((t) => ({ pos: t.pos, message: "Bits of small text joined with dots." }));
+      ).filter((t) => !titled(t.pos)).map((t) => ({ pos: t.pos, message: "Bits of small text joined with dots." }));
     }
   },
   {
@@ -837,6 +857,7 @@ var UI = [
 ];
 var foreign = (path) => path !== "." && existsSync(join(path, ".git"));
 function walk(path, found, top = true) {
+  if (!top && lstatSync(path).isSymbolicLink() && (!existsSync(path) || statSync(path).isDirectory())) return;
   if (statSync(path).isDirectory()) {
     if (!top && foreign(path)) return;
     for (const name of readdirSync(path).sort()) if (!SKIP.test(name)) walk(join(path, name), found, false);
@@ -853,10 +874,12 @@ function chosen(dir) {
   }
 }
 var known = /* @__PURE__ */ new Map();
+var homes = /* @__PURE__ */ new Set();
 function partsNear(dir) {
   const hit = known.get(dir);
   if (hit) return hit;
   const ui = [...chosen(dir), ...UI.map((p) => join(dir, p))].find(existsSync);
+  if (ui) homes.add(resolve(ui));
   const up = dirname(dir);
   const parts = ui ? readdirSync(ui).map((f) => f.replace(/\.\w+$/, "")) : up === dir || existsSync(join(dir, ".git")) ? [] : partsNear(up);
   known.set(dir, parts);
@@ -888,9 +911,15 @@ for (const p of paths.length ? paths : ["."]) {
   }
   walk(p, files);
 }
-var results = [...new Set(files)].map(
-  (f) => check(readFileSync(f, "utf8"), relative(".", f) || f, { parts: partsNear(dirname(resolve(f))) })
-);
+if (!files.length) {
+  console.error(`Nothing to check: there are no ${EXTENSIONS.join(", ")} files in ${paths.join(", ") || "this folder"}.`);
+  process.exit(2);
+}
+var results = [...new Set(files)].map((f) => {
+  const dir = dirname(resolve(f));
+  const parts = partsNear(dir);
+  return check(readFileSync(f, "utf8"), relative(".", f) || f, { parts: homes.has(dir) ? [] : parts });
+});
 if (flags.includes("--json"))
   console.log(
     JSON.stringify(
