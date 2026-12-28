@@ -1,0 +1,14 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A segmented control with a sliding pill, or a row of toggles.",
+  "useWhen": ["Switching between two to five views or ranges", "Text formatting (plain, multiple)"],
+  "avoidWhen": [
+    "Switching whole panels of content: use Tabs",
+    "A form answer with descriptions: use Radio group",
+    "More than five options: use Select"
+  ],
+  "keywords": ["segmented control", "segment", "view switcher"]
+}

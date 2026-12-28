@@ -639,6 +639,45 @@
       ]
     },
     {
+      "name": "combobox",
+      "title": "Combobox",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A searchable list for one choice or several shown as chips.",
+      "useWhen": [
+        "Long lists such as cities, people or tags",
+        "Picking several items (multiple)"
+      ],
+      "avoidWhen": [
+        "A short fixed list: use Select",
+        "Free text with no list: use Input"
+      ],
+      "keywords": [
+        "autocomplete",
+        "search select",
+        "multi select",
+        "chips",
+        "tags"
+      ],
+      "source": "registry/components/ui/combobox.tsx",
+      "demo": "registry/demos/combobox.tsx",
+      "demos": [
+        "City",
+        "Diet"
+      ],
+      "exports": [
+        "Combobox"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "field",
       "title": "Field",
       "kind": "ui",
@@ -802,6 +841,117 @@
       "packages": []
     },
     {
+      "name": "number-field",
+      "title": "Number field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "An exact number with step buttons and a label you can drag.",
+      "useWhen": [
+        "Quantities, guests, money amounts"
+      ],
+      "avoidWhen": [
+        "A rough value on a scale: use Slider",
+        "Phone numbers, PIN codes, card numbers: use Input with inputMode numeric",
+        "One-time codes: use OTP field"
+      ],
+      "keywords": [
+        "stepper",
+        "quantity",
+        "counter"
+      ],
+      "source": "registry/components/ui/number-field.tsx",
+      "demo": "registry/demos/number-field.tsx",
+      "demos": [
+        "Booking",
+        "Disabled"
+      ],
+      "exports": [
+        "NumberField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "otp-field",
+      "title": "OTP field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Separate boxes for a one-time code, filled by typing or pasting.",
+      "useWhen": [
+        "Sign-in and verification codes of known length"
+      ],
+      "avoidWhen": [
+        "Passwords: use Password field",
+        "Numbers of unknown length: use Input"
+      ],
+      "keywords": [
+        "otp",
+        "verification code",
+        "pin",
+        "2fa"
+      ],
+      "source": "registry/components/ui/otp-field.tsx",
+      "demo": "registry/demos/otp-field.tsx",
+      "demos": [
+        "SignInCode",
+        "Partly"
+      ],
+      "exports": [
+        "OTPField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "password-field",
+      "title": "Password field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A password box with show and hide, and an optional length and variety hint.",
+      "useWhen": [
+        "Sign in, sign up and change password"
+      ],
+      "avoidWhen": [
+        "One-time codes: use OTP field",
+        "Other text: use Input"
+      ],
+      "keywords": [
+        "password",
+        "secret",
+        "strength",
+        "show hide"
+      ],
+      "source": "registry/components/ui/password-field.tsx",
+      "demo": "registry/demos/password-field.tsx",
+      "demos": [
+        "NewPassword",
+        "SignIn"
+      ],
+      "exports": [
+        "passwordStrength",
+        "PasswordField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "radio-group",
       "title": "Radio group",
       "kind": "ui",
@@ -832,6 +982,84 @@
         "RadioGroup",
         "RadioGroupItem",
         "RadioCard"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Pick one from a short known list that opens on click.",
+      "useWhen": [
+        "About five to fifteen fixed options",
+        "Options that need icons or groups"
+      ],
+      "avoidWhen": [
+        "Two to four options worth seeing at once: use Radio group or Toggle group",
+        "A long list people search: use Combobox",
+        "Actions rather than values: use Dropdown menu"
+      ],
+      "keywords": [
+        "dropdown",
+        "picker",
+        "options"
+      ],
+      "source": "registry/components/ui/select.tsx",
+      "demo": "registry/demos/select.tsx",
+      "demos": [
+        "InARow",
+        "IconsAndGroups"
+      ],
+      "exports": [
+        "Select",
+        "SelectTrigger",
+        "SelectContent",
+        "SelectItem",
+        "SelectGroup",
+        "SelectGroupLabel",
+        "SelectSeparator"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag to set a rough number or a range.",
+      "useWhen": [
+        "Volume, brightness, price filters"
+      ],
+      "avoidWhen": [
+        "An exact number: use Number field",
+        "Progress of a task: use Progress"
+      ],
+      "keywords": [
+        "range",
+        "drag",
+        "filter"
+      ],
+      "source": "registry/components/ui/slider.tsx",
+      "demo": "registry/demos/slider.tsx",
+      "demos": [
+        "PriceRange",
+        "Single"
+      ],
+      "exports": [
+        "Slider"
       ],
       "needs": [
         "cn"
@@ -906,6 +1134,79 @@
       ],
       "packages": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A button that stays pressed.",
+      "useWhen": [
+        "Bold, pin, mute and other on or off actions in a toolbar"
+      ],
+      "avoidWhen": [
+        "A setting with a description: use Switch",
+        "Several related options: use Toggle group"
+      ],
+      "keywords": [
+        "pressed",
+        "toolbar button"
+      ],
+      "source": "registry/components/ui/toggle.tsx",
+      "demo": "registry/demos/toggle.tsx",
+      "demos": [
+        "Actions"
+      ],
+      "exports": [
+        "toggleClass",
+        "Toggle"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A segmented control with a sliding pill, or a row of toggles.",
+      "useWhen": [
+        "Switching between two to five views or ranges",
+        "Text formatting (plain, multiple)"
+      ],
+      "avoidWhen": [
+        "Switching whole panels of content: use Tabs",
+        "A form answer with descriptions: use Radio group",
+        "More than five options: use Select"
+      ],
+      "keywords": [
+        "segmented control",
+        "segment",
+        "view switcher"
+      ],
+      "source": "registry/components/ui/toggle-group.tsx",
+      "demo": "registry/demos/toggle-group.tsx",
+      "demos": [
+        "View",
+        "Formatting"
+      ],
+      "exports": [
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ],
+      "needs": [
+        "cn",
+        "motion",
+        "toggle"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "motion"
       ]
     },
     {
