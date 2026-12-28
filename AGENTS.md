@@ -5,11 +5,11 @@ A design system and React parts library, made so that people and AI agents can b
 ## Before you build interface
 
 1. Look in the index at the end of this file. If a part exists, use it. If it nearly fits, pass `className` or compose it.
-2. Read `DESIGN.md` once per session. It is short, and every rule has a reason.
+2. Read `DESIGN.md` once per session. It is short, and says why where the reason is not plain.
 3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
 4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
 
-On a landing page the first screen shows the product doing its job: `hero-demo` with a small working or honest example. `hero-statement` is for things that cannot be shown.
+The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.
 
 ## What is where
 

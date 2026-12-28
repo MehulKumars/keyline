@@ -12,6 +12,7 @@ interface Part {
   avoidWhen: string[]
   rules?: string[]
   props: string
+  demo: string | null
 }
 
 const KIND: Record<string, string> = {
@@ -117,6 +118,7 @@ ${groups
             `- Not when: ${p.avoidWhen.join('; ')}`,
             p.rules?.length ? `- Rules: ${p.rules.join('; ')}` : '',
             p.props ? `- Props: ${p.props.replaceAll('\n', '\n  ')}` : '',
+            p.demo ? `- Example: https://raw.githubusercontent.com/MehulKumars/keyline/main/${p.demo}` : '',
           ]
             .filter(Boolean)
             .join('\n'),
@@ -125,9 +127,14 @@ ${groups
   )
   .join('\n\n')}
 `,
+    pages: read('skills/keyline/references/pages.md'),
     design: read('DESIGN.md')
       .replace(/^---\n[\s\S]*?\n---\n+/, '')
-      .replaceAll('`pnpm check-design`', 'The `check-design` script'),
+      .replaceAll('`pnpm check-design`', 'The `check-design` script')
+      .replace(
+        '`catalog.json` lists what each theme is good for and not for.',
+        'The theme of this project is already chosen.',
+      ),
     check: read('packages/check/dist/check.mjs'),
     themeScript: themeScript(read('registry/lib/theme-script.ts')),
   }

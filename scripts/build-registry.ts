@@ -256,13 +256,16 @@ writeFileSync(
   at('llms.txt'),
   `# Keyline
 
-> A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with \`npx shadcn@latest add ${OWNER}/<name>\`. Read DESIGN.md for the design rules first.
+> A themeable design system and React parts library (React, Tailwind 4, Base UI, Motion). Find a part below by what it does, then put its name in place of NAME.
+
+- The design rules, read them first: https://raw.githubusercontent.com/${OWNER}/main/DESIGN.md
+- When to use a part and when not: https://raw.githubusercontent.com/${OWNER}/main/registry/meta/NAME.json
+- A working example: https://raw.githubusercontent.com/${OWNER}/main/registry/demos/NAME.tsx
+- Install: \`npx shadcn@latest add ${OWNER}/NAME\`
 
 ${ORDER.map((kind) => {
   const list = parts.filter((p) => p.kind === kind)
-  return list.length
-    ? `## ${LABEL[kind]}\n\n${list.map((p) => `- [${p.title}](https://github.com/${OWNER}/blob/main/${p.source}): ${p.summary}`).join('\n')}`
-    : ''
+  return list.length ? `## ${LABEL[kind]}\n\n${list.map((p) => `- ${p.name}: ${p.summary}`).join('\n')}` : ''
 })
   .filter(Boolean)
   .join('\n\n')}

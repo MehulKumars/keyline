@@ -114,7 +114,7 @@ Then say what you want, name Keyline, and name a theme:
 
 > Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
 
-Without the plugin, three files are there for it to read. [llms.txt](../llms.txt) lists every part in one line each. [catalog.json](../catalog.json) says when to use a part and when to use another one. [DESIGN.md](../DESIGN.md) holds the rules that keep a page from looking machine-made.
+Without the plugin, let it read little, in this order. [DESIGN.md](../DESIGN.md) once: the rules, about 2,000 tokens. [llms.txt](../llms.txt) to find the name of a part. Then two small files for each part: `registry/meta/<name>.json` says when to use it and when not, and `registry/demos/<name>.tsx` shows it working. [catalog.json](../catalog.json) holds the same for all parts at once. It is for programs, and far too long to read.
 
 ## When something looks wrong
 

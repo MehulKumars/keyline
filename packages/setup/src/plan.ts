@@ -7,6 +7,14 @@ import type { Kit } from './kit.ts'
 const SOURCE = 'MehulKumars/keyline'
 const REGISTRY = 'https://mehulkumars.github.io/keyline/r/{name}.json'
 
+/** Words people use for parts that have another name here. They save a search in every session. */
+const ALIASES = `- Website: navbar or burger menu \`site-header\`, FAQ \`questions\`, testimonial \`quote\`, CTA section \`closing-action\`, logo cloud or tech stack \`logo-row\`, three feature cards \`feature-pair\`, long feature list \`feature-index\`, email signup \`newsletter\`, lightbox \`gallery\`, news bar \`announcement-bar\`
+- Over the page: modal \`dialog\`, "are you sure" \`alert-dialog\`, side panel \`sheet\`, bottom sheet \`drawer\`, snackbar \`toast\`, kebab or user menu \`dropdown-menu\`
+- Forms: autocomplete or multi select \`combobox\`, free tags \`tag-input\`, upload \`file-drop\`, wizard \`onboarding-steps\`, segmented control \`toggle-group\`
+- Apps: KPI \`stat\`, list or settings row \`item\`, sortable table \`data-table\`, table with filter chips \`filter-bar\` above \`table\`, kanban \`board\`, list beside detail \`split-inbox\`, chatbot \`chat\`
+- Games: Steam button \`platform-links\`, screenshots \`media-strip\`, roadmap \`release-timeline\`
+- Loading: shape is known \`skeleton\`, inside a button \`spinner\`, length is known \`progress\``
+
 export interface Change {
   path: string
   content: string | Buffer
@@ -323,6 +331,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   // 5. What an agent reads and runs.
   write('.keyline/check.mjs', kit.check)
   write('.keyline/DESIGN.md', kit.design)
+  write('.keyline/pages.md', kit.pages)
   const parts = p.react && tailwind
   if (parts) write('.keyline/parts.md', kit.parts)
   const check = p.pkg ? p.run : 'node .keyline/check.mjs'
@@ -333,18 +342,22 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
 - Settle first who is looking, what they came to do, and what they must see first. One loud thing on a screen, the rest quiet.
 - ${
     parts
-      ? `Before writing any component, look in the index below. Details and when to use what: \`.keyline/parts.md\`. Add one with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.`
-      : 'There are ready classes in `classes.css`: `k-button`, `k-panel`, `k-field`, `k-input`, `k-table`, `k-dialog` and more, listed with examples at https://github.com/MehulKumars/keyline/blob/main/docs/without-react.md. Use them first. For the rest build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
+      ? `Before writing any component, find it in the list below. Then read its entry, not the whole file: \`grep -A 10 '^### dialog$' .keyline/parts.md\`. It says when to use it, when not, its props, and where a working example is. Read the example before you first use a part made of several pieces, such as dialog, select or field. Add a part with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.
+- A whole page comes filled with an invented product. Open its file and replace all text, data, drawings and links. None of the sample may be left.`
+      : 'There are ready classes in `classes.css`: `k-button`, `k-panel`, `k-field`, `k-input`, `k-table`, `k-dialog` and more, listed with examples at https://raw.githubusercontent.com/MehulKumars/keyline/main/docs/without-react.md. Use them first. For the rest build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
   }
 - Only named colours (${tailwind ? '`bg-card`, `text-muted-foreground`, `text-brand-text`' : '`var(--card)`, `var(--brand-text)`'}). No hex, no Tailwind palette, no sizes off the scale.
 - Real content only. No invented customers, numbers or reviews.${
     parts
-      ? '\n- On a landing page the first screen shows the product doing its job: \\`hero-demo\\` with a small working or honest example. \\`hero-statement\\` is for things that cannot be shown.'
-      : '\n- On a landing page the first screen shows the product doing its job, with a small working or honest example.'
+      ? '\n- The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.'
+      : '\n- The first screen of a website shows the thing itself: a small working piece of it, or a real picture.'
   }
 - The rules: \`.keyline/DESIGN.md\`. Read them once before the first page.
+- What to settle and what comes first, for each kind of page: \`grep -n '^## ' .keyline/pages.md\` lists them. Read the one you are about to build.
 - When done, run \`${check}\` and fix what it says. Then look at the page at phone and desktop width, in light and dark.${
-    parts ? `\n\nParts, by group:\n\n${kit.index}` : ''
+    parts
+      ? `\n\nPeople say this, the part is called that:\n\n${ALIASES}\n\nParts, by group:\n\n${kit.index}`
+      : ''
   }`
   const agents = read('AGENTS.md')
   write(
