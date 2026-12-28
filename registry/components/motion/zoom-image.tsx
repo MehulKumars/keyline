@@ -3,7 +3,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { MinusIcon, PlusIcon, XIcon } from '@phosphor-icons/react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
-import { type ComponentProps, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { type ComponentProps, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { exit, spring } from '@/lib/motion'
@@ -34,7 +34,7 @@ const apart = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
  */
 export function ZoomImage({ name, children, full, caption, most = 5, className, ...props }: ZoomImageProps) {
   const thumb = useRef<HTMLButtonElement>(null)
-  const picture = useRef<HTMLDivElement>(null)
+  const popup = useRef<HTMLDivElement>(null)
   const wanted = useRef(false)
   const goal = useRef(REST)
   const fingers = useRef(new Map<number, Point>())
@@ -153,17 +153,19 @@ export function ZoomImage({ name, children, full, caption, most = 5, className, 
   useLayoutEffect(() => {
     latest.current = zoom
   })
-  // React listens to the wheel passively, and then the page behind could not be kept still.
-  useLayoutEffect(() => {
-    const target = shown ? picture.current : null
-    const wheel = (e: WheelEvent) => {
-      e.preventDefault()
-      const step = Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.01 : 0.004)
-      latest.current(Math.exp(-step), { x: e.clientX, y: e.clientY }, false)
-    }
-    target?.addEventListener('wheel', wheel, { passive: false })
-    return () => target?.removeEventListener('wheel', wheel)
-  }, [shown])
+  // Added by hand, because React listens to the wheel passively and the page behind could not be kept still.
+  // As a ref and not in an effect, because the window comes into the page later than this component.
+  const listen = useCallback((picture: HTMLDivElement | null) => {
+    picture?.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault()
+        const step = Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.01 : 0.004)
+        latest.current(Math.exp(-step), { x: e.clientX, y: e.clientY }, false)
+      },
+      { passive: false },
+    )
+  }, [])
 
   const move = (e: React.PointerEvent) => {
     const before = fingers.current.get(e.pointerId)
@@ -226,6 +228,8 @@ export function ZoomImage({ name, children, full, caption, most = 5, className, 
             className="fixed inset-0 z-50 grid place-items-center overflow-clip overscroll-contain"
           >
             <Dialog.Popup
+              ref={popup}
+              initialFocus={popup}
               hidden={false}
               aria-label={name}
               data-slot="zoom-image-window"
@@ -233,7 +237,7 @@ export function ZoomImage({ name, children, full, caption, most = 5, className, 
               className="outline-none"
             >
               <motion.div
-                ref={picture}
+                ref={listen}
                 style={{ x, y, scale: s, opacity, width: size.w, height: size.h }}
                 onPointerDown={(e) => {
                   if (e.button !== 0) return

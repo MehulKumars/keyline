@@ -30,7 +30,7 @@ const Context = createContext<Layer | null>(null)
 const FOLLOW = { stiffness: 520, damping: 46, mass: 0.7 }
 const GAP = 24
 
-export interface CursorPreviewProps extends ComponentProps<'ul'> {
+export interface CursorPreviewProps extends Omit<ComponentProps<'ul'>, 'ref'> {
   /** Size of the picture beside the pointer. */
   previewClassName?: string
 }
@@ -44,6 +44,7 @@ export function CursorPreview({ previewClassName, className, children, ...props 
   const now = useRef<string | null>(null)
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined)
   const box = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLUListElement>(null)
   const px = useMotionValue(0)
   const py = useMotionValue(0)
   const x = useSpring(px, FOLLOW)
@@ -53,9 +54,11 @@ export function CursorPreview({ previewClassName, className, children, ...props 
     (at: { x: number; y: number }, jump: boolean) => {
       const w = box.current?.offsetWidth ?? 240
       const h = box.current?.offsetHeight ?? 180
-      const right = at.x + GAP + w < innerWidth - 8
+      // Names stand on the left of the rows. The picture keeps off them, or it would hide the next ones.
+      const rows = list.current?.getBoundingClientRect()
+      const beside = Math.max(at.x + GAP, rows ? rows.left + rows.width * 0.45 : 0)
       const to = {
-        x: right ? at.x + GAP : Math.max(8, at.x - GAP - w),
+        x: beside + w < innerWidth - 8 ? beside : Math.max(8, at.x - GAP - w),
         y: Math.min(innerHeight - h - 8, Math.max(8, at.y - h / 2)),
       }
       if (jump) {
@@ -94,6 +97,7 @@ export function CursorPreview({ previewClassName, className, children, ...props 
   return (
     <Context value={layer}>
       <ul
+        ref={list}
         data-slot="cursor-preview"
         onPointerMove={(e) => {
           const calm = matchMedia('(prefers-reduced-motion: reduce)').matches

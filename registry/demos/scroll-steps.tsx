@@ -16,7 +16,7 @@ const steps = [
   },
   {
     title: 'Leave by the lower gate',
-    text: 'With no difference left the gate opens by hand. Close it behind you, so that the next boat coming down finds the lock ready.',
+    text: 'With no difference left the gate can be wound up by hand. Let it down again behind you, so that the lock is ready to be filled for the next boat.',
   },
 ]
 
@@ -41,7 +41,7 @@ export function CanalLock() {
           >
             <defs>
               <clipPath id="lock-chamber">
-                <rect x="126" y="0" width="188" height="214" />
+                <rect x="126" y="0" width="194" height="214" />
               </clipPath>
             </defs>
             <rect x="0" y="92" width="120" height="50" className="fill-brand-soft" />
@@ -50,8 +50,8 @@ export function CanalLock() {
             <path d="M320 164h120" className="stroke-brand" strokeWidth="2" />
             <g clipPath="url(#lock-chamber)">
               <g className={cn(slow, drop)}>
-                <rect x="126" y="92" width="188" height="140" className="fill-brand-soft" />
-                <path d="M126 92h188" className="stroke-brand" strokeWidth="2" />
+                <rect x="126" y="92" width="194" height="140" className="fill-brand-soft" />
+                <path d="M126 92h194" className="stroke-brand" strokeWidth="2" />
               </g>
             </g>
             <g className={cn(slow, step === 3 && 'translate-x-[150px]')}>

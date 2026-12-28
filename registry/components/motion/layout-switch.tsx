@@ -37,24 +37,17 @@ export function LayoutSwitch<T>({
   // Everything that can move an item. Other renders are not measured.
   const place = `${view} ${items.map((i) => `${getKey(i)}:${getGroup?.(i)}`).join()}`
 
+  // The card takes its new size at once and only travels. Stretched on the way, its text would hang out of it.
   const card = (item: T, column?: number, row?: number) => (
-    <li
+    <motion.li
       key={getKey(item)}
+      layout="position"
+      layoutDependency={place}
       style={board ? ({ '--column': column, '--row': row } as CSSProperties) : undefined}
-      className={cn('relative min-w-0', board && 'sm:col-(--column) sm:row-(--row)')}
+      className={cn('panel min-w-0', board && 'sm:col-(--column) sm:row-(--row)')}
     >
-      {/* The frame may stretch on the way. The content only travels, so text is never squeezed. */}
-      <motion.div
-        layout
-        layoutDependency={place}
-        aria-hidden="true"
-        className="panel absolute inset-0"
-        style={{ borderRadius: 10 }}
-      />
-      <motion.div layout="position" layoutDependency={place} className="relative h-full">
-        {renderItem(item, view)}
-      </motion.div>
-    </li>
+      {renderItem(item, view)}
+    </motion.li>
   )
 
   // One flat list in every view. With a wrapper around each group React would build the items anew.

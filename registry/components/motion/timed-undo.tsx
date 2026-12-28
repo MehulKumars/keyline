@@ -74,7 +74,12 @@ export function TimedUndo({
     if (waiting === wasWaiting.current) return
     wasWaiting.current = waiting
     const lost = document.activeElement === document.body || document.activeElement === null
-    if (lost) root.current?.querySelector<HTMLElement>('[data-stop], button, a[href]')?.focus()
+    if (!lost) return
+    // Always the way back first, so that pressing Enter twice stops the action and never hurries it.
+    const next =
+      root.current?.querySelector<HTMLElement>('[data-stop]') ??
+      root.current?.querySelector<HTMLElement>('button, a[href]')
+    next?.focus()
   }, [waiting])
 
   const start = () => {
