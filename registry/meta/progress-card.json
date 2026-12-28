@@ -1,0 +1,15 @@
+{
+  "name": "progress-card",
+  "title": "Progress card",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?",
+  "useWhen": ["The start screen of a learning product", "The end of a chapter"],
+  "avoidWhen": ["Tasks of a set-up: use Setup checklist", "Exact figures over time: use Overview"],
+  "rules": [
+    "Each line starts with a verb and is something a stranger could check",
+    "Link the work that shows it. Leave out points, streaks and levels"
+  ],
+  "keywords": ["skills", "achievement", "progress", "learning", "milestone", "portfolio"],
+  "looks": { "*": "folio" }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "algorithm-view",
+  "title": "Algorithm view",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?",
+  "useWhen": [
+    "Searching, sorting, two pointers and sliding windows",
+    "Next to a problem, as a way to see the idea"
+  ],
+  "avoidWhen": ["Following source code line by line: use Step through", "Showing data: use a chart"],
+  "rules": [
+    "Give every value a fixed id, so a swap is seen as two things changing places",
+    "Leave out steps in which nothing changes and nothing is decided",
+    "Name the pointers as the code names them"
+  ],
+  "keywords": ["array", "pointer", "sorting", "binary search", "visualization", "leetcode", "learning"],
+  "looks": { "*": "folio" }
+}

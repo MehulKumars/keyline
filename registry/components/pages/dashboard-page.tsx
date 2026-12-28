@@ -1,3 +1,5 @@
+'use client'
+
 import {
   BellIcon,
   ClockCountdownIcon,
@@ -10,7 +12,7 @@ import {
   TimerIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { type KeyboardEvent, useState } from 'react'
 import { AppShell } from '@/components/blocks/app-shell'
 import { FilterBar, type FilterValue, filterRows, type SavedView } from '@/components/blocks/filter-bar'
 import { Overview } from '@/components/blocks/overview'
@@ -36,6 +38,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Toaster, toast } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 type State = 'ok' | 'late' | 'failed' | 'slow' | 'paused' | 'running'
 
@@ -52,6 +55,8 @@ export interface WatchedJob {
   /** Seconds each run took, oldest first. 0 is a run that never came, a negative number one that failed. */
   runs: number[]
   log: string
+  /** Why the last run failed, in one line. */
+  why?: string
 }
 
 /** Everything the page shows. Replace this object, the layout stays. */
@@ -83,6 +88,7 @@ export const dashboardContent = {
       next: 'Tomorrow, 07:30',
       runs: [38, 41, 36, 39, 44, 40, 37, 42, 39, 45, 41, 38, 43, -12, -11],
       log: '07:30:00 start, 64 invoices waiting\n07:30:11 smtp: 421 too many connections\n07:30:11 stopped, 0 of 64 sent\nexit 1',
+      why: 'smtp: 421 too many connections',
     },
     {
       id: 'thumbs',
@@ -176,6 +182,17 @@ const URGENCY = Object.keys(STATE)
 const took = (seconds: number) =>
   seconds < 90 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`
 
+/** Up and down go from job to job, Enter opens the one with focus. */
+function walk(event: KeyboardEvent<HTMLElement>) {
+  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key]
+  if (!step) return
+  const names = [...event.currentTarget.querySelectorAll('button')]
+  const next = names[names.indexOf(document.activeElement as HTMLButtonElement) + step]
+  if (!next) return
+  event.preventDefault()
+  next.focus()
+}
+
 /** The last runs of one job: height is how long it took, red failed, an outline never came. */
 function RunStrip({ runs, className }: { runs: number[]; className?: string }) {
   const longest = Math.max(...runs.map(Math.abs), 1)
@@ -220,6 +237,7 @@ export interface DashboardPageProps {
   state?: 'ready' | 'loading' | 'empty' | 'error'
   /** Id of a job whose panel is open at the start. */
   defaultOpen?: string
+  onAddJob?: () => void
   className?: string
 }
 
@@ -228,6 +246,7 @@ export function DashboardPage({
   content = dashboardContent,
   state = 'ready',
   defaultOpen,
+  onAddJob = () => toast(unwired('DashboardPage', 'onAddJob')),
   className,
 }: DashboardPageProps) {
   const [jobs, setJobs] = useState(content.jobs)
@@ -277,11 +296,11 @@ export function DashboardPage({
   const say = {
     late: (j: WatchedJob) => ({ title: `${j.name} did not report`, detail: `${j.next}, on ${j.server}` }),
     failed: (j: WatchedJob) => ({
-      title: `${j.name} failed twice in a row`,
-      detail: 'smtp: 421 too many connections',
+      title: (j.runs.at(-2) ?? 0) < 0 ? `${j.name} failed twice in a row` : `${j.name} failed`,
+      detail: j.why,
     }),
     slow: (j: WatchedJob) => ({
-      title: `${j.name} takes 5 times longer than last week`,
+      title: `${j.name} takes ${Math.round((j.runs.at(-1) ?? 0) / (j.runs[0] || 1))} times longer than ${j.runs.length} runs ago`,
       detail: `Now ${took(j.runs.at(-1) ?? 0)}`,
     }),
   }
@@ -299,7 +318,6 @@ export function DashboardPage({
       ]}
       footerNav={footerNav}
       current="jobs"
-      onNavigate={() => {}}
       crumbs={[
         { label: content.team, href: '#team' },
         { label: 'Jobs', href: '#jobs' },
@@ -319,25 +337,38 @@ export function DashboardPage({
       actions={<Avatar name={content.person} size="sm" />}
       className={className}
     >
-      <div className="grid gap-8 p-4 md:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 p-4 md:p-6">
         <PageHeader
           title="Jobs"
-          primary={{ label: 'Add job', icon: <PlusIcon weight="bold" /> }}
-          actions={state === 'empty' ? [] : [{ label: 'Pause all', icon: <PauseIcon /> }]}
+          primary={{ label: 'Add job', icon: <PlusIcon weight="bold" />, onClick: onAddJob }}
+          actions={
+            state === 'empty'
+              ? []
+              : [
+                  {
+                    label: 'Pause all',
+                    icon: <PauseIcon />,
+                    onClick: () => {
+                      setJobs(jobs.map((j): WatchedJob => ({ ...j, state: 'paused', next: 'Paused' })))
+                      toast('All jobs paused', { action: { label: 'Undo', onClick: () => setJobs(jobs) } })
+                    },
+                  },
+                ]
+          }
         />
 
         {state === 'empty' ? (
           <Empty className="border-y py-20">
             <EmptyTitle as="h2">No job reports here yet</EmptyTitle>
-            <EmptyDescription>
+            <EmptyDescription className="text-balance">
               Add this line to the end of any cron job. It appears here the first time it runs, and we write
               to you when it does not.
             </EmptyDescription>
-            <EmptyActions className="w-full max-w-lg">
+            <EmptyActions className="w-full min-w-0 max-w-lg">
               <CodeBlock
                 code="curl -fsS https://ping.example/your-key"
                 filename="crontab"
-                className="w-full text-left"
+                className="w-full min-w-0 text-left"
               />
             </EmptyActions>
           </Empty>
@@ -351,7 +382,7 @@ export function DashboardPage({
                   reports are added once it is back.
                 </AlertDescription>
                 <AlertActions>
-                  <Button size="sm" variant="outline">
+                  <Button size="sm" variant="outline" onClick={() => location.reload()}>
                     Try again
                   </Button>
                 </AlertActions>
@@ -364,7 +395,7 @@ export function DashboardPage({
                 tone: j.state === 'slow' ? 'warning' : 'destructive',
                 ...say[j.state as 'slow'](j),
                 action: (
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 max-sm:flex-row-reverse max-sm:justify-end">
                     <Button size="sm" variant="ghost" onClick={() => setOpen(j.id)}>
                       Read log
                     </Button>
@@ -374,15 +405,15 @@ export function DashboardPage({
                   </div>
                 ),
               }))}
-              clear={`All ${jobs.length} jobs ran on time.`}
+              clear="No job needs you right now."
               lead={{
                 label: 'Runs in the last 24 hours',
-                value: '324',
-                note: '1 failed, 1 never came',
+                value: String(content.hours.reduce((sum, h) => sum + h.runs, 0)),
+                note: `${jobs.filter((j) => j.state === 'failed').length} failing now, ${jobs.filter((j) => j.state === 'late').length} late`,
                 chart: (
                   <BarChart
                     label="Runs per hour"
-                    height={150}
+                    height={128}
                     data={content.hours}
                     x="hour"
                     series={[{ key: 'runs', label: 'Runs' }]}
@@ -425,7 +456,9 @@ export function DashboardPage({
               <Table
                 aria-label="Jobs"
                 aria-busy={state === 'loading' || undefined}
-                containerClassName="border-y"
+                className="border-y"
+                // The tint of a row reaches a little past the text, the lines do not.
+                containerClassName="-mx-3 w-[calc(100%+1.5rem)] px-3"
               >
                 <TableHeader>
                   <TableRow>
@@ -437,23 +470,39 @@ export function DashboardPage({
                     <TableHead className="pr-0 max-sm:hidden">Next</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody onKeyDown={walk}>
                   {state === 'loading'
                     ? Array.from({ length: 6 }, (_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={6} className="pl-0">
-                            <Skeleton shape="text" className={i % 2 ? 'w-2/3' : 'w-4/5'} />
+                          {/* One bar per column, so nothing jumps when the jobs arrive. */}
+                          <TableCell className="h-15 pl-0">
+                            <Skeleton shape="text" className={i % 2 ? 'w-36' : 'w-28'} />
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton shape="text" className="w-16" />
+                          </TableCell>
+                          <TableCell className="max-lg:hidden">
+                            <Skeleton shape="text" className="w-32" />
+                          </TableCell>
+                          <TableCell className="max-md:hidden">
+                            <Skeleton className="h-6 w-28" />
+                          </TableCell>
+                          <TableCell className="max-xl:hidden">
+                            <Skeleton shape="text" className="w-20" />
+                          </TableCell>
+                          <TableCell className="pr-0 max-sm:hidden">
+                            <Skeleton shape="text" className="w-24" />
                           </TableCell>
                         </TableRow>
                       ))
                     : shown.map((j) => (
-                        <TableRow key={j.id} className="relative">
+                        <TableRow key={j.id} className="relative [tbody>&]:hover:*:bg-transparent">
                           <TableCell className="pl-0">
                             {/* design-ok: the name opens the row, and its area covers the whole row */}
                             <button
                               type="button"
                               onClick={() => setOpen(j.id)}
-                              className="grid text-left -outline-offset-2 after:absolute after:inset-0"
+                              className="grid text-left outline-none after:absolute after:-inset-x-3 after:inset-y-0 after:rounded-sm hover:after:bg-foreground/5 focus-visible:after:outline-2 focus-visible:after:outline-ring focus-visible:after:-outline-offset-2 active:after:bg-foreground/8"
                             >
                               <span className="font-medium">{j.name}</span>
                               <span className="font-mono text-muted-foreground text-xs">{j.server}</span>

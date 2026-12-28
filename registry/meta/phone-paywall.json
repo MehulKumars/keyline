@@ -1,0 +1,28 @@
+{
+  "name": "phone-paywall",
+  "title": "Phone paywall",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+  "useWhen": ["An app asks for a subscription or a one-time price", "A trial that turns into a paid plan"],
+  "avoidWhen": ["Plans on a website: use Pricing", "Changing a plan that is already paid: use Billing"],
+  "rules": [
+    "The close button is there from the first moment",
+    "Name the renewal date and the amount",
+    "No countdowns, no crossed-out prices, no shaming words on the free choice",
+    "Restore is always visible, because the stores ask for it"
+  ],
+  "keywords": [
+    "mobile",
+    "subscription",
+    "trial",
+    "upgrade",
+    "purchase",
+    "restore",
+    "in-app purchase",
+    "premium"
+  ],
+  "looks": {
+    "*": "primer"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "save-status",
+  "title": "Save status",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.",
+  "useWhen": ["Documents, notes and settings that save by themselves"],
+  "avoidWhen": ["There is a Save button: say it with Toast", "The whole app is offline: use Offline notice"],
+  "rules": [
+    "Keep it in one fixed place near the title or below the text",
+    "Conflict and error always come with an action"
+  ],
+  "keywords": ["autosave", "sync", "saving", "saved", "offline", "conflict", "draft"]
+}

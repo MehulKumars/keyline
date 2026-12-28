@@ -1,3 +1,5 @@
+'use client'
+
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'

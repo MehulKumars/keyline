@@ -1,7 +1,7 @@
 import type { Part, Theme } from './data.ts'
 
 const STOP = new Set(
-  'a an and the of for to in on with that this is it as or by from at be my your our some something thing things show shows showing need want people user users page screen app website site ui component part element react which when where can let lets like use using yes no after before few'.split(
+  'a an and the of for to in on with that this is it as or by from at be my your our some something thing things show shows showing need want people user users page screen app website site ui component part element react which when where can let lets like use using yes no after before few are you was were then'.split(
     ' ',
   ),
 )
@@ -22,6 +22,30 @@ export function words(text: string): string[] {
   return [...new Set((kept.length ? kept : all).map(stem))]
 }
 
+interface Fields {
+  part: Part
+  name: Set<string>
+  keys: Set<string>
+  use: Set<string>
+  rest: Set<string>
+}
+
+// One plan asks a dozen times, and the words of a part do not change in between.
+const seen = new WeakMap<Part, Fields>()
+function fieldsOf(part: Part): Fields {
+  const known = seen.get(part)
+  if (known) return known
+  const fields = {
+    part,
+    name: new Set(words(`${part.name.replaceAll('-', ' ')} ${part.title}`)),
+    keys: new Set(words(part.keywords.join(' '))),
+    use: new Set(words(part.useWhen.join(' '))),
+    rest: new Set(words(`${part.summary} ${part.group}`)),
+  }
+  seen.set(part, fields)
+  return fields
+}
+
 export interface Match {
   part: Part
   score: number
@@ -36,14 +60,7 @@ export interface Match {
 export function findParts(parts: Part[], query: string, kind?: string): { matches: Match[]; fits: boolean } {
   const asked = words(query)
   const plain = query.toLowerCase().trim()
-  const fields = parts.map((part) => ({
-    part,
-    name: new Set(words(`${part.name.replaceAll('-', ' ')} ${part.title}`)),
-    keys: new Set(words(part.keywords.join(' '))),
-    use: new Set(words(part.useWhen.join(' '))),
-    rest: new Set(words(`${part.summary} ${part.group}`)),
-  }))
-  type Fields = (typeof fields)[number]
+  const fields = parts.map(fieldsOf)
   const knows = (f: Fields, w: string) =>
     (f.name.has(w) ? 6 : 0) + (f.keys.has(w) ? 5 : 0) + (f.use.has(w) ? 3 : 0) + (f.rest.has(w) ? 2 : 0)
   const rare = new Map(
@@ -90,12 +107,15 @@ export function findParts(parts: Part[], query: string, kind?: string): { matche
 
   // One shared word out of many is a coincidence, not a fit.
   const best = matches[0]
-  const fits = best !== undefined && best.covers >= (best.strong ? 0.4 : 0.6)
+  // A sentence holds words no part can know, so a few good hits are enough on their own.
+  const hits = best ? Math.round(best.covers * asked.length) : 0
+  const fits =
+    best !== undefined && (hits >= (best.strong ? 2 : 3) || best.covers >= (best.strong ? 0.4 : 0.6))
   return { matches, fits }
 }
 
 /** Orders themes for a product, by what each says it is good and not good for. */
-export function rankThemes(themes: Theme[], about: string): Theme[] {
+export function rankThemes(themes: Theme[], about: string, onlyFitting = false): Theme[] {
   const asked = words(about)
   // What comes after "where" only describes the setting, so a word found there says less.
   const hits = (text: string) =>
@@ -103,8 +123,42 @@ export function rankThemes(themes: Theme[], about: string): Theme[] {
       .split(/ where /)
       .map(words)
       .reduce((n, own, i) => n + asked.filter((a) => own.includes(a)).length * (i ? 1 : 2), 0)
-  return themes
+  const ranked = themes
     .map((theme, i) => ({ theme, score: hits(theme.goodFor) - hits(theme.notFor) + (i === 0 ? 1.5 : 0) }))
     .sort((a, b) => b.score - a.score)
-    .map((t) => t.theme)
+  // For a short answer: a theme nothing speaks for is not a suggestion.
+  return (onlyFitting ? ranked.filter((t) => t.score > 0) : ranked).map((t) => t.theme)
+}
+
+export interface Ranked<R> {
+  recipe: R
+  score: number
+  /** Which of the asked words it knows. */
+  hits: string[]
+}
+
+/**
+ * Orders recipes for a request, best first, without those that share nothing with it.
+ * In "checkout for my shop" the checkout is what is asked for, so words before "for" count double.
+ * When two are equal, the one named first in the request wins, then the one first in the list.
+ */
+export function rankRecipes<R extends { title: string; words: string[] }>(
+  recipes: R[],
+  asked: string,
+): Ranked<R>[] {
+  const flat = (text: string) => ` ${(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ')} `
+  const plain = flat(asked)
+  // "A site about trains" is not an about page. That one is found by its whole name.
+  const all = words(asked).filter((w) => w !== 'about')
+  const head = words(asked.split(/ (?:for|of|about|where|that) /i)[0] ?? '')
+  return recipes
+    .map((recipe) => {
+      const names = [recipe.title, ...recipe.words]
+      const own = words(names.join(' '))
+      const hits = all.filter((w) => own.includes(w))
+      const score = hits.reduce((n, w) => n + (head.includes(w) ? 2 : 1), 0)
+      return { recipe, hits, score: score + (names.some((n) => plain.includes(flat(n))) ? 1 : 0) }
+    })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || all.indexOf(a.hits[0] ?? '') - all.indexOf(b.hits[0] ?? ''))
 }

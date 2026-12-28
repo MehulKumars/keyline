@@ -1,3 +1,5 @@
+'use client'
+
 import { PrinterIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { type Experience, ExperienceList } from '@/components/blocks/experience-list'
@@ -42,7 +44,7 @@ const content: {
       points: [
         'Rebuilt the stop page around one question: do I have to run?',
         'Wrote the sync that keeps departures correct when the phone has no signal',
-        'Taught two juniors, who now run the team',
+        'Taught two juniors how the timetable code works',
       ],
     },
     {
@@ -54,7 +56,7 @@ const content: {
   ],
   projects: [
     { name: 'Storgata 14', href: '#storgata', text: 'Shared costs for people who live together' },
-    { name: 'Switchback', href: '#switchback', text: 'Trail runs planned by climb, not distance' },
+    { name: 'Switchback', href: '#switchback', text: 'Trail runs planned by how much they climb' },
     { name: 'Margin', href: '#margin', text: 'An editor where remarks stay beside the text' },
   ],
   skills: [

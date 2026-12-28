@@ -1,0 +1,21 @@
+{
+  "name": "swipe-row",
+  "title": "Swipe row",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "A list row that slides aside to show its actions, with the same actions in a menu.",
+  "useWhen": ["Mail, messages or tasks that people clear one after another on a phone"],
+  "avoidWhen": [
+    "One action per row: show it as a button",
+    "Lists used mostly with a mouse: use Item with a menu"
+  ],
+  "rules": [
+    "Never hide an action behind the swipe only. The menu stays",
+    "Offer undo after deleting, for example with Toast",
+    "One to three actions, one word each"
+  ],
+  "keywords": ["swipe actions", "delete", "archive", "gesture", "mobile"],
+  "looks": {
+    "*": "lino"
+  }
+}

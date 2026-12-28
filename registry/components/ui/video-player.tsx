@@ -1,3 +1,6 @@
+'use client'
+
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import {
   ArrowsInIcon,
@@ -9,7 +12,15 @@ import {
   SpeakerHighIcon,
   SpeakerSlashIcon,
 } from '@phosphor-icons/react'
-import { type ComponentProps, type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  type RefObject,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -50,6 +61,13 @@ export function Scrubber({
   return (
     <SliderPrimitive.Root
       data-slot="scrubber"
+      // The steps are a tenth of a second for the pointer, far too small for a key.
+      onKeyDownCapture={(event) => {
+        const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key]
+        if (!by || event.shiftKey) return
+        event.preventDefault()
+        onSeek(Math.min(length, Math.max(0, time + by)))
+      }}
       min={0}
       max={Math.max(length, 0.1)}
       step={0.1}
@@ -94,10 +112,13 @@ export function SpeedMenu({
   speed,
   speeds = [0.75, 1, 1.25, 1.5, 2],
   onSpeedChange,
+  container,
 }: {
   speed: number
   speeds?: number[]
   onSpeedChange: (speed: number) => void
+  /** The element that fills the screen, while one does. */
+  container?: RefObject<HTMLElement | null>
 }) {
   return (
     <DropdownMenu>
@@ -109,10 +130,10 @@ export function SpeedMenu({
         <span className="tabular-nums">{speed}×</span>
         <CaretDownIcon className="text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-28">
+      <DropdownMenuContent align="end" container={container} className="min-w-28">
         <DropdownMenuRadioGroup value={speed} onValueChange={onSpeedChange}>
           {speeds.map((n) => (
-            <DropdownMenuRadioItem key={n} value={n} className="tabular-nums">
+            <DropdownMenuRadioItem key={n} value={n} closeOnClick className="tabular-nums">
               {n}×
             </DropdownMenuRadioItem>
           ))}
@@ -144,9 +165,17 @@ export interface VideoPlayerProps
  * A video with our own controls under the picture, so they never cover it and need no contrast tricks.
  * Keys: Space or K plays, arrows jump and change volume, M mutes, C captions, F full screen.
  */
-export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...props }: VideoPlayerProps) {
+export function VideoPlayer({
+  title,
+  captions,
+  ratio = '16 / 9',
+  className,
+  ref,
+  ...props
+}: VideoPlayerProps) {
   const frame = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  useImperativeHandle(ref, () => video.current as HTMLVideoElement)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(0)
   const [length, setLength] = useState(0)
@@ -163,9 +192,18 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
     return () => document.removeEventListener('fullscreenchange', change)
   }, [])
 
-  // The file can be known before React listens, when the page came from the server.
+  /** A live film has no end, and says so with Infinity. */
+  const measured = (seconds: number) => setLength(Number.isFinite(seconds) ? seconds : 0)
+
+  // The file can be known, or broken, before React listens, when the page came from the server.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once, afterwards the events tell
   useEffect(() => {
-    if (video.current?.duration) setLength(video.current.duration)
+    const el = video.current
+    if (!el) return
+    measured(el.duration)
+    setMuted(el.muted)
+    setVolume(el.volume)
+    if (el.error) setFailed(true)
   }, [])
 
   useEffect(() => {
@@ -180,7 +218,7 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
     else el.pause()
   }
   const seek = (to: number) => {
-    if (!video.current) return
+    if (!video.current || !length) return
     video.current.currentTime = Math.min(Math.max(0, to), length)
     setTime(video.current.currentTime)
   }
@@ -190,7 +228,11 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
     video.current.muted = to <= 0
   }
   const mute = () => {
-    if (video.current) video.current.muted = !video.current.muted
+    const el = video.current
+    if (!el) return
+    el.muted = el.volume > 0 && !el.muted
+    // Dragged down to nothing there is no louder to go back to, so it starts at half.
+    if (el.volume === 0) el.volume = 0.5
   }
   const fill = () => {
     const el = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null
@@ -204,7 +246,7 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
     const target = event.target as HTMLElement
     // Keys pressed in the open speed menu arrive here too, through React. They belong to the menu.
-    if (!event.currentTarget.contains(target)) return
+    if (!event.currentTarget.contains(target) || target.closest('[role=menu]')) return
     const onSlider = target.matches('input')
     const actions: Record<string, () => void> = {
       k: toggle,
@@ -242,24 +284,40 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
         )}
       >
         <video
+          {...mergeProps<'video'>(
+            {
+              'aria-label': title,
+              playsInline: true,
+              preload: 'metadata',
+              tabIndex: 0,
+              onClick: (event) => {
+                if (!event.defaultPrevented) toggle()
+              },
+              onPlay: () => setPlaying(true),
+              onPause: () => setPlaying(false),
+              onTimeUpdate: (event) => setTime(event.currentTarget.currentTime),
+              onDurationChange: (event) => measured(event.currentTarget.duration),
+              onLoadedMetadata: (event) => {
+                event.currentTarget.playbackRate = speed
+                measured(event.currentTarget.duration)
+              },
+              // Another src stops the film without a pause event, and goes back to normal speed.
+              onEmptied: () => {
+                setPlaying(false)
+                setFailed(false)
+                setTime(0)
+                setLength(0)
+              },
+              onVolumeChange: (event) => {
+                setVolume(event.currentTarget.volume)
+                setMuted(event.currentTarget.muted)
+              },
+              onError: () => setFailed(true),
+            },
+            props,
+          )}
           ref={video}
-          aria-label={title}
-          playsInline
-          preload="metadata"
-          tabIndex={0}
-          onClick={toggle}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => setLength(event.currentTarget.duration)}
-          onDurationChange={(event) => setLength(event.currentTarget.duration)}
-          onVolumeChange={(event) => {
-            setVolume(event.currentTarget.volume)
-            setMuted(event.currentTarget.muted)
-          }}
-          onError={() => setFailed(true)}
           className="absolute inset-0 size-full cursor-pointer object-contain -outline-offset-2"
-          {...props}
         >
           {captions && (
             <track kind="captions" src={captions.src} srcLang={captions.lang} label={captions.label} />
@@ -280,7 +338,7 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
         </Button>
         <span className="shrink-0 px-1.5 text-muted-foreground text-xs tabular-nums">
           <span className="text-foreground">{clock(time)}</span>
-          <span className="max-sm:sr-only"> / {clock(length)}</span>
+          {length > 0 && <span className="max-sm:sr-only"> / {clock(length)}</span>}
         </span>
         <Scrubber time={time} length={length} onSeek={seek} className="mx-2" />
         <Button variant="ghost" size="icon" aria-label={silent ? 'Sound on' : 'Mute'} onClick={mute}>
@@ -309,15 +367,15 @@ export function VideoPlayer({ title, captions, ratio = '16 / 9', className, ...p
             <ClosedCaptioningIcon weight={words ? 'fill' : 'regular'} />
           </Button>
         )}
-        <span className={cn('contents', full && 'hidden')}>
-          <SpeedMenu
-            speed={speed}
-            onSpeedChange={(next) => {
-              setSpeed(next)
-              if (video.current) video.current.playbackRate = next
-            }}
-          />
-        </span>
+        <SpeedMenu
+          speed={speed}
+          // In full screen the browser shows only the frame, so the menu has to open inside it.
+          container={full ? frame : undefined}
+          onSpeedChange={(next) => {
+            setSpeed(next)
+            if (video.current) video.current.playbackRate = next
+          }}
+        />
         <Button
           variant="ghost"
           size="icon"

@@ -84,7 +84,7 @@ it('the status page sums up its services in one sentence', () => {
 
 it('the waitlist confirms with the address', async () => {
   const user = userEvent.setup()
-  render(<WaitlistPage />)
+  render(<WaitlistPage onJoin={async () => {}} />)
   await user.click(screen.getByRole('button', { name: 'Hold my place' }))
   expect(await screen.findByText('Enter an address to hold the place for.')).toBeTruthy()
   await user.type(screen.getByRole('textbox'), 'ana@studio.org{Enter}')
