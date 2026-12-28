@@ -528,7 +528,14 @@ export function Markdown({
       }
       case 'image':
         return images ? (
-          <img key={i} src={node.src} alt={node.alt} loading="lazy" referrerPolicy="no-referrer" />
+          <img
+            key={i}
+            src={node.src}
+            alt={node.alt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="h-auto max-w-full"
+          />
         ) : (
           <a key={i} href={node.src} rel="nofollow noopener noreferrer">
             {node.alt || 'Picture'}
