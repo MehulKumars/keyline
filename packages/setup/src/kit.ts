@@ -12,6 +12,8 @@ export interface Kit {
     /** @font-face rules that point at ./fonts/<name>/, for projects that copy the files. */
     fontFaces: string
   }[]
+  /** Source of registry/lib/app-link.tsx, which the provider for Next needs before any part is added. */
+  appLink: string
   tailwind: string
   /** Base styles for Tailwind, and the part of them that works without it. */
   base: string

@@ -190,7 +190,7 @@
 - [Gallery](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/gallery.tsx): Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - [Hero demo](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-demo.tsx): An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - [Hero media](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-media.tsx): An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
 - [How it works](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/how-it-works.tsx): Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - [Logo row](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/logo-row.tsx): Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - [Newsletter](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/newsletter.tsx): One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -248,9 +248,12 @@
 
 ## Helpers
 
+- [App link](https://github.com/MehulKumars/keyline/blob/main/registry/lib/app-link.tsx): Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, without empty decimals.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- [Theme script](https://github.com/MehulKumars/keyline/blob/main/registry/lib/theme-script.ts): One line of script for the head that sets light or dark before the first paint.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

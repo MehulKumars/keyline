@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: someone whose coat has been on a chair for a year and who finally wants a hook.
  * What they came to do: buy one that holds, and know when it comes.

@@ -17,7 +17,7 @@ git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
-It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed.
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
 
 ## Set up by hand
 

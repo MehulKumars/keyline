@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ArchiveIcon,
   ChartBarIcon,
@@ -15,7 +17,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
 import { Empty, EmptyActions, EmptyDescription, EmptyTitle } from '@/components/ui/empty'
-import { Kbd } from '@/components/ui/kbd'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Textarea } from '@/components/ui/textarea'
 import { Toaster, toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -409,9 +411,10 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
                           <Button size="sm" type="submit" disabled={!draft[open.id]?.trim()}>
                             Send reply
                           </Button>
-                          <span className="text-muted-foreground text-xs max-sm:hidden">
-                            Ctrl Enter sends it
-                          </span>
+                          <KbdGroup className="max-sm:hidden pointer-coarse:hidden">
+                            <Kbd>Ctrl</Kbd>
+                            <Kbd>Enter</Kbd>
+                          </KbdGroup>
                         </div>
                       </form>
                     </div>

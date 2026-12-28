@@ -1,3 +1,5 @@
+'use client'
+
 import { ChatCircleIcon, FileTextIcon, NotePencilIcon, XIcon } from '@phosphor-icons/react'
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { Chat, type ChatMessage, type ChatProps } from '@/components/blocks/chat'
@@ -80,10 +82,10 @@ export const chatContent = {
         {
           id: '2',
           role: 'assistant',
-          text: 'The lift is replaced from **2 March 2026** and will be out of use for about five weeks [2].\n\nThe decision itself is older: the general meeting of May 2024 voted for it, 31 to 4, and raised the reserve by 9 euros per flat [1].\n\n- Residents on the upper floors get a letter first\n- The minutes do not say who to call with questions',
+          text: 'The lift is replaced from **2 March 2026** and will be out of use for about five weeks [1].\n\nThe decision itself is older: the general meeting of May 2024 voted for it, 31 to 4, and raised the reserve by 9 euros per flat [2].\n\n- Residents on the upper floors get a letter first\n- The minutes do not say who to call with questions',
           sources: [
-            source('p1', 'General meeting, 14 May 2024', 'Item 6'),
             source('p2', 'Board meeting, 3 October 2025', 'Item 2'),
+            source('p1', 'General meeting, 14 May 2024', 'Item 6'),
           ],
         },
       ],
@@ -153,6 +155,7 @@ export function ChatPage({
   const [passage, setPassage] = useState(content.passages.find((p) => p.id === defaultPassage))
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
+  const main = useRef<HTMLElement>(null)
   const talk = talks.find((t) => t.id === current)
   const days = [...new Set(talks.map((t) => t.day))]
 
@@ -199,6 +202,8 @@ export function ChatPage({
     stop()
     setPassage(undefined)
     setCurrent(id)
+    // A new question starts with typing.
+    if (id === null) requestAnimationFrame(() => main.current?.querySelector('textarea')?.focus())
   }
 
   const cite = (event: MouseEvent) => {
@@ -261,18 +266,26 @@ export function ChatPage({
         </SidebarFooter>
       </Sidebar>
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main ref={main} className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-5">
           <SidebarTrigger className="md:hidden" aria-label="Open conversations" />
-          <h1 className="min-w-0 truncate font-medium text-sm">{talk?.title ?? 'New question'}</h1>
+          {state === 'loading' ? (
+            <Skeleton shape="text" className="w-32" />
+          ) : (
+            <h1 className="min-w-0 truncate font-medium text-sm">{talk?.title ?? 'New question'}</h1>
+          )}
         </header>
         {state === 'error' && (
           <div className="px-4 pt-4">
-            <Alert variant="warning" role="alert" className="mx-auto max-w-2xl items-center py-2.5">
+            <Alert
+              variant="warning"
+              role="alert"
+              className="mx-auto max-w-2xl items-center py-2.5 sm:[&>div]:flex sm:[&>div]:items-center sm:[&>div]:justify-between sm:[&>div]:gap-4"
+            >
               <AlertTitle className="font-normal">
                 Answers are not available right now. You can still read earlier ones.
               </AlertTitle>
-              <AlertActions className="mt-0">
+              <AlertActions className="mt-0 shrink-0">
                 <Button size="sm" variant="outline">
                   Try again
                 </Button>
@@ -281,12 +294,19 @@ export function ChatPage({
           </div>
         )}
         {/* biome-ignore lint/a11y: only catches clicks on the links inside, which have their own keys */}
-        <div className="flex min-h-0 flex-1" onClick={cite}>
+        <div
+          className="flex min-h-0 flex-1"
+          onClick={cite}
+          onKeyDown={(event) => event.key === 'Escape' && setPassage(undefined)}
+        >
           {state === 'loading' ? (
-            <div aria-busy="true" className="mx-auto grid w-full max-w-2xl content-start gap-8 px-4 pt-6">
-              <span className="sr-only">Loading the conversation</span>
-              <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl" />
-              <Skeleton shape="text" lines={5} />
+            <div aria-busy="true" className="flex w-full flex-col px-4 pt-6 pb-12">
+              <div className="mx-auto grid w-full max-w-2xl gap-8">
+                <span className="sr-only">Loading the conversation</span>
+                <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl rounded-br-xs" />
+                <Skeleton shape="text" lines={5} />
+              </div>
+              <Skeleton className="mx-auto mt-auto h-13 max-w-2xl rounded-xl" />
             </div>
           ) : (
             <Chat
@@ -316,6 +336,7 @@ export function ChatPage({
               }
               suggestions={content.suggestions}
               footer="Check the passage before you rely on an answer."
+              openSource={passage && `#passage-${passage.id}`}
             />
           )}
           {passage && (
@@ -341,7 +362,7 @@ export function ChatPage({
               </header>
               <div key={passage.id} className="grid gap-3 overflow-y-auto px-4 pb-6 text-sm">
                 <p className="text-muted-foreground">{passage.before}</p>
-                <blockquote className="border-brand border-l-2 bg-brand-soft py-2 pr-3 pl-3.5 text-base">
+                <blockquote className="-mx-2 rounded-sm bg-brand-soft px-2 py-1.5 text-base">
                   {passage.quote}
                 </blockquote>
                 <p className="text-muted-foreground">{passage.after}</p>

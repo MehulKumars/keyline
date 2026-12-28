@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Timeline, TimelineItem } from '@/components/ui/timeline'
