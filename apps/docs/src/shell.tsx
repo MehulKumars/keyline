@@ -106,10 +106,11 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
 
 /** Goes to the top on a new page, and leaves the place alone on back and forward. */
 function useScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const how = useNavigationType()
   useEffect(() => {
-    if (how !== 'POP') window.scrollTo(0, 0)
+    // An address with a # says where to go, and the page goes there itself.
+    if (how !== 'POP' && !hash) window.scrollTo(0, 0)
   }, [pathname])
 }
 

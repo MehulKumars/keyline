@@ -135,7 +135,7 @@ function Pages() {
 function Step({ title, note, children }: { title: string; note: ReactNode; children: ReactNode }) {
   return (
     <li className="grid gap-x-8 gap-y-4 py-6 *:min-w-0 md:grid-cols-[17rem_1fr]">
-      <div>
+      <div className="md:pt-1.5">
         <h3 className="font-semibold">{title}</h3>
         <p className="mt-1 text-pretty text-muted-foreground text-sm">{note}</p>
       </div>
@@ -146,14 +146,20 @@ function Step({ title, note, children }: { title: string; note: ReactNode; child
 
 function Index() {
   return (
-    <div className="mt-14 grid gap-10">
+    <div className="mt-14 grid md:gap-10">
       {shelves.map((s) => (
-        <div key={s.kind} className="grid gap-x-8 gap-y-2 border-t pt-4 md:grid-cols-[13rem_1fr]">
-          <h3 className="flex items-baseline gap-2 font-semibold">
-            {s.title}
-            <span className="font-normal text-muted-foreground tabular-nums">{s.count}</span>
+        <div key={s.kind} className="grid gap-x-8 border-t py-3 md:grid-cols-[13rem_1fr] md:pt-4 md:pb-0">
+          <h3 className="font-semibold">
+            <Link
+              to={`/parts#${s.kind}`}
+              className="flex items-baseline gap-2 decoration-brand-line underline-offset-4 hover:text-brand-text hover:underline max-md:justify-between max-md:py-1"
+            >
+              {s.title}
+              <span className="font-normal text-muted-foreground tabular-nums">{s.count}</span>
+            </Link>
           </h3>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-lg">
+          {/* 190 names are worth a look on a desk. On a phone they are three screens of scrolling. */}
+          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-lg max-md:hidden">
             {s.groups.flatMap((g) =>
               g.parts.map((p) => (
                 <li key={p.name}>
@@ -207,7 +213,10 @@ export default function Home() {
               onClick={toggleKeylines}
               className="-my-1 -ml-2.5 gap-1.5 font-normal text-muted-foreground sm:-mr-2.5 sm:ml-0"
             >
-              Press <Kbd>K</Kbd> to see what lines up
+              <span className="pointer-coarse:hidden">
+                Press <Kbd>K</Kbd> to see what lines up
+              </span>
+              <span className="hidden pointer-coarse:inline">See what lines up</span>
             </Button>
           </p>
           <div className="mt-14">

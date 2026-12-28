@@ -108,6 +108,10 @@ export default function PartsPage() {
       // Browsers limit how often this may run. The next letter writes it again.
     }
   }, [query])
+  // From the home page you can arrive at one shelf.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }, [key])
   const settled = useDeferredValue(query.trim())
   const found = useMemo(() => (settled ? search(settled) : null), [settled])
   const sorted = [...shelves].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))
