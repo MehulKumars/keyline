@@ -653,60 +653,60 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.52,
+          0.562,
           0.17,
           258
         ],
         "alpha": 1,
-        "hex": "#1c65c8"
+        "hex": "#2b72d6"
       }
     },
     "chart-2": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.7,
-          0.13,
-          58
+          0.552,
+          0.1473,
+          151.5
         ],
         "alpha": 1,
-        "hex": "#da8844"
+        "hex": "#008943"
       }
     },
     "chart-3": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.45,
-          0.13,
-          353
+          0.646,
+          0.162,
+          337.3
         ],
         "alpha": 1,
-        "hex": "#89305b"
+        "hex": "#ca62b1"
       }
     },
     "chart-4": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.62,
-          0.13,
-          133
+          0.491,
+          0.1049,
+          105.3
         ],
         "alpha": 1,
-        "hex": "#66963e"
+        "hex": "#6a6300"
       }
     },
     "chart-5": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.58,
-          0.0989,
-          198
+          0.501,
+          0.162,
+          322.3
         ],
         "alpha": 1,
-        "hex": "#008c8f"
+        "hex": "#8d3c99"
       }
     },
     "sidebar": {

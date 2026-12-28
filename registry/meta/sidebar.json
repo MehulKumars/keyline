@@ -1,0 +1,15 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+  "useWhen": ["Tools and dashboards with four or more sections used all day"],
+  "avoidWhen": [
+    "Marketing sites: use Navigation menu",
+    "Two or three views: use Tabs",
+    "A temporary side panel: use Sheet"
+  ],
+  "rules": ["Wrap the whole layout in SidebarProvider", "Put a SidebarTrigger in the page for phones"],
+  "keywords": ["navigation", "app shell", "drawer", "collapse"]
+}

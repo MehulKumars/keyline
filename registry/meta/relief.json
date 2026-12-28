@@ -1,0 +1,21 @@
+{
+  "name": "relief",
+  "title": "Relief",
+  "kind": "background",
+  "group": "Surfaces",
+  "summary": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+  "useWhen": [
+    "One closing band or one cover that should feel like an object",
+    "Paper, print, packaging, jewellery, music"
+  ],
+  "avoidWhen": [
+    "More than two on a page: each one is a running canvas",
+    "Behind long text: use a plain bg-sunken",
+    "Screens people work in"
+  ],
+  "rules": [
+    "The parent needs relative and isolate",
+    "Move the centre away from the text with at, and keep depth under 0.4 there"
+  ],
+  "keywords": ["shader", "webgl", "emboss", "paper", "texture", "3d"]
+}

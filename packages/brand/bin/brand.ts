@@ -26,6 +26,7 @@ const HELP = `Makes every picture a site or app needs from one mark.
   --theme         ${themes.map((t) => t.id).join(', ')}
   --color         Your own brand colour, such as "#0b6e4f"
   --out           Folder to write to (public)
+  --head          Where to write the tags (head.html in the same folder)
   --url           Address of the site, such as https://earshot.app
   --base          Folder the files are served from, such as /earshot/
   --description   One sentence for search results and previews
@@ -78,6 +79,7 @@ function main() {
       theme: text,
       color: text,
       out: text,
+      head: text,
       url: text,
       base: text,
       description: text,
@@ -104,6 +106,7 @@ function main() {
     'theme',
     'color',
     'out',
+    'head',
     'url',
     'base',
     'description',
@@ -153,13 +156,15 @@ function main() {
     },
   }
   const { files, notes } = makeKit(input)
+  const head = values.head ?? beside(config.head) ?? join(out, 'head.html')
   mkdirSync(out, { recursive: true })
+  mkdirSync(dirname(head), { recursive: true })
   for (const [file, content] of files) {
-    writeFileSync(join(out, file), content)
+    writeFileSync(file === 'head.html' ? head : join(out, file), content)
     console.log(`  ${file.padEnd(24)}${(Buffer.byteLength(content) / 1024).toFixed(1).padStart(7)} KB`)
   }
   console.log(
-    `\n${files.size} files in ${relative('.', out) || '.'}. Paste head.html into the <head> of your page.`,
+    `\n${files.size} files in ${relative('.', out) || '.'}. Paste ${relative('.', head)} into the <head> of your page.`,
   )
   for (const note of notes) console.log(`Note: ${note}`)
 }

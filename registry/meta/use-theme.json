@@ -1,0 +1,14 @@
+{
+  "name": "use-theme",
+  "title": "useTheme",
+  "kind": "hook",
+  "group": "Hooks",
+  "summary": "Light, dark or system mode and the theme name, saved, and shared between components and tabs.",
+  "useWhen": ["Building a theme switch, or drawing on a canvas that must know the mode"],
+  "avoidWhen": [
+    "Styling: use the colour tokens and the dark: variant, they already follow",
+    "A framework that ships its own theme provider: use one or the other"
+  ],
+  "rules": ["Put themeScript in the head, before the styles"],
+  "keywords": ["dark mode", "system", "data-theme", "localstorage"]
+}

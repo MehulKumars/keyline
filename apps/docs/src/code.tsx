@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { CopyButton } from '@/components/ui/copy-button'
 import { cn } from '@/lib/cn'
 import type { Lang, Line } from './lib/highlight'
+import { useNear } from './lib/hooks'
 
 /** One line to paste in a terminal. */
 export function Command({ children, className }: { children: string; className?: string }) {
@@ -30,14 +31,18 @@ export function Code({
   name,
 }: {
   code: string
-  lang?: Lang
+  /** `text` is shown as it is, such as a command. */
+  lang?: Lang | 'text'
   className?: string
   name?: string
 }) {
   const [lines, setLines] = useState<Line[] | null>(null)
+  const box = useRef<HTMLElement>(null)
+  const near = useNear(box)
   useEffect(() => {
     let live = true
     setLines(null)
+    if (lang === 'text' || !near) return
     import('./lib/highlight')
       .then((m) => m.highlight(code.trimEnd(), lang))
       .then((next) => live && setLines(next))
@@ -45,9 +50,9 @@ export function Code({
     return () => {
       live = false
     }
-  }, [code, lang])
+  }, [code, lang, near])
   return (
-    <CodeBlock code={code} filename={name} className={className}>
+    <CodeBlock ref={box} code={code} filename={name} className={className}>
       {lines?.map((line, i) => (
         <span key={i} className="px-4">
           {line.length

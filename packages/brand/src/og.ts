@@ -217,7 +217,7 @@ export function drawOg(input: OgInput): OgResult {
     } else {
       // Fills the right side and runs off three edges, the way a sign does when you stand close to it.
       const space = W * 0.5
-      const height = Math.max(H * 1.1, Math.min(H * 1.5, (space * 0.8) / aspect))
+      const height = Math.max(H * 1.25, Math.min(H * 1.5, (space * 0.8) / aspect))
       const x = Math.max(W - space, W - height * aspect * 0.9)
       parts.push(place(mark, { x, y: (H - height) / 2, height, color: ink }))
       const column = x - m - 48

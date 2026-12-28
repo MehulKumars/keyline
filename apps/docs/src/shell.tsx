@@ -4,12 +4,17 @@ import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-rou
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
-import { repoUrl } from './lib/catalog'
+import { Keylines, KeylinesSwitch } from './keylines'
+import { partByName, repoUrl } from './lib/catalog'
 import { setLook, useLook } from './lib/theme'
 import { PartsIndex } from './parts-index'
 import { ThemeMenu } from './theme-menu'
 
-const PLACES = [['/parts', 'Parts']] as const
+const PLACES = [
+  ['/parts', 'Parts'],
+  ['/themes', 'Themes'],
+  ['/guides', 'Guides'],
+] as const
 
 function ModeButton() {
   const { mode } = useLook()
@@ -80,6 +85,7 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <KeylinesSwitch />
           <ThemeMenu />
           <ModeButton />
           <Button
@@ -110,6 +116,9 @@ function useScrollToTop() {
 export function Shell() {
   useScrollToTop()
   const { pathname } = useLocation()
+  // Blocks and pages take the full width, so their list of parts moves into the sheet.
+  const kind = partByName.get(pathname.match(/^\/parts\/([^/]+)/)?.[1] ?? '')?.kind
+  const wide = kind === 'block' || kind === 'page'
   return (
     <>
       <a
@@ -118,10 +127,11 @@ export function Shell() {
       >
         Skip to the content
       </a>
-      <Header sheet={pathname.startsWith('/parts') ? 'phone' : 'always'} />
+      <Header sheet={wide ? 'always' : 'phone'} />
       <Suspense fallback={<div className="min-h-dvh" />}>
         <Outlet />
       </Suspense>
+      <Keylines />
     </>
   )
 }

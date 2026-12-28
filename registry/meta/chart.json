@@ -1,0 +1,11 @@
+{
+  "name": "chart",
+  "title": "Chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.",
+  "useWhen": ["A chart type the ready parts do not cover"],
+  "avoidWhen": ["Line, bar, area or donut: use those parts", "One figure: use Stat"],
+  "rules": ["Series colours are chart-1 to chart-5 in order", "Never use two y axes"],
+  "keywords": ["recharts", "graph", "tooltip", "legend"]
+}

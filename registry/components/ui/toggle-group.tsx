@@ -66,7 +66,7 @@ export function ToggleGroupItem({
       className={cn(
         toggleClass,
         segmented &&
-          'relative isolate h-full min-w-0 flex-1 rounded-sm hover:bg-transparent data-pressed:bg-transparent data-pressed:text-foreground',
+          'relative isolate h-full min-w-0 flex-auto rounded-sm hover:bg-transparent data-pressed:bg-transparent data-pressed:text-foreground',
         className,
       )}
       {...props}
