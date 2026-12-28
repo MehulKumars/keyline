@@ -16,7 +16,11 @@ export const buttonVariants = cva(
         primary: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         /** Everything that sits next to the primary action. */
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover',
-        outline: 'border border-border-strong bg-background text-foreground hover:bg-muted',
+        // In a dark popup the page colour would look like a hole, so there it is only a line.
+        outline: [
+          'border border-border-strong bg-background text-foreground hover:bg-muted',
+          'dark:in-[.bg-popover]:bg-transparent dark:in-[.bg-popover]:hover:bg-accent',
+        ],
         ghost: 'text-foreground hover:bg-accent',
         /** Marks something as on, or invites without shouting. */
         soft: 'bg-brand-soft text-brand-text hover:bg-brand-soft-hover',
