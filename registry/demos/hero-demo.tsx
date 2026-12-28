@@ -107,7 +107,7 @@ function Booker() {
                     style={{ '--span': block.to - block.from + 1 } as CSSProperties}
                     className={cn(slot, 'max-md:row-span-(--span) md:col-span-(--span)')}
                   >
-                    <p className="flex size-full items-center overflow-hidden rounded-sm bg-muted px-1 text-muted-foreground text-xs max-md:justify-center max-md:text-center md:px-3">
+                    <p className="flex size-full items-center overflow-hidden rounded-sm bg-foreground/7 px-1 text-muted-foreground text-xs max-md:justify-center max-md:text-center md:px-3">
                       <span className="min-w-0">
                         <span className="sr-only">
                           {r.name}, {clock(block.from)} to {clock(block.to + 1)}, taken by{' '}
