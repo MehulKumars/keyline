@@ -4035,7 +4035,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -4168,10 +4168,10 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/sheet",
-        "MehulKumars/millwork/tooltip"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/tooltip"
       ],
       "files": [
         {

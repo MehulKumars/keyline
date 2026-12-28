@@ -1,76 +1,102 @@
-# Millwork
+# Keyline
 
-> A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with `npx shadcn@latest add MehulKumars/millwork/<name>`. Read DESIGN.md for the design rules first.
+> A themeable design system and React parts library (Tailwind 4, Base UI, Motion). Install any part with `npx shadcn@latest add MehulKumars/keyline/<name>`. Read DESIGN.md for the design rules first.
 
 ## Components
 
-- [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
-- [Sparkline](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
-- [Data table](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
-- [Item](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
-- [Stat](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/stat.tsx): One figure with its label, what changed and an optional sparkline.
-- [Stepper](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/stepper.tsx): Where the person is in a short series of steps, across or down.
-- [Table](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
-- [Timeline](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
-- [Tree](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
-- [Avatar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
-- [Badge](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
-- [Card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
-- [Code block](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
-- [Copy button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
-- [Description list](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
-- [Separator](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
-- [Alert](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
-- [Empty](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
-- [Meter](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/meter.tsx): How much of a fixed amount is in use, turning amber then red with words.
-- [Progress](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/progress.tsx): A bar for how far a task has got, with an unknown-length state.
-- [Skeleton](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/skeleton.tsx): Grey shapes with a shimmer that hold the layout while content loads.
-- [Spinner](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
-- [Calendar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/calendar.tsx): A month of days that picks one date or a range, with full keyboard support.
-- [Checkbox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
-- [Combobox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
-- [Date picker](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/date-picker.tsx): A date field that takes typed text or a pick from a calendar.
-- [Field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
-- [File drop](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/file-drop.tsx): Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
-- [Form](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/form.tsx): A form that names each problem under its field and focuses the first after submit.
-- [Input](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input.tsx): A single line of text.
-- [Input group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input-group.tsx): An input with an icon, unit or button inside one outline.
-- [Label](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/label.tsx): The words that name a control outside a Field.
-- [Number field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/number-field.tsx): An exact number with step buttons and a label you can drag.
-- [OTP field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/otp-field.tsx): Separate boxes for a one-time code, filled by typing or pasting.
-- [Password field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/password-field.tsx): A password box with show and hide, and an optional length and variety hint.
-- [Radio group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
-- [Select](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/select.tsx): Pick one from a short known list that opens on click.
-- [Slider](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/slider.tsx): Drag to set a rough number or a range.
-- [Switch](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
-- [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
-- [Toggle](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
-- [Toggle group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
-- [Accordion](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
-- [Breadcrumb](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
-- [Collapsible](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
-- [Command](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/command.tsx): A search box over actions, inline or as a Ctrl K palette.
-- [Kbd](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
-- [Link](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
-- [Navigation menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
-- [Pagination](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
-- [Scroll area](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
-- [Sidebar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sidebar.tsx): App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
-- [Tabs](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tabs.tsx): Switches between a few views of the same thing, with an indicator that slides.
-- [Toolbar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toolbar.tsx): A row of controls for the thing you are working on, one stop for Tab.
-- [Alert dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
-- [Context menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
-- [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
-- [Drawer](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/drawer.tsx): A bottom sheet for phones with a handle, drag to dismiss and snap points.
-- [Dropdown menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dropdown-menu.tsx): A list of actions or view settings under a button, with shortcuts, ticks and submenus.
-- [Popover](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/popover.tsx): A small floating panel tied to the button that opened it.
-- [Preview card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/preview-card.tsx): A peek at where a link goes, shown on hover.
-- [Sheet](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
-- [Toast](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
-- [Tooltip](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
+- [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
+- [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
+- [Chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- [Donut chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/donut-chart.tsx): Shares of one total, with the total in the middle.
+- [Heatmap](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/heatmap.tsx): Activity per day as a calendar of weeks.
+- [Line chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/line-chart.tsx): Change over time for up to five series.
+- [Sparkline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
+- [Data table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+- [Item](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
+- [Stat](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/stat.tsx): One figure with its label, what changed and an optional sparkline.
+- [Stepper](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/stepper.tsx): Where the person is in a short series of steps, across or down.
+- [Table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
+- [Timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
+- [Tree](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
+- [Avatar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
+- [Badge](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
+- [Card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
+- [Code block](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
+- [Copy button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
+- [Description list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Separator](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
+- [Alert](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
+- [Empty](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
+- [Meter](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/meter.tsx): How much of a fixed amount is in use, turning amber then red with words.
+- [Progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/progress.tsx): A bar for how far a task has got, with an unknown-length state.
+- [Skeleton](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/skeleton.tsx): Grey shapes with a shimmer that hold the layout while content loads.
+- [Spinner](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
+- [Calendar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/calendar.tsx): A month of days that picks one date or a range, with full keyboard support.
+- [Checkbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
+- [Combobox](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
+- [Date picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/date-picker.tsx): A date field that takes typed text or a pick from a calendar.
+- [Field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
+- [File drop](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/file-drop.tsx): Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
+- [Form](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/form.tsx): A form that names each problem under its field and focuses the first after submit.
+- [Input](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/input.tsx): A single line of text.
+- [Input group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/input-group.tsx): An input with an icon, unit or button inside one outline.
+- [Label](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/label.tsx): The words that name a control outside a Field.
+- [Number field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/number-field.tsx): An exact number with step buttons and a label you can drag.
+- [OTP field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/otp-field.tsx): Separate boxes for a one-time code, filled by typing or pasting.
+- [Password field](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/password-field.tsx): A password box with show and hide, and an optional length and variety hint.
+- [Radio group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
+- [Select](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/select.tsx): Pick one from a short known list that opens on click.
+- [Slider](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/slider.tsx): Drag to set a rough number or a range.
+- [Switch](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
+- [Textarea](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
+- [Toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
+- [Toggle group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
+- [Accordion](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
+- [Breadcrumb](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
+- [Collapsible](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
+- [Command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/command.tsx): A search box over actions, inline or as a Ctrl K palette.
+- [Kbd](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
+- [Link](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
+- [Navigation menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
+- [Pagination](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
+- [Scroll area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
+- [Sidebar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sidebar.tsx): App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
+- [Tabs](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tabs.tsx): Switches between a few views of the same thing, with an indicator that slides.
+- [Toolbar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toolbar.tsx): A row of controls for the thing you are working on, one stop for Tab.
+- [Alert dialog](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
+- [Context menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
+- [Dialog](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
+- [Drawer](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/drawer.tsx): A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- [Dropdown menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/dropdown-menu.tsx): A list of actions or view settings under a button, with shortcuts, ticks and submenus.
+- [Popover](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/popover.tsx): A small floating panel tied to the button that opened it.
+- [Preview card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/preview-card.tsx): A peek at where a link goes, shown on hover.
+- [Sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
+- [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
+- [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
+
+## Motion
+
+- [Expand card](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/expand-card.tsx): A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- [Presence list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/presence-list.tsx): A list where items arrive, leave and close the gap, so a change is easy to follow.
+- [Reorder list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reorder-list.tsx): A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+- [Compare](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/compare.tsx): Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- [Scroll progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-progress.tsx): A thin line at the top that shows how much of an article is read.
+- [Tilt frame](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/tilt-frame.tsx): A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- [Confetti](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/confetti.tsx): A short handful of paper trimmings in the colours of the theme, for one real success.
+- [Reveal](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reveal.tsx): One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+- [Auto height](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/auto-height.tsx): A box that follows the height of its content smoothly when the content changes.
+- [Hold button](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/hold-button.tsx): Runs only after being held down for a second, with a fill that shows how far you are.
+- [Number roll](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/number-roll.tsx): Digits turn to a new value in the direction of the change, with fixed widths.
+- [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
+- [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+
+## Hooks
+
+- [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers
 
-- [cn](https://github.com/MehulKumars/millwork/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Millwork's own utilities.
-- [Motion presets](https://github.com/MehulKumars/millwork/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
-- [Menu styles](https://github.com/MehulKumars/millwork/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
+- [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
+- [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
