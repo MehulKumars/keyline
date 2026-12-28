@@ -1,0 +1,23 @@
+{
+  "name": "status-page",
+  "title": "Status page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers \"is it broken, or is it me?\"",
+  "useWhen": ["The public status of a product people depend on"],
+  "avoidWhen": [
+    "Numbers and alerts for the team that runs it: use Monitor page",
+    "The product itself is down for planned work: use Maintenance",
+    "One notice inside an app: use Alert"
+  ],
+  "rules": [
+    "Host it apart from the product, or it goes down with it",
+    "Name services by what customers do with them",
+    "An incident says what people noticed, why it happened and what is different now",
+    "Give the time of the next news while something is wrong"
+  ],
+  "keywords": ["status", "uptime", "incident", "outage", "down", "health"],
+  "looks": {
+    "*": "primer"
+  }
+}

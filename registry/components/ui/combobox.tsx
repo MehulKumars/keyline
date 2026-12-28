@@ -1,3 +1,5 @@
+'use client'
+
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import { CaretDownIcon, CheckIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useRef } from 'react'

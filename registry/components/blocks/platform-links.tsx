@@ -1,3 +1,5 @@
+'use client'
+
 import {
   AndroidLogoIcon,
   AppleLogoIcon,
@@ -12,7 +14,7 @@ import {
   WindowsLogoIcon,
 } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 const ICONS = {

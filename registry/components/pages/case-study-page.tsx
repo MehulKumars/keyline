@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowsClockwiseIcon, BusIcon, WheelchairIcon } from '@phosphor-icons/react'
 import { CaseSection } from '@/components/blocks/case-section'
 import { ProjectHero } from '@/components/blocks/project-hero'

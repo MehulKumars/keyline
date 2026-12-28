@@ -1,3 +1,5 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { ResponsiveContainer, Tooltip } from 'recharts'
 import { Empty, EmptyDescription, EmptyTitle } from '@/components/ui/empty'

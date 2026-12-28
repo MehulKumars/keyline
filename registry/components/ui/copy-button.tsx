@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon, CopyIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Button, type ButtonProps } from '@/components/ui/button'

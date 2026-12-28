@@ -1,0 +1,20 @@
+{
+  "name": "order-status",
+  "title": "Order status",
+  "kind": "block",
+  "group": "Shop",
+  "summary": "An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers \"where is it, and do I have to do something?\"",
+  "useWhen": [
+    "The page a receipt or tracking link opens",
+    "Right after paying, in place of a bare thank you"
+  ],
+  "avoidWhen": [
+    "Only the steps, inside another page: use Timeline or Stepper",
+    "A booked time: use Booking summary"
+  ],
+  "rules": [
+    "The title is the answer, with a day in it, not the word \"Processing\"",
+    "When something is wrong, say what the person can do and until when"
+  ],
+  "keywords": ["tracking", "parcel", "order", "confirmation", "shipping", "receipt"]
+}

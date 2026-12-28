@@ -1,3 +1,5 @@
+'use client'
+
 import { Area, CartesianGrid, AreaChart as Plot, XAxis, YAxis } from 'recharts'
 import {
   ChartContainer,

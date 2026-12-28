@@ -1,0 +1,18 @@
+{
+  "name": "source-list",
+  "title": "Source list",
+  "kind": "ui",
+  "group": "Assistant",
+  "summary": "Where an answer comes from: numbered links with the place and the words it rests on.",
+  "useWhen": ["An assistant's answer uses documents or pages", "A text needs its references at the end"],
+  "avoidWhen": [
+    "Inside the Chat block: pass sources to the message, it draws them",
+    "Search results or files to open: use Item or File browser",
+    "A preview of one link in running text: use Preview card"
+  ],
+  "rules": [
+    "Keep the order the same as the numbers in the text",
+    "Leave the list out when there are no sources"
+  ],
+  "keywords": ["citations", "references", "sources", "ai", "links", "footnotes"]
+}

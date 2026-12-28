@@ -1,5 +1,5 @@
 import { HeroMedia } from '@/components/blocks/hero-media'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 
 const mix = (brand: number, light = 0) =>
   `color-mix(in oklab, color-mix(in oklab, var(--foreground) ${light}%, var(--background)), var(--brand) ${brand}%)`
