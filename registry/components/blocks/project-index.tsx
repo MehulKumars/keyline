@@ -22,7 +22,9 @@ export interface ProjectIndexProps extends Omit<ComponentProps<'section'>, 'titl
  * list. On phones every picture sits under its own name.
  */
 export function ProjectIndex({ title, projects, className, ...props }: ProjectIndexProps) {
-  const [at, setAt] = useState(0)
+  // Nothing fades before someone has pointed at a project, so the page never arrives half faded.
+  const [pointed, setAt] = useState<number | null>(null)
+  const at = pointed ?? 0
   return (
     <section data-slot="project-index" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
       <h2 className="text-muted-foreground">{title}</h2>
@@ -55,8 +57,9 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
                 className={cn(
                   'image-edge aspect-[4/3] overflow-hidden rounded-xl lg:sticky lg:top-24',
                   // They lie on top of each other. A hidden one leaves the page after its fade, so a clip in it stops.
-                  'transition-[opacity,display] transition-discrete duration-base ease-out lg:hidden lg:opacity-0',
-                  'lg:group-data-active/project:block lg:group-data-active/project:opacity-100 lg:group-data-active/project:starting:opacity-0',
+                  'lg:hidden lg:opacity-0 lg:group-data-active/project:block lg:group-data-active/project:opacity-100',
+                  pointed !== null &&
+                    'transition-[opacity,display] transition-discrete duration-base ease-out lg:group-data-active/project:starting:opacity-0',
                 )}
               >
                 {p.media}
