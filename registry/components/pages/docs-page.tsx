@@ -1,3 +1,5 @@
+'use client'
+
 import { TagIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { DocsLayout } from '@/components/blocks/docs-layout'

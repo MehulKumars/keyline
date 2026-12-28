@@ -1,3 +1,5 @@
+'use client'
+
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { createContext, use } from 'react'
 import { cn } from '@/lib/cn'
