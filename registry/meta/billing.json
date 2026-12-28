@@ -1,0 +1,14 @@
+{
+  "name": "billing",
+  "title": "Billing",
+  "kind": "block",
+  "group": "App",
+  "summary": "The plan and its price, the next charge, usage against limits and invoices. Answers \"what do I pay, when, and am I close to a limit?\"",
+  "useWhen": ["The billing page of a paid tool"],
+  "avoidWhen": ["Choosing a plan for the first time: use a pricing block", "Usage alone: use Meter"],
+  "rules": [
+    "Name the date, amount and card of the next charge",
+    "When a payment fails, say what stops working and when"
+  ],
+  "keywords": ["subscription", "plan", "invoices", "usage", "payment", "receipt"]
+}

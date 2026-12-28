@@ -1,0 +1,17 @@
+{
+  "name": "record-detail",
+  "title": "Record detail",
+  "kind": "block",
+  "group": "App",
+  "summary": "One record: its content, short facts beside it and its history below. Answers \"what is the state of this one, and how did it get there?\"",
+  "useWhen": [
+    "An order, a ticket, a customer, a job",
+    "People open it to look up a fact as often as to work on it"
+  ],
+  "avoidWhen": [
+    "Only names and values: use Description list",
+    "Quick look from a list: use Sheet or Split inbox"
+  ],
+  "rules": ["The first group of facts is the one people look up most"],
+  "keywords": ["detail page", "ticket", "order", "sidebar facts", "properties"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "danger-zone",
+  "title": "Danger zone",
+  "kind": "block",
+  "group": "App",
+  "summary": "Actions that cannot be taken back, each with what it costs and a window to confirm. Answers \"what will I lose if I press this?\"",
+  "useWhen": ["The end of a settings page: pause, hand over, delete"],
+  "avoidWhen": [
+    "Deleting one row that can be restored: act at once and offer Undo in a Toast",
+    "A single question before one action: use Alert dialog"
+  ],
+  "rules": ["List what is lost with real numbers", "Ask to type the name only when nobody can bring it back"],
+  "keywords": ["delete account", "destructive", "confirm", "close account", "irreversible"]
+}

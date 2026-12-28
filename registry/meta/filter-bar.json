@@ -1,0 +1,18 @@
+{
+  "name": "filter-bar",
+  "title": "Filter bar",
+  "kind": "block",
+  "group": "App",
+  "summary": "Search, filters as removable chips, order and saved views for one list. Answers \"how do I get to just the ones I care about?\"",
+  "useWhen": [
+    "A list people narrow down in the same few ways every day",
+    "Several filters at once, with an order"
+  ],
+  "avoidWhen": [
+    "A table that only needs a text filter: use Data table",
+    "One choice out of three or four: use Toggle group",
+    "Finding a page or a command: use Command"
+  ],
+  "rules": ["Show how many are left", "When nothing matches, offer to take the filters off"],
+  "keywords": ["search", "filter", "facets", "sort", "saved views", "chips"]
+}

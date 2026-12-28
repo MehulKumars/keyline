@@ -1,0 +1,20 @@
+{
+  "name": "setup-checklist",
+  "title": "Setup checklist",
+  "kind": "block",
+  "group": "App",
+  "summary": "The tasks of the first days, with the next one open. Answers \"what is left before this really works for me?\"",
+  "useWhen": [
+    "Three to six tasks that people do over a few days",
+    "Tasks the product can tick off by itself"
+  ],
+  "avoidWhen": [
+    "Questions that must be answered first: use Onboarding steps",
+    "Steps in a fixed order on one page: use Stepper"
+  ],
+  "rules": [
+    "Always offer a way to put it away",
+    "Tick tasks when they are done, not when the button is pressed"
+  ],
+  "keywords": ["getting started", "onboarding", "todo", "progress", "activation"]
+}
