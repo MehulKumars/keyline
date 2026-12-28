@@ -2952,6 +2952,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/spinner"
       ],
@@ -3267,6 +3268,7 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/empty",
         "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table"
       ],
@@ -4300,6 +4302,30 @@
       ]
     },
     {
+      "name": "image-crop",
+      "type": "registry:ui",
+      "title": "Image crop",
+      "description": "Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/image-crop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image-crop.tsx"
+        }
+      ]
+    },
+    {
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
@@ -4360,6 +4386,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/dropdown-menu"
       ],
@@ -4448,6 +4475,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4516,7 +4544,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/app-link",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -4562,6 +4591,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet",
@@ -4847,6 +4877,198 @@
           "path": "registry/components/ui/tooltip.tsx",
           "type": "registry:ui",
           "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-sheet",
+      "type": "registry:ui",
+      "title": "Action sheet",
+      "description": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/action-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "Floating action button",
+      "description": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/tab-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/fab.tsx",
+          "type": "registry:ui",
+          "target": "@ui/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grouped-list",
+      "type": "registry:ui",
+      "title": "Grouped list",
+      "description": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/spinner",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/grouped-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/grouped-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:ui",
+      "title": "Pull refresh",
+      "description": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/pull-refresh.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pull-refresh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safe-area",
+      "type": "registry:ui",
+      "title": "Safe area",
+      "description": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+      "categories": [
+        "phone"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/safe-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/safe-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "screen-header",
+      "type": "registry:ui",
+      "title": "Screen header",
+      "description": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/screen-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/screen-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe row",
+      "description": "A list row that slides aside to show its actions, with the same actions in a menu.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/swipe-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swipe-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tab-bar.tsx"
         }
       ]
     },
@@ -5223,7 +5445,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/swap"
       ],
@@ -5506,6 +5728,25 @@
       ]
     },
     {
+      "name": "nothing-yet",
+      "type": "registry:component",
+      "title": "Nothing yet",
+      "description": "A pot with a name tag in it, and nothing growing so far.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/nothing-yet.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/nothing-yet.tsx"
+        }
+      ]
+    },
+    {
       "name": "all-done",
       "type": "registry:component",
       "title": "All done",
@@ -5521,6 +5762,158 @@
           "path": "registry/components/illustrations/all-done.tsx",
           "type": "registry:component",
           "target": "@components/illustrations/all-done.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-sent",
+      "type": "registry:component",
+      "title": "Message sent",
+      "description": "A letter with a stamp and a fresh postmark.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/message-sent.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/message-sent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-received",
+      "type": "registry:component",
+      "title": "Payment received",
+      "description": "A card reader with a tick on it, and the receipt coming out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/payment-received.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/payment-received.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trash-emptied",
+      "type": "registry:component",
+      "title": "Trash emptied",
+      "description": "A bin turned over, and the last ball of paper that fell out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/trash-emptied.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/trash-emptied.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pattern-tiles",
+      "type": "registry:component",
+      "title": "Pattern tiles",
+      "description": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+      "categories": [
+        "patterns"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/pattern-tiles.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/pattern-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-shelf-scene",
+      "type": "registry:component",
+      "title": "Game shelf scene",
+      "description": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/game-shelf-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/game-shelf-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lecture-desk-scene",
+      "type": "registry:component",
+      "title": "Lecture desk scene",
+      "description": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/lecture-desk-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/lecture-desk-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-front-scene",
+      "type": "registry:component",
+      "title": "Shop front scene",
+      "description": "A small shop at evening. The window, the door and the street lamp are lit.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/shop-front-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/shop-front-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workbench-scene",
+      "type": "registry:component",
+      "title": "Workbench scene",
+      "description": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/workbench-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/workbench-scene.tsx"
         }
       ]
     },
@@ -5582,6 +5975,25 @@
       ]
     },
     {
+      "name": "reading-file",
+      "type": "registry:component",
+      "title": "Reading a file",
+      "description": "A sheet with a pair of glasses halfway down. The lines below them are not read yet.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/reading-file.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/reading-file.tsx"
+        }
+      ]
+    },
+    {
       "name": "something-broke",
       "type": "registry:component",
       "title": "Something broke",
@@ -5620,6 +6032,25 @@
       ]
     },
     {
+      "name": "waiting-approval",
+      "type": "registry:component",
+      "title": "Waiting for approval",
+      "description": "A sheet with an open ring where the stamp will go, and the stamp beside it.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/waiting-approval.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/waiting-approval.tsx"
+        }
+      ]
+    },
+    {
       "name": "activity-feed",
       "type": "registry:block",
       "title": "Activity feed",
@@ -5631,6 +6062,7 @@
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/textarea"
       ],
       "files": [
@@ -5653,6 +6085,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/breadcrumb",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
@@ -5736,7 +6169,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/code-block",
-        "MehulKumars/keyline/copy-button"
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/kbd"
       ],
       "files": [
         {
@@ -5813,6 +6247,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/popover"
       ],
       "files": [
@@ -5866,6 +6301,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/popover",
@@ -5923,6 +6359,25 @@
           "path": "registry/components/blocks/page-header.tsx",
           "type": "registry:component",
           "target": "@components/blocks/page-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-stage",
+      "type": "registry:block",
+      "title": "Phone stage",
+      "description": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/phone-stage.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/phone-stage.tsx"
         }
       ]
     },
@@ -6049,7 +6504,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/calendar",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/money"
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/skeleton"
       ],
       "files": [
         {
@@ -6169,6 +6625,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/media-strip",
         "MehulKumars/keyline/platform-links"
       ],
       "files": [
@@ -6234,13 +6692,19 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/dialog"
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/surface"
       ],
       "files": [
         {
           "path": "registry/components/blocks/media-strip.tsx",
           "type": "registry:component",
           "target": "@components/blocks/media-strip.tsx"
+        },
+        {
+          "path": "registry/components/blocks/art-to-come.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/art-to-come.tsx"
         }
       ]
     },
@@ -6256,7 +6720,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6316,6 +6780,7 @@
         "reading"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6357,6 +6822,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/kbd",
@@ -6409,6 +6875,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/progress",
@@ -6625,6 +7092,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6665,6 +7133,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6703,6 +7172,7 @@
         "showcase"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/cn"
       ],
       "files": [
@@ -6747,6 +7217,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/checkbox",
         "MehulKumars/keyline/cn",
@@ -6774,6 +7245,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
@@ -6852,6 +7324,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn"
       ],
@@ -7028,7 +7501,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Hero statement",
-      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
       "categories": [
         "site"
       ],
@@ -7202,6 +7675,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
+        "MehulKumars/keyline/app-link",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sheet"
@@ -7814,7 +8288,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/feature-pair",
@@ -7842,7 +8316,7 @@
         "landing-pages"
       ],
       "registryDependencies": [
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/gallery",
         "MehulKumars/keyline/hero-statement",
@@ -7875,7 +8349,7 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
-        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/button-variants",
         "MehulKumars/keyline/closing-action",
         "MehulKumars/keyline/code-block",
         "MehulKumars/keyline/comparison",
@@ -7892,6 +8366,205 @@
           "path": "registry/components/pages/landing-tool.tsx",
           "type": "registry:component",
           "target": "@components/pages/landing-tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-camera",
+      "type": "registry:block",
+      "title": "Phone camera",
+      "description": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-camera.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-detail",
+      "type": "registry:block",
+      "title": "Phone detail",
+      "description": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-onboarding",
+      "type": "registry:block",
+      "title": "Phone onboarding",
+      "description": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/hold-button",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-onboarding.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-onboarding.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-paywall",
+      "type": "registry:block",
+      "title": "Phone paywall",
+      "description": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-paywall.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-paywall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-profile",
+      "type": "registry:block",
+      "title": "Phone profile",
+      "description": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-profile.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-screenshots",
+      "type": "registry:block",
+      "title": "Phone screenshots",
+      "description": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-screenshots.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-screenshots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-search",
+      "type": "registry:block",
+      "title": "Phone search",
+      "description": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/label",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-search.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-search.tsx"
         }
       ]
     },
@@ -8225,11 +8898,49 @@
       "categories": [
         "hooks"
       ],
+      "registryDependencies": [
+        "MehulKumars/keyline/theme-script"
+      ],
       "files": [
         {
           "path": "registry/hooks/use-theme.ts",
           "type": "registry:hook",
           "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
+      "name": "app-link",
+      "type": "registry:lib",
+      "title": "App link",
+      "description": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/app-link.tsx",
+          "type": "registry:lib",
+          "target": "@lib/app-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-variants",
+      "type": "registry:lib",
+      "title": "Button variants",
+      "description": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/button-variants.ts",
+          "type": "registry:lib",
+          "target": "@lib/button-variants.ts"
         }
       ]
     },
@@ -8308,6 +9019,25 @@
       ]
     },
     {
+      "name": "scene",
+      "type": "registry:lib",
+      "title": "Scene",
+      "description": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+      "categories": [
+        "helpers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/scene.tsx",
+          "type": "registry:lib",
+          "target": "@lib/scene.tsx"
+        }
+      ]
+    },
+    {
       "name": "surface",
       "type": "registry:lib",
       "title": "Surface",
@@ -8323,6 +9053,22 @@
           "path": "registry/lib/surface.ts",
           "type": "registry:lib",
           "target": "@lib/surface.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-script",
+      "type": "registry:lib",
+      "title": "Theme script",
+      "description": "One line of script for the head that sets light or dark before the first paint.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/theme-script.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-script.ts"
         }
       ]
     },

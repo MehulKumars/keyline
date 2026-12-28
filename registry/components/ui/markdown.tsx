@@ -1,3 +1,5 @@
+'use client'
+
 import { Fragment, type ReactNode } from 'react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { CodeBlock } from '@/components/ui/code-block'
