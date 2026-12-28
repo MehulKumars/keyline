@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { check, EXTENSIONS, passed, report, rules } from '../src/index.ts'
 
-const HELP = `Finds what breaks the Millwork design rules.
+const HELP = `Finds what breaks the Keyline design rules.
 
   check-design [paths]   files or folders, the current folder when left out
   --json                 the same as data

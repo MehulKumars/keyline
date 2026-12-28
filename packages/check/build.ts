@@ -13,7 +13,7 @@ await build({
   target: 'node20',
   charset: 'utf8',
   banner: {
-    js: '// Millwork design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.',
+    js: '// Keyline design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.',
   },
 })
 console.log('check: packages/check/dist/check.mjs')

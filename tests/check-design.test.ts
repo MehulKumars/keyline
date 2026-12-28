@@ -69,6 +69,7 @@ const cases: Record<string, { bad: string[]; good: string[]; file?: string }> = 
       page('<DialogTrigger render={<Button variant="outline" />}>Edit</DialogTrigger>'),
       page('<DialogClose aria-label="Close" render={<Button size="icon" />}><XIcon /></DialogClose>'),
       page('<Button {...props} />'),
+      page('<Toast.Action render={<Button size="sm" />} />'),
       'const [open, setOpen] = useState<Button>(null)\n',
     ],
   },

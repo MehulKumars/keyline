@@ -237,7 +237,7 @@ export const rules: Rule[] = [
       c.elements
         .filter((e) => isButton(e) || isLink(e))
         // render={<Button />} takes its content and labels from the tag around it.
-        .filter((e) => !(e.host && (looksNamed(e.host) || !silent(e.host))))
+        .filter((e) => !(e.host && (looksNamed(e.host) || !silent(e.host) || !e.host.order.length)))
         .filter((e) => {
           if (looksNamed(e) || !silent(e)) return false
           const render = attr(e, 'render')
@@ -319,7 +319,7 @@ export const rules: Rule[] = [
           {
             pos: e.pos,
             message: `A bare <${e.name}> misses the states the ${name} part has.`,
-            fix: `Use ${name} from the project's components/ui/${part}.`,
+            fix: `Use ${name} from components/ui/${part}.`,
           },
         ]
       })

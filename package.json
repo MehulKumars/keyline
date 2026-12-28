@@ -15,7 +15,7 @@
     "dev": "vite apps/docs",
     "build": "pnpm generate && vite build apps/docs",
     "preview": "vite preview apps/docs",
-    "generate": "node packages/tokens/build.ts && node scripts/build-registry.ts && node packages/check/build.ts",
+    "generate": "node packages/tokens/build.ts && node scripts/build-theme-items.ts && node scripts/build-registry.ts && node scripts/build-bundles.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "lint": "biome check .",
     "format": "biome check --write .",

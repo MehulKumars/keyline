@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Millwork design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.
+// Keyline design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.
 
 // packages/check/bin/check.ts
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -416,7 +416,7 @@ var rules = [
     id: "nameless-control",
     level: "error",
     fix: 'Add aria-label with what it does, such as aria-label="Close".',
-    find: (c) => c.elements.filter((e) => isButton(e) || isLink(e)).filter((e) => !(e.host && (looksNamed(e.host) || !silent(e.host)))).filter((e) => {
+    find: (c) => c.elements.filter((e) => isButton(e) || isLink(e)).filter((e) => !(e.host && (looksNamed(e.host) || !silent(e.host) || !e.host.order.length))).filter((e) => {
       if (looksNamed(e) || !silent(e)) return false;
       const render = attr(e, "render");
       if (render && /aria-label|children/.test(render.value)) return false;
@@ -481,7 +481,7 @@ var rules = [
           {
             pos: e.pos,
             message: `A bare <${e.name}> misses the states the ${name} part has.`,
-            fix: `Use ${name} from the project's components/ui/${part}.`
+            fix: `Use ${name} from components/ui/${part}.`
           }
         ];
       });
@@ -800,7 +800,7 @@ function report(results2, checked = results2.length) {
 }
 
 // packages/check/bin/check.ts
-var HELP = `Finds what breaks the Millwork design rules.
+var HELP = `Finds what breaks the Keyline design rules.
 
   check-design [paths]   files or folders, the current folder when left out
   --json                 the same as data
