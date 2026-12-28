@@ -67,6 +67,18 @@
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
+## Blocks (page sections)
+
+- [Onboarding steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/onboarding-steps.tsx): A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+- [Reset password](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/reset-password.tsx): Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+- [Sign in](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-in.tsx): Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+- [Sign up](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-up.tsx): An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+- [Verify code](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/verify-code.tsx): Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
+
+## Pages (whole screens)
+
+- [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
+
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
