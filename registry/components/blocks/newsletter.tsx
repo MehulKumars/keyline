@@ -13,7 +13,7 @@ export interface NewsletterProps {
   onSubscribe: (email: string) => Promise<void>
   /** The words on the button. */
   submit?: string
-  /** Makes the button the main one. For pages where leaving an address is the point. */
+  /** Large title and the main button. For pages where leaving an address is the point. */
   primary?: boolean
   /** Shown instead of the form. Say what happens next. */
   done?: (email: string) => ReactNode
@@ -40,8 +40,10 @@ export function Newsletter({
     <section data-slot="newsletter" className={cn('mx-auto w-full max-w-6xl px-4 py-16 sm:px-6', className)}>
       <div className="grid gap-x-16 gap-y-8 border-y py-12 md:py-14 lg:grid-cols-2">
         <div>
-          <h2 className="font-semibold text-2xl">{title}</h2>
-          <div className="mt-2 max-w-[48ch] text-muted-foreground">{children}</div>
+          <h2 className={primary ? 'type-display text-5xl' : 'font-semibold text-2xl'}>{title}</h2>
+          <div className={cn('max-w-[48ch] text-muted-foreground', primary ? 'mt-4 text-lg' : 'mt-2')}>
+            {children}
+          </div>
         </div>
         <div className="max-w-xl lg:pt-1">
           {state === 'done' ? (

@@ -138,11 +138,11 @@ const Install = ({ size = 'md' }: { size?: 'md' | 'lg' }) => (
 function Answer({ of: c }: { of: Case }) {
   return (
     <div className="grid content-start gap-5" aria-live="polite">
-      <div className="grid justify-items-start gap-2">
+      <div className="grid justify-items-start gap-3">
         <Badge variant={c.tone as 'warning'} dot>
           {c.verdict}
         </Badge>
-        <p className="min-h-[3lh] max-w-[40ch] text-lg">{c.says}</p>
+        <p className="min-h-[3lh] text-balance font-semibold text-2xl">{c.says}</p>
       </div>
       <dl className="text-sm">
         {c.facts.map(([k, v]) => (

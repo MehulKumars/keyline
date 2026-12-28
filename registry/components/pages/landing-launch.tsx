@@ -19,7 +19,7 @@ import { cn } from '@/lib/cn'
 /** Replace all of this with your own. The posters are drawn at the bottom of the file. */
 const content = {
   name: 'Small Tools Fair',
-  statement: 'Forty programs made by one or two people, on tables you can walk up to, for two days in March.',
+  statement: 'Forty programs made by one or two people, on tables you can walk up to, for two days in March.',
   when: 'Saturday 13 and Sunday 14 March 2027',
   where: 'The Old Tram Depot, Carrow Street',
   action: { label: 'Save me a place', href: '#place' },
