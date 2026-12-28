@@ -3371,6 +3371,29 @@
       ]
     },
     {
+      "name": "loop-video",
+      "type": "registry:ui",
+      "title": "Loop video",
+      "description": "A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/loop-video.tsx",
+          "type": "registry:ui",
+          "target": "@ui/loop-video.tsx"
+        }
+      ]
+    },
+    {
       "name": "prose",
       "type": "registry:ui",
       "title": "Prose",
@@ -5069,6 +5092,143 @@
       ]
     },
     {
+      "name": "case-section",
+      "type": "registry:block",
+      "title": "Case section",
+      "description": "One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/compare"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/case-section.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/case-section.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-panel",
+      "type": "registry:block",
+      "title": "Contact panel",
+      "description": "One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/contact-panel.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/contact-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "experience-list",
+      "type": "registry:block",
+      "title": "Experience list",
+      "description": "Jobs or studies with the years in one column. Answers: where has this person learned their trade?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/experience-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/experience-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-intro",
+      "type": "registry:block",
+      "title": "Person intro",
+      "description": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/person-intro.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/person-intro.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-grid",
+      "type": "registry:block",
+      "title": "Project grid",
+      "description": "Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-hero",
+      "type": "registry:block",
+      "title": "Project hero",
+      "description": "The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-index",
+      "type": "registry:block",
+      "title": "Project index",
+      "description": "Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/project-index.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/project-index.tsx"
+        }
+      ]
+    },
+    {
       "name": "onboarding-steps",
       "type": "registry:block",
       "title": "Onboarding steps",
@@ -5437,6 +5597,117 @@
           "path": "registry/components/pages/lesson-page.tsx",
           "type": "registry:component",
           "target": "@components/pages/lesson-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "case-study-page",
+      "type": "registry:block",
+      "title": "Case study page",
+      "description": "One project told through its decisions, each beside a picture that can be compared before and after.",
+      "categories": [
+        "showcase"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/case-section",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/project-hero",
+        "MehulKumars/keyline/prose"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/case-study-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/case-study-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "open-source-page",
+      "type": "registry:block",
+      "title": "Open source page",
+      "description": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/open-source-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/open-source-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-page",
+      "type": "registry:block",
+      "title": "Portfolio page",
+      "description": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "categories": [
+        "showcase"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/article-list",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/contact-panel",
+        "MehulKumars/keyline/experience-list",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/person-intro",
+        "MehulKumars/keyline/project-grid",
+        "MehulKumars/keyline/project-index"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/portfolio-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/portfolio-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/project-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/project-pictures.tsx"
+        },
+        {
+          "path": "registry/components/pages/game-scenes.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/game-scenes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resume-page",
+      "type": "registry:block",
+      "title": "Resume page",
+      "description": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
+      "categories": [
+        "showcase"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/experience-list",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/resume-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/resume-page.tsx"
         }
       ]
     },
