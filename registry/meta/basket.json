@@ -13,5 +13,8 @@
     "Put one Toaster near the root, or Undo has nowhere to appear",
     "Show delivery costs here, not first at checkout"
   ],
-  "keywords": ["cart", "bag", "shopping cart", "lines", "total", "undo"]
+  "keywords": ["cart", "bag", "shopping cart", "lines", "total", "undo"],
+  "looks": {
+    "*": "enamel"
+  }
 }

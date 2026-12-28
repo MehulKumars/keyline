@@ -68,7 +68,7 @@ export function load(root: string): Kit {
     themes: themes.map((t) => {
       const item = items.find((i) => i.name === `theme-${t.id}`)
       const fontImports = Object.keys(item?.css ?? {}).flatMap((k) => /^@import "(.+)"$/.exec(k)?.[1] ?? [])
-      const packages = fontImports.map((f) => f.split('/').slice(0, 2).join('/'))
+      const packages = [...new Set(fontImports.map((f) => f.split('/').slice(0, 2).join('/')))]
       return {
         id: t.id,
         title: t.title,

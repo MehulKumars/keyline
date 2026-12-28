@@ -17,5 +17,8 @@
     "Pass free times only, with their offset",
     "Name the place in the time zone line, not the zone's code"
   ],
-  "keywords": ["appointment", "time slots", "schedule", "reservation", "availability", "time zone"]
+  "keywords": ["appointment", "time slots", "schedule", "reservation", "availability", "time zone"],
+  "looks": {
+    "*": "awning"
+  }
 }

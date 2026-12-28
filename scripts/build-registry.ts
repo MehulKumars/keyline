@@ -241,17 +241,37 @@ const long = (p: Part) =>
       .map((l) => `  - ${l}`),
   ].join('\n')
 
-// AGENTS.md is read every session, so it stays short. The skill's list carries the props.
-for (const [file, line] of [
-  ['AGENTS.md', short],
-  ['skills/keyline/references/parts.md', long],
+/** Only names, because AGENTS.md is read in every session. What each part does stands in llms.txt. */
+const nameIndex = () =>
+  ORDER.map((kind) => {
+    const list = parts.filter((p) => p.kind === kind)
+    const groups = [...new Set(list.map((p) => p.group))]
+    return list.length
+      ? `### ${LABEL[kind]}\n\n${groups
+          .map(
+            (g) =>
+              `- ${g}: ${list
+                .filter((p) => p.group === g)
+                .map((p) => `\`${p.name}\``)
+                .join(', ')}`,
+          )
+          .join('\n')}`
+      : ''
+  })
+    .filter(Boolean)
+    .join('\n\n')
+
+// The skill's list carries what each part does and its props.
+for (const [file, index] of [
+  ['AGENTS.md', nameIndex()],
+  ['skills/keyline/references/parts.md', indexOf(long)],
 ] as const) {
   if (!existsSync(at(file))) continue
   const text = read(file)
   // As a function, because a price such as $29 in a summary means something in a replacement text.
   const next = text.replace(
     /(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/,
-    (_, start, end) => `${start}\n${indexOf(line)}\n${end}`,
+    (_, start, end) => `${start}\n${index}\n${end}`,
   )
   if (next !== text) writeFileSync(at(file), next)
 }

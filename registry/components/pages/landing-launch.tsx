@@ -17,6 +17,7 @@ import { RevealText } from '@/components/motion/reveal'
 import { Link } from '@/components/ui/link'
 import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 /** Replace all of this with your own. The posters are drawn at the bottom of the file. */
 const content = {
@@ -138,7 +139,7 @@ function Programme() {
 export function LandingLaunch({
   // Not wired up must look like not sent.
   onSubscribe = async () => {
-    throw new Error('This page cannot save addresses yet. Please write to us instead.')
+    throw new Error(unwired('LandingLaunch', 'onSubscribe'))
   },
 }: {
   /** Saves the address of someone who wants a table or a reminder. */

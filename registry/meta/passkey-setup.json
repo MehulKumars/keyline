@@ -11,5 +11,8 @@
     "Never let the last way in be removed",
     "Name a new passkey after the device it was made on"
   ],
-  "keywords": ["passkey", "webauthn", "biometrics", "face id", "fingerprint", "passwordless", "security key"]
+  "keywords": ["passkey", "webauthn", "biometrics", "face id", "fingerprint", "passwordless", "security key"],
+  "looks": {
+    "*": "assay"
+  }
 }

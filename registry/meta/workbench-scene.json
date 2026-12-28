@@ -18,5 +18,8 @@
     "Leave the space around it empty: no panel, no border",
     "Say what is being made in the headline"
   ],
-  "keywords": ["tools", "workshop", "carpentry", "maintenance", "hero", "banner"]
+  "keywords": ["tools", "workshop", "carpentry", "maintenance", "hero", "banner"],
+  "looks": {
+    "*": "enamel"
+  }
 }

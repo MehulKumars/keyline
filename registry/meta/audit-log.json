@@ -11,5 +11,8 @@
     "Include keys and the system itself, not only people",
     "Export what the filters show"
   ],
-  "keywords": ["audit", "history", "compliance", "security log", "events", "who changed"]
+  "keywords": ["audit", "history", "compliance", "security log", "events", "who changed"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

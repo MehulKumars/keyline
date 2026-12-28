@@ -17,5 +17,8 @@
     "Use the strong tone only for the person's own events",
     "Set the hours to when the place is open"
   ],
-  "keywords": ["calendar", "agenda", "schedule", "timetable", "planner", "events"]
+  "keywords": ["calendar", "agenda", "schedule", "timetable", "planner", "events"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

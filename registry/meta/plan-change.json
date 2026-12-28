@@ -14,5 +14,8 @@
     "Say what happens to things over the limit with real numbers",
     "A smaller plan starts when the paid time is over"
   ],
-  "keywords": ["upgrade", "downgrade", "proration", "subscription", "switch plan", "billing"]
+  "keywords": ["upgrade", "downgrade", "proration", "subscription", "switch plan", "billing"],
+  "looks": {
+    "*": "assay"
+  }
 }

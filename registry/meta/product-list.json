@@ -14,5 +14,8 @@
     "Mark one or two products as featured, not half of them",
     "The line under a name says what it is for, not how nice it is"
   ],
-  "keywords": ["products", "catalogue", "shop", "grid", "filter", "sort", "ecommerce"]
+  "keywords": ["products", "catalogue", "shop", "grid", "filter", "sort", "ecommerce"],
+  "looks": {
+    "*": "enamel"
+  }
 }

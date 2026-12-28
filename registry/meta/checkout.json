@@ -14,5 +14,8 @@
     "Throw errors that say whether money was taken and what to do next",
     "Ask for a phone number only if you say why"
   ],
-  "keywords": ["payment", "order", "address", "delivery", "stripe", "razorpay", "form"]
+  "keywords": ["payment", "order", "address", "delivery", "stripe", "razorpay", "form"],
+  "looks": {
+    "*": "enamel"
+  }
 }

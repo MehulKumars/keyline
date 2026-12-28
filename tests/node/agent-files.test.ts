@@ -11,9 +11,11 @@ const names = (JSON.parse(read('catalog.json')).parts as { name: string }[]).map
 
 describe('AGENTS.md', () => {
   const text = read('AGENTS.md')
-  it('stays short enough to be read, and lists every part', () => {
+  it('stays short enough to be read, and names every part', () => {
     expect(text.replace(index, '').split('\n').length).toBeLessThan(200)
-    for (const n of names) expect(index.exec(text)?.[1]).toContain(`- \`${n}\`:`)
+    for (const n of names) expect(index.exec(text)?.[1]).toContain(`\`${n}\``)
+    // About 5,000 tokens. It is loaded in every session.
+    expect(text.length).toBeLessThan(20_000)
   })
   it('is what CLAUDE.md points to', () => expect(read('CLAUDE.md').trim()).toBe('@AGENTS.md'))
   it('names commands that exist', () => {

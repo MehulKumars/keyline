@@ -14,5 +14,8 @@
     "Always say what happens at the limit, as a full sentence",
     "Storage and seats do not start again, so set stays"
   ],
-  "keywords": ["quota", "limits", "metering", "plan", "consumption", "allowance"]
+  "keywords": ["quota", "limits", "metering", "plan", "consumption", "allowance"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

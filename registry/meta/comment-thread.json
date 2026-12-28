@@ -10,5 +10,8 @@
     "onDelete runs after the time to undo, so delete for real there",
     "Let onReply reject when sending fails; the text stays in the field"
   ],
-  "keywords": ["comments", "replies", "review", "discussion", "resolve", "feedback"]
+  "keywords": ["comments", "replies", "review", "discussion", "resolve", "feedback"],
+  "looks": {
+    "*": "folio"
+  }
 }

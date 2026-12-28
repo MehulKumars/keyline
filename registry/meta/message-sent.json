@@ -17,5 +17,8 @@
     "One illustration per screen",
     "Say where the answer will come and how long it usually takes"
   ],
-  "keywords": ["mail", "letter", "contact form", "success", "delivered", "postmark"]
+  "keywords": ["mail", "letter", "contact form", "success", "delivered", "postmark"],
+  "looks": {
+    "*": "awning"
+  }
 }

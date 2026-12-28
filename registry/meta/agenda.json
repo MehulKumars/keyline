@@ -17,5 +17,8 @@
     "Give the event that is on now one action, not three",
     "Write the place the way people say it, with the door to use"
   ],
-  "keywords": ["calendar", "today", "schedule", "day", "upcoming", "events"]
+  "keywords": ["calendar", "today", "schedule", "day", "upcoming", "events"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

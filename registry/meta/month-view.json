@@ -11,5 +11,8 @@
     "Only today counts: use Agenda"
   ],
   "rules": ["Keep titles short, they get one line", "Use the strong tone only for the person's own events"],
-  "keywords": ["calendar", "events", "schedule", "planner", "month"]
+  "keywords": ["calendar", "events", "schedule", "planner", "month"],
+  "looks": {
+    "*": "lino"
+  }
 }

@@ -15,5 +15,8 @@
     "Leave the space around it empty: no panel, no border",
     "Put the collection right under it"
   ],
-  "keywords": ["games", "cartridge", "handheld", "console", "collection", "retro", "hero"]
+  "keywords": ["games", "cartridge", "handheld", "console", "collection", "retro", "hero"],
+  "looks": {
+    "*": "decal"
+  }
 }

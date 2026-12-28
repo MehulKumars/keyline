@@ -4,12 +4,12 @@ A design system and React parts library, made so that people and AI agents can b
 
 ## Before you build interface
 
-1. Look in the index at the end of this file. If a part exists, use it. If it nearly fits, pass `className` or compose it.
-2. Read `DESIGN.md` once per session. It is short, and every rule has a reason.
+1. Look for the part in the names at the end of this file. `grep '^- dialog:' llms.txt` says in one line what it does. If a part exists, use it. If it nearly fits, pass `className` or compose it.
+2. Read `DESIGN.md` once per session. It is short, and says why where the reason is not plain.
 3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
 4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
 
-On a landing page the first screen shows the product doing its job: `hero-demo` with a small working or honest example. `hero-statement` is for things that cannot be shown.
+The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.
 
 ## What is where
 
@@ -65,467 +65,80 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 <!-- parts:start -->
 ### Components
 
-**Actions**
-- `action-bar`: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
-- `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
-
-**Assistant**
-- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
-- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
-- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
-- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
-- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
-
-**Brand**
-- `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
-
-**Charts**
-- `area-chart`: A total over time, optionally stacked into what it is made of.
-- `bar-chart`: Amounts across categories or periods, side by side or stacked.
-- `bar-list`: Names ranked by an amount, with the rest added up in one row.
-- `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
-- `chart-card`: A chart with the sentence it proves, a legend and a switch to the plain numbers.
-- `cohort-table`: Who came back, by when they joined, coloured by share.
-- `donut-chart`: Shares of one total, with the total in the middle.
-- `funnel`: Steps people go through, with the loss between them said in words.
-- `heatmap`: Activity per day as a calendar of weeks.
-- `line-chart`: Change over time for up to five series.
-- `range-chart`: The usual range as a band, with today's line on top.
-- `ring`: One share of one whole, with the figure inside.
-- `scatter-chart`: One dot per thing on two measures, with the few that matter named.
-- `small-multiples`: The same little line for many names on one scale, with one in colour.
-- `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
-- `timeline-chart`: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
-
-**Data**
-- `data-table`: A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.
-- `item`: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
-- `stat`: One figure with its label, what changed and an optional sparkline.
-- `stepper`: Where the person is in a short series of steps, across or down.
-- `table`: A plain table to read and compare. Sorting and selecting rows: Data table.
-- `timeline`: Events in order, with time, icon and detail.
-- `tree`: A file tree with full keyboard support.
-
-**Developer**
-- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
-- `file-tree-diff`: The files a change touches, in their folders, with lines added and removed and which ones were viewed.
-- `install-command`: One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
-- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
-- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
-- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
-- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
-- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
-
-**Display**
-- `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
-- `badge`: A short label for a state or a count, quiet by default, in six tones.
-- `card`: A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.
-- `code-block`: Source with a filename, copy, wrap toggle and marked lines.
-- `copy-button`: Copies a value, turns into a tick and tells screen readers.
-- `description-list`: Names and values of one record, as rows or a grid.
-- `loop-video`: A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
-- `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
-- `separator`: A hairline between groups, across or down.
-
-**Feedback**
-- `alert`: A message that stays in the page until it is solved. After a click: Toast.
-- `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
-- `meter`: How much of a limit is used, such as storage or seats, turning amber then red with words.
-- `progress`: A bar for a task that is running. A limit being used up: Meter.
-- `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
-- `spinner`: A small ring for short waits of unknown length.
-
-**Forms**
-- `calendar`: A month of days that picks one date or a range, with full keyboard support.
-- `checkbox`: A tick box for yes or no, with a mixed state.
-- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
-- `combobox`: A list people search by typing, for one choice or several shown as chips.
-- `date-picker`: A date field that takes typed text or a pick from a calendar.
-- `field`: A label, help text and error around one control, plus field sets for related ones.
-- `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
-- `form`: A form that names each problem under its field and focuses the first after submit.
-- `input`: A single line of text.
-- `input-group`: An input with an icon, unit or button inside one outline.
-- `label`: The words that name a control outside a Field.
-- `number-field`: An exact number with step buttons and a label you can drag.
-- `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
-- `password-field`: A password box with show and hide, and an optional length and variety hint.
-- `radio-group`: One choice out of two to six, all visible at once, as plain radios or cards.
-- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
-- `select`: Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.
-- `slider`: Drag to set a rough number or a range.
-- `switch`: An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.
-- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
-- `textarea`: Several lines of text in a box that grows as you type.
-- `toggle`: A button that stays pressed.
-- `toggle-group`: A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.
-
-**Media**
-- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
-- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
-- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
-- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
-
-**Navigation**
-- `accordion`: Several headings that open to show their answer. On a website for questions: the block Questions.
-- `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
-- `collapsible`: One block that can be shown or hidden, such as advanced options.
-- `command`: A search box over actions, inline or as a Ctrl K palette.
-- `kbd`: A keyboard key, drawn as a key.
-- `link`: A text link, inline or quiet, with an optional mark for leaving the site.
-- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
-- `navigation-menu`: Panels of links that open from a website header. Up to five plain links: Site header alone.
-- `pagination`: Page numbers with previous and next, shortened on phones.
-- `scroll-area`: A scrolling box with a thin bar that appears when needed.
-- `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
-- `tabs`: Two to six panels of one thing at the same level, with an indicator that slides.
-- `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
-
-**Overlays**
-- `alert-dialog`: A confirmation that must be answered before anything is lost.
-- `context-menu`: The right-click or long-press menu of an object.
-- `dialog`: A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.
-- `drawer`: A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.
-- `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
-- `popover`: A small floating panel tied to the button that opened it.
-- `preview-card`: A peek at where a link goes, shown on hover.
-- `sheet`: A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.
-- `toast`: A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.
-- `tooltip`: A short label that appears on hover or keyboard focus.
-
-**Phone**
-- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
-- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
-- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
-- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
-- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
-- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
-- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
-- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
-
-**Writing**
-- `annotation`: Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
-- `markdown`: Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
-- `markdown-editor`: A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
-- `mention-input`: A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
-- `reactions`: A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
-- `save-status`: One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
-- `version-history`: The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
+- Actions: `action-bar`, `button`
+- Assistant: `diff-view`, `prompt-input`, `reasoning`, `source-list`, `tool-call`
+- Brand: `logo`
+- Charts: `area-chart`, `bar-chart`, `bar-list`, `chart`, `chart-card`, `cohort-table`, `donut-chart`, `funnel`, `heatmap`, `line-chart`, `range-chart`, `ring`, `scatter-chart`, `small-multiples`, `sparkline`, `timeline-chart`
+- Data: `data-table`, `item`, `stat`, `stepper`, `table`, `timeline`, `tree`
+- Developer: `build-steps`, `file-tree-diff`, `install-command`, `json-view`, `key-values`, `log-viewer`, `resizable-panels`, `terminal`
+- Display: `avatar`, `badge`, `card`, `code-block`, `copy-button`, `description-list`, `loop-video`, `prose`, `separator`
+- Feedback: `alert`, `empty`, `meter`, `progress`, `skeleton`, `spinner`
+- Forms: `calendar`, `checkbox`, `color-picker`, `combobox`, `date-picker`, `field`, `file-drop`, `form`, `input`, `input-group`, `label`, `number-field`, `otp-field`, `password-field`, `radio-group`, `rating`, `select`, `slider`, `switch`, `tag-input`, `textarea`, `toggle`, `toggle-group`
+- Media: `audio-player`, `carousel`, `image-crop`, `video-player`
+- Navigation: `accordion`, `breadcrumb`, `collapsible`, `command`, `kbd`, `link`, `menubar`, `navigation-menu`, `pagination`, `scroll-area`, `sidebar`, `tabs`, `toolbar`
+- Overlays: `alert-dialog`, `context-menu`, `dialog`, `drawer`, `dropdown-menu`, `popover`, `preview-card`, `sheet`, `toast`, `tooltip`
+- Phone: `action-sheet`, `fab`, `grouped-list`, `pull-refresh`, `safe-area`, `screen-header`, `swipe-row`, `tab-bar`
+- Writing: `annotation`, `markdown`, `markdown-editor`, `mention-input`, `reactions`, `save-status`, `version-history`
 
 ### Motion
 
-**Lists**
-- `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
-- `layout-switch`: The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.
-- `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
-- `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
-- `stack-cards`: A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
-
-**Pictures and pages**
-- `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
-- `cursor-preview`: A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
-- `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
-- `scroll-progress`: A thin line at the top that shows how much of an article is read.
-- `scroll-steps`: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
-- `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
-- `zoom-image`: A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
-
-**Rare moments**
-- `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
-- `draw-in`: The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
-- `flip-digits`: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
-- `product-tour`: Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
-- `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
-
-**State changes**
-- `auto-height`: A box that follows the height of its content smoothly when the content changes.
-- `hold-button`: Runs only after being held down for a second, with a fill that shows how far you are.
-- `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
-- `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
-- `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
-- `timed-undo`: The action waits a few seconds in plain sight and can be stopped, then it really happens.
+- Lists: `expand-card`, `layout-switch`, `presence-list`, `reorder-list`, `stack-cards`
+- Pictures and pages: `compare`, `cursor-preview`, `page-transition`, `scroll-progress`, `scroll-steps`, `tilt-frame`, `zoom-image`
+- Rare moments: `confetti`, `draw-in`, `flip-digits`, `product-tour`, `reveal`
+- State changes: `auto-height`, `hold-button`, `number-roll`, `swap`, `theme-toggle`, `timed-undo`
 
 ### Backgrounds
 
-**Drawn**
-- `contours`: Height lines of an invented landscape, like on a walking map. Every seed is another place.
-- `crop-marks`: What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
-- `dimensions`: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
-- `hatching`: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
-- `keylines`: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
-
-**Surfaces**
-- `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+- Drawn: `contours`, `crop-marks`, `dimensions`, `hatching`, `keylines`
+- Surfaces: `relief`
 
 ### Illustrations
 
-**Empty**
-- `empty-folder`: An open folder, and a moth flying out of it.
-- `empty-inbox`: A letter tray with nothing in it but a bird on top.
-- `first-project`: A sheet of paper with the first line on it and a pencil.
-- `no-results`: A magnifying glass next to a dashed outline of what is not there.
-- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
-
-**Good moments**
-- `all-done`: A finished list with a round stamp on it.
-- `message-sent`: A letter with a stamp and a fresh postmark.
-- `payment-received`: A card reader with a tick on it, and the receipt coming out.
-- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
-
-**Patterns**
-- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
-
-**Scenes**
-- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
-- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
-- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
-- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
-
-**System**
-- `locked`: A closed padlock.
-- `not-found`: A signpost whose two signs are blank.
-- `offline`: A plug and a socket that are not connected.
-- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
-- `something-broke`: A pencil snapped in two.
-- `under-repair`: A striped barrier with two lamps.
-- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
+- Empty: `empty-folder`, `empty-inbox`, `first-project`, `no-results`, `nothing-yet`
+- Good moments: `all-done`, `message-sent`, `payment-received`, `trash-emptied`
+- Patterns: `pattern-tiles`
+- Scenes: `game-shelf-scene`, `lecture-desk-scene`, `shop-front-scene`, `workbench-scene`
+- System: `locked`, `not-found`, `offline`, `reading-file`, `something-broke`, `under-repair`, `waiting-approval`
 
 ### Blocks (page sections)
 
-**App**
-- `activity-feed`: Who did what to one thing, by day, with comments and a box to write one. Answers "what happened here while I was away?"
-- `agenda`: Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.
-- `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
-- `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
-- `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
-- `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
-- `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
-- `edit-grid`: A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.
-- `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
-- `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
-- `integrations`: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
-- `leaderboard`: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.
-- `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
-- `month-view`: Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.
-- `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
-- `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
-- `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
-- `phone-stage`: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
-- `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
-- `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
-- `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
-- `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
-- `survey`: Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.
-- `usage`: What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.
-
-**App flows**
-- `api-keys`: Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers "what has access, and is it still needed?"
-- `audit-log`: Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers "who changed this?"
-- `delete-account`: Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers "what do I lose, and can I still come back?"
-- `export-dialog`: Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers "what exactly will be in this file?"
-- `import-wizard`: A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers "how do I bring my list with me?"
-- `invite-accept`: The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers "what am I joining, and as whom?"
-- `passkey-setup`: Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers "how do I stop typing a password, and what if I lose this phone?"
-- `plan-change`: Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers "what happens to my money and my things if I press this?"
-- `share-dialog`: One thing shared with people by email and role, and with a link that has limits and an end. Answers "who can open this right now?"
-- `two-factor-setup`: Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers "how do I lock my account without locking myself out?"
-- `webhooks`: Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers "why did my server not hear about it?"
-
-**Booking**
-- `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
-- `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
-- `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
-
-**Company**
-- `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
-
-**Developer**
-- `api-reference`: One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
-
-**Discussion**
-- `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
-
-**Game**
-- `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
-- `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
-- `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
-- `game-settings`: Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.
-- `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
-- `inventory-grid`: What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.
-- `key-bindings`: Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.
-- `level-select`: All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.
-- `loading-screen`: Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
-- `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
-- `objective-tracker`: What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.
-- `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
-- `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
-- `result-screen`: The end of a round, won or lost: what happened, one number to compare, and the next step one press away.
-- `save-slots`: Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.
-- `subtitles`: Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.
-
-**Learning**
-- `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
-- `certificate`: A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?
-- `code-exercise`: A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?
-- `course-map`: The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?
-- `flash-cards`: One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?
-- `progress-card`: What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?
-- `quiz-result`: What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?
-- `step-through`: Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?
-
-**Reading**
-- `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
-- `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
-- `changelog-entry`: One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
-- `docs-layout`: Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
-- `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
-- `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
-- `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
-
-**Shop**
-- `basket`: What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers "what am I paying, and for what?"
-- `checkout`: Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers "what do you need from me, and what will it cost in the end?"
-- `order-status`: An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers "where is it, and do I have to do something?"
-- `product-detail`: One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers "is this the right one, and when do I have it?"
-- `product-list`: Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers "what do you have, and what would you pick?"
-
-**Showcase**
-- `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
-- `contact-panel`: One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
-- `experience-list`: Jobs or studies with the years in one column. Answers: where has this person learned their trade?
-- `person-intro`: Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
-- `project-grid`: Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
-- `project-hero`: The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
-- `project-index`: Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
-
-**Sign in**
-- `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
-- `reset-password`: Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
-- `sign-in`: Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
-- `sign-up`: An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
-- `verify-code`: Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
-
-**Site**
-- `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
-- `closing-action`: The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.
-- `comparison`: A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers "why would I change?"
-- `feature-index`: Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
-- `feature-pair`: One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
-- `feature-story`: One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers "how would this go for me?"
-- `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
-- `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
-- `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers "is this for me?"
-- `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
-- `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
-- `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
-- `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
-- `questions`: The FAQ of a website: questions on the right, title and a way to ask the rest on the left.
-- `quote`: A testimonial: one real sentence from one real person, set large.
-- `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
-- `site-header`: The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
-- `specs`: Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
-- `team`: A list of the people, with large names, what they do and what to ask them. Answers "who will I be dealing with?"
-
-**System**
-- `cookie-notice`: Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.
-- `error-page`: When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?
-- `maintenance`: Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?
-- `missing-page`: Says which address is missing, works out which page was meant from the spelling, and leaves one way home.
-- `offline-notice`: A small bar while there is no connection, that says what is safe and leaves by itself when it is back.
+- App: `activity-feed`, `agenda`, `app-shell`, `billing`, `board`, `chat`, `danger-zone`, `edit-grid`, `file-browser`, `filter-bar`, `integrations`, `leaderboard`, `members`, `month-view`, `notifications`, `overview`, `page-header`, `phone-stage`, `record-detail`, `settings-section`, `setup-checklist`, `split-inbox`, `survey`, `usage`
+- App flows: `api-keys`, `audit-log`, `delete-account`, `export-dialog`, `import-wizard`, `invite-accept`, `passkey-setup`, `plan-change`, `share-dialog`, `two-factor-setup`, `webhooks`
+- Booking: `booking-summary`, `slot-picker`, `week-view`
+- Company: `invoice`
+- Developer: `api-reference`
+- Discussion: `comment-thread`
+- Game: `dialogue-box`, `game-hero`, `game-menu`, `game-settings`, `hud-bars`, `inventory-grid`, `key-bindings`, `level-select`, `loading-screen`, `media-strip`, `objective-tracker`, `platform-links`, `release-timeline`, `result-screen`, `save-slots`, `subtitles`
+- Learning: `algorithm-view`, `certificate`, `code-exercise`, `course-map`, `flash-cards`, `progress-card`, `quiz-result`, `step-through`
+- Reading: `article-header`, `article-list`, `changelog-entry`, `docs-layout`, `exercise`, `lesson-layout`, `table-of-contents`
+- Shop: `basket`, `checkout`, `order-status`, `product-detail`, `product-list`
+- Showcase: `case-section`, `contact-panel`, `experience-list`, `person-intro`, `project-grid`, `project-hero`, `project-index`
+- Sign in: `onboarding-steps`, `reset-password`, `sign-in`, `sign-up`, `verify-code`
+- Site: `announcement-bar`, `closing-action`, `comparison`, `feature-index`, `feature-pair`, `feature-story`, `gallery`, `hero-demo`, `hero-media`, `hero-statement`, `how-it-works`, `logo-row`, `newsletter`, `pricing`, `questions`, `quote`, `site-footer`, `site-header`, `specs`, `team`
+- System: `cookie-notice`, `error-page`, `maintenance`, `missing-page`, `offline-notice`
 
 ### Pages (whole screens)
 
-**App pages**
-- `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
-- `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
-- `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
-- `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
-- `phone-app`: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
-- `search-page`: Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.
-- `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
-
-**Booking**
-- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
-
-**Company pages**
-- `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
-- `contact-page`: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
-- `help-page`: Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers "how do I fix this now?"
-- `legal-page`: Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers "what am I agreeing to, and what changed?"
-- `pricing-page`: A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers "what will this really cost me?"
-- `status-page`: Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers "is it broken, or is it me?"
-- `waitlist-page`: One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers "what am I signing up for, and when?"
-
-**Game**
-- `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
-- `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
-
-**Landing pages**
-- `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
-- `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
-- `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
-
-**Learning pages**
-- `course-page`: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
-- `practice-page`: A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
-
-**Phone pages**
-- `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
-- `phone-detail`: One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
-- `phone-onboarding`: Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
-- `phone-paywall`: What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
-- `phone-profile`: One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
-- `phone-screenshots`: A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
-- `phone-search`: Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
-
-**Reading**
-- `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
-- `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
-- `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
-- `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
-
-**Shop**
-- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
-
-**Showcase**
-- `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
-- `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
-- `portfolio-page`: A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.
-- `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
-
-**Sign in**
-- `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
-
-**System**
-- `not-found-page`: A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.
+- App pages: `chat-page`, `dashboard-page`, `inbox-page`, `monitor-page`, `phone-app`, `search-page`, `settings-page`
+- Booking: `booking-page`
+- Company pages: `about-page`, `contact-page`, `help-page`, `legal-page`, `pricing-page`, `status-page`, `waitlist-page`
+- Game: `game-page`, `press-kit-page`
+- Landing pages: `landing-app`, `landing-launch`, `landing-tool`
+- Learning pages: `course-page`, `practice-page`
+- Phone pages: `phone-camera`, `phone-detail`, `phone-onboarding`, `phone-paywall`, `phone-profile`, `phone-screenshots`, `phone-search`
+- Reading: `article-page`, `changelog-page`, `docs-page`, `lesson-page`
+- Shop: `shop-page`
+- Showcase: `case-study-page`, `open-source-page`, `portfolio-page`, `resume-page`
+- Sign in: `sign-in-page`
+- System: `not-found-page`
 
 ### Hooks
 
-**Hooks**
-- `use-box`: The width, height and corner radius of an element, kept up to date.
-- `use-gamepad`: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
-- `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
+- Hooks: `use-box`, `use-gamepad`, `use-theme`
 
 ### Helpers
 
-**App flows**
-- `csv`: Reads and writes CSV text, and hands the person a text file.
-
-**Helpers**
-- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
-- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
-- `chart-base`: What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
-- `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
-- `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
-- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
-- `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
-- `run-code`: Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.
-- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
-- `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
-- `theme-script`: One line of script for the head that sets light or dark before the first paint.
-- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
-
-**Overlays**
-- `menu-styles`: Class names shared by the dropdown and context menus.
+- App flows: `csv`
+- Helpers: `app-link`, `button-variants`, `chart-base`, `cn`, `illustration`, `money`, `motion`, `run-code`, `scene`, `surface`, `theme-script`, `unwired`
+- Overlays: `menu-styles`
 <!-- parts:end -->
