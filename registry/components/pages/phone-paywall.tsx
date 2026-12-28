@@ -14,6 +14,8 @@ export interface PaywallPlan {
   /** With the currency and the period: "24.00 € a year". */
   price: string
   note?: string
+  /** One sentence that stands above the button: how much, when, and that it goes on. */
+  terms: string
   /** What is paid and when, in order. The first line is today. */
   charges: { when: string; what: string; amount?: string }[]
 }
@@ -28,7 +30,7 @@ export const paywallContent = {
     { name: 'Days ahead', free: '3', paid: '14' },
     { name: 'Swim log', free: true, paid: true },
     { name: 'Water temperature', free: true, paid: true },
-    { name: 'Warning when it is too rough', free: false, paid: true },
+    { name: 'Rough water warning', free: false, paid: true },
   ] as { name: string; free: string | boolean; paid: string | boolean }[],
   plans: [
     {
@@ -36,6 +38,7 @@ export const paywallContent = {
       name: 'Yearly',
       price: '24.00 € a year',
       note: '14 days to try it first',
+      terms: 'Nothing today. 24.00 € on 11 January, then every year until you cancel.',
       charges: [
         { when: 'Today', what: 'Plus opens', amount: '0.00 €' },
         { when: '9 January', what: 'We remind you' },
@@ -46,6 +49,7 @@ export const paywallContent = {
       id: 'month',
       name: 'Monthly',
       price: '3.00 € a month',
+      terms: '3.00 € today, then every month until you cancel.',
       charges: [
         { when: 'Today', what: 'Plus opens', amount: '3.00 €' },
         { when: '28 January', what: 'Then every month until you cancel', amount: '3.00 €' },
@@ -123,13 +127,27 @@ export function PhonePaywall({
   return (
     <div className={cn('flex h-full min-h-0 flex-col bg-background', className)}>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-6">
-        <Button variant="ghost" size="icon" aria-label="Close" className="-ml-2" onClick={onClose}>
-          <XIcon />
-        </Button>
+        <div className="-mx-2 flex items-center justify-between">
+          <Button variant="ghost" size="icon" aria-label="Close" onClick={onClose}>
+            <XIcon />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            loading={state === 'restoring'}
+            disabled={state === 'buying'}
+            onClick={async () => {
+              setState('restoring')
+              setState((await onRestore()) ? 'bought' : 'nothing-to-restore')
+            }}
+          >
+            Restore a purchase
+          </Button>
+        </div>
         <h1 className="type-display pt-2 text-3xl">{content.title}</h1>
         <p className="pt-2 text-muted-foreground">{content.text}</p>
 
-        <table className="mt-5 w-full text-sm">
+        <table className="mt-4 w-full text-sm">
           <thead>
             <tr className="border-b text-left">
               <td />
@@ -144,13 +162,13 @@ export function PhonePaywall({
           <tbody>
             {content.features.map((f) => (
               <tr key={f.name} className="border-b last:border-0">
-                <th scope="row" className="py-2.5 pr-3 text-left font-normal">
+                <th scope="row" className="py-2 pr-3 text-left font-normal">
                   {f.name}
                 </th>
-                <td className="py-2.5 text-center tabular-nums">
+                <td className="py-2 text-center tabular-nums">
                   <Has value={f.free} />
                 </td>
-                <td className="bg-brand-soft py-2.5 text-center font-medium tabular-nums">
+                <td className="bg-brand-soft py-2 text-center font-medium tabular-nums">
                   <Has value={f.paid} />
                 </td>
               </tr>
@@ -158,7 +176,7 @@ export function PhonePaywall({
           </tbody>
         </table>
 
-        <RadioGroup value={id} onValueChange={setId} aria-label="How to pay" className="grid gap-2 pt-6">
+        <RadioGroup value={id} onValueChange={setId} aria-label="How to pay" className="grid gap-2 pt-5">
           {content.plans.map((p) => (
             <RadioCard
               key={p.id}
@@ -173,7 +191,7 @@ export function PhonePaywall({
         <Charges plan={plan} />
       </div>
 
-      <div className="grid shrink-0 gap-2 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="grid shrink-0 gap-2 border-t bg-background px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         {state === 'declined' && (
           <Alert variant="destructive">
             <AlertTitle>Your card was declined</AlertTitle>
@@ -186,6 +204,9 @@ export function PhonePaywall({
             <AlertDescription>Sign in to the store with the account that bought Plus.</AlertDescription>
           </Alert>
         )}
+        <p aria-live="polite" className="text-sm">
+          {plan?.terms}
+        </p>
         <Button
           size="lg"
           loading={state === 'buying'}
@@ -200,17 +221,6 @@ export function PhonePaywall({
         <Button size="lg" variant="secondary" disabled={busy} onClick={onClose}>
           Stay on Free
         </Button>
-        <Button
-          variant="ghost"
-          loading={state === 'restoring'}
-          disabled={state === 'buying'}
-          onClick={async () => {
-            setState('restoring')
-            setState((await onRestore()) ? 'bought' : 'nothing-to-restore')
-          }}
-        >
-          Restore an earlier purchase
-        </Button>
       </div>
     </div>
   )
@@ -219,7 +229,7 @@ export function PhonePaywall({
 /** The days on which something happens with the money. */
 function Charges({ plan }: { plan?: PaywallPlan }) {
   return (
-    <ol aria-label="When you pay" aria-live="polite" className="pt-5 text-sm">
+    <ol aria-label="When you pay" className="pt-5 text-sm">
       {plan?.charges.map((c, i) => (
         <li key={c.when} className="relative flex gap-3 pb-4 pl-6 last:pb-0">
           {i < plan.charges.length - 1 && (
