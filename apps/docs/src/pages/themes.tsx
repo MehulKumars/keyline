@@ -41,6 +41,7 @@ export default function ThemesPage() {
                   variant={theme === t.id ? 'soft' : 'outline'}
                   aria-pressed={theme === t.id}
                   onClick={() => setLook({ theme: t.id })}
+                  className="justify-self-start"
                 >
                   {theme === t.id ? 'On this page' : `Use ${t.title} here`}
                 </Button>

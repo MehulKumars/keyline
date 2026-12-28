@@ -125,8 +125,12 @@ function Queues() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-semibold text-lg">Queues</h3>
         <ToggleGroup aria-label="Show" value={[only]} onValueChange={([v]) => v && setOnly(v)}>
-          <ToggleGroupItem value="all">All</ToggleGroupItem>
-          <ToggleGroupItem value="trouble">Needs a look</ToggleGroupItem>
+          <ToggleGroupItem value="all" className="flex-auto">
+            All
+          </ToggleGroupItem>
+          <ToggleGroupItem value="trouble" className="flex-auto">
+            Needs a look
+          </ToggleGroupItem>
         </ToggleGroup>
       </div>
       <div className="grid gap-x-10 gap-y-5 border-y py-5 sm:grid-cols-2">
@@ -340,9 +344,10 @@ function Plants() {
               <Avatar name="Asha Menon" size="xs" />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>Asha waters it while you are away</ItemTitle>
+              <ItemTitle>Away this week</ItemTitle>
+              <ItemDescription>Asha waters it for you</ItemDescription>
             </ItemContent>
-            <Switch checked={away} onCheckedChange={setAway} aria-label="Asha waters it while you are away" />
+            <Switch checked={away} onCheckedChange={setAway} aria-label="Away this week" />
           </Item>
         </ItemGroup>
         <Button size="lg" className="mt-auto w-full">

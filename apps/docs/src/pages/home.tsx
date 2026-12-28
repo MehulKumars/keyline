@@ -9,7 +9,7 @@ import { Footer } from '../footer'
 import { Kiln } from '../home/kiln'
 import { showForAMoment, toggleKeylines } from '../keylines'
 import { parts, shelves } from '../lib/catalog'
-import { useTitle } from '../lib/hooks'
+import { useNear, useTitle } from '../lib/hooks'
 import { setLook, useLook, useThemeSpec } from '../lib/theme'
 import { ThemeRow } from '../theme-row'
 
@@ -56,15 +56,18 @@ function Section({ title, children, className }: { title: string; children: Reac
 
 function ThemeList() {
   const { theme } = useLook()
+  const box = useRef<HTMLUListElement>(null)
+  // Each name is set in its own typeface. Six of them are only worth loading when they are seen.
+  const near = useNear(box)
   return (
-    <ul className="mt-10 divide-y border-y">
+    <ul ref={box} className="mt-10 divide-y border-y">
       {themes.map((t) => (
         <li
           key={t.id}
           className="grid items-center gap-x-8 gap-y-1 py-5 sm:grid-cols-[1fr_auto] md:grid-cols-[13rem_1fr_auto]"
         >
           <h3
-            data-theme={t.id}
+            data-theme={near ? t.id : undefined}
             className="type-display text-foreground! text-2xl md:row-span-2 md:self-start [[data-theme=nightshift]&]:text-3xl"
           >
             {t.title}
@@ -116,7 +119,8 @@ function Index() {
   )
 }
 
-const ASK = 'Make a booking page for my pottery studio with Keyline. Use the Folio theme.'
+const ASK =
+  'Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.'
 
 const USE = `import { Button } from '@/components/ui/button'
 

@@ -67,7 +67,7 @@ A theme can sit on any element, not only on the page.
 </section>
 ```
 
-Import `themes.css` with all themes for this, instead of the file of one theme.
+The theme command installs one theme for the whole page. For several, copy `packages/tokens/dist/css/themes.css`, which holds all six.
 
 ## Outside React
 

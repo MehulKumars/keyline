@@ -9,8 +9,17 @@ import type { Block, Inline } from './lib/markdown'
 const linkClass =
   'text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current'
 
+/** The guides are read on GitHub too, so links to this site are written in full there. */
+const SITE = 'https://mehulkumars.github.io/keyline'
+
 /** Links between files work here too: a guide opens as a page, any other file opens on GitHub. */
 function Anchor({ href, children }: { href: string; children: ReactNode }) {
+  if (href.startsWith(SITE))
+    return (
+      <Link to={href.slice(SITE.length)} className={linkClass}>
+        {children}
+      </Link>
+    )
   if (/^(https?:|#|mailto:)/.test(href))
     return (
       <a href={href} className={linkClass}>
@@ -56,7 +65,7 @@ export function Words({ parts }: { parts: Inline[] }) {
 }
 
 const langOf = (lang: string) =>
-  lang === 'css' || lang === 'json' ? lang : /^(tsx?|jsx?|ts)$/.test(lang) ? 'tsx' : undefined
+  lang === 'css' || lang === 'json' ? lang : /^(tsx?|jsx?|ts)$/.test(lang) ? 'tsx' : 'text'
 
 function Piece({ block }: { block: Block }) {
   switch (block.kind) {
