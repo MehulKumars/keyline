@@ -102,16 +102,30 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
 }
 
 /**
- * Five series colours. The first is the brand, the rest keep their order in every theme so
- * a legend learned in one product still reads in the next. Checked for colour blindness in tests.
+ * Five series colours. The first is the brand hue. The others sit at fixed turns from it, with
+ * lightness varied so neighbours stay apart for colour blind readers, and every one reaches 3:1
+ * on panels. The numbers were searched for across all themes; tests/charts.test.ts holds them.
  */
+const SERIES = {
+  turn: [0, 253.5, 79.3, 207.3, 64.3],
+  light: [0.562, 0.552, 0.646, 0.461, 0.501],
+  dark: [0.657, 0.67, 0.561, 0.585, 0.683],
+}
+
 function chartColors(spec: ThemeSpec, mode: Mode): Oklch[] {
-  const l = mode === 'light' ? [0.52, 0.7, 0.45, 0.62, 0.58] : [0.66, 0.78, 0.6, 0.72, 0.68]
   const base = spec.brand.c < 0.09 || spec.brand.l > 0.8 ? { c: 0.12, h: spec.brand.h } : spec.brand
-  const turn = [0, 160, 95, 235, 300]
-  return turn.map((t, i) =>
-    fitGamut({ l: l[i] as number, c: i === 0 ? Math.min(base.c, 0.17) : 0.13, h: (base.h + t) % 360 }),
-  )
+  return SERIES.turn.map((turn, i) => {
+    const c = i === 0 ? Math.min(Math.max(base.c, 0.12), 0.17) : 0.162
+    const h = (base.h + turn) % 360
+    let l = SERIES[mode][i] as number
+    let color = fitGamut({ l, c, h })
+    // Some hues cannot be colourful when dark. Lift them until they stop reading as grey.
+    for (let step = 0; step < 20 && color.c < 0.104; step++) {
+      l += 0.01
+      color = fitGamut({ l, c, h })
+    }
+    return color
+  })
 }
 
 const px = (v: number) => `${Number((v / 16).toFixed(4))}rem`

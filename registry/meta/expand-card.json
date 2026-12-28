@@ -1,0 +1,22 @@
+{
+  "name": "expand-card",
+  "title": "Expand card",
+  "kind": "motion",
+  "group": "Lists",
+  "summary": "A list item grows into its own detail view and shrinks back to its place. Escape closes it.",
+  "useWhen": [
+    "A small set of things with a picture, looked at one by one: walks, rooms, projects",
+    "Seeing where the detail came from helps to find the way back"
+  ],
+  "avoidWhen": [
+    "The detail has its own address or is worth sharing: use a page",
+    "A form or a decision: use Dialog",
+    "Dense tables and lists opened many times a day: use Sheet, it is quicker"
+  ],
+  "rules": [
+    "Always include ExpandCardTitle in the content",
+    "ExpandCardShared is for text both views have, ExpandCardPicture for the picture. Use the same name in each",
+    "Put everything else in ExpandCardDetail"
+  ],
+  "keywords": ["shared element", "layoutid", "morph", "detail view", "hero transition"]
+}

@@ -1,6 +1,6 @@
-# What Millwork is for
+# What Keyline is for
 
-Millwork is the ready-made finished woodwork that builders fit into any house: doors, trims, mouldings. This is that, for websites and apps.
+A keyline is the guide line designers align icons and layouts to, so that everything sits right without anyone noticing why. Keyline does that for whole websites and apps: tokens, parts, pages and rules that line up with each other.
 
 **Who it is for.** Mehul, starting a new project and wanting it to look professional from the first evening, usually by telling an AI agent what to build. Second: anyone who finds the repository and wants the same.
 

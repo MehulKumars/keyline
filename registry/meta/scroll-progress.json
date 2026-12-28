@@ -1,0 +1,18 @@
+{
+  "name": "scroll-progress",
+  "title": "Scroll progress",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A thin line at the top that shows how much of an article is read.",
+  "useWhen": ["Long reading over about five screens: guides, essays, reports"],
+  "avoidWhen": [
+    "Marketing pages and apps: the scrollbar is enough",
+    "Steps in a form: use Steps",
+    "Loading or uploading: use Progress"
+  ],
+  "rules": [
+    "Pass target so that comments and footer are not counted",
+    "Leave the line in the brand colour and at this height"
+  ],
+  "keywords": ["reading progress", "scroll indicator", "article"]
+}
