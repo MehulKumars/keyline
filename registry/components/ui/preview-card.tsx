@@ -15,7 +15,13 @@ export function PreviewCardContent({
   Pick<PreviewCardPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> & { className?: string }) {
   return (
     <PreviewCardPrimitive.Portal>
-      <PreviewCardPrimitive.Positioner className="z-50" side={side} align={align} sideOffset={sideOffset}>
+      <PreviewCardPrimitive.Positioner
+        className="z-50"
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={8}
+      >
         <PreviewCardPrimitive.Popup
           data-slot="preview-card-content"
           className={cn(

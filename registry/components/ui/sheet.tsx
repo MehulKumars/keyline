@@ -49,7 +49,7 @@ export function SheetContent({
         {showClose && (
           <DialogPrimitive.Close
             render={<Button variant="ghost" size="icon-sm" aria-label="Close" />}
-            className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+            className="absolute top-[calc(--spacing(5)+(var(--text-lg)*var(--text-lg--line-height)-var(--control-sm))/2)] right-[calc(--spacing(5)-(var(--control-sm)-1rem)/2)] text-muted-foreground hover:text-foreground"
           >
             <XIcon />
           </DialogPrimitive.Close>
