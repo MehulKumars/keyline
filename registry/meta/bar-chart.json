@@ -1,0 +1,10 @@
+{
+  "name": "bar-chart",
+  "title": "Bar chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Amounts across categories or periods, side by side or stacked.",
+  "useWhen": ["Comparing categories or months"],
+  "avoidWhen": ["Many points over time: use Line chart", "Shares of one total: use Donut chart"],
+  "keywords": ["column", "histogram", "graph"]
+}

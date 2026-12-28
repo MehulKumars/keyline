@@ -1,13 +1,16 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { BrowserRouter, Route, Routes } from 'react-router'
 import { Shell } from './shell'
 import './fonts'
 import './index.css'
 
 const Bench = lazy(() => import('./bench').then((m) => ({ default: m.Bench })))
+const Home = lazy(() => import('./pages/home'))
 const PartsPage = lazy(() => import('./pages/parts'))
 const PartPage = lazy(() => import('./pages/part'))
+const ThemesPage = lazy(() => import('./pages/themes'))
+const GuidePage = lazy(() => import('./pages/guide'))
 const NotFound = lazy(() => import('./pages/not-found'))
 
 createRoot(document.getElementById('root') as HTMLElement).render(
@@ -23,9 +26,12 @@ createRoot(document.getElementById('root') as HTMLElement).render(
           }
         />
         <Route element={<Shell />}>
-          <Route index element={<Navigate to="/parts" replace />} />
+          <Route index element={<Home />} />
           <Route path="/parts" element={<PartsPage />} />
           <Route path="/parts/:name" element={<PartPage />} />
+          <Route path="/themes" element={<ThemesPage />} />
+          <Route path="/guides" element={<GuidePage />} />
+          <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

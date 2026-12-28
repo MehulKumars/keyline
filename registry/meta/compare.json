@@ -1,0 +1,21 @@
+{
+  "name": "compare",
+  "title": "Compare",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.",
+  "useWhen": [
+    "Before and after of the same frame: a restored photo, a renovation, an edit",
+    "The same interface in two themes"
+  ],
+  "avoidWhen": [
+    "The two pictures are framed differently: put them side by side",
+    "More than two versions: use Tabs",
+    "Facts and numbers: use a Table"
+  ],
+  "rules": [
+    "Both sides must have the same size and line up",
+    "Label each side with what it is when Before and After do not fit"
+  ],
+  "keywords": ["before after", "image comparison", "slider", "diff"]
+}
