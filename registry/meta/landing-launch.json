@@ -17,5 +17,8 @@
     "Replace the posters with your own work, or draw new ones from the same few shapes",
     "The sentence says what, how many and when"
   ],
-  "keywords": ["landing page", "event", "launch", "open source", "conference", "release", "campaign"]
+  "keywords": ["landing page", "event", "launch", "open source", "conference", "release", "campaign"],
+  "looks": {
+    "*": "enamel"
+  }
 }

@@ -7,5 +7,8 @@
   "useWhen": ["Asking documents, manuals or records", "Answers people have to be able to check"],
   "avoidWhen": ["A small helper inside another page: use Chat", "Mail between people: use Inbox page"],
   "rules": ["Best in Primer", "Show where an answer is from next to it, not in another tab"],
-  "keywords": ["ai", "assistant", "rag", "sources", "citations", "history", "knowledge base"]
+  "keywords": ["ai", "assistant", "rag", "sources", "citations", "history", "knowledge base"],
+  "looks": {
+    "*": "primer"
+  }
 }

@@ -18,6 +18,8 @@ export interface PartMeta {
   avoidWhen: string[]
   rules?: string[]
   keywords: string[]
+  /** The theme a demo was drawn for, by demo name or `*` for all: "folio", "nightshift dark". */
+  looks?: Record<string, string>
   /** Extra source files that belong to this part, relative to registry/. */
   files?: string[]
 }

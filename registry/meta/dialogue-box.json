@@ -15,5 +15,8 @@
     "Two to four answers, each something a person would say",
     "Nothing important may depend on reading speed: the box always waits"
   ],
-  "keywords": ["conversation", "visual novel", "typewriter", "choices", "npc"]
+  "keywords": ["conversation", "visual novel", "typewriter", "choices", "npc"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

@@ -14,5 +14,8 @@
     "Every line under Needs attention has a button that starts the fix",
     "When nothing is wrong, say what was checked"
   ],
-  "keywords": ["dashboard", "home", "summary", "kpi", "alerts", "metrics"]
+  "keywords": ["dashboard", "home", "summary", "kpi", "alerts", "metrics"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

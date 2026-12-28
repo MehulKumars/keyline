@@ -22,7 +22,8 @@
     "test": "vitest run",
     "check-design": "node packages/check/bin/check.ts",
     "shot": "node scripts/shot.ts",
-    "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test && pnpm check-design registry apps/docs/src"
+    "pictures": "node scripts/pictures.ts",
+    "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

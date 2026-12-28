@@ -9,6 +9,7 @@ export interface PartLine {
   group: string
   summary: string
   keywords: string[]
+  looks?: Record<string, string>
 }
 
 /** One entry of catalog.json, as scripts/build-registry.ts writes it. */
@@ -23,6 +24,12 @@ export interface Part extends PartLine {
   exports: string[]
   needs: string[]
   packages: string[]
+}
+
+/** The theme and mode a demo was drawn for, if it has one of its own. */
+export function drawnFor(part: PartLine, demo: string) {
+  const [theme, mode = 'light'] = (part.looks?.[demo] ?? part.looks?.['*'] ?? '').split(' ')
+  return theme ? { theme, mode: mode as 'light' | 'dark' } : null
 }
 
 export const REPO = 'MehulKumars/keyline'

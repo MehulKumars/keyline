@@ -4,7 +4,7 @@ import { Component, type ReactNode, use, useCallback, useEffect, useRef, useStat
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { Code } from './code'
-import type { Part } from './lib/catalog'
+import { drawnFor, type Part } from './lib/catalog'
 import { cutDemo, loadDemos, loadSource } from './lib/sources'
 import { dress, type Look, useLook } from './lib/theme'
 
@@ -141,7 +141,11 @@ export const demoTitle = (name: string) =>
   name.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/\s\S+/g, (w) => w.toLowerCase())
 
 export function Stage({ part, demo, view }: { part: Part; demo: string; view: View }) {
-  const look = useLook()
+  const page = useLook()
+  const drawn = drawnFor(part, demo)
+  const [own, setOwn] = useState(true)
+  const look = drawn && own ? (drawn as Look) : page
+  const other = drawn && (own ? page : drawn)
   const mod = use(loadDemos(part.name))
   const { note, code } = cutDemo(use(loadSource(part.demo ?? '')), demo)
   const [showCode, setShowCode] = useState(false)
@@ -164,6 +168,12 @@ export function Stage({ part, demo, view }: { part: Part; demo: string; view: Vi
         >
           {note}
         </p>
+        {other && view !== 'themes' && (drawn.theme !== page.theme || drawn.mode !== page.mode) && (
+          <Button variant="ghost" size="sm" onClick={() => setOwn(!own)}>
+            Show in {themes.find((t) => t.id === other.theme)?.title}
+            {other.mode === 'dark' ? ' dark' : ''}
+          </Button>
+        )}
         {section && (
           <Button
             variant="ghost"

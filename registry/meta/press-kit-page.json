@@ -12,5 +12,7 @@
     "Say plainly whether people may stream it"
   ],
   "keywords": ["press", "media kit", "download", "presskit", "logo"],
-  "theme": "nightshift"
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

@@ -4283,6 +4283,9 @@
         "dashboard shell",
         "admin"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/app-shell.tsx",
       "demo": "registry/demos/app-shell.tsx",
       "demos": [
@@ -4378,6 +4381,9 @@
         "stages",
         "pipeline"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/board.tsx",
       "demo": "registry/demos/board.tsx",
       "demos": [
@@ -4709,6 +4715,9 @@
         "alerts",
         "metrics"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/overview.tsx",
       "demo": "registry/demos/overview.tsx",
       "demos": [
@@ -4969,6 +4978,9 @@
         "choices",
         "npc"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/dialogue-box.tsx",
       "demo": "registry/demos/dialogue-box.tsx",
       "demos": [
@@ -5012,6 +5024,9 @@
         "steam",
         "title screen"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/game-hero.tsx",
       "demo": "registry/demos/game-hero.tsx",
       "demos": [
@@ -5056,6 +5071,9 @@
         "gamepad",
         "settings"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/game-menu.tsx",
       "demo": "registry/demos/game-menu.tsx",
       "demos": [
@@ -5099,6 +5117,9 @@
         "hud",
         "overlay"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/hud-bars.tsx",
       "demo": "registry/demos/hud-bars.tsx",
       "demos": [
@@ -5139,6 +5160,9 @@
         "carousel",
         "trailer"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/media-strip.tsx",
       "demo": "registry/demos/media-strip.tsx",
       "demos": [
@@ -5182,6 +5206,9 @@
         "google play",
         "wishlist"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/platform-links.tsx",
       "demo": "registry/demos/platform-links.tsx",
       "demos": [
@@ -5224,6 +5251,9 @@
         "milestones",
         "plan"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/release-timeline.tsx",
       "demo": "registry/demos/release-timeline.tsx",
       "demos": [
@@ -5264,6 +5294,9 @@
         "author",
         "essay"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/article-header.tsx",
       "demo": "registry/demos/article-header.tsx",
       "demos": [
@@ -5307,6 +5340,9 @@
         "news",
         "notes"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/article-list.tsx",
       "demo": "registry/demos/article-list.tsx",
       "demos": [
@@ -5436,6 +5472,9 @@
         "multiple choice",
         "practice"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/exercise.tsx",
       "demo": "registry/demos/exercise.tsx",
       "demos": [
@@ -5484,6 +5523,9 @@
         "progress",
         "curriculum"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/lesson-layout.tsx",
       "demo": "registry/demos/lesson-layout.tsx",
       "demos": [
@@ -6253,6 +6295,9 @@
         "two columns",
         "highlight"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/feature-pair.tsx",
       "demo": "registry/demos/feature-pair.tsx",
       "demos": [
@@ -6425,6 +6470,9 @@
         "film",
         "cover"
       ],
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/blocks/hero-media.tsx",
       "demo": "registry/demos/hero-media.tsx",
       "demos": [
@@ -6634,6 +6682,9 @@
         "tiers",
         "billing"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/pricing.tsx",
       "demo": "registry/demos/pricing.tsx",
       "demos": [
@@ -7132,6 +7183,9 @@
         "history",
         "knowledge base"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/chat-page.tsx",
       "demo": "registry/demos/chat-page.tsx",
       "demos": [
@@ -7185,6 +7239,9 @@
         "table",
         "monitoring"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/pages/dashboard-page.tsx",
       "demo": "registry/demos/dashboard-page.tsx",
       "demos": [
@@ -7246,6 +7303,9 @@
         "triage",
         "keyboard"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/pages/inbox-page.tsx",
       "demo": "registry/demos/inbox-page.tsx",
       "demos": [
@@ -7304,6 +7364,9 @@
         "sensors",
         "dark"
       ],
+      "looks": {
+        "*": "chalkline dark"
+      },
       "source": "registry/components/pages/monitor-page.tsx",
       "demo": "registry/demos/monitor-page.tsx",
       "demos": [
@@ -7359,6 +7422,9 @@
         "safe area",
         "consumer"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/pages/phone-app.tsx",
       "demo": "registry/demos/phone-app.tsx",
       "demos": [
@@ -7414,6 +7480,9 @@
         "billing",
         "team"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/settings-page.tsx",
       "demo": "registry/demos/settings-page.tsx",
       "demos": [
@@ -7478,7 +7547,9 @@
         "launch",
         "trailer"
       ],
-      "theme": "nightshift",
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/pages/game-page.tsx",
       "demo": "registry/demos/game-page.tsx",
       "demos": [
@@ -7528,7 +7599,9 @@
         "presskit",
         "logo"
       ],
-      "theme": "nightshift",
+      "looks": {
+        "*": "nightshift dark"
+      },
       "source": "registry/components/pages/press-kit-page.tsx",
       "demo": "registry/demos/press-kit-page.tsx",
       "demos": [
@@ -7576,6 +7649,9 @@
         "homepage",
         "phone"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/pages/landing-app.tsx",
       "demo": "registry/demos/landing-app.tsx",
       "demos": [
@@ -7631,6 +7707,9 @@
         "release",
         "campaign"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/pages/landing-launch.tsx",
       "demo": "registry/demos/landing-launch.tsx",
       "demos": [
@@ -7683,6 +7762,9 @@
         "marketing site",
         "product page"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/landing-tool.tsx",
       "demo": "registry/demos/landing-tool.tsx",
       "demos": [
@@ -7715,7 +7797,6 @@
       "title": "Article page",
       "kind": "page",
       "group": "Reading",
-      "theme": "folio",
       "summary": "A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.",
       "useWhen": [
         "A blog post, essay or technical write-up",
@@ -7735,6 +7816,9 @@
         "essay",
         "writing"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/pages/article-page.tsx",
       "demo": "registry/demos/article-page.tsx",
       "demos": [
@@ -7759,7 +7843,6 @@
       "title": "Changelog page",
       "kind": "page",
       "group": "Reading",
-      "theme": "primer",
       "summary": "All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.",
       "useWhen": [
         "The changelog or What is new page of a product"
@@ -7778,6 +7861,9 @@
         "updates",
         "history"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/changelog-page.tsx",
       "demo": "registry/demos/changelog-page.tsx",
       "demos": [
@@ -7801,7 +7887,6 @@
       "title": "Docs page",
       "kind": "page",
       "group": "Reading",
-      "theme": "primer",
       "summary": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
       "useWhen": [
         "Documentation of a library, API or command line tool",
@@ -7821,6 +7906,9 @@
         "reference",
         "manual"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/docs-page.tsx",
       "demo": "registry/demos/docs-page.tsx",
       "demos": [
@@ -7850,7 +7938,6 @@
       "title": "Lesson page",
       "kind": "page",
       "group": "Reading",
-      "theme": "folio",
       "summary": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
       "useWhen": [
         "A learning platform or an online course",
@@ -7871,6 +7958,9 @@
         "quiz",
         "education"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/pages/lesson-page.tsx",
       "demo": "registry/demos/lesson-page.tsx",
       "demos": [
@@ -7897,7 +7987,6 @@
       "title": "Case study page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "One project told through its decisions, each beside a picture that can be compared before and after.",
       "useWhen": [
         "Showing how you work, for a portfolio",
@@ -7917,6 +8006,9 @@
         "redesign",
         "project"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/case-study-page.tsx",
       "demo": "registry/demos/case-study-page.tsx",
       "demos": [
@@ -7942,7 +8034,6 @@
       "title": "Open source page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "enamel",
       "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
       "useWhen": [
         "The site of a library, command line tool or small app",
@@ -7965,6 +8056,9 @@
         "launch",
         "install"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/pages/open-source-page.tsx",
       "demo": "registry/demos/open-source-page.tsx",
       "demos": [
@@ -7987,7 +8081,6 @@
       "title": "Portfolio page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
       "useWhen": [
         "The site of a developer, designer or game maker",
@@ -8015,6 +8108,10 @@
         "components/pages/project-pictures.tsx",
         "components/pages/game-scenes.tsx"
       ],
+      "looks": {
+        "Developer": "primer",
+        "GameDeveloper": "nightshift dark"
+      },
       "source": "registry/components/pages/portfolio-page.tsx",
       "demo": "registry/demos/portfolio-page.tsx",
       "demos": [
@@ -8046,7 +8143,6 @@
       "title": "Resume page",
       "kind": "page",
       "group": "Showcase",
-      "theme": "primer",
       "summary": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
       "useWhen": [
         "A CV or résumé with its own address",
@@ -8067,6 +8163,9 @@
         "pdf",
         "job"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/resume-page.tsx",
       "demo": "registry/demos/resume-page.tsx",
       "demos": [
@@ -8107,6 +8206,9 @@
         "auth page",
         "landing"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/sign-in-page.tsx",
       "demo": "registry/demos/sign-in-page.tsx",
       "demos": [
@@ -8147,7 +8249,9 @@
         "missing page",
         "error"
       ],
-      "theme": "primer",
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/not-found-page.tsx",
       "demo": "registry/demos/not-found-page.tsx",
       "demos": [

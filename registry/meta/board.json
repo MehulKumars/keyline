@@ -14,5 +14,8 @@
     "Keep the result of onMove in your state with moveCard",
     "Set a limit only where the team agreed on one"
   ],
-  "keywords": ["kanban", "drag and drop", "columns", "trello", "stages", "pipeline"]
+  "keywords": ["kanban", "drag and drop", "columns", "trello", "stages", "pipeline"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

@@ -17,5 +17,8 @@
     "Rows are at least 52px high",
     "Use PhoneApp in the product and PhoneScreens to show it"
   ],
-  "keywords": ["mobile", "ios", "android", "tab bar", "bottom sheet", "safe area", "consumer"]
+  "keywords": ["mobile", "ios", "android", "tab bar", "bottom sheet", "safe area", "consumer"],
+  "looks": {
+    "*": "lino"
+  }
 }

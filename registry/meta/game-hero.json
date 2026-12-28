@@ -11,5 +11,8 @@
     "The first platform link is the one that counts, usually the wishlist",
     "Say what is hard to take in plain words"
   ],
-  "keywords": ["game", "trailer", "key art", "steam", "title screen"]
+  "keywords": ["game", "trailer", "key art", "steam", "title screen"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

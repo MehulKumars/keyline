@@ -13,5 +13,8 @@
     "Set --edge to the page's side padding, so the first picture lines up with the text",
     "Labels say what is happening, not Screenshot 3"
   ],
-  "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"]
+  "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

@@ -51,13 +51,14 @@ const partLines = (): Plugin => {
       if (source !== id) return
       this.addWatchFile(file)
       const { parts } = JSON.parse(readFileSync(file, 'utf8')) as { parts: Record<string, unknown>[] }
-      const lines = parts.map(({ name, title, kind, group, summary, keywords }) => ({
+      const lines = parts.map(({ name, title, kind, group, summary, keywords, looks }) => ({
         name,
         title,
         kind,
         group,
         summary,
         keywords,
+        looks,
       }))
       return `export const parts = ${JSON.stringify(lines)}`
     },

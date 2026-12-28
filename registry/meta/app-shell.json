@@ -17,5 +17,8 @@
     "Use scroll=\"panes\" for inboxes, boards and chats, so their parts scroll by themselves",
     "Put the same pages in the sidebar and in the search"
   ],
-  "keywords": ["layout", "sidebar", "navigation", "top bar", "dashboard shell", "admin"]
+  "keywords": ["layout", "sidebar", "navigation", "top bar", "dashboard shell", "admin"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

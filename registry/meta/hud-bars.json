@@ -10,5 +10,8 @@
     "Show only what the player can act on",
     "Put them in Hud, which keeps the middle of the screen free and lets clicks through"
   ],
-  "keywords": ["health bar", "ammo", "stamina", "hud", "overlay"]
+  "keywords": ["health bar", "ammo", "stamina", "hud", "overlay"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

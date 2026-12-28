@@ -14,5 +14,8 @@
     "Tell one story from start to end instead of listing features",
     "One download action, the same words everywhere"
   ],
-  "keywords": ["landing page", "mobile app", "consumer", "app store", "homepage", "phone"]
+  "keywords": ["landing page", "mobile app", "consumer", "app store", "homepage", "phone"],
+  "looks": {
+    "*": "lino"
+  }
 }

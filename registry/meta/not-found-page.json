@@ -8,5 +8,7 @@
   "avoidWhen": ["Inside an app with its own frame: use Missing page"],
   "rules": ["Pass your real pages", "One drawing that has to do with your subject"],
   "keywords": ["404", "missing page", "error"],
-  "theme": "primer"
+  "looks": {
+    "*": "primer"
+  }
 }

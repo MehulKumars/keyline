@@ -10,5 +10,8 @@
     "Release notes: use Changelog entry"
   ],
   "rules": ["Feature one post or none", "Leave summaries out when the titles already say enough"],
-  "keywords": ["blog", "posts", "writing", "index", "news", "notes"]
+  "keywords": ["blog", "posts", "writing", "index", "news", "notes"],
+  "looks": {
+    "*": "folio"
+  }
 }

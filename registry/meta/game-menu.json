@@ -11,5 +11,8 @@
     "Give each line a hint, it is where the save or the warning is told",
     "Leave out onClose on a main menu"
   ],
-  "keywords": ["pause", "main menu", "controller", "gamepad", "settings"]
+  "keywords": ["pause", "main menu", "controller", "gamepad", "settings"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

@@ -14,5 +14,8 @@
     "Three to five points",
     "Write When it is ready if you do not know. A missed date costs more than no date"
   ],
-  "keywords": ["roadmap", "early access", "milestones", "plan"]
+  "keywords": ["roadmap", "early access", "milestones", "plan"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

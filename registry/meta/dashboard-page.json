@@ -14,5 +14,8 @@
     "Only the summary: use Overview"
   ],
   "rules": ["Best in Chalkline", "Sort by trouble first, never by name, when people open it in the morning"],
-  "keywords": ["admin", "operations", "jobs", "cron", "table", "monitoring"]
+  "keywords": ["admin", "operations", "jobs", "cron", "table", "monitoring"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

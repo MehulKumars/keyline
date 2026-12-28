@@ -18,5 +18,8 @@
     "Videos: autoPlay, muted, loop, playsInline and a poster, and show the poster only when reduced motion is on",
     "Keep the title to the name or up to five words"
   ],
-  "keywords": ["hero", "image", "video", "full bleed", "game", "film", "cover"]
+  "keywords": ["hero", "image", "video", "full bleed", "game", "film", "cover"],
+  "looks": {
+    "*": "nightshift dark"
+  }
 }

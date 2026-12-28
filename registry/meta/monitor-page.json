@@ -14,5 +14,8 @@
     "When readings stop, say so and show how old the values are",
     "Fill with colour only what needs a person"
   ],
-  "keywords": ["status wall", "live", "noc", "kiosk", "alarms", "sensors", "dark"]
+  "keywords": ["status wall", "live", "noc", "kiosk", "alarms", "sensors", "dark"],
+  "looks": {
+    "*": "chalkline dark"
+  }
 }

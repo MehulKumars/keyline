@@ -10,5 +10,8 @@
     "First set-up: use Onboarding steps"
   ],
   "rules": ["Edits survive a change of topic", "Say on every setting what it changes"],
-  "keywords": ["preferences", "account", "tabs", "save", "billing", "team"]
+  "keywords": ["preferences", "account", "tabs", "save", "billing", "team"],
+  "looks": {
+    "*": "primer"
+  }
 }

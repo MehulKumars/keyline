@@ -15,5 +15,7 @@
     "Say what may be too much. It brings more people in than it keeps out"
   ],
   "keywords": ["horror", "steam", "indie", "launch", "trailer"],
-  "theme": "nightshift"
+  "looks": {
+    "*": "nightshift dark"
+  }
 }
