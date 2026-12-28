@@ -75,6 +75,13 @@ export function load(root: string): Kit {
         css: read(`${dist}/${t.id}.css`),
         fonts: Object.fromEntries(packages.map((n) => [n, versions[n] ?? 'latest'])),
         fontImports,
+        fontFaces: packages
+          .map((n) =>
+            read(`node_modules/${n}/index.css`)
+              .replaceAll('./files/', `./fonts/${n.split('/')[1]}/`)
+              .trim(),
+          )
+          .join('\n\n'),
       }
     }),
     tailwind: read(`${dist}/tailwind.css`),
