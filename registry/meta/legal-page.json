@@ -1,0 +1,21 @@
+{
+  "name": "legal-page",
+  "title": "Legal page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers \"what am I agreeing to, and what changed?\"",
+  "useWhen": ["Terms, privacy policy, licence or house rules with five clauses or more"],
+  "avoidWhen": [
+    "An article to read from top to bottom: use Article page",
+    "Asking for consent to cookies: use Cookie notice"
+  ],
+  "rules": [
+    "Have the full text checked by someone who knows the law. The demo text is not legal advice",
+    "The short version may not promise more than the full text",
+    "List every change with its date and link it to the clause"
+  ],
+  "keywords": ["terms", "privacy", "policy", "legal", "clauses", "agreement"],
+  "looks": {
+    "*": "folio"
+  }
+}

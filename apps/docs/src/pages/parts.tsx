@@ -73,7 +73,7 @@ export default function PartsPage() {
                 </div>
               ) : (
                 <div key={group} className="mt-6 border-t pt-4 md:grid md:grid-cols-[9rem_1fr] md:gap-6">
-                  <h3 className="pb-2 text-muted-foreground text-sm md:pt-2">{named ? group : ''}</h3>
+                  {named ? <h3 className="pb-2 text-muted-foreground text-sm md:pt-2">{group}</h3> : <span />}
                   <ul>
                     {parts.map((p) => (
                       <li key={p.name}>

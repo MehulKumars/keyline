@@ -98,7 +98,7 @@ export function ResumePage() {
             <h1 className="type-display text-4xl">{content.name}</h1>
             <p className="mt-1.5 text-lg text-muted-foreground">{content.does}</p>
           </div>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-5 gap-y-0.5 text-sm">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-5 gap-y-1.5 text-sm print:gap-y-0.5">
             {content.contact.map((c) => (
               <div key={c.label} className="contents">
                 <dt className="text-muted-foreground">{c.label}</dt>

@@ -7,6 +7,7 @@ import {
   GooglePlayLogoIcon,
   type Icon,
   LinuxLogoIcon,
+  PlayIcon,
   SteamLogoIcon,
   WindowsLogoIcon,
 } from '@phosphor-icons/react'
@@ -24,6 +25,7 @@ const ICONS = {
   'app-store': AppStoreLogoIcon,
   console: GameControllerIcon,
   download: DownloadSimpleIcon,
+  trailer: PlayIcon,
 } satisfies Record<string, Icon>
 
 export interface PlatformLink {

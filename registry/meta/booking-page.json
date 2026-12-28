@@ -1,0 +1,24 @@
+{
+  "name": "booking-page",
+  "title": "Booking page",
+  "kind": "page",
+  "group": "Booking",
+  "summary": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+  "useWhen": [
+    "Studios, courts, workshops, rooms and equipment by the hour",
+    "One place with one kind of booking"
+  ],
+  "avoidWhen": [
+    "Selling goods: use Shop page",
+    "The staff side with all bookings: use Week view in an App shell"
+  ],
+  "rules": [
+    "Show the place before the calendar",
+    "Replace the example times with your own list of free ones"
+  ],
+  "keywords": ["reservation", "rental", "studio", "appointments", "venue", "hourly"],
+  "looks": {
+    "*": "nightshift dark"
+  },
+  "files": ["components/pages/booking-pictures.tsx"]
+}
