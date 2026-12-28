@@ -47,6 +47,38 @@
       "goodFor": "Games, films, music and media sites where pictures and video do the talking.",
       "notFor": "Text-heavy pages read in daylight.",
       "leads": "dark"
+    },
+    {
+      "id": "assay",
+      "title": "Assay",
+      "look": "Deep petrol, wide banknote headlines and figures that cannot be misread.",
+      "goodFor": "Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
+      "notFor": "Playful brands and pages that sell with big pictures.",
+      "leads": "light"
+    },
+    {
+      "id": "awning",
+      "title": "Awning",
+      "look": "Persimmon buttons on clean white, with sturdy lettering like a painted shop sign.",
+      "goodFor": "Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
+      "notFor": "Banks, clinics and screens full of warnings, which sit too close to its orange.",
+      "leads": "light"
+    },
+    {
+      "id": "decal",
+      "title": "Decal",
+      "look": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.",
+      "goodFor": "Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
+      "notFor": "Formal products, long reading and anything about money.",
+      "leads": "light"
+    },
+    {
+      "id": "plumb",
+      "title": "Plumb",
+      "look": "Black, white and true grey with square corners, light headlines and a small touch of brass.",
+      "goodFor": "Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
+      "notFor": "Products that need energy, and forms that need a loud button.",
+      "leads": "light"
     }
   ],
   "parts": [
