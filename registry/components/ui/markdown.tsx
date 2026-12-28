@@ -654,11 +654,7 @@ export function Markdown({
   }
 
   return (
-    <Prose
-      data-slot="markdown"
-      className={cn('[&_del]:text-muted-foreground [&_em]:[font-synthesis:style]', className)}
-      {...props}
-    >
+    <Prose data-slot="markdown" className={cn('[&_del]:text-muted-foreground', className)} {...props}>
       {blocks.map((b, i) => block(b, i))}
     </Prose>
   )

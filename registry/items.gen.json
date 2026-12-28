@@ -350,6 +350,7 @@
     "css": {
       "@import \"@fontsource-variable/schibsted-grotesk\"": {},
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
+      "@import \"@fontsource-variable/schibsted-grotesk/wght-italic.css\"": {},
       "@font-face": {
         "font-family": "\"Keyline Points\"",
         "font-weight": "400 900",
@@ -373,7 +374,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -844,6 +845,7 @@
     "css": {
       "@import \"@fontsource-variable/hanken-grotesk\"": {},
       "@import \"@fontsource-variable/martian-mono\"": {},
+      "@import \"@fontsource-variable/hanken-grotesk/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -860,7 +862,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -1333,6 +1335,8 @@
       "@import \"@fontsource-variable/schibsted-grotesk\"": {},
       "@import \"@fontsource-variable/literata\"": {},
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
+      "@import \"@fontsource-variable/schibsted-grotesk/wght-italic.css\"": {},
+      "@import \"@fontsource-variable/literata/wght-italic.css\"": {},
       "@font-face": {
         "font-family": "\"Keyline Points\"",
         "font-weight": "400 900",
@@ -1356,7 +1360,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -1829,6 +1833,7 @@
       "@import \"@fontsource-variable/hanken-grotesk\"": {},
       "@import \"@fontsource-variable/bricolage-grotesque\"": {},
       "@import \"@fontsource-variable/martian-mono\"": {},
+      "@import \"@fontsource-variable/hanken-grotesk/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -1845,7 +1850,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -2332,7 +2337,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -2805,6 +2810,7 @@
       "@import \"@fontsource-variable/hanken-grotesk\"": {},
       "@import \"@fontsource-variable/big-shoulders\"": {},
       "@import \"@fontsource-variable/martian-mono\"": {},
+      "@import \"@fontsource-variable/hanken-grotesk/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -2821,7 +2827,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -3294,6 +3300,8 @@
       "@import \"@fontsource-variable/atkinson-hyperlegible-next\"": {},
       "@import \"@fontsource-variable/besley\"": {},
       "@import \"@fontsource-variable/atkinson-hyperlegible-mono\"": {},
+      "@import \"@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css\"": {},
+      "@import \"@fontsource-variable/besley/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -3310,7 +3318,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -3783,6 +3791,7 @@
       "@import \"@fontsource-variable/cabin\"": {},
       "@import \"@fontsource-variable/signika\"": {},
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
+      "@import \"@fontsource-variable/cabin/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -3799,7 +3808,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -4272,6 +4281,8 @@
       "@import \"@fontsource-variable/nunito\"": {},
       "@import \"@fontsource-variable/sour-gummy\"": {},
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
+      "@import \"@fontsource-variable/nunito/wght-italic.css\"": {},
+      "@import \"@fontsource-variable/sour-gummy/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -4288,7 +4299,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"
@@ -4759,6 +4770,7 @@
     "css": {
       "@import \"@fontsource-variable/familjen-grotesk\"": {},
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
+      "@import \"@fontsource-variable/familjen-grotesk/wght-italic.css\"": {},
       "@layer base": {
         "*, ::before, ::after": {
           "border-color": "var(--border)"
@@ -4775,7 +4787,7 @@
           "line-height": "var(--text-base--line-height)",
           "-webkit-font-smoothing": "antialiased",
           "-moz-osx-font-smoothing": "grayscale",
-          "font-synthesis": "none"
+          "font-synthesis": "style"
         },
         "#root, [data-app-root]": {
           "isolation": "isolate"

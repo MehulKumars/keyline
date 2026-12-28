@@ -27,7 +27,8 @@
     line-height: var(--text-base--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-synthesis: none;
+    /* A typeface without italics is slanted, but never made bold by force. */
+    font-synthesis: style;
   }
 
   /* Popups must sit above page content without z-index fights. */

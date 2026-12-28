@@ -3,7 +3,7 @@
  * `npx shadcn@latest add MehulKumars/keyline/theme-primer`.
  * Writes registry/items.gen.json, which build-registry.ts puts at the top of registry.json.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import postcss, { type ChildNode, type Container } from 'postcss'
 import { buildTheme, type Tokens } from '../packages/tokens/src/build-theme.ts'
@@ -70,6 +70,11 @@ const items = themes.map((spec) => {
     if (!file) throw new Error(`no font package known for ${name}`)
     return `@fontsource-variable/${file}`
   })
+  // Real italics where the typeface has them. The browser loads the file only when a page uses one.
+  const italics = fonts
+    .slice(0, new Set([spec.type.sans, spec.type.display]).size)
+    .filter((f) => existsSync(join(root, 'node_modules', f, 'wght-italic.css')))
+    .map((f) => `${f}/wght-italic.css`)
   // Values that only the CSS reads stay on :root. The rest also become Tailwind utilities.
   const plain = /^(control|duration|spring|radius$)/
   const shape = Object.entries(t.shape)
@@ -86,7 +91,7 @@ const items = themes.map((spec) => {
       dark: rename(t.dark),
     },
     css: {
-      ...Object.fromEntries(fonts.map((f) => [`@import "${f}"`, {}])),
+      ...Object.fromEntries([...fonts, ...italics].map((f) => [`@import "${f}"`, {}])),
       ...(needsPoints(spec) && { '@font-face': pointsFont }),
       ...base,
     },
