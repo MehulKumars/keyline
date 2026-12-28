@@ -11,20 +11,21 @@ For teaching something in order, with exercises and a way to go on where you sto
 
 ## Theme
 
-Folio, made for long reading, and `lesson-page` is drawn for it. Take Primer when most of the screen is code.
+Folio, made for long reading, and `lesson-page` and `course-page` are drawn for it. Take Primer when most of the screen is code, and Decal for children, clubs and classrooms.
 
 ## Parts, screen by screen
 
 | Screen | Parts |
 |---|---|
-| Front page | `site-header`, `hero-demo` with a real `exercise` in it, `how-it-works`, the outline, `pricing`, `questions`, `site-footer` |
+| Front page | `course-page`: what people will be able to build, the outline, and the first lesson open to try. Then `pricing` and `questions` |
 | Come in | `sign-in-page`, `sign-up`. Ask for an account after the first lesson, not before |
-| My courses | `page-header`, then `item` with `progress`. The lesson to go on with comes first and larger |
-| Lesson | `lesson-page`: `lesson-layout`, `prose`, `code-block`, `exercise` |
-| End of a part | `Quiz` from `exercise`, then `all-done`. `confetti` once, for a whole course |
+| My course | `progress-card` with what they can do now and what comes next, `course-map` for where it leads |
+| Lesson | `lesson-page` with `exercise`. For code: `step-through`, `algorithm-view`, `code-exercise` |
+| Practice | `practice-page` for a list of problems, `flash-cards` for what has to stay in the head |
+| End of a part | `quiz-result`, which says what to read again. `certificate` once, for the whole course |
 | Settings | `settings-page` |
 
-Build the lesson first. If one lesson is not good, no other screen helps. Keyline has no course overview and no code editor. Build the overview from the parts above. For code that runs, bring an editor and give it the theme's colours.
+Build the lesson first. If one lesson is not good, no other screen helps. `code-exercise` brings a small editor, and `run-code` checks JavaScript in the browser. For another language, run the code on a server or in a sandbox, and answer in the same kind of sentences.
 
 ## Leave out
 
@@ -63,7 +64,7 @@ Finished lessons: [files]
 How answers are checked: [in the page, or on a server]
 
 Build one complete lesson first and show it to me. Start from the lesson-page part. It needs
-something to try inside the text, and a reason for each wrong answer. After that: my courses,
+something to try inside the text, and a reason for each wrong answer. After that: my course,
 the front page, sign-in, settings. Progress must survive closing the browser.
 Run the checker, take the four pictures of each screen, and fix what you see.
 ```

@@ -11,23 +11,23 @@ For an app that runs in the browser of a phone and may be put on the home screen
 
 ## Theme
 
-Lino. It is soft, round and made for phone apps at home. Take Primer when it is a tool for work, and Chalkline only for dense lists on a tablet.
+Lino. It is soft, round and made for phone apps at home. Take Primer when it is a tool for work, and Decal when children draw, play or learn with it.
 
 ## Parts, screen by screen
 
-Start from `phone-app`, which has three connected screens, a bottom bar and a drawer.
+Start from `phone-app` for three connected screens, or put your own together.
 
-1. Opening: straight into the app. `onboarding-steps` only for what cannot be guessed, three steps at most
-2. The first screen: one title, then `item` rows of 52px or more, and the main action at the bottom
-3. `toggle-group` to switch between two or three views of the same list
-4. `drawer` for details and short forms, where a desktop would open a window
+1. Opening: straight into the app. `phone-onboarding` only when the answers build something people see
+2. The frame: `screen-header` on top, `tab-bar` with three places at the bottom
+3. The first screen: `item` rows of 52px or more, or `swipe-row` when they are cleared one by one. `fab` for the main action, `pull-refresh` when nothing updates by itself
+4. `drawer` for short forms, `action-sheet` for what can be done with one thing
 5. `input`, `number-field`, `select` with the right keyboard for each: numbers, email, search
 6. `toast` with Undo after quick actions, in place of asking first
 7. `sign-in` when something has to be kept or shared, not at the door
 8. `offline-notice` once, near the root
-9. `settings-section` and `danger-zone`, far from daily use
+9. `grouped-list` for settings and `delete-account` at their end, far from daily use
 
-Its public page is another recipe: start from `landing-app`, which shows the real screens in a phone.
+Whole screens to take: `phone-detail`, `phone-search`, `phone-profile`, `phone-camera`, `phone-paywall`. The public page of the app starts from `landing-app`.
 
 ## Leave out
 
@@ -45,7 +45,7 @@ Its public page is another recipe: start from `landing-app`, which shows the rea
 ## States people forget
 
 - The keyboard is open and covers the field or the button
-- The notch and the bar at the bottom edge: keep `env(safe-area-inset-bottom)` free
+- The notch and the bar at the bottom edge: put `viewport-fit=cover` in the viewport meta tag. The bars above keep clear by themselves, your own need `safe-area`
 - Text set to a larger size in the phone's settings
 - The back gesture closes the drawer first, and leaves the screen after that
 - Permission for camera or place was refused: there is another way

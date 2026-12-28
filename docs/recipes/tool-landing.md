@@ -18,9 +18,9 @@ Primer. It stays quiet, so the tool is the loud thing. Take Chalkline when the p
 Start from `landing-tool` and replace its `content` object, then the demo.
 
 1. `site-header`: name, two or three links, one action
-2. `hero-demo`: one line, and the tool working, half done so there is something to change
+2. `hero-demo`: one line, and the tool working, half done so there is something to change. `diff-view`, `log-viewer` or `json-view` may already be what your tool shows
 3. `logo-row`: what it works with, such as databases or editors. Not customers you do not have
-4. `how-it-works`: the real setup, each step with a `code-block`
+4. `how-it-works`: the real setup, with `install-command` first, then a `code-block` or a `terminal` session for each step
 5. `feature-index`: everything it covers, one line each
 6. `comparison`: against how people do it today, with one row where the old way wins
 7. `pricing`: with every extra cost under Not included
