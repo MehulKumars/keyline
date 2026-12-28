@@ -1,0 +1,10 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "One block that can be shown or hidden.",
+  "useWhen": ["Advanced options", "A long detail under a summary"],
+  "avoidWhen": ["Several headings: use Accordion"],
+  "keywords": ["expand", "show more", "disclosure"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "navigation-menu",
+  "title": "Navigation menu",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "A site header menu whose panel changes size as you move between items.",
+  "useWhen": ["Site headers with groups of pages"],
+  "avoidWhen": [
+    "Actions on an object: use Dropdown menu",
+    "App navigation: use Sidebar",
+    "Three plain links: write links"
+  ],
+  "rules": ["Collapse into a Sheet or Drawer on phones"],
+  "keywords": ["header", "navbar", "mega menu"]
+}
