@@ -5351,6 +5351,48 @@
       ]
     },
     {
+      "name": "phone-stage",
+      "title": "Phone stage",
+      "kind": "block",
+      "group": "App",
+      "summary": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+      "useWhen": [
+        "Showing several states or steps of a phone app at once"
+      ],
+      "avoidWhen": [
+        "A picture of an app on a website: use an image",
+        "The product itself: render the screen alone"
+      ],
+      "rules": [
+        "Two or three screens, each a different moment",
+        "The label says what is happening, not the name of the screen",
+        "Pass the frame to DrawerContent as container, so that drawers open inside it"
+      ],
+      "keywords": [
+        "mobile",
+        "frame",
+        "device",
+        "mockup",
+        "preview"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/blocks/phone-stage.tsx",
+      "demo": "registry/demos/phone-stage.tsx",
+      "demos": [
+        "TwoMoments"
+      ],
+      "exports": [
+        "PhoneStage"
+      ],
+      "props": "PhoneStage: screens: {label, render}[]",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "record-detail",
       "title": "Record detail",
       "kind": "block",
@@ -9172,6 +9214,397 @@
       ],
       "packages": [
         " items={content.reads.map((name) => ({ name }))} "
+      ]
+    },
+    {
+      "name": "phone-camera",
+      "title": "Phone camera",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+      "useWhen": [
+        "A form needs a photo: damage, a meter, a receipt, a document",
+        "The person has to check the picture before it is sent"
+      ],
+      "avoidWhen": [
+        "Files that exist already: use File drop",
+        "Reading codes without taking a picture"
+      ],
+      "rules": [
+        "Ask for the camera only after the press on Open the camera",
+        "Choosing a picture instead is always possible",
+        "Pass scene for demos and tests, then nothing is asked"
+      ],
+      "keywords": [
+        "mobile",
+        "photo",
+        "capture",
+        "permission",
+        "retake",
+        "getusermedia",
+        "viewfinder"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/phone-camera.tsx",
+      "demo": "registry/demos/phone-camera.tsx",
+      "demos": [
+        "HandoverPicture",
+        "RealCamera"
+      ],
+      "exports": [
+        "PhoneCamera",
+        "PhoneCameraScreens"
+      ],
+      "props": "PhoneCamera: title, reason?, hint?, scene?, state?: 'ask'|'opening'|'live'|'taken'|'blocked'|'used', onUse?, onClose?",
+      "needs": [
+        "button",
+        "cn",
+        "input",
+        "phone-stage",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-detail",
+      "title": "Phone detail",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+      "useWhen": [
+        "Something that can be booked, bought or borrowed",
+        "A page people reach from a list on a phone"
+      ],
+      "avoidWhen": [
+        "A record in a work tool: use Record detail",
+        "A finished project to look at: use Project hero"
+      ],
+      "rules": [
+        "One main action, and it says what is missing when it cannot be pressed",
+        "The bar at the bottom repeats the choice in words",
+        "The title moves into the top bar once it is scrolled away"
+      ],
+      "keywords": [
+        "mobile",
+        "product",
+        "booking",
+        "listing",
+        "sticky bar",
+        "item page"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/phone-detail.tsx",
+      "demo": "registry/demos/phone-detail.tsx",
+      "demos": [
+        "BikeOfTheStreet"
+      ],
+      "exports": [
+        "detailContent",
+        "PhoneDetail",
+        "PhoneDetailScreens"
+      ],
+      "props": "PhoneDetail: content?, days?: string[], sent?, onBack?, onAsk?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "description-list",
+        "phone-stage",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-onboarding",
+      "title": "Phone onboarding",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+      "useWhen": [
+        "The first minute of a consumer app",
+        "The answers build something the person can see"
+      ],
+      "avoidWhen": [
+        "Setting up a work tool: use Onboarding steps",
+        "Tasks over the first days: use Setup checklist"
+      ],
+      "rules": [
+        "Every step leaves something behind",
+        "The last step can be done later",
+        "No slides about features"
+      ],
+      "keywords": [
+        "mobile",
+        "first run",
+        "welcome",
+        "tutorial",
+        "setup",
+        "steps"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-onboarding.tsx",
+      "demo": "registry/demos/phone-onboarding.tsx",
+      "demos": [
+        "PlantsOnASill",
+        "FromTheStart"
+      ],
+      "exports": [
+        "onboardingContent",
+        "PhoneOnboarding",
+        "PhoneOnboardingScreens"
+      ],
+      "props": "PhoneOnboarding: content?, step?, plants?: string[], onDone?",
+      "needs": [
+        "button",
+        "cn",
+        "hold-button",
+        "phone-stage",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-paywall",
+      "title": "Phone paywall",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+      "useWhen": [
+        "An app asks for a subscription or a one-time price",
+        "A trial that turns into a paid plan"
+      ],
+      "avoidWhen": [
+        "Plans on a website: use Pricing",
+        "Changing a plan that is already paid: use Billing"
+      ],
+      "rules": [
+        "The close button is there from the first moment",
+        "Name the renewal date and the amount",
+        "No countdowns, no crossed-out prices, no shaming words on the free choice",
+        "Restore is always visible, because the stores ask for it"
+      ],
+      "keywords": [
+        "mobile",
+        "subscription",
+        "trial",
+        "upgrade",
+        "purchase",
+        "restore",
+        "in-app purchase",
+        "premium"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/phone-paywall.tsx",
+      "demo": "registry/demos/phone-paywall.tsx",
+      "demos": [
+        "FreeOrPlus",
+        "NothingToRestore"
+      ],
+      "exports": [
+        "paywallContent",
+        "PhonePaywall",
+        "PhonePaywallScreens"
+      ],
+      "props": "PhonePaywall: content?, state?: 'offer'|'buying'|'declined'|'nothing-to-restore'|'bought', plan?, onBuy?, onRestore?, onClose?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "phone-stage",
+        "radio-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-profile",
+      "title": "Phone profile",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+      "useWhen": [
+        "Consumer products where people look at each other",
+        "A page for what one person did over time"
+      ],
+      "avoidWhen": [
+        "A person on a website: use Person intro",
+        "Account settings: use Settings page"
+      ],
+      "rules": [
+        "Lead with the one figure this community cares about, not with follower counts",
+        "Editing opens a drawer over the page, so the result is visible at once"
+      ],
+      "keywords": [
+        "mobile",
+        "account",
+        "user",
+        "follow",
+        "edit profile",
+        "member"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-profile.tsx",
+      "demo": "registry/demos/phone-profile.tsx",
+      "demos": [
+        "BirdWatchers"
+      ],
+      "exports": [
+        "profilePeople",
+        "PhoneProfile",
+        "PhoneProfileScreens"
+      ],
+      "props": "PhoneProfile: person: {name, place, about?, months: number[], sightings: {id, bird, place, when, first?}[], following?}, own?, onSave?, frame?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "field",
+        "input",
+        "phone-stage",
+        "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-screenshots",
+      "title": "Phone screenshots",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+      "useWhen": [
+        "A gallery, scans or receipts that people look for by remembering a word",
+        "Many things have to be moved or deleted at once on a phone"
+      ],
+      "avoidWhen": [
+        "Files with folders on a desk: use File browser",
+        "A handful of pictures to look at: use Gallery"
+      ],
+      "rules": [
+        "Every result says why it is there",
+        "Related words can be switched off one by one",
+        "Deleting has an undo instead of a question",
+        "Say where the pictures are read, on the phone or elsewhere"
+      ],
+      "keywords": [
+        "mobile",
+        "gallery",
+        "photos",
+        "ocr",
+        "search",
+        "tags",
+        "multi select",
+        "long press"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-screenshots.tsx",
+      "demo": "registry/demos/phone-screenshots.tsx",
+      "demos": [
+        "FindingAPicture",
+        "QuietMoments"
+      ],
+      "exports": [
+        "screenshotsContent",
+        "PhoneScreenshots",
+        "PhoneScreenshotsScreens"
+      ],
+      "props": "PhoneScreenshots: content?, state?: 'ready'|'loading'|'empty', search?, chosen?: string[], frame?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "drawer",
+        "empty",
+        "input-group",
+        "no-results",
+        "phone-stage",
+        "progress",
+        "toggle"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-search",
+      "title": "Phone search",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+      "useWhen": [
+        "Finding one thing among many on a phone",
+        "Lists with two to four filters that matter"
+      ],
+      "avoidWhen": [
+        "Pictures found by the words in them: use Phone screenshots",
+        "Commands in a tool: use Command"
+      ],
+      "rules": [
+        "Mark the letters that match",
+        "Tell nothing found apart from hidden by filters",
+        "The button of the drawer says how many are left"
+      ],
+      "keywords": [
+        "mobile",
+        "filter",
+        "recent",
+        "live results",
+        "nothing found",
+        "no results"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/phone-search.tsx",
+      "demo": "registry/demos/phone-search.tsx",
+      "demos": [
+        "FilmsTonight",
+        "QuietMoments"
+      ],
+      "exports": [
+        "searchContent",
+        "PhoneSearch",
+        "PhoneSearchScreens"
+      ],
+      "props": "PhoneSearch: content?, search?, filters?, loading?, onBack?, onPick?, frame?",
+      "needs": [
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "input-group",
+        "label",
+        "no-results",
+        "phone-stage",
+        "skeleton",
+        "switch",
+        "toggle-group"
+      ],
+      "packages": [
+        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
+        "@phosphor-icons/react"
       ]
     },
     {
