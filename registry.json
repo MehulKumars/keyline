@@ -5517,6 +5517,161 @@
       ]
     },
     {
+      "name": "dialogue-box",
+      "type": "registry:block",
+      "title": "Dialogue box",
+      "description": "Talk in a game: typed letter by letter, finished with a press, with answers to choose from.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/dialogue-box.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/dialogue-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-hero",
+      "type": "registry:block",
+      "title": "Game hero",
+      "description": "The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/platform-links"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/game-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/game-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-menu",
+      "type": "registry:block",
+      "title": "Game menu",
+      "description": "A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.",
+      "categories": [
+        "game"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/game-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/game-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hud-bars",
+      "type": "registry:block",
+      "title": "HUD bars",
+      "description": "Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.",
+      "categories": [
+        "game"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/hud-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/hud-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-strip",
+      "type": "registry:block",
+      "title": "Media strip",
+      "description": "Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/media-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/media-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "platform-links",
+      "type": "registry:block",
+      "title": "Platform links",
+      "description": "Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/platform-links.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/platform-links.tsx"
+        }
+      ]
+    },
+    {
+      "name": "release-timeline",
+      "type": "registry:block",
+      "title": "Release timeline",
+      "description": "The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?",
+      "categories": [
+        "game"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/release-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/release-timeline.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-header",
       "type": "registry:block",
       "title": "Article header",
@@ -6353,6 +6508,165 @@
       ]
     },
     {
+      "name": "cookie-notice",
+      "type": "registry:block",
+      "title": "Cookie notice",
+      "description": "Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/cookie-notice.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/cookie-notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-page",
+      "type": "registry:block",
+      "title": "Error page",
+      "description": "When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/error-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/error-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "maintenance",
+      "type": "registry:block",
+      "title": "Maintenance",
+      "description": "Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/maintenance.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/maintenance.tsx"
+        }
+      ]
+    },
+    {
+      "name": "missing-page",
+      "type": "registry:block",
+      "title": "Missing page",
+      "description": "Says which address is missing, works out which page was meant from the spelling, and leaves one way home.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/missing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/missing-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "offline-notice",
+      "type": "registry:block",
+      "title": "Offline notice",
+      "description": "A small bar while there is no connection, that says what is safe and leaves by itself when it is back.",
+      "categories": [
+        "system"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/offline-notice.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/offline-notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-page",
+      "type": "registry:block",
+      "title": "Game page",
+      "description": "The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/dialogue-box",
+        "MehulKumars/keyline/game-hero",
+        "MehulKumars/keyline/hud-bars",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/media-strip",
+        "MehulKumars/keyline/platform-links",
+        "MehulKumars/keyline/portfolio-page",
+        "MehulKumars/keyline/release-timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/game-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/game-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "press-kit-page",
+      "type": "registry:block",
+      "title": "Press kit page",
+      "description": "Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/portfolio-page"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/press-kit-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/press-kit-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "landing-app",
       "type": "registry:block",
       "title": "Landing page: app",
@@ -6682,6 +6996,26 @@
       ]
     },
     {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Not found page",
+      "description": "A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/link",
+        "MehulKumars/keyline/missing-page"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/not-found-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/not-found-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "use-box",
       "type": "registry:hook",
       "title": "useBox",
@@ -6694,6 +7028,22 @@
           "path": "registry/hooks/use-box.ts",
           "type": "registry:hook",
           "target": "@hooks/use-box.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-gamepad",
+      "type": "registry:hook",
+      "title": "useGamepad",
+      "description": "Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-gamepad.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-gamepad.ts"
         }
       ]
     },

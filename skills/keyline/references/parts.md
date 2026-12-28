@@ -169,6 +169,15 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
 
+**Game**
+- `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
+- `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
+- `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+- `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+- `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+- `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
+- `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
+
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
 - `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
@@ -216,7 +225,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `specs`: Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
 - `team`: A list of the people, with large names, what they do and what to ask them. Answers "who will I be dealing with?"
 
+**System**
+- `cookie-notice`: Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.
+- `error-page`: When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?
+- `maintenance`: Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?
+- `missing-page`: Says which address is missing, works out which page was meant from the spelling, and leaves one way home.
+- `offline-notice`: A small bar while there is no connection, that says what is safe and leaves by itself when it is back.
+
 ### Pages (whole screens)
+
+**Game**
+- `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
+- `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
 
 **Landing pages**
 - `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
@@ -238,10 +258,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 **Sign in**
 - `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
+**System**
+- `not-found-page`: A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.
+
 ### Hooks
 
 **Hooks**
 - `use-box`: The width, height and corner radius of an element, kept up to date.
+- `use-gamepad`: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
 - `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ### Helpers

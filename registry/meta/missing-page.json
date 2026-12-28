@@ -1,0 +1,11 @@
+{
+  "name": "missing-page",
+  "title": "Missing page",
+  "kind": "block",
+  "group": "System",
+  "summary": "Says which address is missing, works out which page was meant from the spelling, and leaves one way home.",
+  "useWhen": ["The 404 page of any site or app"],
+  "avoidWhen": ["Something broke on your side: use Error page", "A list with no results: use Empty"],
+  "rules": ["Pass the real list of pages, so the guess can be right", "No jokes that hide what happened"],
+  "keywords": ["not found", "404", "missing", "lost", "broken link"]
+}

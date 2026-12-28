@@ -1,0 +1,15 @@
+{
+  "name": "game-hero",
+  "title": "Game hero",
+  "kind": "block",
+  "group": "Game",
+  "summary": "The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?",
+  "useWhen": ["The top of a site for one game"],
+  "avoidWhen": ["Films, places, music: use Hero media", "A list of games: use Project grid"],
+  "rules": [
+    "Sound never starts by itself",
+    "The first platform link is the one that counts, usually the wishlist",
+    "Say what is hard to take in plain words"
+  ],
+  "keywords": ["game", "trailer", "key art", "steam", "title screen"]
+}
