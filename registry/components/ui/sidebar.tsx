@@ -1,3 +1,5 @@
+'use client'
+
 import { useRender } from '@base-ui/react/use-render'
 import { SidebarSimpleIcon } from '@phosphor-icons/react'
 import {

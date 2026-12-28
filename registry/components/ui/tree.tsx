@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretRightIcon, FileIcon, FolderIcon, FolderOpenIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'

@@ -1,3 +1,5 @@
+'use client'
+
 import { ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import { TableOfContents, type TocItem } from '@/components/blocks/table-of-contents'

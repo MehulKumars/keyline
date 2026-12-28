@@ -1,3 +1,5 @@
+'use client'
+
 import { OTPField as OTPFieldPrimitive } from '@base-ui/react/otp-field'
 import { Fragment } from 'react'
 import { controlClass } from '@/components/ui/input'

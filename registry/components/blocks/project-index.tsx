@@ -1,3 +1,5 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'

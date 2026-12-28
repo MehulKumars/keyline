@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckCircleIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Alert, AlertActions, AlertDescription, AlertTitle } from '@/components/ui/alert'

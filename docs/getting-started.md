@@ -1,17 +1,23 @@
 # Getting started
 
-You need a React project with Tailwind 4. Keyline puts files into it: a theme, and the parts you ask for. Nothing is hidden in a package, so you can change every line.
+Keyline puts files into your project: a theme, and the parts you ask for. Nothing is hidden in a package, so you can change every line. What you get depends on the project.
+
+| Your project | What to use |
+|---|---|
+| Vite or Next with React and Tailwind 4 | All parts. Stay on this page |
+| Astro with React and Tailwind 4 | All parts. Stay on this page, and read [Astro](#astro) below |
+| Astro without them, or plain HTML | Ready classes: [Without React](without-react.md) |
 
 ## Set up
 
-Get Keyline once, then run its setup on your project. It works for Vite, Next, Astro and plain HTML.
+Get Keyline once, next to your project, then run its setup on it.
 
 ```bash
 git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
-It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time: it keeps files you changed. For Next there is [more to know](nextjs.md).
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
 
 ## Set up by hand
 
@@ -55,13 +61,43 @@ export function Invite() {
 }
 ```
 
-## Dark mode
+## Links that look like buttons
+
+A link goes somewhere and a button does something, so keep the `a` and give it the look. This works in `.astro` files too, without any script in the browser.
+
+```tsx
+import { buttonVariants } from '@/components/ui/button'
+
+<a href="/pricing" className={buttonVariants({ variant: 'secondary', size: 'lg' })}>See the price</a>
+```
+
+## Astro
+
+Parts that only show something, such as `card` or `badge`, are plain HTML after the build. A part that reacts to people needs a `client:` directive, or it is drawn and does nothing when pressed.
+
+```astro
+---
+import '../styles/global.css'
+import { CopyButton } from '@/components/ui/copy-button'
+import { buttonVariants } from '@/components/ui/button'
+---
+<a href="/work" class={buttonVariants()}>See the work</a>
+<CopyButton client:load value="npm create astro" />
+```
+
+Use `client:load` for what is on the first screen and `client:visible` for what is further down. Parts made of several pieces, such as a dialog, share state between the pieces. Put the whole dialog in one `.tsx` file and load that file, not each piece.
+
+## Light and dark
 
 Put the class `dark` on the `html` element. Every colour changes with it, and nothing else in your code has to.
 
-```tsx
-document.documentElement.classList.toggle('dark')
+In Vite, Astro and plain HTML, setup puts a small script in the `head`. It picks the saved choice, or what the system prefers, before the page is drawn. For a switch, add `theme-toggle`, which also saves the choice:
+
+```bash
+npx shadcn@latest add MehulKumars/keyline/theme-toggle
 ```
+
+Without React, use the button in [Without React](without-react.md#light-and-dark).
 
 ## Build with Claude
 

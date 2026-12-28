@@ -1,3 +1,5 @@
+'use client'
+
 import { BellIcon, CheckIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'

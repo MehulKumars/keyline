@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import type { SignInProvider } from '@/components/blocks/sign-in'
 import { Alert } from '@/components/ui/alert'

@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckCircleIcon, InfoIcon, WarningCircleIcon, WarningIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/cn'

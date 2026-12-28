@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import {

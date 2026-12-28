@@ -1,0 +1,10 @@
+{
+  "name": "money",
+  "title": "money",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "Writes a price the way its country does, without empty decimals.",
+  "useWhen": ["Any price, total or fee on a screen"],
+  "avoidWhen": ["Bookkeeping, where every amount needs its decimals to line up"],
+  "keywords": ["currency", "price", "format", "intl"]
+}

@@ -1,3 +1,5 @@
+'use client'
+
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { type ReactNode, useSyncExternalStore } from 'react'
 import { Breadcrumb, type Crumb } from '@/components/ui/breadcrumb'
