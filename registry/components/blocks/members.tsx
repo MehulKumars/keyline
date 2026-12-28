@@ -77,10 +77,15 @@ function Invite({ roles, onInvite }: Pick<MembersProps, 'roles' | 'onInvite'>) {
     if (!emails.length) return setProblem('Enter at least one address.')
     if (bad.length) return setProblem(`Check “${bad.join('”, “')}”. An address needs an @ and an ending.`)
     setBusy(true)
-    await onInvite(emails, role)
-    setBusy(false)
-    setText('')
-    setOpen(false)
+    try {
+      await onInvite(emails, role)
+      setText('')
+      setOpen(false)
+    } catch {
+      setProblem('The invitations were not sent. Check the connection and send them again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
