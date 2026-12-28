@@ -1,7 +1,9 @@
-import { SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
+import { PlayIcon, SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
+import { ArtToCome } from '@/components/blocks/art-to-come'
 import { type PlatformLink, PlatformLinks } from '@/components/blocks/platform-links'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { cn } from '@/lib/cn'
 
 export interface GameHeroProps extends Omit<ComponentProps<'section'>, 'title'> {
@@ -10,8 +12,10 @@ export interface GameHeroProps extends Omit<ComponentProps<'section'>, 'title'> 
   logo?: ReactNode
   /** What you do in it and what is against you, in one sentence. */
   line: ReactNode
-  /** Key art, a Loop video or a scene. Fills the window. */
-  media: ReactNode
+  /** Key art, a Loop video or a scene. Fills the window. Without it a marked stand-in is drawn. */
+  media?: ReactNode
+  /** The trailer opens large from a button. `media` is then its poster. */
+  trailer?: { video: ReactNode; length?: string }
   platforms: PlatformLink[]
   /** Such as "Spring 2027" or "Out now". */
   release?: string
@@ -33,6 +37,7 @@ export function GameHero({
   logo,
   line,
   media,
+  trailer,
   platforms,
   release,
   maker,
@@ -83,7 +88,9 @@ export function GameHero({
       )}
       {...props}
     >
-      <div className="absolute inset-0 -z-20 *:size-full *:object-cover">{media}</div>
+      <div className="absolute inset-0 -z-20 *:size-full *:object-cover">
+        {media ?? <ArtToCome label="Key art goes here" note="2560 by 1440, quiet in the lower half" />}
+      </div>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-linear-to-t from-background via-background/60 to-transparent"
@@ -104,6 +111,21 @@ export function GameHero({
           <h1 className={cn('type-display text-6xl', logo && 'sr-only')}>{title}</h1>
           {logo}
           <p className="mt-4 max-w-[34ch] text-xl">{line}</p>
+          {trailer && (
+            <Dialog>
+              <DialogTrigger render={<Button variant="secondary" size="lg" className="mt-6" />}>
+                <PlayIcon weight="fill" />
+                Watch the trailer
+                {trailer.length && (
+                  <span className="font-normal text-muted-foreground tabular-nums">{trailer.length}</span>
+                )}
+              </DialogTrigger>
+              <DialogContent className="max-w-[min(80rem,calc(100vw-2rem),calc((100dvh-4rem)*16/9))] overflow-hidden p-0">
+                <DialogTitle className="sr-only">{title}, the trailer</DialogTitle>
+                <div className="aspect-video w-full bg-muted *:size-full">{trailer.video}</div>
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
         <div className="grid gap-4 lg:max-w-md lg:justify-items-end">
           {release && <p className="font-medium text-lg">{release}</p>}
