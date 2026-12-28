@@ -1,0 +1,133 @@
+# Parts
+
+Every part in Keyline, by kind. This list is written by `pnpm generate`. Install one with `npx shadcn@latest add MehulKumars/keyline/<name>`.
+
+<!-- parts:start -->
+### Components
+
+**Actions**
+- `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+
+**Brand**
+- `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
+
+**Charts**
+- `area-chart`: A total over time, optionally stacked into what it is made of.
+- `bar-chart`: Amounts across categories or periods, side by side or stacked.
+- `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- `donut-chart`: Shares of one total, with the total in the middle.
+- `heatmap`: Activity per day as a calendar of weeks.
+- `line-chart`: Change over time for up to five series.
+- `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
+
+**Data**
+- `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+- `item`: A list row with media, title, description, meta and actions.
+- `stat`: One figure with its label, what changed and an optional sparkline.
+- `stepper`: Where the person is in a short series of steps, across or down.
+- `table`: Semantic table parts with a sticky header and right aligned numbers.
+- `timeline`: Events in order, with time, icon and detail.
+- `tree`: A file tree with full keyboard support.
+
+**Display**
+- `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
+- `badge`: A short label for a state or a count, quiet by default, in six tones.
+- `card`: A panel with header, action, content and footer for one thing that stands on its own.
+- `code-block`: Source with a filename, copy, wrap toggle and marked lines.
+- `copy-button`: Copies a value, turns into a tick and tells screen readers.
+- `description-list`: Names and values of one record, as rows or a grid.
+- `separator`: A hairline between groups, across or down.
+
+**Feedback**
+- `alert`: A callout in the page for information, success, warnings and errors, with actions.
+- `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
+- `meter`: How much of a fixed amount is in use, turning amber then red with words.
+- `progress`: A bar for how far a task has got, with an unknown-length state.
+- `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
+- `spinner`: A small ring for short waits of unknown length.
+
+**Forms**
+- `calendar`: A month of days that picks one date or a range, with full keyboard support.
+- `checkbox`: A tick box for yes or no, with a mixed state.
+- `combobox`: A searchable list for one choice or several shown as chips.
+- `date-picker`: A date field that takes typed text or a pick from a calendar.
+- `field`: A label, help text and error around one control, plus field sets for related ones.
+- `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
+- `form`: A form that names each problem under its field and focuses the first after submit.
+- `input`: A single line of text.
+- `input-group`: An input with an icon, unit or button inside one outline.
+- `label`: The words that name a control outside a Field.
+- `number-field`: An exact number with step buttons and a label you can drag.
+- `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
+- `password-field`: A password box with show and hide, and an optional length and variety hint.
+- `radio-group`: One choice out of a few, as plain radios or cards.
+- `select`: Pick one from a short known list that opens on click.
+- `slider`: Drag to set a rough number or a range.
+- `switch`: An on or off setting that applies immediately.
+- `textarea`: Several lines of text in a box that grows as you type.
+- `toggle`: A button that stays pressed.
+- `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+
+**Navigation**
+- `accordion`: Headings that open to show their answer.
+- `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
+- `collapsible`: One block that can be shown or hidden.
+- `command`: A search box over actions, inline or as a Ctrl K palette.
+- `kbd`: A keyboard key, drawn as a key.
+- `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+- `navigation-menu`: A site header menu whose panel changes size as you move between items.
+- `pagination`: Page numbers with previous and next, shortened on phones.
+- `scroll-area`: A scrolling box with a thin bar that appears when needed.
+- `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
+- `tabs`: Switches between a few views of the same thing, with an indicator that slides.
+- `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
+
+**Overlays**
+- `alert-dialog`: A confirmation that must be answered before anything is lost.
+- `context-menu`: The right-click or long-press menu of an object.
+- `dialog`: A window over the page for one short decision or form. Traps focus and closes with Escape.
+- `drawer`: A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
+- `popover`: A small floating panel tied to the button that opened it.
+- `preview-card`: A peek at where a link goes, shown on hover.
+- `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
+- `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
+- `tooltip`: A short label that appears on hover or keyboard focus.
+
+### Motion
+
+**Lists**
+- `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
+- `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+
+**Pictures and pages**
+- `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- `scroll-progress`: A thin line at the top that shows how much of an article is read.
+- `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+
+**Rare moments**
+- `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
+- `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+
+**State changes**
+- `auto-height`: A box that follows the height of its content smoothly when the content changes.
+- `hold-button`: Runs only after being held down for a second, with a fill that shows how far you are.
+- `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
+- `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
+- `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+
+### Hooks
+
+**Hooks**
+- `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
+
+### Helpers
+
+**Helpers**
+- `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
+- `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+
+**Overlays**
+- `menu-styles`: Class names shared by the dropdown and context menus.
+<!-- parts:end -->
