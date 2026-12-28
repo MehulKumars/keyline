@@ -40,31 +40,57 @@ const measure = (tab: Page, surfaces: boolean) =>
   tab.evaluate((surfaces) => {
     const demo = document.querySelector('[data-demo]') as HTMLElement
     let [left, top, right, bottom] = [innerWidth, innerHeight * 4, 0, 0]
-    const add = (r: DOMRect) => {
-      if (r.width < 2 || r.height < 2) return
-      left = Math.min(left, r.left)
-      top = Math.min(top, r.top)
-      right = Math.max(right, r.right)
-      bottom = Math.max(bottom, r.bottom)
+    const add = (el: Element | null, r = el?.getBoundingClientRect()) => {
+      if (!r || !el?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return
+      let [l, t, w, b] = [r.left, r.top, r.right, r.bottom]
+      // Only what can be seen counts: a box that cuts off its content also cuts this rectangle. That
+      // takes care of words for screen readers and of bars that slide inside their track.
+      for (let up: Element | null = el; up && up !== document.body; up = up.parentElement) {
+        if (getComputedStyle(up).overflowX === 'visible') continue
+        const box = up.getBoundingClientRect()
+        ;[l, t, w, b] = [
+          Math.max(l, box.left),
+          Math.max(t, box.top),
+          Math.min(w, box.right),
+          Math.min(b, box.bottom),
+        ]
+      }
+      if (w - l < 2 || b - t < 2 || b < 0) return
+      left = Math.min(left, l)
+      top = Math.min(top, t)
+      right = Math.max(right, w)
+      bottom = Math.max(bottom, b)
     }
     const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     while (words.nextNode()) {
       if (!words.currentNode.textContent?.trim()) continue
       const range = document.createRange()
       range.selectNodeContents(words.currentNode)
-      if (words.currentNode.parentElement?.closest('.sr-only')) continue
-      add(range.getBoundingClientRect())
+      add(words.currentNode.parentElement, range.getBoundingClientRect())
     }
-    for (const el of demo.querySelectorAll('button, input, textarea, svg, img, canvas'))
-      add(el.getBoundingClientRect())
+    for (const el of demo.querySelectorAll('button, input, textarea, svg, img, canvas')) add(el)
     for (const el of surfaces ? demo.querySelectorAll('*') : []) {
       const look = getComputedStyle(el)
       const filled = !/^rgba\(0, 0, 0, 0\)$|transparent/.test(look.backgroundColor)
-      if (filled || look.boxShadow !== 'none' || Number.parseFloat(look.borderTopWidth) > 0)
-        add(el.getBoundingClientRect())
+      if (filled || look.boxShadow !== 'none' || Number.parseFloat(look.borderTopWidth) > 0) add(el)
     }
     return { left, top, right, bottom, height: demo.getBoundingClientRect().height }
   }, surfaces)
+
+/** The 8 by 5 rectangle with the part in the middle and even space around it. */
+function around(part: { left: number; top: number; right: number; bottom: number }, most: number) {
+  const space = 44
+  const [wide, high] = [part.right - part.left, part.bottom - part.top]
+  const width = Math.min(most, Math.max(560, wide + space * 2, ((high + space * 2) * 8) / 5))
+  const height = (width * 5) / 8
+  return {
+    x: Math.max(0, Math.min(most - width, (part.left + part.right - width) / 2)),
+    // A part taller than the picture shows its top.
+    y: Math.max(0, high > height ? part.top - space : (part.top + part.bottom - height) / 2),
+    width,
+    height,
+  }
+}
 
 /**
  * Sections with room of their own run from edge to edge, as they do on a site. Parts without it
@@ -78,7 +104,13 @@ async function frame(tab: Page, loose: boolean) {
     // A short section: a narrower window makes it larger, and it stands in the middle.
     await tab.setViewportSize({ width: 1040, height: 650 })
     await tab.addStyleTag({ content: 'body{display:grid;align-content:safe center;min-height:100vh}' })
-    return undefined
+    await tab.waitForTimeout(200)
+    const part = await measure(tab, true)
+    if (part.right - part.left > 800) return undefined
+    // Something small on the left of an empty row, such as two buttons. It goes to the middle first.
+    const move = (1040 - part.left - part.right) / 2
+    await tab.addStyleTag({ content: `body{translate:${move}px}html{overflow-x:clip}` })
+    return around({ ...part, left: part.left + move, right: part.right + move }, 1040)
   }
   if (height >= 760) return undefined
   // At most as wide as a column of an app. Narrower parts say so themselves with a max width.
@@ -89,20 +121,7 @@ async function frame(tab: Page, loose: boolean) {
       [data-demo] > * { margin-inline: auto }`,
   })
   await tab.waitForTimeout(200)
-  const part = await measure(tab, true)
-  const space = 44
-  const width = Math.min(
-    1280,
-    Math.max(560, part.right - part.left + space * 2, ((part.bottom - part.top + space * 2) * 8) / 5),
-  )
-  const tall = (width * 5) / 8
-  return {
-    x: Math.max(0, Math.min(1280 - width, (part.left + part.right - width) / 2)),
-    // A part taller than the picture shows its top.
-    y: Math.max(0, part.bottom - part.top > tall ? part.top - space : (part.top + part.bottom - tall) / 2),
-    width,
-    height: tall,
-  }
+  return around(await measure(tab, true), 1280)
 }
 
 let bytes = 0
