@@ -835,9 +835,11 @@ var UI = [
   "src/lib/components/ui",
   "registry/components/ui"
 ];
-function walk(path, found) {
+var foreign = (path) => path !== "." && existsSync(join(path, ".git"));
+function walk(path, found, top = true) {
   if (statSync(path).isDirectory()) {
-    for (const name of readdirSync(path).sort()) if (!SKIP.test(name)) walk(join(path, name), found);
+    if (!top && foreign(path)) return;
+    for (const name of readdirSync(path).sort()) if (!SKIP.test(name)) walk(join(path, name), found, false);
   } else if (EXTENSIONS.includes(extname(path).slice(1)) && !/\.(gen|min|test|spec)\./.test(basename(path)))
     found.push(path);
 }

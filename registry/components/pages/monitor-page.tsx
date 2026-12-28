@@ -401,7 +401,7 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
               onKeyDown={move}
               className={cn(
                 'grid auto-rows-[minmax(8.5rem,1fr)] grid-flow-dense grid-cols-2 gap-px sm:grid-cols-3 lg:min-h-full xl:grid-cols-5',
-                state === 'error' && 'opacity-60',
+                state === 'error' && 'grayscale',
               )}
             >
               {shown.map((t) => {
