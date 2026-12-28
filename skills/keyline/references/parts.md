@@ -275,7 +275,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
   - Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
-  - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?
+  - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
   - DangerZone: actions: {id, title, description, label, consequences?: string[], typeToConfirm?, onConfirm, blocked?}[], title?
 - `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
@@ -409,7 +409,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HeroDemo: title, detail?, action
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
   - HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
   - HeroStatement: statement, action?
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
   - HowItWorks: title, steps: {title, body, picture}[]

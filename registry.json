@@ -5218,6 +5218,7 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/empty",
         "MehulKumars/keyline/input",
+        "MehulKumars/keyline/menu-styles",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table"
       ],
@@ -7418,6 +7419,7 @@
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/textarea"
       ],
       "files": [
@@ -7524,7 +7526,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/code-block",
-        "MehulKumars/keyline/copy-button"
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/kbd"
       ],
       "files": [
         {
@@ -7601,6 +7604,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/popover"
       ],
       "files": [
@@ -8807,7 +8811,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Hero statement",
-      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
       "categories": [
         "site"
       ],

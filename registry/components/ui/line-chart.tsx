@@ -32,7 +32,7 @@ export function LineChart(props: XyChartProps) {
             stroke={chartColor(i)}
             strokeWidth={2}
             dot={data.length === 1}
-            activeDot={{ r: 4, stroke: 'var(--background)', strokeWidth: 2 }}
+            activeDot={{ r: 4, stroke: 'var(--surface)', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         ))}

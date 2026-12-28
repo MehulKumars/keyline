@@ -51,8 +51,13 @@ export function SettingsForm({ changes, onSave, onDiscard, children, className }
         event.preventDefault()
         if (!dirty || busy) return
         setBusy(true)
-        setProblem(await onSave())
-        setBusy(false)
+        try {
+          setProblem(await onSave())
+        } catch {
+          setProblem('Not saved. Check the connection and save again.')
+        } finally {
+          setBusy(false)
+        }
       }}
     >
       <div className="divide-y divide-border">{children}</div>

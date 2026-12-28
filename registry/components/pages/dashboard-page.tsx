@@ -12,7 +12,7 @@ import {
   TimerIcon,
   WarningCircleIcon,
 } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { type KeyboardEvent, useState } from 'react'
 import { AppShell } from '@/components/blocks/app-shell'
 import { FilterBar, type FilterValue, filterRows, type SavedView } from '@/components/blocks/filter-bar'
 import { Overview } from '@/components/blocks/overview'
@@ -178,6 +178,17 @@ const URGENCY = Object.keys(STATE)
 const took = (seconds: number) =>
   seconds < 90 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`
 
+/** Up and down go from job to job, Enter opens the one with focus. */
+function walk(event: KeyboardEvent<HTMLElement>) {
+  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key]
+  if (!step) return
+  const names = [...event.currentTarget.querySelectorAll('button')]
+  const next = names[names.indexOf(document.activeElement as HTMLButtonElement) + step]
+  if (!next) return
+  event.preventDefault()
+  next.focus()
+}
+
 /** The last runs of one job: height is how long it took, red failed, an outline never came. */
 function RunStrip({ runs, className }: { runs: number[]; className?: string }) {
   const longest = Math.max(...runs.map(Math.abs), 1)
@@ -321,7 +332,7 @@ export function DashboardPage({
       actions={<Avatar name={content.person} size="sm" />}
       className={className}
     >
-      <div className="grid gap-8 p-4 md:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 p-4 md:p-6">
         <PageHeader
           title="Jobs"
           primary={{ label: 'Add job', icon: <PlusIcon weight="bold" /> }}
@@ -331,15 +342,15 @@ export function DashboardPage({
         {state === 'empty' ? (
           <Empty className="border-y py-20">
             <EmptyTitle as="h2">No job reports here yet</EmptyTitle>
-            <EmptyDescription>
+            <EmptyDescription className="text-balance">
               Add this line to the end of any cron job. It appears here the first time it runs, and we write
               to you when it does not.
             </EmptyDescription>
-            <EmptyActions className="w-full max-w-lg">
+            <EmptyActions className="w-full min-w-0 max-w-lg">
               <CodeBlock
                 code="curl -fsS https://ping.example/your-key"
                 filename="crontab"
-                className="w-full text-left"
+                className="w-full min-w-0 text-left"
               />
             </EmptyActions>
           </Empty>
@@ -366,7 +377,7 @@ export function DashboardPage({
                 tone: j.state === 'slow' ? 'warning' : 'destructive',
                 ...say[j.state as 'slow'](j),
                 action: (
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 max-sm:flex-row-reverse max-sm:justify-end">
                     <Button size="sm" variant="ghost" onClick={() => setOpen(j.id)}>
                       Read log
                     </Button>
@@ -384,7 +395,7 @@ export function DashboardPage({
                 chart: (
                   <BarChart
                     label="Runs per hour"
-                    height={150}
+                    height={128}
                     data={content.hours}
                     x="hour"
                     series={[{ key: 'runs', label: 'Runs' }]}
@@ -427,7 +438,9 @@ export function DashboardPage({
               <Table
                 aria-label="Jobs"
                 aria-busy={state === 'loading' || undefined}
-                containerClassName="border-y"
+                className="border-y"
+                // The tint of a row reaches a little past the text, the lines do not.
+                containerClassName="-mx-3 w-[calc(100%+1.5rem)] px-3"
               >
                 <TableHeader>
                   <TableRow>
@@ -439,23 +452,39 @@ export function DashboardPage({
                     <TableHead className="pr-0 max-sm:hidden">Next</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
+                <TableBody onKeyDown={walk}>
                   {state === 'loading'
                     ? Array.from({ length: 6 }, (_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={6} className="pl-0">
-                            <Skeleton shape="text" className={i % 2 ? 'w-2/3' : 'w-4/5'} />
+                          {/* One bar per column, so nothing jumps when the jobs arrive. */}
+                          <TableCell className="h-15 pl-0">
+                            <Skeleton shape="text" className={i % 2 ? 'w-36' : 'w-28'} />
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton shape="text" className="w-16" />
+                          </TableCell>
+                          <TableCell className="max-lg:hidden">
+                            <Skeleton shape="text" className="w-32" />
+                          </TableCell>
+                          <TableCell className="max-md:hidden">
+                            <Skeleton className="h-6 w-28" />
+                          </TableCell>
+                          <TableCell className="max-xl:hidden">
+                            <Skeleton shape="text" className="w-20" />
+                          </TableCell>
+                          <TableCell className="pr-0 max-sm:hidden">
+                            <Skeleton shape="text" className="w-24" />
                           </TableCell>
                         </TableRow>
                       ))
                     : shown.map((j) => (
-                        <TableRow key={j.id} className="relative">
+                        <TableRow key={j.id} className="relative [tbody>&]:hover:*:bg-transparent">
                           <TableCell className="pl-0">
                             {/* design-ok: the name opens the row, and its area covers the whole row */}
                             <button
                               type="button"
                               onClick={() => setOpen(j.id)}
-                              className="grid text-left -outline-offset-2 after:absolute after:inset-0"
+                              className="grid text-left outline-none after:absolute after:-inset-x-3 after:inset-y-0 after:rounded-sm hover:after:bg-foreground/5 focus-visible:after:outline-2 focus-visible:after:outline-ring focus-visible:after:-outline-offset-2 active:after:bg-foreground/8"
                             >
                               <span className="font-medium">{j.name}</span>
                               <span className="font-mono text-muted-foreground text-xs">{j.server}</span>
