@@ -84,11 +84,13 @@ export function SignIn({
     setStep(next)
   }
 
-  async function run<T>(name: string, work: () => Promise<T>) {
+  async function run<T>(name: string, work: () => Promise<T>): Promise<T | SignInProblem> {
     setBusy(name)
     setProblem(undefined)
     try {
       return await work()
+    } catch {
+      return { message: 'The server did not answer. Check the connection and try again.' }
     } finally {
       setBusy(null)
     }
@@ -248,8 +250,11 @@ export function SignIn({
               variant="ghost"
               loading={busy === 'code'}
               onClick={async () => {
-                await run('code', () => onSendCode(email))
-                go('code')
+                const failed = await run('code', async () => {
+                  await onSendCode(email)
+                })
+                if (failed) setProblem(failed)
+                else go('code')
               }}
             >
               Email me a code instead
