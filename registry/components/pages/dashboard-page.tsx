@@ -330,7 +330,7 @@ export function DashboardPage({
       actions={<Avatar name={content.person} size="sm" />}
       className={className}
     >
-      <div className="grid gap-8 p-4 md:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 p-4 md:p-6">
         <PageHeader
           title="Jobs"
           primary={{ label: 'Add job', icon: <PlusIcon weight="bold" /> }}
@@ -344,11 +344,11 @@ export function DashboardPage({
               Add this line to the end of any cron job. It appears here the first time it runs, and we write
               to you when it does not.
             </EmptyDescription>
-            <EmptyActions className="w-full max-w-lg">
+            <EmptyActions className="w-full min-w-0 max-w-lg">
               <CodeBlock
                 code="curl -fsS https://ping.example/your-key"
                 filename="crontab"
-                className="w-full text-left"
+                className="w-full min-w-0 text-left"
               />
             </EmptyActions>
           </Empty>
@@ -375,7 +375,7 @@ export function DashboardPage({
                 tone: j.state === 'slow' ? 'warning' : 'destructive',
                 ...say[j.state as 'slow'](j),
                 action: (
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 max-sm:flex-row-reverse max-sm:justify-end">
                     <Button size="sm" variant="ghost" onClick={() => setOpen(j.id)}>
                       Read log
                     </Button>

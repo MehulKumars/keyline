@@ -80,13 +80,20 @@ export function Overview({
                 : attention.map(({ id, tone, title, detail, action }) => {
                     const { Icon, ink, word } = TONE[tone]
                     return (
-                      <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 text-sm">
-                        <Icon aria-label={word} weight="fill" className={cn('size-4.5 shrink-0', ink)} />
+                      <li
+                        key={id}
+                        className="flex flex-wrap items-start gap-x-3 gap-y-2 py-2.5 text-sm @3xl:items-center"
+                      >
+                        <Icon
+                          aria-label={word}
+                          weight="fill"
+                          className={cn('mt-px size-4.5 shrink-0 @3xl:mt-0', ink)}
+                        />
                         <div className="grid min-w-0 flex-1 basis-56 gap-x-6 @3xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] @3xl:items-baseline">
                           <span className="font-medium">{title}</span>
                           {detail && <span className="text-muted-foreground">{detail}</span>}
                         </div>
-                        {action && <div className="pl-7.5 @md:pl-0">{action}</div>}
+                        {action && <div className="self-center pl-7.5 @md:pl-0">{action}</div>}
                       </li>
                     )
                   })}
