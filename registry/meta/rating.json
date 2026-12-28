@@ -1,0 +1,15 @@
+{
+  "name": "rating",
+  "title": "Rating",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "One to five stars to choose with mouse or arrow keys, and a version to read in half steps.",
+  "useWhen": ["Asking how good something was, right after it happened", "Showing a score people really gave"],
+  "avoidWhen": [
+    "Yes or no: use two Buttons",
+    "An exact number: use Number field or Slider",
+    "How full or how far something is: use Meter or Progress"
+  ],
+  "rules": ["Give words, people read stars differently", "Never show a score that nobody gave"],
+  "keywords": ["stars", "score", "review", "feedback", "rate"]
+}
