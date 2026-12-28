@@ -32,7 +32,7 @@
         } catch {}
         const theme = url.get('theme') || saved.theme
         const mode = url.get('mode') || saved.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        if (/^(primer|chalkline|folio|enamel|lino|nightshift)$/.test(theme)) root.dataset.theme = theme
+        if (/^(primer|chalkline|folio|enamel|lino|nightshift|assay|awning|decal|plumb)$/.test(theme)) root.dataset.theme = theme
         root.classList.toggle('dark', mode === 'dark')
       })()
     </script>

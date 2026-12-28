@@ -195,15 +195,21 @@ export function ChartAxes({
           </span>
         </div>
       ))}
-      {xTicks.map((t) => (
-        <span
-          key={`${t.at}${t.text}`}
-          className="absolute top-full mt-2 whitespace-nowrap text-muted-foreground text-xs tabular-nums"
-          style={{ left: `${t.at}%`, transform: `translateX(${-t.at}%)` }}
-        >
-          {t.text}
-        </span>
-      ))}
+      <div className="@container absolute inset-x-0 top-full">
+        {xTicks.map((t, i) => (
+          <span
+            key={`${t.at}${t.text}`}
+            className={cn(
+              'absolute mt-2 whitespace-nowrap text-muted-foreground text-xs tabular-nums',
+              // Five or more words do not fit under a chart on a phone, so every second one steps aside.
+              xTicks.length > 4 && i % 2 === 1 && '@max-xs:hidden',
+            )}
+            style={{ left: `${t.at}%`, transform: `translateX(${-t.at}%)` }}
+          >
+            {t.text}
+          </span>
+        ))}
+      </div>
       {children}
     </div>
   )
