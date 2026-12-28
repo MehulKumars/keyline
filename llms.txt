@@ -90,6 +90,14 @@
 - [Sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
+- [Action sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/action-sheet.tsx): Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+- [Floating action button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/fab.tsx): The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+- [Grouped list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/grouped-list.tsx): Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+- [Pull refresh](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pull-refresh.tsx): A scrolling screen that fetches again when pulled down, and says so when that fails.
+- [Safe area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/safe-area.tsx): Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+- [Screen header](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/screen-header.tsx): A large screen title that shrinks into the bar as you scroll, with back and one action.
+- [Swipe row](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/swipe-row.tsx): A list row that slides aside to show its actions, with the same actions in a menu.
+- [Tab bar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tab-bar.tsx): The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
 
 ## Motion
 

@@ -185,6 +185,29 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `tooltip`: A short label that appears on hover or keyboard focus.
   - TooltipContent: side, align, sideOffset, shortcut?
 
+**Phone**
+- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+  - ActionSheetContent: + DrawerContent props, title, description?, media?, cancel?
+  - ActionSheetItem: icon?, description?, destructive?
+- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+  - Fab: + Button props, icon, label, scroller?, aboveTabBar?
+- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+  - GroupedList: title?, note?, loading?
+  - GroupedListItem: icon?, description?, value?, render?, onClick?, chevron?, destructive?, pending?, disabled?
+  - GroupedListSwitch: icon?, description?, + Switch props
+- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
+  - PullRefresh: onRefresh, busy?, failed?, ref?
+- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+  - SafeArea: edge?, min?
+  - PhoneFrame: time?
+- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
+  - ScreenHeader: title, description?, backLabel?, onBack?, action?
+- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
+  - SwipeRow: label, actions: {label, icon, tone?: 'default'|'destructive', onSelect}[], defaultOpen?
+- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
+  - TabBar: value?, onValueChange?, onReselect?, scroller?
+  - TabBarItem: render?, value, icon, label, badge?, badgeLabel?
+
 ### Motion
 
 **Lists**

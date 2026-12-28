@@ -4881,6 +4881,198 @@
       ]
     },
     {
+      "name": "action-sheet",
+      "type": "registry:ui",
+      "title": "Action sheet",
+      "description": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/action-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "Floating action button",
+      "description": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/tab-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/fab.tsx",
+          "type": "registry:ui",
+          "target": "@ui/fab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grouped-list",
+      "type": "registry:ui",
+      "title": "Grouped list",
+      "description": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/spinner",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/grouped-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/grouped-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:ui",
+      "title": "Pull refresh",
+      "description": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/pull-refresh.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pull-refresh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safe-area",
+      "type": "registry:ui",
+      "title": "Safe area",
+      "description": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+      "categories": [
+        "phone"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/safe-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/safe-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "screen-header",
+      "type": "registry:ui",
+      "title": "Screen header",
+      "description": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/screen-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/screen-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe row",
+      "description": "A list row that slides aside to show its actions, with the same actions in a menu.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/swipe-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/swipe-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+      "categories": [
+        "phone"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tab-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tab-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "expand-card",
       "type": "registry:component",
       "title": "Expand card",
