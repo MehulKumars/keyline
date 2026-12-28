@@ -105,6 +105,7 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
  * Five series colours. The first is the brand hue. The others sit at fixed turns from it, with
  * lightness varied so neighbours stay apart for colour blind readers, and every one reaches 3:1
  * on panels. The numbers were searched for across all themes; tests/charts.test.ts holds them.
+ * A theme can bring its own as `series`.
  */
 const SERIES = {
   turn: [0, 253.5, 79.3, 207.3, 64.3],
@@ -114,10 +115,11 @@ const SERIES = {
 
 function chartColors(spec: ThemeSpec, mode: Mode): Oklch[] {
   const base = spec.brand.c < 0.09 || spec.brand.l > 0.8 ? { c: 0.12, h: spec.brand.h } : spec.brand
-  return SERIES.turn.map((turn, i) => {
+  const series = spec.series ?? SERIES
+  return series.turn.map((turn, i) => {
     const c = i === 0 ? Math.min(Math.max(base.c, 0.12), 0.17) : 0.162
     const h = (base.h + turn) % 360
-    let l = SERIES[mode][i] as number
+    let l = series[mode][i] as number
     let color = fitGamut({ l, c, h })
     // Some hues cannot be colourful when dark. Lift them until they stop reading as grey.
     for (let step = 0; step < 20 && color.c < 0.104; step++) {

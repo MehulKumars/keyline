@@ -4,7 +4,7 @@
       "id": "primer",
       "title": "Primer",
       "look": "White surfaces, ink buttons and a deep evergreen that only marks what is active.",
-      "goodFor": "The safe start: product sites, web apps, developer tools, anything without a brand yet.",
+      "goodFor": "The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
       "notFor": "Products that need to be loud in the first second.",
       "leads": "light"
     },
@@ -20,7 +20,7 @@
       "id": "folio",
       "title": "Folio",
       "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
-      "goodFor": "Reading: courses, docs, blogs, case studies, long explanations.",
+      "goodFor": "Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
       "notFor": "Data tables and settings screens.",
       "leads": "light"
     },
@@ -29,7 +29,7 @@
       "title": "Enamel",
       "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
       "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
-      "notFor": "Calm products, health, finance.",
+      "notFor": "Calm products, health, finance, and dark or scary games.",
       "leads": "light"
     },
     {
@@ -59,9 +59,9 @@
     {
       "id": "awning",
       "title": "Awning",
-      "look": "Chestnut brown on clean white, with sturdy lettering like a painted shop sign.",
+      "look": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.",
       "goodFor": "Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
-      "notFor": "Banks, clinics, and anything that should feel new and technical.",
+      "notFor": "Banks, clinics, and screens full of warnings, which its orange would drown.",
       "leads": "light"
     },
     {

@@ -58,7 +58,7 @@ function Section({ title, children, className }: { title: string; children: Reac
 function ThemeList() {
   const { theme } = useLook()
   const box = useRef<HTMLUListElement>(null)
-  // Each name is set in its own typeface. Six of them are only worth loading when they are seen.
+  // Each name is set in its own typeface. All of them are only worth loading when they are seen.
   const near = useNear(box)
   return (
     <ul ref={box} className="mt-10 divide-y border-y">

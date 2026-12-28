@@ -89,36 +89,36 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.47,
-          0.088,
-          48
+          0.72,
+          0.17,
+          55
         ],
         "alpha": 1,
-        "hex": "#824a2c"
+        "hex": "#f3821d"
       }
     },
     "primary-hover": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.425,
-          0.088,
-          48
+          0.755,
+          0.1694,
+          55
         ],
         "alpha": 1,
-        "hex": "#743e1f"
+        "hex": "#ff8e2f"
       }
     },
     "primary-foreground": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.995,
-          0,
-          0
+          0.18,
+          0.03,
+          55
         ],
         "alpha": 1,
-        "hex": "#fdfdfd"
+        "hex": "#1c0e05"
       }
     },
     "secondary": {
@@ -245,12 +245,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.6973,
-          0.081,
-          48
+          0.702,
+          0.1564,
+          55
         ],
         "alpha": 1,
-        "hex": "#c88f71"
+        "hex": "#e7812c"
       }
     },
     "selection": {
@@ -258,11 +258,11 @@
         "colorSpace": "oklch",
         "components": [
           0.31,
-          0.0308,
-          48
+          0.05,
+          55
         ],
         "alpha": 1,
-        "hex": "#3d2c23"
+        "hex": "#442916"
       }
     },
     "overlay": {
@@ -281,48 +281,48 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.47,
-          0.088,
-          48
+          0.72,
+          0.17,
+          55
         ],
         "alpha": 1,
-        "hex": "#824a2c"
+        "hex": "#f3821d"
       }
     },
     "brand-hover": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.425,
-          0.088,
-          48
+          0.755,
+          0.1694,
+          55
         ],
         "alpha": 1,
-        "hex": "#743e1f"
+        "hex": "#ff8e2f"
       }
     },
     "brand-foreground": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.995,
-          0,
-          0
+          0.18,
+          0.03,
+          55
         ],
         "alpha": 1,
-        "hex": "#fdfdfd"
+        "hex": "#1c0e05"
       }
     },
     "brand-text": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.6973,
-          0.081,
-          48
+          0.702,
+          0.1564,
+          55
         ],
         "alpha": 1,
-        "hex": "#c88f71"
+        "hex": "#e7812c"
       }
     },
     "brand-soft": {
@@ -330,11 +330,11 @@
         "colorSpace": "oklch",
         "components": [
           0.275,
-          0.0308,
-          48
+          0.05,
+          55
         ],
         "alpha": 1,
-        "hex": "#34231a"
+        "hex": "#3a200e"
       }
     },
     "brand-soft-hover": {
@@ -342,47 +342,47 @@
         "colorSpace": "oklch",
         "components": [
           0.31,
-          0.0308,
-          48
+          0.05,
+          55
         ],
         "alpha": 1,
-        "hex": "#3d2c23"
+        "hex": "#442916"
       }
     },
     "brand-line": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.353,
-          0.0537,
-          48
+          0.453,
+          0.098,
+          55
         ],
         "alpha": 1,
-        "hex": "#523222"
+        "hex": "#7f4517"
       }
     },
     "active": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.96,
-          0.003,
-          60
+          0.72,
+          0.17,
+          55
         ],
         "alpha": 1,
-        "hex": "#f3f1f0"
+        "hex": "#f3821d"
       }
     },
     "active-foreground": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.175,
-          0.007,
-          60
+          0.18,
+          0.03,
+          55
         ],
         "alpha": 1,
-        "hex": "#13100d"
+        "hex": "#1c0e05"
       }
     },
     "success": {
@@ -677,60 +677,60 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.657,
-          0.12,
-          48
+          0.72,
+          0.17,
+          55
         ],
         "alpha": 1,
-        "hex": "#cc794c"
+        "hex": "#f3821d"
       }
     },
     "chart-2": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.67,
+          0.6,
           0.162,
-          301.5
+          250
         ],
         "alpha": 1,
-        "hex": "#a87ae7"
+        "hex": "#1683dc"
       }
     },
     "chart-3": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.561,
-          0.1458,
-          127.3
+          0.75,
+          0.162,
+          145
         ],
         "alpha": 1,
-        "hex": "#5d8300"
+        "hex": "#63c86a"
       }
     },
     "chart-4": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.585,
+          0.6,
           0.162,
-          255.3
+          5
         ],
         "alpha": 1,
-        "hex": "#2d7bd9"
+        "hex": "#cb4e73"
       }
     },
     "chart-5": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.683,
-          0.1518,
-          112.3
+          0.78,
+          0.162,
+          118
         ],
         "alpha": 1,
-        "hex": "#9ca200"
+        "hex": "#afc437"
       }
     },
     "sidebar": {
@@ -761,24 +761,24 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.47,
-          0.088,
-          48
+          0.72,
+          0.17,
+          55
         ],
         "alpha": 1,
-        "hex": "#824a2c"
+        "hex": "#f3821d"
       }
     },
     "sidebar-primary-foreground": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.995,
-          0,
-          0
+          0.18,
+          0.03,
+          55
         ],
         "alpha": 1,
-        "hex": "#fdfdfd"
+        "hex": "#1c0e05"
       }
     },
     "sidebar-accent": {
@@ -821,12 +821,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.6973,
-          0.081,
-          48
+          0.702,
+          0.1564,
+          55
         ],
         "alpha": 1,
-        "hex": "#c88f71"
+        "hex": "#e7812c"
       }
     },
     "panel": {

@@ -31,6 +31,7 @@ import { Stat } from '@/components/ui/stat'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { cn } from '@/lib/cn'
 
 /** One small, believable screen per theme, each the kind of product the theme is for. */
 
@@ -411,6 +412,269 @@ function Game() {
   )
 }
 
+const TESTS = [
+  { name: 'Haemoglobin', value: 13.8, unit: 'g/dL', low: 12, high: 15.5, from: 8, to: 18 },
+  { name: 'Ferritin', value: 9, unit: 'ng/mL', low: 15, high: 150, from: 0, to: 180 },
+  { name: 'Fasting glucose', value: 91, unit: 'mg/dL', low: 70, high: 99, from: 50, to: 130 },
+  { name: 'Vitamin B12', value: 310, unit: 'pg/mL', low: 200, high: 900, from: 100, to: 1000 },
+]
+
+function BloodTest() {
+  const [asked, setAsked] = useState(false)
+  return (
+    <div className="grid gap-x-14 gap-y-10 px-6 py-12 sm:px-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="flex flex-col items-start">
+        <h3 className="type-display text-3xl">One of your four results is low</h3>
+        <p className="mt-4">
+          Your iron store is under the usual range. This is common and can be treated. Dr Nair has seen it and
+          wants to talk to you this week.
+        </p>
+        <Button className="mt-6" disabled={asked} onClick={() => setAsked(true)}>
+          Ask for a call
+        </Button>
+        <p className="mt-3 min-h-[2lh] text-muted-foreground text-sm" aria-live="polite">
+          {asked && 'The clinic calls you on Tuesday between 09:00 and 11:00.'}
+        </p>
+      </div>
+      <ul className="divide-y border-y">
+        {TESTS.map((t) => {
+          const at = (v: number) => `${((v - t.from) / (t.to - t.from)) * 100}%`
+          const low = t.value < t.low
+          return (
+            <li key={t.name} className="grid gap-x-8 gap-y-3 py-4 sm:grid-cols-[1fr_12rem] sm:items-center">
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="font-medium">{t.name}</span>
+                <span className="tabular-nums">
+                  <span className="font-semibold text-xl">{t.value}</span> {t.unit}
+                </span>
+              </div>
+              <div className="grid gap-2 text-sm">
+                <span aria-hidden="true" className="relative h-2 rounded-full bg-muted">
+                  <span
+                    className="absolute inset-y-0 rounded-full bg-brand-line"
+                    style={{ left: at(t.low), right: `calc(100% - ${at(t.high)})` }}
+                  />
+                  <span
+                    className={cn(
+                      'absolute -inset-y-1 w-1 -translate-x-1/2 rounded-full',
+                      low ? 'bg-destructive' : 'bg-foreground',
+                    )}
+                    style={{ left: at(t.value) }}
+                  />
+                </span>
+                <span className={low ? 'text-destructive-text' : 'text-muted-foreground'}>
+                  {low ? 'Low. ' : ''}Usual is {t.low} to {t.high}
+                </span>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+const ORANGES = [
+  { value: 'half', title: 'Half a dozen', price: '₹60' },
+  { value: 'dozen', title: 'A dozen', price: '₹110' },
+  { value: 'crate', title: 'A crate of five dozen', price: '₹480' },
+]
+
+function FruitStall() {
+  const [size, setSize] = useState('dozen')
+  const [kept, setKept] = useState(false)
+  return (
+    <div>
+      <svg aria-hidden="true" viewBox="0 0 960 64" preserveAspectRatio="none" className="block h-14 w-full">
+        {Array.from({ length: 24 }, (_, i) => (
+          <path
+            // biome-ignore lint/suspicious/noArrayIndexKey: the stripes never change
+            key={i}
+            d={`M${i * 40} 0h40v44a20 20 0 0 1-40 0Z`}
+            className={i % 2 ? 'fill-muted' : 'fill-brand'}
+          />
+        ))}
+      </svg>
+      <div className="grid gap-x-14 gap-y-10 px-6 pt-10 pb-12 sm:px-10 lg:grid-cols-[1fr_22rem]">
+        <div>
+          <h3 className="type-display max-w-[14ch] text-6xl">Nagpur oranges are in</h3>
+          <p className="mt-5 max-w-[44ch] text-lg">
+            They came on the night train and they are sweet this year. We open at seven and sell until the
+            last crate is empty, which was four o’clock yesterday.
+          </p>
+          <p className="mt-5 text-muted-foreground">Stall 14, Crawford Market, by the clock tower gate</p>
+        </div>
+        <div>
+          <p className="font-semibold" id="orange-size">
+            We can keep some for you
+          </p>
+          <RadioGroup
+            aria-labelledby="orange-size"
+            className="mt-4"
+            value={size}
+            onValueChange={(v) => {
+              setSize(v as string)
+              setKept(false)
+            }}
+          >
+            {ORANGES.map((o) => (
+              <RadioCard key={o.value} value={o.value} title={o.title} aside={o.price} />
+            ))}
+          </RadioGroup>
+          <Button size="lg" className="mt-4 w-full" onClick={() => setKept(true)}>
+            Keep them until six
+          </Button>
+          <p className="mt-3 min-h-lh text-muted-foreground text-sm" aria-live="polite">
+            {kept && 'Kept. Say your name at the stall and pay there.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const PENS = [
+  { name: 'Pool blue', fill: 'bg-brand' },
+  { name: 'Ink', fill: 'bg-foreground' },
+  { name: 'Sun', fill: 'bg-warning' },
+  { name: 'Red', fill: 'bg-destructive' },
+  { name: 'Nothing', fill: 'bg-card' },
+]
+/* A frog, one digit per square, each the number of a pen. */
+const FROG = '4044440400000000010000100000000003333330000000004000000440044004'
+
+function StickerMaker() {
+  const [squares, setSquares] = useState(() => [...FROG].map(Number))
+  const [pen, setPen] = useState('2')
+  return (
+    <div className="grid items-center gap-10 px-6 py-12 sm:px-10 md:grid-cols-[minmax(0,1fr)_20rem]">
+      <div>
+        <h3 className="type-display text-5xl">Give the frog a hat</h3>
+        <p className="mt-4 max-w-[40ch] text-lg">
+          Pick a pen and press the squares. When you like it, print it as a sticker or let it jump in your
+          next game.
+        </p>
+        <ToggleGroup
+          aria-label="Pen"
+          className="mt-6 flex-wrap"
+          value={[pen]}
+          onValueChange={([v]) => v && setPen(v)}
+        >
+          {PENS.map((p, i) => (
+            <ToggleGroupItem key={p.name} value={String(i)}>
+              <span className={cn('size-4 rounded-full border border-border-strong', p.fill)} />
+              {p.name}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button size="lg">Print my sticker</Button>
+          <Button size="lg" variant="outline" onClick={() => setSquares([...FROG].map(Number))}>
+            Start again
+          </Button>
+        </div>
+      </div>
+      <fieldset className="grid grid-cols-8 gap-1 rounded-2xl bg-card p-4 shadow-md">
+        <legend className="sr-only">Sticker, eight by eight squares</legend>
+        {squares.map((s, i) => (
+          <button
+            type="button"
+            // biome-ignore lint/suspicious/noArrayIndexKey: a square is its place
+            key={i}
+            aria-label={`Row ${Math.floor(i / 8) + 1}, square ${(i % 8) + 1}: ${PENS[s]?.name}`}
+            onClick={() => setSquares(squares.map((old, n) => (n === i ? Number(pen) : old)))}
+            className={cn(
+              'aspect-square rounded-xs shadow-[inset_0_0_0_1px_var(--border)] transition-transform duration-press active:scale-90',
+              PENS[s]?.fill,
+            )}
+          />
+        ))}
+      </fieldset>
+    </div>
+  )
+}
+
+const PIECES = [
+  { name: 'Reading chair', wood: 'Ash', year: 2025, wide: 620, seat: 420, high: 860 },
+  { name: 'Hall bench', wood: 'Oak', year: 2024, wide: 1400, seat: 450, high: 450 },
+  { name: 'Counter stool', wood: 'Ash', year: 2022, wide: 400, seat: 650, high: 740 },
+]
+
+/** The front of a piece, drawn from its real measurements in millimetres. */
+function Elevation({ wide, seat, high }: { wide: number; seat: number; high: number }) {
+  const left = 900 - wide / 2
+  const right = 900 + wide / 2
+  const floor = 1000
+  return (
+    <svg
+      role="img"
+      aria-label={`Front view, ${wide} millimetres wide and ${high} high`}
+      viewBox="0 0 1800 1160"
+      className="w-full fill-none stroke-foreground"
+      strokeWidth="5"
+    >
+      <path d={`M60 ${floor}H1740`} className="stroke-border-strong" />
+      <path d={`M${left} ${floor - seat}H${right}v36H${left}Z`} />
+      <path d={`M${left + 14} ${floor - seat + 36}V${floor}h34V${floor - seat + 36}`} />
+      <path d={`M${right - 14} ${floor - seat + 36}V${floor}h-34V${floor - seat + 36}`} />
+      {high > seat && (
+        <path
+          d={`M${left + 14} ${floor - seat}V${floor - high}H${right - 14}V${floor - seat}M${left + 14} ${floor - high + 70}H${right - 14}`}
+        />
+      )}
+      <g className="stroke-brand">
+        <path d={`M${left} ${floor + 70}H${right}M${left} ${floor + 46}v48M${right} ${floor + 46}v48`} />
+        <path
+          d={`M${right + 90} ${floor}V${floor - high}M${right + 66} ${floor}h48M${right + 66} ${floor - high}h48`}
+        />
+      </g>
+      <g className="fill-brand-text stroke-none text-[44px] tabular-nums">
+        <text x="900" y={floor + 134} textAnchor="middle">
+          {wide}
+        </text>
+        <text x={right + 130} y={floor - high / 2 + 16}>
+          {high}
+        </text>
+      </g>
+    </svg>
+  )
+}
+
+function Workshop() {
+  const [shown, setShown] = useState(PIECES[0] as (typeof PIECES)[number])
+  return (
+    <div className="grid gap-x-16 gap-y-12 px-6 py-14 sm:px-12 md:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="flex flex-col justify-between gap-12">
+        <h3 className="type-display text-4xl">Furniture for rooms where people are quiet</h3>
+        <ul className="divide-y border-y">
+          {PIECES.map((p) => (
+            <li key={p.name}>
+              <button
+                type="button"
+                aria-pressed={p === shown}
+                onClick={() => setShown(p)}
+                className="flex w-full items-baseline justify-between gap-4 py-3 text-left text-muted-foreground hover:text-foreground aria-pressed:text-foreground"
+              >
+                <span
+                  className={
+                    p === shown ? 'underline decoration-2 decoration-brand underline-offset-6' : undefined
+                  }
+                >
+                  {p.name}
+                </span>
+                <span className="text-sm tabular-nums">
+                  {p.wood}, {p.year}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Elevation wide={shown.wide} seat={shown.seat} high={shown.high} />
+    </div>
+  )
+}
+
 export const screens: Record<string, ComponentType> = {
   primer: Domains,
   chalkline: Queues,
@@ -418,4 +682,8 @@ export const screens: Record<string, ComponentType> = {
   enamel: Fair,
   lino: Plants,
   nightshift: Game,
+  assay: BloodTest,
+  awning: FruitStall,
+  decal: StickerMaker,
+  plumb: Workshop,
 }

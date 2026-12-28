@@ -15,6 +15,11 @@ export interface ThemeSpec {
   notFor: string
   neutral: { hue: number; chroma: number }
   brand: Oklch
+  /**
+   * Five series colours of its own, as turns from the brand hue with a lightness per mode. Only for a
+   * brand that turns muddy at the shared lightness, such as orange. tests/charts.test.ts holds these too.
+   */
+  series?: { turn: number[]; light: number[]; dark: number[] }
   /** `ink` keeps main buttons neutral and saves the brand colour for links, focus and selection. */
   primary: 'ink' | 'brand'
   /** Mode the theme was drawn for first. Both always exist. */
@@ -53,7 +58,8 @@ export const themes: ThemeSpec[] = [
     id: 'primer',
     title: 'Primer',
     look: 'White surfaces, ink buttons and a deep evergreen that only marks what is active.',
-    goodFor: 'The safe start: product sites, web apps, developer tools, anything without a brand yet.',
+    goodFor:
+      'The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.',
     notFor: 'Products that need to be loud in the first second.',
     neutral: { hue: 165, chroma: 0.004 },
     brand: { l: 0.5, c: 0.105, h: 162 },
@@ -105,7 +111,7 @@ export const themes: ThemeSpec[] = [
     id: 'folio',
     title: 'Folio',
     look: 'Bright paper, book type and an oxblood accent. Generous lines, few boxes.',
-    goodFor: 'Reading: courses, docs, blogs, case studies, long explanations.',
+    goodFor: 'Reading from start to end: courses, handbooks, blogs, case studies, long explanations.',
     notFor: 'Data tables and settings screens.',
     neutral: { hue: 25, chroma: 0.003 },
     brand: { l: 0.42, c: 0.135, h: 20 },
@@ -132,7 +138,7 @@ export const themes: ThemeSpec[] = [
     title: 'Enamel',
     look: 'Pure white and black with a street-sign yellow and heavy, wide headlines.',
     goodFor: 'Launch pages, open source projects, events, anything that has to be noticed.',
-    notFor: 'Calm products, health, finance.',
+    notFor: 'Calm products, health, finance, and dark or scary games.',
     neutral: { hue: 0, chroma: 0 },
     brand: { l: 0.87, c: 0.178, h: 95 },
     primary: 'brand',
@@ -235,12 +241,18 @@ export const themes: ThemeSpec[] = [
   {
     id: 'awning',
     title: 'Awning',
-    look: 'Chestnut brown on clean white, with sturdy lettering like a painted shop sign.',
+    look: 'A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.',
     goodFor:
       'Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.',
-    notFor: 'Banks, clinics, and anything that should feel new and technical.',
+    notFor: 'Banks, clinics, and screens full of warnings, which its orange would drown.',
     neutral: { hue: 60, chroma: 0.005 },
-    brand: { l: 0.41, c: 0.088, h: 48 },
+    brand: { l: 0.72, c: 0.17, h: 55 },
+    // Oranges, crate-label blue, leaves, berries, olives.
+    series: {
+      turn: [0, 195, 90, 310, 63],
+      light: [0.65, 0.42, 0.55, 0.42, 0.55],
+      dark: [0.72, 0.6, 0.75, 0.6, 0.78],
+    },
     primary: 'brand',
     leads: 'light',
     edge: 'fill',
