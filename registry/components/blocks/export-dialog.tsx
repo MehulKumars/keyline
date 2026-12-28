@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useId, useState } from 'react'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -89,6 +89,7 @@ export function ExportDialog({
   trigger = <Button variant="outline">Export</Button>,
   defaultOpen = false,
 }: ExportDialogProps) {
+  const id = useId()
   const [open, setOpen] = useState(defaultOpen)
   const [scope, setScope] = useState(scopes[0]?.value ?? '')
   const [format, setFormat] = useState(formats[0]?.value ?? '')
@@ -151,9 +152,11 @@ export function ExportDialog({
             ))}
           </RadioGroup>
 
-          <fieldset>
+          <fieldset aria-labelledby={id}>
             <div className="flex items-center justify-between pb-2">
-              <legend className="float-left font-medium text-sm">Columns</legend>
+              <span id={id} className="font-medium text-sm">
+                Columns
+              </span>
               <Button
                 variant="link"
                 size="sm"

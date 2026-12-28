@@ -320,7 +320,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `passkey-setup`: Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers "how do I stop typing a password, and what if I lose this phone?"
   - PasskeySetup: passkeys: {id, name, added, used?, synced?}[], onCreate, onRename, onRemove, otherWays?, supported?
 - `plan-change`: Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers "what happens to my money and my things if I press this?"
-  - PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, title?
+  - PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, defaultProblem?, title?
 - `share-dialog`: One thing shared with people by email and role, and with a link that has limits and an end. Answers "who can open this right now?"
   - ShareDialog: subject, people: {id, name?, email, avatar?, role, pending?}[], roles: {value, label}[], url, link: {on, role, days}, onLink, onInvite, onRole, onRemove, linkLocked?, trigger?, defaultOpen?
 - `two-factor-setup`: Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers "how do I lock my account without locking myself out?"

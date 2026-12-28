@@ -73,14 +73,14 @@ const shared = {
 }
 
 export function VetClinic() {
-  return <AuditLog {...shared} className="max-w-4xl" entries={entries} />
+  return <AuditLog {...shared} className="max-w-4xl p-5 sm:p-8" entries={entries} />
 }
 
 export function NothingMatches() {
   return (
     <AuditLog
       {...shared}
-      className="max-w-4xl"
+      className="max-w-4xl p-5 sm:p-8"
       entries={entries}
       defaultFilter={{ query: 'rabies', filters: { who: ['Mei Tanaka'] }, sort: 'new' }}
     />

@@ -24,6 +24,7 @@ function Demo({
   const [keys, setKeys] = useState(start)
   return (
     <PasskeySetup
+      className="max-w-3xl p-5 sm:p-8"
       passkeys={keys}
       supported={supported}
       otherWays={otherWays}

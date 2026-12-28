@@ -48,6 +48,7 @@ const codes = [
 ]
 
 const shared = {
+  className: 'max-w-3xl p-5 sm:p-8',
   product: 'Tidewater Credit Union',
   account: 'nadia.ferreira@example.com',
   onStart: async () => {

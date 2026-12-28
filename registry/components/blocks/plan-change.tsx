@@ -85,6 +85,8 @@ export interface PlanChangeProps {
   /** Return a sentence to show it as a problem. */
   onChange: (plan: string) => Promise<string | undefined>
   defaultPlan?: string
+  /** Starts with a problem showing, for example when the bank's own page sent the person back. */
+  defaultProblem?: string
   title?: string
   className?: string
 }
@@ -102,13 +104,14 @@ export function PlanChange({
   paysWith,
   onChange,
   defaultPlan,
+  defaultProblem,
   title = 'Change plan',
   className,
 }: PlanChangeProps) {
   const id = useId()
   const [picked, setPicked] = useState(defaultPlan ?? current)
   const [busy, setBusy] = useState(false)
-  const [problem, setProblem] = useState<string>()
+  const [problem, setProblem] = useState(defaultProblem)
   const [done, setDone] = useState('')
   const from = plans.find((p) => p.id === current)
   const to = plans.find((p) => p.id === picked)

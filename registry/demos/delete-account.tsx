@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 const wait = () => new Promise((r) => setTimeout(r, 800))
 
 const shared = {
+  className: 'max-w-3xl p-5 sm:p-8',
   account: 'elif.demir@example.com',
   today: '2026-06-02',
   lost: ['214 runs and their maps', '3 training plans', 'Your place in 2 clubs', '61 photos'],

@@ -52,7 +52,7 @@ function Demo({ start, open }: { start: ApiKey[]; open?: boolean }) {
   const [keys, setKeys] = useState(start)
   return (
     <ApiKeys
-      className="max-w-5xl"
+      className="max-w-5xl p-5 sm:p-8"
       keys={keys}
       scopes={scopes}
       now={now}

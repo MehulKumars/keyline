@@ -16,6 +16,7 @@ const invite: Invitation = {
 }
 
 const shared = {
+  className: 'mx-auto max-w-md p-5 sm:px-8 sm:py-12',
   invite,
   now,
   onAccept: async () => {

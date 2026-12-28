@@ -57,7 +57,7 @@ const shared = {
   period: { start: '2026-03-04', end: '2026-04-04' },
   today: '2026-03-16',
   paysWith: 'the card ending in 4417',
-  className: 'max-w-4xl',
+  className: 'max-w-4xl p-5 sm:p-8',
 }
 
 export function ToALargerPlan() {
@@ -86,14 +86,18 @@ export function ToASmallerPlan() {
   )
 }
 
+const refused =
+  'The bank refused the payment, so you are still on Shared studio. Use another card under Billing.'
+
 export function CardRefused() {
   return (
     <PlanChange
       {...shared}
       defaultPlan="school"
+      defaultProblem={refused}
       onChange={async () => {
         await wait()
-        return 'The bank refused the payment, so you are still on Shared studio. Use another card under Billing.'
+        return refused
       }}
     />
   )

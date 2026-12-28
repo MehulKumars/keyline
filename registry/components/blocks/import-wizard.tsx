@@ -297,9 +297,14 @@ export function ImportWizard({
                       ))}
                     </SelectContent>
                   </Select>
-                  <p className="truncate text-muted-foreground" title={samples.join(', ')}>
-                    {samples.length ? samples.join(', ') : column === null ? '' : 'This column is empty'}
-                  </p>
+                  <div className="flex min-w-0 gap-5 text-muted-foreground">
+                    {samples.map((sample, i) => (
+                      <span key={i} className="truncate" title={sample}>
+                        {sample}
+                      </span>
+                    ))}
+                    {column !== null && !samples.length && 'This column is empty'}
+                  </div>
                 </li>
               )
             })}
@@ -486,6 +491,8 @@ function FixRow({
             key={field.key}
             className={cn('wrap-break-word', i === 0 ? 'font-medium' : 'text-muted-foreground')}
           >
+            {/* The first value says who it is. The rest need their name, or a bare "2" means nothing. */}
+            {i > 0 && `${field.label}: `}
             {row.values[field.key]}
           </p>
         ))}

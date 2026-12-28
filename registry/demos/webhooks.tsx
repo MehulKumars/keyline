@@ -66,7 +66,7 @@ function Demo({ first }: { first: Webhook[] }) {
     setHooks((now) => now.map((h) => (h.id === id ? { ...h, attempts: [attempt, ...h.attempts] } : h)))
   return (
     <Webhooks
-      className="max-w-4xl"
+      className="max-w-4xl p-5 sm:p-8"
       hooks={hooks}
       add={add}
       onToggle={(id, on) => setHooks((now) => now.map((h) => (h.id === id ? { ...h, on } : h)))}

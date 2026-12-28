@@ -44,7 +44,7 @@ const send = async () => {
 export function FixRows() {
   return (
     <ImportWizard
-      className="max-w-4xl"
+      className="max-w-4xl p-5 sm:p-8"
       fields={guests}
       noun={['guest', 'guests']}
       defaultFile={list}
@@ -58,7 +58,7 @@ export function FixRows() {
 export function MatchColumns() {
   return (
     <ImportWizard
-      className="max-w-4xl"
+      className="max-w-4xl p-5 sm:p-8"
       fields={guests}
       noun={['guest', 'guests']}
       defaultFile={list}
@@ -69,5 +69,12 @@ export function MatchColumns() {
 }
 
 export function ChooseFile() {
-  return <ImportWizard className="max-w-4xl" fields={guests} noun={['guest', 'guests']} onImport={send} />
+  return (
+    <ImportWizard
+      className="max-w-4xl p-5 sm:p-8"
+      fields={guests}
+      noun={['guest', 'guests']}
+      onImport={send}
+    />
+  )
 }

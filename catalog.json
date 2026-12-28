@@ -5923,7 +5923,7 @@
         "planDifference",
         "PlanChange"
       ],
-      "props": "PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, title?",
+      "props": "PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, defaultProblem?, title?",
       "needs": [
         "alert",
         "button",
