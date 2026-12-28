@@ -249,11 +249,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.105 162)",
-          "chart-2": "oklch(0.7 0.13 322)",
-          "chart-3": "oklch(0.45 0.13 257)",
-          "chart-4": "oklch(0.62 0.13 37)",
-          "chart-5": "oklch(0.58 0.1219 102)",
+          "chart-1": "oklch(0.562 0.12 162)",
+          "chart-2": "oklch(0.552 0.1365 55.5)",
+          "chart-3": "oklch(0.646 0.1517 241.3)",
+          "chart-4": "oklch(0.461 0.162 9.3)",
+          "chart-5": "oklch(0.541 0.1041 226.3)",
           "sidebar": "oklch(0.978 0.002 165)",
           "sidebar-foreground": "oklch(0.2 0.0072 165)",
           "sidebar-primary": "oklch(0.2 0.0072 165)",
@@ -324,11 +324,11 @@
           "info-text": "oklch(0.6904 0.1196 240)",
           "info-soft": "oklch(0.275 0.0455 240)",
           "info-line": "oklch(0.3867 0.0793 240)",
-          "chart-1": "oklch(0.66 0.105 162)",
-          "chart-2": "oklch(0.78 0.13 322)",
-          "chart-3": "oklch(0.6 0.13 257)",
-          "chart-4": "oklch(0.72 0.13 37)",
-          "chart-5": "oklch(0.68 0.13 102)",
+          "chart-1": "oklch(0.657 0.12 162)",
+          "chart-2": "oklch(0.67 0.162 55.5)",
+          "chart-3": "oklch(0.561 0.1319 241.3)",
+          "chart-4": "oklch(0.585 0.162 9.3)",
+          "chart-5": "oklch(0.683 0.1312 226.3)",
           "sidebar": "oklch(0.145 0.0056 165)",
           "sidebar-foreground": "oklch(0.96 0.0024 165)",
           "sidebar-primary": "oklch(0.96 0.0024 165)",
@@ -729,11 +729,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.17 258)",
-          "chart-2": "oklch(0.7 0.13 58)",
-          "chart-3": "oklch(0.45 0.13 353)",
-          "chart-4": "oklch(0.62 0.13 133)",
-          "chart-5": "oklch(0.58 0.0989 198)",
+          "chart-1": "oklch(0.562 0.17 258)",
+          "chart-2": "oklch(0.552 0.1473 151.5)",
+          "chart-3": "oklch(0.646 0.162 337.3)",
+          "chart-4": "oklch(0.491 0.1049 105.3)",
+          "chart-5": "oklch(0.501 0.162 322.3)",
           "sidebar": "oklch(0.978 0.004 255)",
           "sidebar-foreground": "oklch(0.2 0.0144 255)",
           "sidebar-primary": "oklch(0.53 0.19 258)",
@@ -804,11 +804,11 @@
           "info-text": "oklch(0.6904 0.1196 240)",
           "info-soft": "oklch(0.275 0.0455 240)",
           "info-line": "oklch(0.3867 0.0793 240)",
-          "chart-1": "oklch(0.66 0.17 258)",
-          "chart-2": "oklch(0.78 0.13 58)",
-          "chart-3": "oklch(0.6 0.13 353)",
-          "chart-4": "oklch(0.72 0.13 133)",
-          "chart-5": "oklch(0.68 0.1159 198)",
+          "chart-1": "oklch(0.657 0.17 258)",
+          "chart-2": "oklch(0.67 0.162 151.5)",
+          "chart-3": "oklch(0.561 0.162 337.3)",
+          "chart-4": "oklch(0.585 0.1247 105.3)",
+          "chart-5": "oklch(0.683 0.162 322.3)",
           "sidebar": "oklch(0.145 0.0112 255)",
           "sidebar-foreground": "oklch(0.96 0.0048 255)",
           "sidebar-primary": "oklch(0.5646 0.19 258)",
@@ -1210,11 +1210,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.135 20)",
-          "chart-2": "oklch(0.7 0.1272 180)",
-          "chart-3": "oklch(0.45 0.1027 115)",
-          "chart-4": "oklch(0.62 0.13 255)",
-          "chart-5": "oklch(0.58 0.13 320)",
+          "chart-1": "oklch(0.562 0.135 20)",
+          "chart-2": "oklch(0.552 0.162 273.5)",
+          "chart-3": "oklch(0.646 0.1344 99.3)",
+          "chart-4": "oklch(0.541 0.1051 227.3)",
+          "chart-5": "oklch(0.511 0.1054 84.3)",
           "sidebar": "oklch(0.978 0.0015 25)",
           "sidebar-foreground": "oklch(0.2 0.0054 25)",
           "sidebar-primary": "oklch(0.42 0.135 20)",
@@ -1285,11 +1285,11 @@
           "info-text": "oklch(0.6904 0.1196 240)",
           "info-soft": "oklch(0.275 0.0455 240)",
           "info-line": "oklch(0.3867 0.0793 240)",
-          "chart-1": "oklch(0.66 0.135 20)",
-          "chart-2": "oklch(0.78 0.13 180)",
-          "chart-3": "oklch(0.6 0.13 115)",
-          "chart-4": "oklch(0.72 0.13 255)",
-          "chart-5": "oklch(0.68 0.13 320)",
+          "chart-1": "oklch(0.657 0.135 20)",
+          "chart-2": "oklch(0.67 0.162 273.5)",
+          "chart-3": "oklch(0.561 0.1168 99.3)",
+          "chart-4": "oklch(0.585 0.1136 227.3)",
+          "chart-5": "oklch(0.683 0.1404 84.3)",
           "sidebar": "oklch(0.145 0.0042 25)",
           "sidebar-foreground": "oklch(0.96 0.0018 25)",
           "sidebar-primary": "oklch(0.48 0.135 20)",
@@ -1692,11 +1692,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.1073 95)",
-          "chart-2": "oklch(0.7 0.13 255)",
-          "chart-3": "oklch(0.45 0.0782 190)",
-          "chart-4": "oklch(0.62 0.13 330)",
-          "chart-5": "oklch(0.58 0.13 35)",
+          "chart-1": "oklch(0.562 0.1159 95)",
+          "chart-2": "oklch(0.552 0.162 348.5)",
+          "chart-3": "oklch(0.646 0.1228 174.3)",
+          "chart-4": "oklch(0.461 0.162 302.3)",
+          "chart-5": "oklch(0.501 0.1151 159.3)",
           "sidebar": "oklch(0.978 0 0)",
           "sidebar-foreground": "oklch(0.2 0 0)",
           "sidebar-primary": "oklch(0.87 0.178 95)",
@@ -1767,11 +1767,11 @@
           "info-text": "oklch(0.6904 0.1196 240)",
           "info-soft": "oklch(0.275 0.0455 240)",
           "info-line": "oklch(0.3867 0.0793 240)",
-          "chart-1": "oklch(0.66 0.12 95)",
-          "chart-2": "oklch(0.78 0.1137 255)",
-          "chart-3": "oklch(0.6 0.1039 190)",
-          "chart-4": "oklch(0.72 0.13 330)",
-          "chart-5": "oklch(0.68 0.13 35)",
+          "chart-1": "oklch(0.657 0.12 95)",
+          "chart-2": "oklch(0.67 0.162 348.5)",
+          "chart-3": "oklch(0.561 0.1068 174.3)",
+          "chart-4": "oklch(0.585 0.162 302.3)",
+          "chart-5": "oklch(0.683 0.1565 159.3)",
           "sidebar": "oklch(0.145 0 0)",
           "sidebar-foreground": "oklch(0.96 0 0)",
           "sidebar-primary": "oklch(0.87 0.178 95)",
@@ -2173,11 +2173,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.17 2)",
-          "chart-2": "oklch(0.7 0.13 162)",
-          "chart-3": "oklch(0.45 0.0935 97)",
-          "chart-4": "oklch(0.62 0.13 237)",
-          "chart-5": "oklch(0.58 0.13 302)",
+          "chart-1": "oklch(0.562 0.17 2)",
+          "chart-2": "oklch(0.552 0.162 255.5)",
+          "chart-3": "oklch(0.646 0.1337 81.3)",
+          "chart-4": "oklch(0.611 0.1057 209.3)",
+          "chart-5": "oklch(0.501 0.1119 66.3)",
           "sidebar": "oklch(0.962 0.0056 345)",
           "sidebar-foreground": "oklch(0.2 0.0144 345)",
           "sidebar-primary": "oklch(0.55 0.2 2)",
@@ -2248,11 +2248,11 @@
           "info-text": "oklch(0.6904 0.1196 240)",
           "info-soft": "oklch(0.275 0.0455 240)",
           "info-line": "oklch(0.3867 0.0793 240)",
-          "chart-1": "oklch(0.66 0.17 2)",
-          "chart-2": "oklch(0.78 0.13 162)",
-          "chart-3": "oklch(0.6 0.1241 97)",
-          "chart-4": "oklch(0.72 0.13 237)",
-          "chart-5": "oklch(0.68 0.13 302)",
+          "chart-1": "oklch(0.657 0.17 2)",
+          "chart-2": "oklch(0.67 0.162 255.5)",
+          "chart-3": "oklch(0.561 0.1163 81.3)",
+          "chart-4": "oklch(0.605 0.1047 209.3)",
+          "chart-5": "oklch(0.683 0.1521 66.3)",
           "sidebar": "oklch(0.145 0.0112 345)",
           "sidebar-foreground": "oklch(0.96 0.0048 345)",
           "sidebar-primary": "oklch(0.5851 0.2 2)",
@@ -2654,11 +2654,11 @@
           "info-text": "oklch(0.4982 0.1147 240)",
           "info-soft": "oklch(0.955 0.024 240)",
           "info-line": "oklch(0.8335 0.0547 240)",
-          "chart-1": "oklch(0.52 0.0891 205)",
-          "chart-2": "oklch(0.7 0.13 5)",
-          "chart-3": "oklch(0.45 0.13 300)",
-          "chart-4": "oklch(0.62 0.1288 80)",
-          "chart-5": "oklch(0.58 0.13 145)",
+          "chart-1": "oklch(0.612 0.1048 205)",
+          "chart-2": "oklch(0.552 0.1147 98.5)",
+          "chart-3": "oklch(0.646 0.162 284.3)",
+          "chart-4": "oklch(0.461 0.119 52.3)",
+          "chart-5": "oklch(0.501 0.162 269.3)",
           "sidebar": "oklch(0.978 0.007 235)",
           "sidebar-foreground": "oklch(0.2 0.0252 235)",
           "sidebar-primary": "oklch(0.84 0.075 205)",
@@ -2729,11 +2729,11 @@
           "info-text": "oklch(0.6713 0.1196 240)",
           "info-soft": "oklch(0.255 0.0455 240)",
           "info-line": "oklch(0.3747 0.0793 240)",
-          "chart-1": "oklch(0.66 0.1129 205)",
-          "chart-2": "oklch(0.78 0.13 5)",
-          "chart-3": "oklch(0.6 0.13 300)",
-          "chart-4": "oklch(0.72 0.13 80)",
-          "chart-5": "oklch(0.68 0.13 145)",
+          "chart-1": "oklch(0.657 0.1124 205)",
+          "chart-2": "oklch(0.67 0.139 98.5)",
+          "chart-3": "oklch(0.561 0.162 284.3)",
+          "chart-4": "oklch(0.585 0.1504 52.3)",
+          "chart-5": "oklch(0.683 0.162 269.3)",
           "sidebar": "oklch(0.125 0.0196 235)",
           "sidebar-foreground": "oklch(0.96 0.0084 235)",
           "sidebar-primary": "oklch(0.84 0.075 205)",
@@ -2910,6 +2910,159 @@
           "path": "registry/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "categories": [
+        "brand"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/logo.tsx",
+          "type": "registry:ui",
+          "target": "@ui/logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area chart",
+      "description": "A total over time, optionally stacked into what it is made of.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/area-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/area-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Amounts across categories or periods, side by side or stacked.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "Shares of one total, with the total in the middle.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/donut-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "Activity per day as a calendar of weeks.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/heatmap.tsx",
+          "type": "registry:ui",
+          "target": "@ui/heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Change over time for up to five series.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/line-chart.tsx"
         }
       ]
     },
@@ -3892,6 +4045,29 @@
       ]
     },
     {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search box over actions, inline or as a Ctrl K palette.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -3998,6 +4174,32 @@
           "path": "registry/components/ui/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
         }
       ]
     },

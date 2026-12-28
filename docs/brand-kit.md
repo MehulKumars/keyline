@@ -12,7 +12,7 @@ From the project's folder, with this repository cloned next to it and `pnpm inst
 node ../keyline/packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme chalkline --url https://earshot.app --out public
 ```
 
-Then paste `public/head.html` into the `<head>` of the page and delete it from `public`.
+Then paste `public/head.html` into the `<head>` of the page and delete it from `public`. With `--head head.html` it is written somewhere else from the start.
 
 To run it again later without typing it all, keep a `brand.json` in the project. It is read by itself, and anything on the command line wins over it.
 

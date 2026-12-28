@@ -1,0 +1,14 @@
+{
+  "name": "donut-chart",
+  "title": "Donut chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Shares of one total, with the total in the middle.",
+  "useWhen": ["Two to five parts of one whole"],
+  "avoidWhen": [
+    "Comparing close values or many parts: use Bar chart",
+    "Change over time: use Area chart",
+    "One share of a limit: use Meter"
+  ],
+  "keywords": ["pie", "share", "breakdown"]
+}
