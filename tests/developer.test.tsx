@@ -8,6 +8,16 @@ import { ResizablePanels } from '@/components/ui/resizable-panels'
 
 const copied = vi.fn(async (_text: string) => {})
 
+let now: KeyValue[] = []
+function Editor() {
+  const [value, setValue] = useState<KeyValue[]>([
+    { id: 'a', name: 'HOST', value: 'old' },
+    { id: 'b', name: '', value: '' },
+  ])
+  now = value
+  return <KeyValues label="Variables" value={value} onValueChange={setValue} />
+}
+
 beforeEach(() => {
   copied.mockClear()
   localStorage.clear()
@@ -57,15 +67,6 @@ describe('a pasted .env', () => {
   })
 
   it('replaces names that are there, and the last of two wins', async () => {
-    let now: KeyValue[] = []
-    function Editor() {
-      const [value, setValue] = useState<KeyValue[]>([
-        { id: 'a', name: 'HOST', value: 'old' },
-        { id: 'b', name: '', value: '' },
-      ])
-      now = value
-      return <KeyValues label="Variables" value={value} onValueChange={setValue} />
-    }
     render(<Editor />)
     const box = screen.getByLabelText('Name 2')
     const paste = createEvent.paste(box, { clipboardData: { getData: () => 'HOST=new\nPORT=1\nPORT=2' } })

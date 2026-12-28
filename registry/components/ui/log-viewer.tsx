@@ -166,8 +166,10 @@ export function LogViewer({
   const startOf = (i: number) => (starts ? (starts[i] ?? 0) : i * ROW)
   const total = startOf(rows.length)
 
+  const hasRows = rows.length > 0
   const [first, last] = visibleRows(rows.length, view.top, view.height, starts)
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the box is only there while it has rows
   useEffect(() => {
     const element = box.current
     if (!element) return
@@ -177,7 +179,7 @@ export function LogViewer({
     })
     watch.observe(element)
     return () => watch.disconnect()
-  }, [])
+  }, [hasRows])
 
   // Measure wrapped lines once they are in the page.
   useLayoutEffect(() => {
@@ -381,43 +383,44 @@ export function LogViewer({
       </div>
 
       <div className="relative min-h-0 flex-1 bg-sunken">
-        <div
-          ref={box}
-          // A list to choose from, so that screen readers pass the arrow keys on and read the line reached.
-          role={rows.length > 0 ? 'listbox' : 'group'}
-          tabIndex={0}
-          aria-label={`Lines of ${label}`}
-          aria-multiselectable={rows.length > 0 || undefined}
-          aria-activedescendant={drawn ? `${id}-${chosen[1]}` : undefined}
-          className={cn(
-            'group/log h-full overflow-auto overscroll-contain font-mono text-xs -outline-offset-2',
-            // The line it is on carries the focus ring then.
-            drawn && 'focus-visible:outline-none',
-          )}
-          onKeyDown={press}
-          onClick={click}
-          onWheel={() => {
-            byKey.current = false
-          }}
-          onPointerDown={() => {
-            byKey.current = false
-          }}
-          onScroll={(event) => {
-            const { scrollTop, clientHeight, scrollHeight } = event.currentTarget
-            setView({ top: scrollTop, height: clientHeight })
-            if (live) setFollow(scrollHeight - scrollTop - clientHeight < ROW)
-          }}
-        >
-          {rows.length === 0 ? (
-            <p className="p-4 font-sans text-muted-foreground text-sm">
-              {lines.length === 0 ? empty : 'No lines at the chosen levels.'}
-            </p>
-          ) : (
+        {rows.length === 0 ? (
+          <p className="p-4 font-sans text-muted-foreground text-sm">
+            {lines.length === 0 ? empty : 'No lines at the chosen levels.'}
+          </p>
+        ) : (
+          <div
+            ref={box}
+            // A list to choose from, so that screen readers pass the arrow keys on and read the line reached.
+            role="listbox"
+            tabIndex={0}
+            aria-label={`Lines of ${label}`}
+            aria-multiselectable
+            aria-activedescendant={drawn ? `${id}-${chosen[1]}` : undefined}
+            className={cn(
+              'group/log h-full overflow-auto overscroll-contain font-mono text-xs -outline-offset-2',
+              // The line it is on carries the focus ring then.
+              drawn && 'focus-visible:outline-none',
+            )}
+            onKeyDown={press}
+            onClick={click}
+            onWheel={() => {
+              byKey.current = false
+            }}
+            onPointerDown={() => {
+              byKey.current = false
+            }}
+            onScroll={(event) => {
+              const { scrollTop, clientHeight, scrollHeight } = event.currentTarget
+              setView({ top: scrollTop, height: clientHeight })
+              if (live) setFollow(scrollHeight - scrollTop - clientHeight < ROW)
+            }}
+          >
             <div className={cn('relative', !wrap && 'min-w-max')} style={{ height: total }}>
               <div className="min-w-full" style={{ transform: `translateY(${startOf(first)}px)` }}>
                 {rows.slice(first, last).map(({ line, index }, i) => {
                   const isHit = hits.length > 0 && hits[hit] === first + i
                   return (
+                    // biome-ignore lint/a11y/useFocusableInteractive: the list keeps the focus and points at this line
                     <div
                       key={index}
                       id={`${id}-${index}`}
@@ -459,8 +462,8 @@ export function LogViewer({
                 })}
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
         {live && !follow && rows.length > 0 && (
           <Button
             variant="secondary"

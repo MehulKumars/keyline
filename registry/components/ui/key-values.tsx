@@ -24,7 +24,7 @@ export interface KeyValuesProps extends Omit<ComponentProps<'fieldset'>, 'onChan
 /** Reads the text of a .env file: comments, `export`, quotes over several lines and `\n` inside double quotes. */
 export function parseEnv(text: string): { name: string; value: string }[] {
   const line =
-    /^[ \t]*(?:export[ \t]+)?([\w.-]+)[ \t]*=(?:[ \t]*(?:"((?:\\[^]|[^"\\])*)"|'([^']*)')|([^\r\n]*))/gm
+    /^[ \t]*(?:export[ \t]+)?([\w.-]+)[ \t]*=(?:[ \t]*(?:"((?:\\[\s\S]|[^"\\])*)"|'([^']*)')|([^\r\n]*))/gm
   const signs: Record<string, string> = { n: '\n', r: '\r', t: '\t', '"': '"', '\\': '\\' }
   return [...text.matchAll(line)].map(([, name = '', double, single, plain = '']) => ({
     name,
