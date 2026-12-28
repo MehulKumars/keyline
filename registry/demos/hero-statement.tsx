@@ -20,7 +20,7 @@ function Robin() {
         <span className="block font-semibold">Robin</span>
         <span className="text-muted-foreground">07:42, by the gate</span>
       </p>
-      <svg viewBox="0 14 104 74" aria-hidden="true" className="h-28 sm:h-40">
+      <svg viewBox="4 14 89 74" aria-hidden="true" className="h-28 sm:h-40">
         <path d="M50 34h28a28 28 0 0 1-28 28z" className="fill-brand" transform="translate(4 4)" />
         <g {...lines}>
           <path d="M22 34h56a28 28 0 0 1-56 0zM22 34 6 20M50 34a14 14 0 0 1 27.2-4.7L91 34H78M66 26v.1" />
@@ -62,10 +62,10 @@ export function BirdingLog() {
 function BoatOnTheSlip() {
   return (
     <svg
-      viewBox="0 0 320 124"
+      viewBox="18 4 286 120"
       role="img"
       aria-label="A wooden boat of 8.4 metres on blocks"
-      className="w-120"
+      className="w-108"
     >
       <path
         d="M37 78Q160 102 279 70C268 90 252 101 236 104H72C56 101 45 92 37 78Z"

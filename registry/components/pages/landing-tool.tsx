@@ -142,7 +142,7 @@ function Answer({ of: c }: { of: Case }) {
         <Badge variant={c.tone as 'warning'} dot>
           {c.verdict}
         </Badge>
-        <p className="min-h-[3lh] text-balance font-semibold text-2xl">{c.says}</p>
+        <p className="min-h-[3lh] font-semibold text-xl">{c.says}</p>
       </div>
       <dl className="text-sm">
         {c.facts.map(([k, v]) => (
