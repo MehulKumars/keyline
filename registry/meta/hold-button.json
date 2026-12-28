@@ -1,0 +1,19 @@
+{
+  "name": "hold-button",
+  "title": "Hold button",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "Runs only after being held down for a second, with a fill that shows how far you are.",
+  "useWhen": ["A rare action that cannot be undone and where a dialog would be one more thing to click away"],
+  "avoidWhen": [
+    "It can be undone: do it at once and offer Undo in a toast",
+    "People must read what will be lost first: use Alert dialog",
+    "Anything done many times a day",
+    "Making a button feel special: this is for danger"
+  ],
+  "rules": [
+    "Say Hold to in the label",
+    "Never the only way to do something for people who cannot hold: a screen reader click asks for a second press, keep that"
+  ],
+  "keywords": ["long press", "press and hold", "confirm", "delete", "destructive"]
+}
