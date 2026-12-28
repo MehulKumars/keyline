@@ -2332,7 +2332,8 @@
       ],
       "rules": [
         "Say in the description how to add one",
-        "Write reasons in check as a sentence that helps to correct it"
+        "Write reasons in check as a sentence that helps to correct it",
+        "Put name on Tag input, not on the Field, and read the tags from FormData or onValueChange: onFormSubmit does not see them"
       ],
       "keywords": [
         "tags",

@@ -1,7 +1,15 @@
 'use client'
 
 import { ArrowUpIcon, FileIcon, PaperclipIcon, StopIcon, XIcon } from '@phosphor-icons/react'
-import { type ReactNode, type Ref, useEffect, useRef, useState } from 'react'
+import {
+  type MouseEvent,
+  type ReactNode,
+  type Ref,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { Button } from '@/components/ui/button'
 import { checkFiles, type FileRejection } from '@/components/ui/file-drop'
 import { cn } from '@/lib/cn'
@@ -38,6 +46,16 @@ const read = (key?: string) => {
   }
 }
 
+const store = (key: string | undefined, words: string) => {
+  if (!key) return
+  try {
+    if (words) sessionStorage.setItem(`draft:${key}`, words)
+    else sessionStorage.removeItem(`draft:${key}`)
+  } catch {
+    // Storage can be blocked. The words are still in the box.
+  }
+}
+
 /** The box a person writes to an assistant in. Enter sends, Shift and Enter makes a new line. */
 export function PromptInput({
   onSend,
@@ -61,7 +79,10 @@ export function PromptInput({
   const [rejected, setRejected] = useState<FileRejection[]>([])
   const [over, setOver] = useState(false)
   const picker = useRef<HTMLInputElement>(null)
-  const sending = useRef(false)
+  const box = useRef<HTMLTextAreaElement>(null)
+  useImperativeHandle(ref, () => box.current as HTMLTextAreaElement)
+  /** What is on its way. A send still under way in another conversation does not hold this one up. */
+  const sending = useRef<object | null>(null)
   const conversation = useRef(draftKey)
   const text = value ?? own
   const latest = useRef(text)
@@ -69,15 +90,15 @@ export function PromptInput({
   const ready = !disabled && Boolean(text.trim() || files.length)
 
   const write = (next: string) => {
+    latest.current = next
     setOwn(next)
     onValueChange?.(next)
-    if (!draftKey) return
-    try {
-      if (next) sessionStorage.setItem(`draft:${draftKey}`, next)
-      else sessionStorage.removeItem(`draft:${draftKey}`)
-    } catch {
-      // Storage can be blocked. The words are still in the box.
-    }
+    store(draftKey, next)
+  }
+
+  /** Buttons here vanish or switch off once pressed, so the focus goes to the box. Not on touch: the keyboard would open. */
+  const back = (event: MouseEvent) => {
+    if ((event.nativeEvent as globalThis.PointerEvent).pointerType !== 'touch') box.current?.focus()
   }
 
   // Another conversation: its own draft comes in, and nothing written for the last one stays.
@@ -88,6 +109,7 @@ export function PromptInput({
     const draft = read(draftKey)
     if (draft || switched) write(draft ?? '')
     if (switched) {
+      sending.current = null
       setFiles([])
       setRejected([])
     }
@@ -102,8 +124,8 @@ export function PromptInput({
 
   async function send() {
     if (!ready || running || sending.current) return
-    sending.current = true
     const kept = { text, files }
+    sending.current = kept
     write('')
     setFiles([])
     setRejected([])
@@ -111,12 +133,13 @@ export function PromptInput({
       if ((await onSend(kept.text.trim(), kept.files)) === false) throw new Error('kept')
     } catch {
       // Not sent, so it comes back, before anything typed in the meantime.
+      const together = (since: string | null) => [kept.text, since].filter((t) => t?.trim()).join('\n\n')
       if (conversation.current === draftKey) {
-        write([kept.text, latest.current].filter(Boolean).join('\n'))
+        write(together(latest.current))
         setFiles((now) => [...kept.files, ...now])
-      }
+      } else store(draftKey, together(read(draftKey)))
     } finally {
-      sending.current = false
+      if (sending.current === kept) sending.current = null
     }
   }
 
@@ -130,7 +153,8 @@ export function PromptInput({
           send()
         }}
         onDragOver={(event) => {
-          if (accept === undefined) return
+          // Words dragged in belong to the text box, which knows what to do with them.
+          if (accept === undefined || !event.dataTransfer.types.includes('Files')) return
           event.preventDefault()
           setOver(!disabled)
         }}
@@ -138,8 +162,9 @@ export function PromptInput({
           if (!event.currentTarget.contains(event.relatedTarget as Node)) setOver(false)
         }}
         onDrop={(event) => {
-          event.preventDefault()
           setOver(false)
+          if (!event.dataTransfer.files.length) return
+          event.preventDefault()
           add(event.dataTransfer.files)
         }}
         className={cn(
@@ -163,7 +188,10 @@ export function PromptInput({
                 <button
                   type="button"
                   aria-label={`Remove ${file.name}`}
-                  onClick={() => setFiles(files.filter((_, j) => j !== i))}
+                  onClick={(event) => {
+                    setFiles(files.filter((_, j) => j !== i))
+                    back(event)
+                  }}
                   className="hit-area grid size-6 shrink-0 place-items-center rounded-xs hover:bg-secondary-hover"
                 >
                   <XIcon weight="bold" />
@@ -174,7 +202,7 @@ export function PromptInput({
         )}
         {/* design-ok: the box around it is the control, so this one has no outline of its own */}
         <textarea
-          ref={ref}
+          ref={box}
           rows={1}
           aria-label={label}
           placeholder={placeholder}
@@ -183,8 +211,9 @@ export function PromptInput({
           onChange={(event) => write(event.target.value)}
           onPaste={(event) => add(event.clipboardData.files)}
           onKeyDown={(event) => {
-            // Enter also confirms a word in Japanese, Chinese and Korean typing.
-            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            if (event.key !== 'Enter' || event.shiftKey) return
+            // Enter also confirms a word in Japanese, Chinese and Korean typing. Safari says so only with code 229.
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return
             event.preventDefault()
             send()
           }}
@@ -226,7 +255,10 @@ export function PromptInput({
               variant="secondary"
               aria-label="Stop"
               className="rounded-inner-1.5"
-              onClick={onStop}
+              onClick={(event) => {
+                onStop?.()
+                back(event)
+              }}
             >
               <StopIcon weight="fill" />
             </Button>
@@ -237,6 +269,7 @@ export function PromptInput({
               type="submit"
               aria-label="Send"
               disabled={!ready}
+              onClick={back}
               className="rounded-inner-1.5"
             >
               <ArrowUpIcon weight="bold" />
