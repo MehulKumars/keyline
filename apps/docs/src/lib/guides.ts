@@ -13,29 +13,35 @@ export interface Guide {
   load: () => Promise<string>
 }
 
-const FIRST: Record<string, string> = {
-  'getting-started': 'Getting started',
-  'without-react': 'Without React',
-  theming: 'Theming',
-  design: 'Design rules',
-  'building-parts': 'Building parts',
+/** The order to read them in. A file that is not named here goes at the end of the last group. */
+const ORDER = {
+  Start: ['getting-started', 'choose-a-theme', 'theming', 'without-react'],
+  'Learn to design': ['layout', 'type', 'colour', 'motion', 'forms', 'writing', 'not-slop'],
+  Reference: ['design', 'building-parts'],
 }
+const NAMES: Record<string, string> = { design: 'Design rules', 'without-react': 'Without React' }
 const nameOf = (slug: string) => {
   const words = slug.replaceAll('-', ' ')
-  return FIRST[slug] ?? words[0]?.toUpperCase() + words.slice(1)
+  return NAMES[slug] ?? words[0]?.toUpperCase() + words.slice(1)
 }
 
-export const guides: Guide[] = Object.entries({ ...docs, ...root })
+const found: Guide[] = Object.entries({ ...docs, ...root })
   .map(([key, load]) => {
     const path = key.replace('../../../../', '')
     const slug = (path.split('/').pop() as string).replace('.md', '').toLowerCase()
     return { slug, title: nameOf(slug), path, load }
   })
-  .sort((a, b) => {
-    const order = Object.keys(FIRST)
-    const at = (g: Guide) => (order.includes(g.slug) ? order.indexOf(g.slug) : order.length - 1.5)
-    return at(a) - at(b) || a.title.localeCompare(b.title)
-  })
+  .sort((a, b) => a.title.localeCompare(b.title))
+
+const named = Object.values(ORDER).flat()
+export const guideGroups = Object.entries(ORDER).map(([title, slugs], i, all) => ({
+  title,
+  guides: [
+    ...slugs.flatMap((slug) => found.filter((g) => g.slug === slug)),
+    ...(i === all.length - 1 ? found.filter((g) => !named.includes(g.slug)) : []),
+  ],
+}))
+export const guides: Guide[] = guideGroups.flatMap((g) => g.guides)
 
 export const guideFor = (path: string) => guides.find((g) => g.path === path || g.path === `docs/${path}`)
 
