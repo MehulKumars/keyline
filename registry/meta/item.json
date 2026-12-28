@@ -4,8 +4,11 @@
   "kind": "ui",
   "group": "Data",
   "summary": "A list row with media, title, description, meta and actions.",
-  "useWhen": ["Members, files, notifications, settings and search results"],
+  "useWhen": [
+    "Members, files, notifications, settings",
+    "Search results and comments: variant comfortable, with the meta line inside the content"
+  ],
   "avoidWhen": ["Comparing fields across records: use Table", "One thing that stands alone: use Card"],
   "rules": ["Prefer a group of Items to a grid of cards", "Make the row a link only when it has no actions"],
-  "keywords": ["list", "row", "list item"]
+  "keywords": ["list", "row", "list item", "results", "comments", "search results"]
 }

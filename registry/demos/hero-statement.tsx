@@ -7,9 +7,14 @@ export function BirdingLog() {
     <HeroStatement
       statement="Write down a bird while it is still on the branch, and find it again by month, by place or by song."
       action={
-        <a href="#download" className={buttonVariants({ size: 'lg' })}>
-          Download Treeline
-        </a>
+        <>
+          <a href="#download" className={buttonVariants({ size: 'lg' })}>
+            Download Treeline
+          </a>
+          <a href="#sample" className={buttonVariants({ size: 'lg', variant: 'ghost' })}>
+            See a list
+          </a>
+        </>
       }
     >
       <p>

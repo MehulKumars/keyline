@@ -12,15 +12,25 @@ export function ItemGroup({ className, children, ...props }: ComponentProps<'ul'
 }
 
 /** One row. Pass render={<a href="…" />} when the whole row goes somewhere and has no actions. */
-export function Item({ className, render, ...props }: useRender.ComponentProps<'div'>) {
+export function Item({
+  className,
+  render,
+  variant = 'default',
+  ...props
+}: useRender.ComponentProps<'div'> & {
+  /** `comfortable` is for rows of text: a search result or a comment, with its meta line under it. */
+  variant?: 'default' | 'comfortable'
+}) {
   return useRender({
     defaultTagName: 'div',
     render,
     props: {
       'data-slot': 'item',
+      'data-variant': variant,
       ...props,
       className: cn(
-        'flex w-full min-w-0 items-center gap-3 py-3 text-left text-sm',
+        'group/item flex w-full min-w-0 items-center gap-3 py-3 text-left text-sm',
+        variant === 'comfortable' && 'items-start py-4',
         '[a&]:-mx-2 [a&]:w-auto [a&]:rounded-md [a&]:px-2 [a&]:transition-colors [a&]:duration-quick [a&]:hover:bg-muted',
         className,
       ),
@@ -40,24 +50,42 @@ export function ItemMedia({ className, ...props }: ComponentProps<'div'>) {
 }
 
 export function ItemContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="item-content" className={cn('grid min-w-0 flex-1 gap-0.5', className)} {...props} />
+  return (
+    <div
+      data-slot="item-content"
+      className={cn('grid min-w-0 flex-1 gap-0.5 group-data-[variant=comfortable]/item:gap-1.5', className)}
+      {...props}
+    />
+  )
 }
 
 export function ItemTitle({ className, ...props }: ComponentProps<'p'>) {
-  return <p data-slot="item-title" className={cn('truncate font-medium', className)} {...props} />
+  return (
+    <p
+      data-slot="item-title"
+      className={cn(
+        'truncate font-medium group-data-[variant=comfortable]/item:whitespace-normal group-data-[variant=comfortable]/item:text-pretty',
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 export function ItemDescription({ className, ...props }: ComponentProps<'p'>) {
   return (
     <p
       data-slot="item-description"
-      className={cn('line-clamp-2 text-muted-foreground', className)}
+      className={cn(
+        'line-clamp-2 text-muted-foreground group-data-[variant=comfortable]/item:line-clamp-4',
+        className,
+      )}
       {...props}
     />
   )
 }
 
-/** A short fact at the end: a time, a size, a price. */
+/** A short fact at the end: a time, a size, a price. In a comfortable row, put it inside the content. */
 export function ItemMeta({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
