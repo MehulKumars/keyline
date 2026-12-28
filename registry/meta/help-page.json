@@ -1,0 +1,22 @@
+{
+  "name": "help-page",
+  "title": "Help page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers \"how do I fix this now?\"",
+  "useWhen": ["A help centre with roughly ten to a hundred pages"],
+  "avoidWhen": [
+    "Guides and reference for developers: use Docs page",
+    "Under ten questions: use Questions",
+    "Getting to a person: use Contact page"
+  ],
+  "rules": [
+    "Give each page the wrong words people type for it",
+    "Write questions the way a customer says them",
+    "No result always offers a person"
+  ],
+  "keywords": ["help centre", "support", "faq", "search", "knowledge base"],
+  "looks": {
+    "*": "primer"
+  }
+}

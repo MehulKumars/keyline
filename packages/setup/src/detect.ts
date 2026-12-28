@@ -19,6 +19,16 @@ export interface Project {
 
 const SKIP = /^(node_modules|dist|build|out|coverage|public|vendor)$|^\./
 
+const nameIn = (dir: string) => {
+  try {
+    return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).name
+  } catch {
+    return undefined
+  }
+}
+/** Another repository inside the project, such as a clone of Keyline itself. Its files are not the project's. */
+const foreign = (dir: string) => existsSync(join(dir, '.git')) || nameIn(dir) === 'keyline'
+
 /** Files below a folder, as paths relative to it. */
 export function files(dir: string, test: RegExp, depth = 6, under = ''): string[] {
   if (depth < 0) return []
@@ -26,7 +36,8 @@ export function files(dir: string, test: RegExp, depth = 6, under = ''): string[
     .sort((a, b) => a.name.localeCompare(b.name))
     .flatMap((e) => {
       const path = under ? `${under}/${e.name}` : e.name
-      if (e.isDirectory()) return SKIP.test(e.name) ? [] : files(dir, test, depth - 1, path)
+      if (e.isDirectory())
+        return SKIP.test(e.name) || foreign(join(dir, path)) ? [] : files(dir, test, depth - 1, path)
       return test.test(e.name) ? [path] : []
     })
 }
@@ -48,7 +59,8 @@ export function detect(dir: string): Project | null {
           ? 'html'
           : null
   if (!kind) return null
-  const css = files(dir, /\.css$/).find((f) => TAILWIND.test(read(f))) ?? null
+  const sheets = files(dir, /\.css$/).filter((f) => TAILWIND.test(read(f)))
+  const css = sheets.find((f) => /^(src|app)\//.test(f)) ?? sheets[0] ?? null
   const lock = (f: string) => existsSync(join(dir, f))
   const manager = lock('pnpm-lock.yaml')
     ? 'pnpm'

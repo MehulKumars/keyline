@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowsOutIcon, BellRingingIcon, SnowflakeIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'

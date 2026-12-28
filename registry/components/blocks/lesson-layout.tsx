@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ArrowLeftIcon,
   CheckCircleIcon,
@@ -10,6 +12,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface Lesson {
@@ -29,6 +32,8 @@ export interface LessonLayoutProps extends Omit<ComponentProps<'div'>, 'title'> 
   /** An exercise, notes or a playground. Stands on the right, and after the text on small screens. */
   aside?: ReactNode
   asideLabel?: string
+  /** The work of this lesson is finished: its mark turns into a check and the course moves on by one. */
+  complete?: boolean
   previous?: { title: string; href: string }
   next?: { title: string; href: string }
   /** Sits at the right of the top bar, such as an account menu. */
@@ -42,7 +47,7 @@ const MARK = {
   locked: { Icon: LockSimpleIcon, weight: 'regular', className: 'text-muted-foreground', say: 'Locked: ' },
 } as const
 
-function Outline({ outline }: { outline: LessonLayoutProps['outline'] }) {
+function Outline({ outline, complete }: Pick<LessonLayoutProps, 'outline' | 'complete'>) {
   return (
     <ol className="grid gap-6">
       {outline.map((part) => (
@@ -50,7 +55,8 @@ function Outline({ outline }: { outline: LessonLayoutProps['outline'] }) {
           <p className="px-2 font-medium text-sm">{part.title}</p>
           <ol className="mt-1.5 grid gap-px">
             {part.lessons.map((lesson) => {
-              const { Icon, weight, className, say } = MARK[lesson.state]
+              const finished = complete && lesson.state === 'current'
+              const { Icon, weight, className, say } = MARK[finished ? 'done' : lesson.state]
               const inner = (
                 <>
                   <Icon weight={weight} aria-hidden className={cn('mt-0.5 size-4 shrink-0', className)} />
@@ -71,7 +77,7 @@ function Outline({ outline }: { outline: LessonLayoutProps['outline'] }) {
                   {lesson.state === 'locked' ? (
                     <span className={cn(line, 'text-muted-foreground')}>{inner}</span>
                   ) : (
-                    <a
+                    <AppLink
                       href={lesson.href}
                       aria-current={lesson.state === 'current' ? 'page' : undefined}
                       className={cn(
@@ -81,7 +87,7 @@ function Outline({ outline }: { outline: LessonLayoutProps['outline'] }) {
                       )}
                     >
                       {inner}
-                    </a>
+                    </AppLink>
                   )}
                 </li>
               )
@@ -101,6 +107,7 @@ export function LessonLayout({
   goal,
   aside,
   asideLabel = 'Exercise',
+  complete,
   previous,
   next,
   actions,
@@ -109,7 +116,7 @@ export function LessonLayout({
   ...props
 }: LessonLayoutProps) {
   const lessons = outline.flatMap((p) => p.lessons)
-  const done = lessons.filter((l) => l.state === 'done').length
+  const done = lessons.filter((l) => l.state === 'done' || (complete && l.state === 'current')).length
   const count = `${done} of ${lessons.length} lessons done`
 
   return (
@@ -129,13 +136,13 @@ export function LessonLayout({
                 <p className="text-muted-foreground text-sm tabular-nums">{count}</p>
               </SheetHeader>
               <SheetBody className="px-3">
-                <Outline outline={outline} />
+                <Outline outline={outline} complete={complete} />
               </SheetBody>
             </SheetContent>
           </Sheet>
-          <a href={course.href} className="min-w-0 truncate rounded-sm font-semibold hover:underline">
+          <AppLink href={course.href} className="min-w-0 truncate rounded-sm font-semibold hover:underline">
             {course.title}
-          </a>
+          </AppLink>
           <div className="ml-auto flex shrink-0 items-center gap-3 text-sm">
             <span className="text-muted-foreground tabular-nums max-sm:hidden">{count}</span>
             <span className="text-muted-foreground tabular-nums sm:hidden" aria-hidden>
@@ -157,7 +164,7 @@ export function LessonLayout({
           aria-label="Lessons"
           className="sticky top-14 h-[calc(100dvh-3.5rem)] self-start overflow-y-auto overscroll-contain border-r px-4 py-6 max-lg:hidden"
         >
-          <Outline outline={outline} />
+          <Outline outline={outline} complete={complete} />
         </nav>
 
         <main className="min-w-0 px-4 py-10 sm:px-8 lg:py-14">
@@ -176,19 +183,19 @@ export function LessonLayout({
                 className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6"
               >
                 {previous ? (
-                  <a
+                  <AppLink
                     href={previous.href}
                     className="flex items-center gap-2 rounded-sm text-muted-foreground text-sm transition-colors duration-quick hover:text-foreground"
                   >
                     <ArrowLeftIcon aria-hidden />
                     <span className="sr-only">Previous lesson: </span>
                     {previous.title}
-                  </a>
+                  </AppLink>
                 ) : (
                   <span />
                 )}
                 {next && (
-                  <Button size="lg" nativeButton={false} render={<a href={next.href} />}>
+                  <Button size="lg" nativeButton={false} render={<AppLink href={next.href} />}>
                     Next: {next.title}
                   </Button>
                 )}

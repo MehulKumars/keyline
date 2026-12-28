@@ -1,3 +1,5 @@
+'use client'
+
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import { CaretDownIcon, CheckIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useRef } from 'react'
@@ -68,7 +70,7 @@ export function Combobox({
                   {chosen.map((item) => (
                     <ComboboxPrimitive.Chip
                       key={item.value}
-                      className="flex h-7 max-w-full items-center gap-1 rounded-sm bg-secondary pr-0.5 pl-2 text-secondary-foreground outline-none data-highlighted:bg-brand-soft"
+                      className="flex h-[calc(var(--control-md)-0.5rem)] max-w-full items-center gap-1 rounded-sm bg-secondary pr-0.5 pl-2 text-secondary-foreground outline-none data-highlighted:bg-brand-soft"
                     >
                       <span className="truncate">{item.label}</span>
                       <ComboboxPrimitive.ChipRemove
@@ -82,7 +84,7 @@ export function Combobox({
                   <ComboboxPrimitive.Input
                     aria-label={label}
                     placeholder={chosen.length ? '' : placeholder}
-                    className={cn(inputClass, 'h-7 min-w-20 pl-2')}
+                    className={cn(inputClass, 'h-[calc(var(--control-md)-0.5rem)] min-w-20 pl-2')}
                   />
                 </>
               )}
@@ -107,7 +109,7 @@ export function Combobox({
           <ComboboxPrimitive.Popup
             data-slot="combobox-content"
             className={cn(
-              'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-md outline-none',
+              '[--outer-radius:var(--radius-lg)] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-md outline-none',
               'transition-[opacity,scale] duration-base ease-out data-ending-style:duration-press',
               'data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0',
               'motion-reduce:scale-100!',
@@ -121,7 +123,7 @@ export function Combobox({
                 <ComboboxPrimitive.Item
                   key={item.value}
                   value={item}
-                  className="flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-sm px-2 py-1 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
+                  className="flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 py-1 pr-[calc(--spacing(2)-1px)] pl-[calc(--spacing(2)+1px)] text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
                 >
                   <span className="min-w-0 flex-1">{item.label}</span>
                   <span className="grid size-4 shrink-0 place-items-center text-brand-text">

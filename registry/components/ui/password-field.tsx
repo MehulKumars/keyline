@@ -1,3 +1,5 @@
+'use client'
+
 import { Input } from '@base-ui/react/input'
 import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, useId, useState } from 'react'
@@ -68,7 +70,7 @@ export function PasswordField({
           aria-pressed={shown}
           disabled={disabled}
           onClick={() => setShown(!shown)}
-          className="hit-area grid size-7 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="hit-area grid aspect-square h-[calc(100%-0.375rem)] shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           {shown ? <EyeSlashIcon className="size-4" /> : <EyeIcon className="size-4" />}
         </button>

@@ -44,10 +44,10 @@ export function withoutUtilities(css: string): string {
 
 /** Takes the script out of the hook's source, with its constants filled in, so there is one place to change it. */
 function themeScript(source: string): string {
-  const value = (name: string) => new RegExp(`^const ${name} = '(.*)'$`, 'm').exec(source)?.[1]
+  const value = (name: string) => new RegExp(`^(?:export )?const ${name} = '(.*)'$`, 'm').exec(source)?.[1]
   const script = /^export const themeScript = `(.*)`$/m.exec(source)?.[1]
   const filled = script?.replace(/\$\{(\w+)\}/g, (all, name) => value(name) ?? all)
-  if (!filled || filled.includes('${')) throw new Error('themeScript in use-theme.ts could not be read')
+  if (!filled || filled.includes('${')) throw new Error('themeScript in theme-script.ts could not be read')
   return filled
 }
 
@@ -75,13 +75,22 @@ export function load(root: string): Kit {
         css: read(`${dist}/${t.id}.css`),
         fonts: Object.fromEntries(packages.map((n) => [n, versions[n] ?? 'latest'])),
         fontImports,
+        fontFaces: packages
+          .map((n) =>
+            read(`node_modules/${n}/index.css`)
+              .replaceAll('./files/', `./fonts/${n.split('/')[1]}/`)
+              .trim(),
+          )
+          .join('\n\n'),
       }
     }),
+    appLink: read('registry/lib/app-link.tsx'),
     tailwind: read(`${dist}/tailwind.css`),
     base,
     plainBase: `${withoutUtilities(base.slice(base.indexOf('@layer base')))
       .replace(/\n{3,}/g, '\n\n')
       .trim()}\n`,
+    classes: read('registry/styles/classes.css'),
     index: groups
       .map(
         (g) =>
@@ -121,6 +130,6 @@ ${groups
       .replace(/^---\n[\s\S]*?\n---\n+/, '')
       .replaceAll('`pnpm check-design`', 'The `check-design` script'),
     check: read('packages/check/dist/check.mjs'),
-    themeScript: themeScript(read('registry/hooks/use-theme.ts')),
+    themeScript: themeScript(read('registry/lib/theme-script.ts')),
   }
 }

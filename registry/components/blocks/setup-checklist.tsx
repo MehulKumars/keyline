@@ -1,3 +1,5 @@
+'use client'
+
 import { Collapsible } from '@base-ui/react/collapsible'
 import { CaretDownIcon, CheckIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
