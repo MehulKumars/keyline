@@ -134,6 +134,8 @@ importers:
 
   packages/check: {}
 
+  packages/mcp: {}
+
   packages/tokens: {}
 
 packages:
