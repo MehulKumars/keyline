@@ -1,0 +1,21 @@
+{
+  "name": "phone-onboarding",
+  "title": "Phone onboarding",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+  "useWhen": ["The first minute of a consumer app", "The answers build something the person can see"],
+  "avoidWhen": [
+    "Setting up a work tool: use Onboarding steps",
+    "Tasks over the first days: use Setup checklist"
+  ],
+  "rules": [
+    "Every step leaves something behind",
+    "The last step can be done later",
+    "No slides about features"
+  ],
+  "keywords": ["mobile", "first run", "welcome", "tutorial", "setup", "steps"],
+  "looks": {
+    "*": "lino"
+  }
+}

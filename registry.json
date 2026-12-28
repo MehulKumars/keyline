@@ -6195,6 +6195,25 @@
       ]
     },
     {
+      "name": "phone-stage",
+      "type": "registry:block",
+      "title": "Phone stage",
+      "description": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/phone-stage.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/phone-stage.tsx"
+        }
+      ]
+    },
+    {
       "name": "record-detail",
       "type": "registry:block",
       "title": "Record detail",
@@ -8151,6 +8170,205 @@
           "path": "registry/components/pages/landing-tool.tsx",
           "type": "registry:component",
           "target": "@components/pages/landing-tool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-camera",
+      "type": "registry:block",
+      "title": "Phone camera",
+      "description": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-camera.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-detail",
+      "type": "registry:block",
+      "title": "Phone detail",
+      "description": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-onboarding",
+      "type": "registry:block",
+      "title": "Phone onboarding",
+      "description": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/hold-button",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-onboarding.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-onboarding.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-paywall",
+      "type": "registry:block",
+      "title": "Phone paywall",
+      "description": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-paywall.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-paywall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-profile",
+      "type": "registry:block",
+      "title": "Phone profile",
+      "description": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-profile.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-screenshots",
+      "type": "registry:block",
+      "title": "Phone screenshots",
+      "description": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-screenshots.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-screenshots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-search",
+      "type": "registry:block",
+      "title": "Phone search",
+      "description": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+      "categories": [
+        "phone-pages"
+      ],
+      "dependencies": [
+        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/label",
+        "MehulKumars/keyline/no-results",
+        "MehulKumars/keyline/phone-stage",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-search.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-search.tsx"
         }
       ]
     },

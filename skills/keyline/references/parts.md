@@ -341,6 +341,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Overview: attention: {id, tone, title, detail?, action?}[], attentionTitle?, clear?, lead, figures: {label, value, note?}[], figuresTitle?, loading?
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
   - PageHeader: title, badge?, meta?, primary?: {label, icon?, onClick?, destructive?, disabled?}, actions?: {label, icon?, onClick?, destructive?, disabled?}[], tabs?, as?: 'h1'|'h2'
+- `phone-stage`: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
+  - PhoneStage: screens: {label, render}[]
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
   - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
@@ -537,6 +539,22 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
   - LandingLaunch: onSubscribe?
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+
+**Phone pages**
+- `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
+  - PhoneCamera: title, reason?, hint?, scene?, state?: 'ask'|'opening'|'live'|'taken'|'blocked'|'used', onUse?, onClose?
+- `phone-detail`: One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
+  - PhoneDetail: content?, days?: string[], sent?, onBack?, onAsk?
+- `phone-onboarding`: Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
+  - PhoneOnboarding: content?, step?, plants?: string[], onDone?
+- `phone-paywall`: What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
+  - PhonePaywall: content?, state?: 'offer'|'buying'|'declined'|'nothing-to-restore'|'bought', plan?, onBuy?, onRestore?, onClose?
+- `phone-profile`: One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
+  - PhoneProfile: person: {name, place, about?, months: number[], sightings: {id, bird, place, when, first?}[], following?}, own?, onSave?, frame?
+- `phone-screenshots`: A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
+  - PhoneScreenshots: content?, state?: 'ready'|'loading'|'empty', search?, chosen?: string[], frame?
+- `phone-search`: Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
+  - PhoneSearch: content?, search?, filters?, loading?, onBack?, onPick?, frame?
 
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
