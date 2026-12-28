@@ -1,0 +1,18 @@
+{
+  "name": "quiz-result",
+  "title": "Quiz result",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?",
+  "useWhen": [
+    "After a quiz or a check at the end of a chapter",
+    "A placement test that decides where to start"
+  ],
+  "avoidWhen": ["Two or three questions in a lesson: Quiz ends by itself", "Official grades: use a table"],
+  "rules": [
+    "Name the topic and link the lesson, not only the question",
+    "The score is a small line, never the headline"
+  ],
+  "keywords": ["score", "feedback", "test", "review", "assessment", "learning"],
+  "looks": { "*": "folio" }
+}

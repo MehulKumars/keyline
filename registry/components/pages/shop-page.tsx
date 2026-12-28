@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: someone whose coat has been on a chair for a year and who finally wants a hook.
  * What they came to do: buy one that holds, and know when it comes.
@@ -20,10 +22,12 @@ import {
   SHooks,
   Twine,
 } from '@/components/pages/shop-pictures'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
 import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { Toaster } from '@/components/ui/toast'
+import { Toaster, toast } from '@/components/ui/toast'
+import { addUp } from '@/lib/money'
+import { unwired } from '@/lib/unwired'
 
 /** Replace all of this with your own. */
 const content = {
@@ -129,7 +133,12 @@ const products = [
 
 const hook = content.leading
 
-export function ShopPage() {
+export interface ShopPageProps {
+  /** Opens the checkout with what is in the basket. */
+  onCheckout?: (lines: BasketLine[]) => void
+}
+
+export function ShopPage({ onCheckout }: ShopPageProps) {
   const [lines, setLines] = useState<BasketLine[]>([])
   const [open, setOpen] = useState(false)
   const count = lines.reduce((sum, l) => sum + l.quantity, 0)
@@ -148,7 +157,7 @@ export function ShopPage() {
               id,
               name: hook.name,
               detail: labels.map((v) => v?.label).join(', '),
-              price: hook.price + extra,
+              price: addUp([hook.price, extra]),
               quantity,
               media: <CoatHook finish={choice.finish === 'painted' ? 'painted' : 'raw'} />,
             },
@@ -260,9 +269,12 @@ export function ShopPage() {
               delivery={basketTotal(lines) >= 1500 ? 0 : 60}
               note="Send it back within 30 days, even with a hole drilled."
               action={
-                <a href="#checkout" className={buttonVariants({ size: 'lg' })}>
+                <Button
+                  size="lg"
+                  onClick={() => (onCheckout ? onCheckout(lines) : toast(unwired('ShopPage', 'onCheckout')))}
+                >
                   Go to checkout
-                </a>
+                </Button>
               }
               emptyAction={
                 <Button variant="outline" onClick={() => setOpen(false)}>

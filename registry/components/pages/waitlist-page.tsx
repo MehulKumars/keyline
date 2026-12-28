@@ -1,9 +1,12 @@
+'use client'
+
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 /** Replace with your own. Only promise dates you can keep: this is the first promise people see you make. */
 const content = {
@@ -72,12 +75,14 @@ function Kiln({ taken }: { taken: boolean }) {
 }
 
 export interface WaitlistPageProps {
-  /** Save the address. Throw to show that it did not arrive. */
+  /** Save the address. Throw to show that it did not arrive. Without it the page says that nothing was saved. */
   onJoin?: (email: string) => Promise<void>
 }
 
 export function WaitlistPage({ onJoin }: WaitlistPageProps) {
   const [joined, setJoined] = useState('')
+  const [typed, setTyped] = useState('')
+  const [gap, setGap] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -105,9 +110,11 @@ export function WaitlistPage({ onJoin }: WaitlistPageProps) {
               {!joined && (
                 <Form
                   onFormSubmit={async ({ email }) => {
+                    if (!onJoin) return setGap(unwired('WaitlistPage', 'onJoin'))
                     setState('sending')
                     try {
-                      await onJoin?.(String(email))
+                      await onJoin(String(email))
+                      setTyped(String(email))
                       setJoined(String(email))
                       setState('idle')
                     } catch {
@@ -120,6 +127,7 @@ export function WaitlistPage({ onJoin }: WaitlistPageProps) {
                     <div className="flex gap-2 max-sm:flex-col">
                       <Input
                         required
+                        defaultValue={typed}
                         type="email"
                         autoComplete="email"
                         className="h-control-lg flex-1 text-base max-sm:flex-none"
@@ -132,9 +140,9 @@ export function WaitlistPage({ onJoin }: WaitlistPageProps) {
                     <FieldError match="typeMismatch">
                       This needs an @ and a domain, like ana@studio.org.
                     </FieldError>
-                    {state === 'failed' && (
+                    {(gap || state === 'failed') && (
                       <p role="alert" className="text-destructive-text text-sm">
-                        That did not arrive. Try again in a minute.
+                        {gap || 'That did not arrive. Try again in a minute.'}
                       </p>
                     )}
                   </Field>

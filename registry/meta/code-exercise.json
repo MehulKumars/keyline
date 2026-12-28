@@ -1,0 +1,19 @@
+{
+  "name": "code-exercise",
+  "title": "Code exercise",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?",
+  "useWhen": ["Practice inside a lesson or a problem list", "Any task where code can be run and checked"],
+  "avoidWhen": [
+    "Picking an answer or a short text: use Exercise",
+    "Editing whole projects: use a real code editor"
+  ],
+  "rules": [
+    "Write each check as a sentence about the result, such as: an empty basket costs 0",
+    "Order hints from a question to nearly the answer",
+    "Run other people's code in a worker or a sandboxed frame, never on the page itself"
+  ],
+  "keywords": ["editor", "practice", "tests", "coding", "hints", "solution", "leetcode", "learning"],
+  "looks": { "*": "folio" }
+}

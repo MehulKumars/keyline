@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowLeftIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -32,6 +34,8 @@ export interface SplitInboxProps {
   /** Instead of the detail when nothing is selected. */
   placeholder?: ReactNode
   loading?: boolean
+  /** Raise this to open the item in a narrow place, when it was chosen outside the list. */
+  opened?: number
   /** Extra keys while the list has focus, such as E for archive. Return true when it did something. */
   onKey?: (event: KeyboardEvent, id: string) => boolean
   className?: string
@@ -51,11 +55,17 @@ export function SplitInbox({
   empty,
   placeholder = 'Choose one from the list. The up and down keys move through it.',
   loading,
+  opened = 0,
   onKey,
   className,
 }: SplitInboxProps) {
   // Only matters in a narrow place, where one of the two is on screen.
   const [reading, setReading] = useState(false)
+  const [known, setKnown] = useState(opened)
+  if (opened !== known) {
+    setKnown(opened)
+    setReading(true)
+  }
   const id = useId()
   const list = useRef<HTMLDivElement>(null)
   const pane = useRef<HTMLElement>(null)

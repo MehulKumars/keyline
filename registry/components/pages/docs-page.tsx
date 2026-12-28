@@ -1,3 +1,5 @@
+'use client'
+
 import { TagIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { DocsLayout } from '@/components/blocks/docs-layout'
@@ -64,7 +66,7 @@ function Body() {
       <CodeBlock
         filename="weather.ts"
         highlight={[3]}
-        code={`import { keep } from 'larder'
+        code={`import { keep } from '@example/larder'
 
 export const forecast = keep('forecast', async (town: string) => {
   const res = await fetch(\`https://weather.example/\${town}\`)

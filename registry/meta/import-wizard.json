@@ -1,0 +1,18 @@
+{
+  "name": "import-wizard",
+  "title": "Import wizard",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers \"how do I bring my list with me?\"",
+  "useWhen": ["People arrive with a spreadsheet of customers, guests, products or contacts"],
+  "avoidWhen": [
+    "Attaching a file as it is: use File drop",
+    "Fewer than about ten rows: let people type or paste them"
+  ],
+  "rules": [
+    "Give each field the other names it goes by, so the first guess is mostly right",
+    "A check returns how to fix the value, not only that it is wrong",
+    "Return rows the server refused, so the result is complete"
+  ],
+  "keywords": ["csv", "upload", "spreadsheet", "mapping", "columns", "bulk", "excel", "migrate"]
+}

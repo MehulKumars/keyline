@@ -27,9 +27,22 @@ function PartLink({ part, first, aside }: { part: PartLine; first?: boolean; asi
   )
 }
 
+/** What was searched last, so the column still shows it after opening one of the results. */
+let remembered = ''
+
+interface PartsIndexProps {
+  className?: string
+  hotkey?: boolean
+  /** Pass both when something beside the list follows the same search. */
+  query?: string
+  onQuery?: (query: string) => void
+}
+
 /** The list of every part. `/` jumps to the filter, arrows walk the list, Enter opens the first match. */
-export function PartsIndex({ className, hotkey }: { className?: string; hotkey?: boolean }) {
-  const [query, setQuery] = useState('')
+export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIndexProps) {
+  const [own, setOwn] = useState(hotkey ? remembered : '')
+  const query = given ?? own
+  const setQuery = onQuery ?? setOwn
   const box = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const go = useNavigate()
@@ -47,6 +60,10 @@ export function PartsIndex({ className, hotkey }: { className?: string; hotkey?:
     addEventListener('keydown', listen)
     return () => removeEventListener('keydown', listen)
   }, [hotkey])
+
+  useEffect(() => {
+    if (hotkey) remembered = query
+  }, [hotkey, query])
 
   // Opening a page deep in the list should show where you are.
   useEffect(() => {
@@ -137,10 +154,10 @@ export function PartsIndex({ className, hotkey }: { className?: string; hotkey?:
 }
 
 /** The fixed column beside the parts pages on wide screens. */
-export function PartsColumn() {
+export function PartsColumn(props: Pick<PartsIndexProps, 'query' | 'onQuery'>) {
   return (
     <aside className="sticky top-14 hidden h-[calc(100dvh-var(--spacing)*14)] border-r lg:block">
-      <PartsIndex hotkey className="h-full" />
+      <PartsIndex hotkey className="h-full" {...props} />
     </aside>
   )
 }

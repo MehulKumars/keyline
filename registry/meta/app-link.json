@@ -1,0 +1,20 @@
+{
+  "name": "app-link",
+  "title": "App link",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+  "useWhen": [
+    "Next, React Router or another router: put LinkProvider once around the app",
+    "Writing your own part that links to pages of the app: use AppLink in place of a"
+  ],
+  "avoidWhen": [
+    "A site of plain pages without a router",
+    "Styled links in text: use Link, which already includes it"
+  ],
+  "rules": [
+    "The router's link must take href. Wrap one that takes to",
+    "Pass navigate as well, for places that open a page without a link, such as the search in AppShell"
+  ],
+  "keywords": ["router", "next", "navigation", "href", "provider", "spa"]
+}

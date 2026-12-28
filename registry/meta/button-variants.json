@@ -1,0 +1,10 @@
+{
+  "name": "button-variants",
+  "title": "Button variants",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "The class names of Button, for links that look like buttons in server files and in Astro.",
+  "useWhen": ["A link must look like a button and the file is not a client component"],
+  "avoidWhen": ["Inside a client component: use Button with render"],
+  "keywords": ["link button", "server component", "astro", "class names"]
+}

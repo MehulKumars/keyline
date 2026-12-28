@@ -21,14 +21,22 @@ export interface SiteFooterProps {
 export function SiteFooter({ closing, links, note, className }: SiteFooterProps) {
   return (
     <footer data-slot="site-footer" className={cn('w-full border-t', className)}>
-      <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-14 px-4 pt-14 pb-8 sm:px-6 sm:pt-20 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div
+        className={cn(
+          'mx-auto grid w-full max-w-6xl gap-x-16 px-4 sm:px-6',
+          closing
+            ? 'gap-y-14 pt-14 pb-8 sm:pt-20 md:grid-cols-[minmax(0,1fr)_auto]'
+            : // Nothing large to say: the note and the links share one line, like a colophon.
+              'gap-y-5 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-baseline',
+        )}
+      >
         {closing &&
           (typeof closing === 'string' ? (
             <p className="type-display max-w-[18ch] text-balance text-5xl text-muted-foreground">{closing}</p>
           ) : (
             <div className="min-w-0">{closing}</div>
           ))}
-        <nav aria-label="Footer" className={cn(!closing && 'md:col-span-2')}>
+        <nav aria-label="Footer" className={cn(!closing && note && 'md:justify-self-end')}>
           <ul className={cn('flex flex-wrap gap-x-6 text-sm', closing && 'md:min-w-36 md:flex-col')}>
             {links.map((l) => (
               <li key={l.href}>
@@ -44,7 +52,11 @@ export function SiteFooter({ closing, links, note, className }: SiteFooterProps)
             ))}
           </ul>
         </nav>
-        {note && <div className="text-muted-foreground text-sm md:col-span-2">{note}</div>}
+        {note && (
+          <div className={cn('text-muted-foreground text-sm', closing ? 'md:col-span-2' : 'md:order-first')}>
+            {note}
+          </div>
+        )}
       </div>
     </footer>
   )

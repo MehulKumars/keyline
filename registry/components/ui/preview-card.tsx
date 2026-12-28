@@ -1,3 +1,5 @@
+'use client'
+
 import { PreviewCard as PreviewCardPrimitive } from '@base-ui/react/preview-card'
 import { cn } from '@/lib/cn'
 
@@ -15,7 +17,13 @@ export function PreviewCardContent({
   Pick<PreviewCardPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> & { className?: string }) {
   return (
     <PreviewCardPrimitive.Portal>
-      <PreviewCardPrimitive.Positioner className="z-50" side={side} align={align} sideOffset={sideOffset}>
+      <PreviewCardPrimitive.Positioner
+        className="z-50"
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={8}
+      >
         <PreviewCardPrimitive.Popup
           data-slot="preview-card-content"
           className={cn(

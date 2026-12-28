@@ -24,6 +24,7 @@ const calls = {
       return { field: 'password', message: 'This password does not match. Try again, or ask for a code.' }
   },
   onSendCode: wait,
+  onProvider: wait,
 }
 
 /** Try an address that starts with "new" or "code" to see the other two paths. */

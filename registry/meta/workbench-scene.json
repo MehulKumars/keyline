@@ -1,0 +1,22 @@
+{
+  "name": "workbench-scene",
+  "title": "Workbench scene",
+  "kind": "illustration",
+  "group": "Scenes",
+  "summary": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+  "useWhen": [
+    "The head of a page about tools, making or repair",
+    "Setup, maintenance or a changelog, where something is being worked on"
+  ],
+  "avoidWhen": [
+    "The site is down: use Under repair, which is smaller and says it faster",
+    "There is a real photo or a real screen to show: that is always better"
+  ],
+  "rules": [
+    "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+    "One per page, at the head of it",
+    "Leave the space around it empty: no panel, no border",
+    "Say what is being made in the headline"
+  ],
+  "keywords": ["tools", "workshop", "carpentry", "maintenance", "hero", "banner"]
+}

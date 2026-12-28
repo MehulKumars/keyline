@@ -1,5 +1,5 @@
 import type { Tokens } from './build-theme.ts'
-import { contrast, type Oklch } from './color.ts'
+import { contrast, difference, type Oklch } from './color.ts'
 
 /** Text and the surfaces it may sit on. WCAG AA asks for 4.5. */
 export const TEXT_PAIRS: [text: string, surfaces: string[]][] = [
@@ -22,6 +22,23 @@ export const LINE_PAIRS: [line: string, surfaces: string[]][] = [
   ['ring', ['background', 'card', 'panel']],
   ['active', ['background', 'card', 'panel']],
 ]
+
+/** Fills and what they lie on. When these match, a button or a hovered row disappears. */
+export const STEP_PAIRS: [fill: string, surfaces: string[]][] = [
+  ['muted', ['background', 'card', 'panel', 'popover']],
+  ['secondary', ['background', 'card', 'panel', 'popover']],
+  ['secondary-hover', ['secondary', 'background', 'card', 'panel', 'popover']],
+  ['accent', ['muted', 'background', 'card', 'panel', 'popover']],
+  ['sidebar-accent', ['sidebar']],
+  ...['brand', 'success', 'warning', 'destructive', 'info'].map((s): [string, string[]] => [
+    `${s}-soft`,
+    ['background', 'card', 'panel', 'popover'],
+  ]),
+  ['brand-soft-hover', ['brand-soft']],
+]
+
+/** The smallest step between two surfaces that people still see. */
+export const VISIBLE_STEP = 0.02
 
 export function readColor(v: string | undefined): Oklch {
   const m = v?.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)/)
@@ -48,4 +65,15 @@ export function measurePairs(tokens: Tokens): Measured[] {
       })),
     )
   return [...all(TEXT_PAIRS, 4.5), ...all(LINE_PAIRS, 3)]
+}
+
+/** Fills that cannot be told from the surface under them, on the finished tokens of one mode. */
+export function hiddenFills(tokens: Tokens): { fill: string; surface: string; step: number }[] {
+  return STEP_PAIRS.flatMap(([fill, surfaces]) =>
+    surfaces.map((surface) => ({
+      fill,
+      surface,
+      step: Number(difference(readColor(tokens[fill]), readColor(tokens[surface])).toFixed(4)),
+    })),
+  ).filter((p) => p.step < VISIBLE_STEP)
 }

@@ -1,0 +1,16 @@
+{
+  "name": "practice-page",
+  "title": "Practice page",
+  "kind": "page",
+  "group": "Learning pages",
+  "summary": "A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.",
+  "useWhen": ["A problem collection for a programming course", "Practice between lessons"],
+  "avoidWhen": ["One exercise in a lesson: use Code exercise in Lesson layout"],
+  "rules": [
+    "Drawn for the Primer theme",
+    "Name problems by what they do, not by a pun",
+    "Say what a problem trains, so people can pick on purpose"
+  ],
+  "keywords": ["leetcode", "problems", "practice", "coding", "editor", "learning platform"],
+  "looks": { "*": "primer" }
+}

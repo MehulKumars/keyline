@@ -1,0 +1,18 @@
+{
+  "name": "plan-change",
+  "title": "Plan change",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers \"what happens to my money and my things if I press this?\"",
+  "useWhen": ["Someone who already pays wants a larger or smaller plan"],
+  "avoidWhen": [
+    "Choosing a plan for the first time: use Pricing",
+    "Showing the plan and invoices: use Billing"
+  ],
+  "rules": [
+    "The amount shown is an estimate until the server says the same, so ask the server for the quote before charging",
+    "Say what happens to things over the limit with real numbers",
+    "A smaller plan starts when the paid time is over"
+  ],
+  "keywords": ["upgrade", "downgrade", "proration", "subscription", "switch plan", "billing"]
+}

@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
 import { createServer } from 'vite'
+import { themes as specs } from '../packages/tokens/src/themes.ts'
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -33,7 +34,7 @@ const { values, positionals } = parseArgs({
 const root = join(import.meta.dirname, '..')
 mkdirSync(join(root, 'shots'), { recursive: true })
 
-const ALL = ['primer', 'chalkline', 'folio', 'enamel', 'lino', 'nightshift']
+const ALL = specs.map((t) => t.id)
 const themes = values.themes === 'all' ? ALL : (values.themes as string).split(',')
 let port = values.port
 let close = async () => {}
@@ -64,27 +65,34 @@ for (const name of positionals.length ? positionals : ['']) {
         console.error(`${name}: ${e.message}`)
       })
       page.on('console', (m) => m.type() === 'error' && console.error(`${name}: ${m.text()}`))
-      const query = new URLSearchParams({
-        theme,
-        mode,
-        ...(values.demo && { demo: values.demo }),
-        ...(values.full && { full: '' }),
-      })
-      await page.goto(`http://localhost:${port}${values.path ?? `/bench/${name}`}?${query}`, {
-        waitUntil: 'networkidle',
-      })
-      if (!values.path)
-        await page.locator('[data-demo] > *').first().waitFor({ state: 'attached', timeout: 30_000 })
-      await page.evaluate(() => document.fonts.ready)
-      if (values.click) await page.getByRole('button', { name: values.click }).first().click()
-      if (values.hover) await page.getByText(values.hover).first().hover()
-      await page.waitForTimeout(Number(values.wait))
-      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-      if (wide > 0)
-        console.warn(`${name} ${theme} ${mode}: page scrolls sideways by ${wide}px at ${values.width}px`)
-      const file = `shots/${name || 'page'}-${theme}-${mode}-${values.width}.png`
-      await page.screenshot({ path: join(root, file), fullPage: !values.click })
-      console.log(file)
+      // One slow or broken page must not cost the rest of the run.
+      try {
+        const query = new URLSearchParams({
+          theme,
+          mode,
+          ...(values.demo && { demo: values.demo }),
+          ...(values.full && { full: '' }),
+        })
+        await page.goto(`http://localhost:${port}${values.path ?? `/bench/${name}`}?${query}`, {
+          waitUntil: 'networkidle',
+          timeout: 90_000,
+        })
+        if (!values.path)
+          await page.locator('[data-demo] > *').first().waitFor({ state: 'attached', timeout: 30_000 })
+        await page.evaluate(() => document.fonts.ready)
+        if (values.click) await page.getByRole('button', { name: values.click }).first().click()
+        if (values.hover) await page.getByText(values.hover).first().hover()
+        await page.waitForTimeout(Number(values.wait))
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+        if (wide > 0)
+          console.warn(`${name} ${theme} ${mode}: page scrolls sideways by ${wide}px at ${values.width}px`)
+        const file = `shots/${name || 'page'}-${theme}-${mode}-${values.width}.png`
+        await page.screenshot({ path: join(root, file), fullPage: !values.click })
+        console.log(file)
+      } catch (e) {
+        failed = true
+        console.error(`${name} ${theme} ${mode}: no picture. ${(e as Error).message.split('\n')[0]}`)
+      }
       await page.close()
     }
   }

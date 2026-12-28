@@ -1,0 +1,16 @@
+{
+  "name": "key-bindings",
+  "title": "Key bindings",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.",
+  "useWhen": ["Games played with keyboard and mouse", "Tools with shortcuts people may change"],
+  "avoidWhen": ["Only showing shortcuts: use Kbd in a table"],
+  "rules": [
+    "Save codes, not letters, so the keys stay in place on every keyboard",
+    "Write actions as the player says them: \"Open, pick up\", not \"Interact\"",
+    "Do not let the player leave with an action that has no key without telling them"
+  ],
+  "keywords": ["controls", "remap", "shortcuts", "keyboard", "rebind"],
+  "looks": { "*": "nightshift dark" }
+}

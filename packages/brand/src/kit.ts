@@ -208,7 +208,9 @@ export function makeKit(input: BrandInput): BrandKit {
     )}\n`,
   )
   const origin = input.url?.replace(/\/$/, '')
-  const full = (file: string) => (origin ? `${origin}/${file}` : `${base}${file}`)
+  // The address may already end in the folder the files are in.
+  const folder = origin?.endsWith(base.slice(0, -1)) ? '/' : base
+  const full = (file: string) => `${origin ?? ''}${origin ? folder : base}${file}`
   if (!origin)
     notes.push('No --url was given. Put the full address in og:image in head.html, or previews stay empty.')
   const title =

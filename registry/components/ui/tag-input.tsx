@@ -1,3 +1,5 @@
+'use client'
+
 import { Field as FieldPrimitive } from '@base-ui/react/field'
 import { XIcon } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
@@ -11,7 +13,10 @@ export interface TagInputProps {
   check?: (tag: string, tags: string[]) => string | undefined
   /** Most tags allowed. */
   max?: number
-  /** Sends every tag in a form under this name. */
+  /**
+   * Sends every tag under this name in `FormData`. Put it here and not on the Field around it.
+   * `onFormSubmit` of a Form does not see tags: keep them from `onValueChange`.
+   */
   name?: string
   /** Needed when there is no FieldLabel. */
   'aria-label'?: string
@@ -145,17 +150,21 @@ export function TagInput({
           }}
           onBlur={() => text.trim() && add(text)}
           onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return
+            // Enter also confirms a word in Japanese, Chinese and Korean typing. Safari says so only with code 229.
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return
             const last = tags.at(-1)
             if (event.key === 'Enter' && text.trim()) {
               event.preventDefault()
               add(text)
-            } else if (event.key === 'Backspace' && !text && last !== undefined) {
+            } else if (event.key === 'Backspace' && !event.repeat && !text && last !== undefined) {
+              // Not while the key is held: clearing the text must not run on into the tags.
               event.preventDefault()
               remove(last)
             }
           }}
-          className="h-7 w-24 min-w-0 flex-1 basis-24 bg-transparent px-2 outline-none placeholder:text-muted-foreground"
+          // As wide as its words, so it stays beside the last tag until it really needs a row of its own.
+          style={{ flexBasis: `${Math.min(40, text.length + 3)}ch` }}
+          className="h-7 w-0 min-w-12 max-w-full flex-1 bg-transparent px-2 outline-none placeholder:text-muted-foreground"
         />
       </div>
       {name && tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} />)}
