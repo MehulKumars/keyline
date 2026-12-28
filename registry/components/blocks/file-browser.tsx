@@ -182,6 +182,7 @@ export function FileBrowser({
     const on = sort.by === by
     const Arrow = sort.down ? ArrowDownIcon : ArrowUpIcon
     return (
+      // design-ok: a column heading that sorts
       <button
         type="button"
         aria-label={`Sort by ${label.toLowerCase()}`}

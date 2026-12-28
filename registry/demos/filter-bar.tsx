@@ -85,7 +85,7 @@ export function RepairJobs() {
               <Badge variant={j.state === 'ready' ? 'success' : j.state === 'parts' ? 'warning' : 'neutral'}>
                 {states.find((s) => s.value === j.state)?.label}
               </Badge>
-              <ItemMeta className="w-20 text-right">{days[j.due]}</ItemMeta>
+              <ItemMeta className="w-20 text-right max-sm:w-auto">{days[j.due]}</ItemMeta>
             </Item>
           ))}
         </ItemGroup>

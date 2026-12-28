@@ -216,6 +216,7 @@ export function FilterBar({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>{options(field)}</DropdownMenuContent>
               </DropdownMenu>
+              {/* design-ok: one half of a chip, as tall as the chip */}
               <button
                 type="button"
                 aria-label={`Remove filter ${field.label}`}

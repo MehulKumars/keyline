@@ -132,6 +132,7 @@ export function Notifications({
                             <span className="text-muted-foreground text-xs">{item.time}</span>
                           </span>
                         </a>
+                        {/* design-ok: the unread dot itself */}
                         <button
                           type="button"
                           aria-label={item.read ? 'Mark as unread' : 'Mark as read'}

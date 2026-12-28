@@ -57,7 +57,7 @@ export function RepairStand() {
   return (
     <Board
       label="Repairs"
-      className="h-96"
+      className="h-[26rem]"
       columns={[
         { id: 'in', title: 'Taken in' },
         { id: 'stand', title: 'On the stand', limit: 2 },

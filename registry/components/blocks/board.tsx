@@ -259,7 +259,7 @@ export function Board<T extends BoardCard>({
         aria-label={label}
         data-slot="board"
         className={cn(
-          'flex min-h-0 w-full snap-x snap-proximity gap-3 overflow-x-auto overscroll-x-contain pb-2',
+          'relative flex min-h-0 w-full snap-x snap-proximity gap-3 overflow-x-auto overscroll-x-contain pb-2',
           drag && 'cursor-grabbing select-none snap-none',
           className,
         )}

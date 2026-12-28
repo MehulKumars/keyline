@@ -86,7 +86,7 @@ export function Overview({
                           <span className="font-medium">{title}</span>
                           {detail && <span className="text-muted-foreground">{detail}</span>}
                         </div>
-                        {action}
+                        {action && <div className="pl-7.5 @md:pl-0">{action}</div>}
                       </li>
                     )
                   })}

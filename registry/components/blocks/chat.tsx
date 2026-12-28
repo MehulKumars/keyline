@@ -79,14 +79,17 @@ function inline(text: string, sources: ChatSource[]) {
     const source = /^ ?\[\d+\]$/.test(part) && sources[Number(part.trim().slice(1, -1)) - 1]
     if (source)
       return (
-        <a
-          key={i}
-          href={source.href}
-          title={source.title}
-          className="ml-1 inline-grid h-4.5 min-w-4.5 place-items-center rounded-xs bg-secondary px-1 align-[0.1em] text-xs tabular-nums hover:bg-secondary-hover"
-        >
-          {part.trim().slice(1, -1)}
-        </a>
+        <Fragment key={i}>
+          {/* Joined to the word before it, so a number never starts a line. */}
+          {'\u2060'}
+          <a
+            href={source.href}
+            title={source.title}
+            className="ml-1 inline-grid h-4.5 min-w-4.5 place-items-center rounded-xs bg-secondary px-1 align-[0.1em] text-xs tabular-nums hover:bg-secondary-hover"
+          >
+            {part.trim().slice(1, -1)}
+          </a>
+        </Fragment>
       )
     return part
   })
@@ -184,6 +187,7 @@ function Composer({
               <span className="truncate" title={file.name}>
                 {file.name}
               </span>
+              {/* design-ok: a cross inside a chip, smaller than any Button */}
               <button
                 type="button"
                 aria-label={`Remove ${file.name}`}
@@ -314,6 +318,7 @@ export function Chat({
                 <ul className="divide-y divide-border border-y">
                   {suggestions.map((text, i) => (
                     <li key={text}>
+                      {/* design-ok: a full-width row of a list */}
                       <button
                         type="button"
                         onClick={() => setDraft({ text, at: draft.at + i + 1 })}

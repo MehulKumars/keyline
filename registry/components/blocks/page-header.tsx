@@ -81,15 +81,15 @@ export function PageHeader({
   const rest = actions.filter((a) => !buttons.includes(a))
   return (
     <header data-slot="page-header" className={cn('@container w-full', tabs && 'border-b', className)}>
-      <div className={cn('flex items-start gap-x-6 gap-y-3', tabs && 'pb-3')}>
-        <div className="grid min-w-0 flex-1 gap-1">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-            <Title className="wrap-break-word min-w-0 font-semibold text-xl">{title}</Title>
-            {badge}
-          </div>
-          {meta && <div className="text-muted-foreground text-sm">{meta}</div>}
+      <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-6 gap-y-1', tabs && 'pb-3')}>
+        <div className="flex min-h-control-md min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+          <Title className="wrap-break-word min-w-0 font-semibold text-xl">{title}</Title>
+          {badge}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        {meta && (
+          <div className="col-span-2 row-start-2 text-muted-foreground text-sm @2xl:col-span-1">{meta}</div>
+        )}
+        <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 @2xl:row-span-2">
           <More actions={actions} className="@2xl:hidden" />
           <More actions={rest} className="hidden @2xl:inline-flex" />
           {buttons.map((a) => (
