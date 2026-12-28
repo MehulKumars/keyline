@@ -7157,6 +7157,7 @@
         "code-block"
       ],
       "packages": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ]
     },

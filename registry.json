@@ -8567,6 +8567,7 @@
         "learning"
       ],
       "dependencies": [
+        "@base-ui/react",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
