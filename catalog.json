@@ -2491,6 +2491,299 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "title": "Announcement bar",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One sentence of news above the header, with a link and a way to close it that is remembered. Answers \"did something change that matters to me?\"",
+      "useWhen": [
+        "News that changes what a visitor does today: new hours, an end date, a release",
+        "You were about to put a badge above the headline"
+      ],
+      "avoidWhen": [
+        "Something is wrong right now: use Alert",
+        "Feedback after a click: use Toast",
+        "News nobody needs to act on: put it in the changelog"
+      ],
+      "rules": [
+        "One sentence and one link",
+        "Give remember a new name for every new message",
+        "Take it down when it is old"
+      ],
+      "keywords": [
+        "banner",
+        "news",
+        "notice",
+        "top bar",
+        "promo"
+      ],
+      "source": "registry/components/blocks/announcement-bar.tsx",
+      "demo": "registry/demos/announcement-bar.tsx",
+      "demos": [
+        "CanBeClosed",
+        "AlwaysThere"
+      ],
+      "exports": [
+        "AnnouncementBar"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "closing-action",
+      "title": "Closing action",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+      "useWhen": [
+        "The end of a landing page",
+        "People like the thing but do not click: the reasons are written down here"
+      ],
+      "avoidWhen": [
+        "Many detailed questions: use Questions",
+        "Opening a page: use a hero"
+      ],
+      "rules": [
+        "The button has the same words as at the top",
+        "Say what the next screen is and how long it takes",
+        "Worries in the words people really use, answers in one line"
+      ],
+      "keywords": [
+        "cta",
+        "call to action",
+        "final section",
+        "objections",
+        "sign up"
+      ],
+      "source": "registry/components/blocks/closing-action.tsx",
+      "demo": "registry/demos/closing-action.tsx",
+      "demos": [
+        "CronWatcher",
+        "Short"
+      ],
+      "exports": [
+        "ClosingAction"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-demo",
+      "title": "Hero demo",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
+      "useWhen": [
+        "The core of the product can run in the page: a calculator, an editor, a planner, a converter",
+        "People understand it faster by trying than by reading"
+      ],
+      "avoidWhen": [
+        "The product needs an account or real data before it makes sense: use Hero statement",
+        "The thing is a game, a film or a place: use Hero media"
+      ],
+      "rules": [
+        "The slot takes a real, working piece, never a screenshot or a fake window",
+        "Start it half done, so there is something to change",
+        "The title says what it is in one line. No slogan",
+        "Keep the primary button of the page out of the demo"
+      ],
+      "keywords": [
+        "hero",
+        "landing",
+        "opening",
+        "live demo",
+        "interactive",
+        "product"
+      ],
+      "source": "registry/components/blocks/hero-demo.tsx",
+      "demo": "registry/demos/hero-demo.tsx",
+      "demos": [
+        "RoomBooker"
+      ],
+      "exports": [
+        "HeroDemo"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-media",
+      "title": "Hero media",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers \"what does it feel like?\"",
+      "useWhen": [
+        "Games, films, music, places, food: things chosen by how they feel",
+        "You have a strong still or a silent loop with room for words on one side"
+      ],
+      "avoidWhen": [
+        "The picture is a screenshot of software: use Hero demo",
+        "You have no real picture: use Hero statement"
+      ],
+      "rules": [
+        "Set calm to the side of the picture where nothing important is",
+        "Use tone=\"page\" for bright pictures and tone=\"dark\" for dark ones",
+        "Videos: autoPlay, muted, loop, playsInline and a poster, and show the poster only when reduced motion is on",
+        "Keep the title to the name or up to five words"
+      ],
+      "keywords": [
+        "hero",
+        "image",
+        "video",
+        "full bleed",
+        "game",
+        "film",
+        "cover"
+      ],
+      "source": "registry/components/blocks/hero-media.tsx",
+      "demo": "registry/demos/hero-media.tsx",
+      "demos": [
+        "GamePage"
+      ],
+      "exports": [
+        "HeroMedia"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-statement",
+      "title": "Hero statement",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "useWhen": [
+        "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
+        "There is no good picture yet"
+      ],
+      "avoidWhen": [
+        "People can try it on the page: use Hero demo",
+        "A picture says more than a sentence: use Hero media"
+      ],
+      "rules": [
+        "A full sentence with a verb, 12 to 25 words, about this product only",
+        "Do not colour single words",
+        "Put price, platforms and limits in the second column"
+      ],
+      "keywords": [
+        "hero",
+        "landing",
+        "opening",
+        "headline",
+        "text",
+        "typography"
+      ],
+      "source": "registry/components/blocks/hero-statement.tsx",
+      "demo": "registry/demos/hero-statement.tsx",
+      "demos": [
+        "BirdingLog",
+        "OnlyTheSentence"
+      ],
+      "exports": [
+        "HeroStatement"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "site-footer",
+      "title": "Site footer",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers \"is there anything else, and who is behind this?\"",
+      "useWhen": [
+        "The bottom of any public website",
+        "You want the page to end on a sentence people remember"
+      ],
+      "avoidWhen": [
+        "Inside an app: leave the footer out",
+        "The last push to act: use Closing action, and put this after it"
+      ],
+      "rules": [
+        "Link only to pages that exist",
+        "Write a closing line that could belong to no other product, or pass your mark",
+        "Keep the note to one line: who made it, the licence or the address"
+      ],
+      "keywords": [
+        "footer",
+        "links",
+        "copyright",
+        "bottom"
+      ],
+      "source": "registry/components/blocks/site-footer.tsx",
+      "demo": "registry/demos/site-footer.tsx",
+      "demos": [
+        "ClosingLine",
+        "WithMark"
+      ],
+      "exports": [
+        "SiteFooter"
+      ],
+      "needs": [
+        "cn",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "site-header",
+      "title": "Site header",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers \"where am I and where can I go?\"",
+      "useWhen": [
+        "The top of any public website, with up to about five links",
+        "Pages where one action must stay in reach on phones as well"
+      ],
+      "avoidWhen": [
+        "An app with many sections: use Sidebar",
+        "Links that open panels of more links: put a Navigation menu in the bar",
+        "A single landing page with nothing to go to: only place the logo"
+      ],
+      "rules": [
+        "One action, with the same words as the hero and the closing section",
+        "Set current on the page the visitor is on",
+        "Turn sticky on for long pages only"
+      ],
+      "keywords": [
+        "navbar",
+        "navigation",
+        "header",
+        "menu",
+        "top bar"
+      ],
+      "source": "registry/components/blocks/site-header.tsx",
+      "demo": "registry/demos/site-header.tsx",
+      "demos": [
+        "WhileScrolling",
+        "OnThePage"
+      ],
+      "exports": [
+        "SiteHeader"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "sheet"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "cn",
       "title": "cn",
       "kind": "lib",

@@ -67,6 +67,16 @@
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
+## Blocks (page sections)
+
+- [Announcement bar](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/announcement-bar.tsx): One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
+- [Closing action](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/closing-action.tsx): The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- [Hero demo](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-demo.tsx): An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
+- [Hero media](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-media.tsx): An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
+- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- [Site footer](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-footer.tsx): The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
+- [Site header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-header.tsx): The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
