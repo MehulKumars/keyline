@@ -478,6 +478,47 @@
       ]
     },
     {
+      "name": "bar-list",
+      "title": "Bar list",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Names ranked by an amount, with the rest added up in one row.",
+      "useWhen": [
+        "Top pages, sources, products or places",
+        "Long names that would not fit under a column"
+      ],
+      "avoidWhen": [
+        "Change over time: use Line chart",
+        "Parts of one whole: use Donut chart"
+      ],
+      "rules": [
+        "Set limit when the tail is long, so the total stays honest"
+      ],
+      "keywords": [
+        "ranking",
+        "top",
+        "leaderboard",
+        "horizontal bar",
+        "sources"
+      ],
+      "source": "registry/components/ui/bar-list.tsx",
+      "demo": "registry/demos/bar-list.tsx",
+      "demos": [
+        "BakerySales",
+        "PagesAsLinks",
+        "NothingYet"
+      ],
+      "exports": [
+        "BarList"
+      ],
+      "props": "BarList: label, items: {name, value, href?}[], unit, limit?, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "kind": "ui",
@@ -527,6 +568,84 @@
       ]
     },
     {
+      "name": "chart-card",
+      "title": "Chart card",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "A chart with the sentence it proves, a legend and a switch to the plain numbers.",
+      "useWhen": [
+        "Any chart on a report or dashboard that others will read"
+      ],
+      "avoidWhen": [
+        "A single figure: use Stat",
+        "A chart inside a card already: use the chart alone"
+      ],
+      "rules": [
+        "The title says the finding, the description says what is measured"
+      ],
+      "keywords": [
+        "report",
+        "figure",
+        "panel",
+        "table view",
+        "dashboard"
+      ],
+      "source": "registry/components/ui/chart-card.tsx",
+      "demo": "registry/demos/chart-card.tsx",
+      "demos": [
+        "WaterUse",
+        "LoadingNewNumbers"
+      ],
+      "exports": [
+        "ChartCard"
+      ],
+      "props": "ChartCard: title, description, table: {head: string[], rows}, legend?: {name, color}[], source?, loading?, as?: 'h2'|'h3'|'h4'",
+      "needs": [
+        "card",
+        "cn",
+        "table",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "cohort-table",
+      "title": "Cohort table",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Who came back, by when they joined, coloured by share.",
+      "useWhen": [
+        "Retention of customers or readers over months"
+      ],
+      "avoidWhen": [
+        "One group only: use Line chart",
+        "Activity per day: use Heatmap"
+      ],
+      "rules": [
+        "Leave out periods that are not over yet"
+      ],
+      "keywords": [
+        "retention",
+        "churn",
+        "triangle",
+        "returning"
+      ],
+      "source": "registry/components/ui/cohort-table.tsx",
+      "demo": "registry/demos/cohort-table.tsx",
+      "demos": [
+        "VegetableBoxes"
+      ],
+      "exports": [
+        "CohortTable"
+      ],
+      "props": "CohortTable: label, cohorts: {name, size, kept: number[]}[], period, unit",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "donut-chart",
       "title": "Donut chart",
       "kind": "ui",
@@ -561,6 +680,45 @@
       "packages": [
         "recharts"
       ]
+    },
+    {
+      "name": "funnel",
+      "title": "Funnel",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Steps people go through, with the loss between them said in words.",
+      "useWhen": [
+        "Checkout, sign-up or hiring, where people drop out"
+      ],
+      "avoidWhen": [
+        "Steps that can be done in any order: use Bar list",
+        "Progress of one person: use Stepper"
+      ],
+      "rules": [
+        "Say why people stopped in lost when it is known"
+      ],
+      "keywords": [
+        "conversion",
+        "drop-off",
+        "steps",
+        "checkout",
+        "signup"
+      ],
+      "source": "registry/components/ui/funnel.tsx",
+      "demo": "registry/demos/funnel.tsx",
+      "demos": [
+        "BikeRental",
+        "NothingYet"
+      ],
+      "exports": [
+        "Funnel"
+      ],
+      "props": "Funnel: label, steps: {name, value, lost?, reached?}[], unit, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "heatmap",
@@ -632,6 +790,158 @@
       ]
     },
     {
+      "name": "range-chart",
+      "title": "Range chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "The usual range as a band, with today's line on top.",
+      "useWhen": [
+        "Is today normal: load, sales, sleep, power use"
+      ],
+      "avoidWhen": [
+        "No history to build a range from: use Line chart",
+        "One figure with a limit: use Meter"
+      ],
+      "rules": [
+        "Say on the page how the usual range is worked out"
+      ],
+      "keywords": [
+        "band",
+        "typical",
+        "baseline",
+        "anomaly",
+        "confidence",
+        "percentile"
+      ],
+      "source": "registry/components/ui/range-chart.tsx",
+      "demo": "registry/demos/range-chart.tsx",
+      "demos": [
+        "CanteenQueue",
+        "WeekOfSleep"
+      ],
+      "exports": [
+        "RangeChart"
+      ],
+      "props": "RangeChart: label, data: {x, low, high, value?}[], current?, usual?, format?, height?",
+      "needs": [
+        "chart-base"
+      ],
+      "packages": []
+    },
+    {
+      "name": "ring",
+      "title": "Ring",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "One share of one whole, with the figure inside.",
+      "useWhen": [
+        "One goal or stock where the share is the news"
+      ],
+      "avoidWhen": [
+        "Three or more parts: use Donut chart",
+        "In a row or a list: use Meter",
+        "A task that is running: use Progress"
+      ],
+      "keywords": [
+        "circle",
+        "gauge",
+        "percent",
+        "goal",
+        "radial"
+      ],
+      "source": "registry/components/ui/ring.tsx",
+      "demo": "registry/demos/ring.tsx",
+      "demos": [
+        "SeatsSold",
+        "AlmostThere"
+      ],
+      "exports": [
+        "Ring"
+      ],
+      "props": "Ring: label, value, total, name, restName, format?, size?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "scatter-chart",
+      "title": "Scatter chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "One dot per thing on two measures, with the few that matter named.",
+      "useWhen": [
+        "Whether two numbers go together",
+        "Finding the ones that do not follow the rest"
+      ],
+      "avoidWhen": [
+        "One of the two is time: use Line chart",
+        "Fewer than about eight points: use Table"
+      ],
+      "rules": [
+        "Three groups at most",
+        "Name two or three points, never all"
+      ],
+      "keywords": [
+        "correlation",
+        "dots",
+        "outlier",
+        "xy",
+        "bubble"
+      ],
+      "source": "registry/components/ui/scatter-chart.tsx",
+      "demo": "registry/demos/scatter-chart.tsx",
+      "demos": [
+        "CoffeePrices"
+      ],
+      "exports": [
+        "ScatterChart"
+      ],
+      "props": "ScatterChart: label, points: {name, x, y, group?}[], xLabel, yLabel, named?: string[], formatX?, formatY?, height?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "small-multiples",
+      "title": "Small multiples",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "The same little line for many names on one scale, with one in colour.",
+      "useWhen": [
+        "More than five series",
+        "Showing how one differs from the rest"
+      ],
+      "avoidWhen": [
+        "Up to five lines that do not tangle: use Line chart",
+        "Exact values: use Table"
+      ],
+      "keywords": [
+        "trellis",
+        "facets",
+        "panels",
+        "grid of charts",
+        "compare"
+      ],
+      "source": "registry/components/ui/small-multiples.tsx",
+      "demo": "registry/demos/small-multiples.tsx",
+      "demos": [
+        "CoffeeCarts"
+      ],
+      "exports": [
+        "SmallMultiples"
+      ],
+      "props": "SmallMultiples: label, x: string[], series: {name, data: number[]}[], highlight?, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "sparkline",
       "title": "Sparkline",
       "kind": "ui",
@@ -660,6 +970,49 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "timeline-chart",
+      "title": "Timeline chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Spans on lanes, with zoom, for jobs that overlap and projects over weeks.",
+      "useWhen": [
+        "Which job blocked which",
+        "A plan with several people or teams"
+      ],
+      "avoidWhen": [
+        "Events without a length: use Timeline",
+        "Only totals matter: use Bar list"
+      ],
+      "keywords": [
+        "gantt",
+        "schedule",
+        "lanes",
+        "trace",
+        "jobs",
+        "roadmap",
+        "project plan"
+      ],
+      "source": "registry/components/ui/timeline-chart.tsx",
+      "demo": "registry/demos/timeline-chart.tsx",
+      "demos": [
+        "KitchenRefit",
+        "BuildJobs"
+      ],
+      "exports": [
+        "TimelineChart"
+      ],
+      "props": "TimelineChart: label, spans: {name, lane, start, end, state?: 'done'|'planned'|'failed'}[], formatTime, formatLength, tick, now?: {at, name}",
+      "needs": [
+        "button",
+        "chart-base",
+        "cn",
+        "use-box"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "data-table",
@@ -13647,6 +14000,46 @@
       "packages": [
         "class-variance-authority"
       ]
+    },
+    {
+      "name": "chart-base",
+      "title": "Chart base",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.",
+      "useWhen": [
+        "Drawing a chart type the ready parts do not cover, in your own SVG"
+      ],
+      "avoidWhen": [
+        "A recharts chart: use Chart"
+      ],
+      "keywords": [
+        "svg",
+        "axis",
+        "tooltip",
+        "keyboard"
+      ],
+      "source": "registry/lib/chart-base.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "plainNumber",
+        "clamp",
+        "ChartFigure",
+        "ChartPlot",
+        "pointerShare",
+        "niceTicks",
+        "ChartAxes",
+        "ChartReadout",
+        "ChartDot",
+        "linePath"
+      ],
+      "props": "ChartFigure: label, table?: {head: string[], rows}, empty?\nChartPlot: label, count, at, onAt, say, start?\nChartAxes: xTicks: {at, text}[], yTicks: {at, text}[], height\nChartReadout: x, y, title, rows: {name, value, color?}[], note?\nChartDot: x, y, color?",
+      "needs": [
+        "cn",
+        "empty"
+      ],
+      "packages": []
     },
     {
       "name": "cn",

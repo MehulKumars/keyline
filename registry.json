@@ -5105,6 +5105,26 @@
       ]
     },
     {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar list",
+      "description": "Names ranked by an amount, with the rest added up in one row.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/bar-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bar-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -5128,6 +5148,48 @@
       ]
     },
     {
+      "name": "chart-card",
+      "type": "registry:ui",
+      "title": "Chart card",
+      "description": "A chart with the sentence it proves, a legend and a switch to the plain numbers.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/card",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/table",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/chart-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cohort-table",
+      "type": "registry:ui",
+      "title": "Cohort table",
+      "description": "Who came back, by when they joined, coloured by share.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/cohort-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/cohort-table.tsx"
+        }
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "Donut chart",
@@ -5147,6 +5209,26 @@
           "path": "registry/components/ui/donut-chart.tsx",
           "type": "registry:ui",
           "target": "@ui/donut-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel",
+      "type": "registry:ui",
+      "title": "Funnel",
+      "description": "Steps people go through, with the loss between them said in words.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/funnel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/funnel.tsx"
         }
       ]
     },
@@ -5192,6 +5274,85 @@
       ]
     },
     {
+      "name": "range-chart",
+      "type": "registry:ui",
+      "title": "Range chart",
+      "description": "The usual range as a band, with today's line on top.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/range-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/range-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ring",
+      "type": "registry:ui",
+      "title": "Ring",
+      "description": "One share of one whole, with the figure inside.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/ring.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ring.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter chart",
+      "description": "One dot per thing on two measures, with the few that matter named.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/scatter-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scatter-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "small-multiples",
+      "type": "registry:ui",
+      "title": "Small multiples",
+      "description": "The same little line for many names on one scale, with one in colour.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/small-multiples.tsx",
+          "type": "registry:ui",
+          "target": "@ui/small-multiples.tsx"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
@@ -5207,6 +5368,31 @@
           "path": "registry/components/ui/sparkline.tsx",
           "type": "registry:ui",
           "target": "@ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline-chart",
+      "type": "registry:ui",
+      "title": "Timeline chart",
+      "description": "Spans on lanes, with zoom, for jobs that overlap and projects over weeks.",
+      "categories": [
+        "charts"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/timeline-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline-chart.tsx"
         }
       ]
     },
@@ -11886,6 +12072,26 @@
           "path": "registry/lib/button-variants.ts",
           "type": "registry:lib",
           "target": "@lib/button-variants.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-base",
+      "type": "registry:lib",
+      "title": "Chart base",
+      "description": "What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.",
+      "categories": [
+        "helpers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-base.tsx",
+          "type": "registry:lib",
+          "target": "@lib/chart-base.tsx"
         }
       ]
     },
