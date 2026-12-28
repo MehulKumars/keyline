@@ -28,6 +28,262 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person or team as a picture or initials, alone or in a group with an overflow count.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a state or a count, quiet by default, in six tones.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A panel with header, action, content and footer for one thing that stands on its own.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Source with a filename, copy, wrap toggle and marked lines.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value, turns into a tick and tells screen readers.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Names and values of one record, as rows or a grid.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline between groups, across or down.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A callout in the page for information, success, warnings and errors, with actions.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "The state of a list or screen with nothing in it: what will be here and the first step.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How much of a fixed amount is in use, turning amber then red with words.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar for how far a task has got, with an unknown-length state.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Grey shapes with a shimmer that hold the layout while content loads.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
