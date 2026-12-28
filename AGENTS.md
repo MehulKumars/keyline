@@ -68,6 +68,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Actions**
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 
+**Assistant**
+- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
+- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
+- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
+
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
 
@@ -111,6 +118,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Forms**
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
+- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
@@ -123,12 +131,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
+- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
 - `select`: Pick one from a short known list that opens on click.
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
+- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+
+**Media**
+- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
@@ -137,6 +152,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `command`: A search box over actions, inline or as a Ctrl K palette.
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
@@ -229,6 +245,14 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
 
+**Booking**
+- `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
+- `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
+- `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
+
+**Company**
+- `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
@@ -246,6 +270,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
+**Shop**
+- `basket`: What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers "what am I paying, and for what?"
+- `checkout`: Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers "what do you need from me, and what will it cost in the end?"
+- `order-status`: An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers "where is it, and do I have to do something?"
+- `product-detail`: One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers "is this the right one, and when do I have it?"
+- `product-list`: Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers "what do you have, and what would you pick?"
 
 **Showcase**
 - `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
@@ -302,6 +333,18 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
 
+**Booking**
+- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+
+**Company pages**
+- `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
+- `contact-page`: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
+- `help-page`: Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers "how do I fix this now?"
+- `legal-page`: Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers "what am I agreeing to, and what changed?"
+- `pricing-page`: A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers "what will this really cost me?"
+- `status-page`: Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers "is it broken, or is it me?"
+- `waitlist-page`: One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers "what am I signing up for, and when?"
+
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
 - `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
@@ -316,6 +359,9 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Shop**
+- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
 
 **Showcase**
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
@@ -340,10 +386,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Helpers**
 - `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
+- `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.
