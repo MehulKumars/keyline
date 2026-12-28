@@ -1,0 +1,16 @@
+{
+  "name": "save-slots",
+  "title": "Save slots",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.",
+  "useWhen": ["Games with more than one save", "Several players on one device"],
+  "avoidWhen": ["Versions of a document: use Timeline", "Files: use File browser"],
+  "rules": [
+    "Name the place, not the slot number. People remember where they were",
+    "The game's own save is first and cannot be overwritten by hand",
+    "Say why a save cannot be opened, and what to do"
+  ],
+  "keywords": ["load", "save", "continue", "profile", "autosave"],
+  "looks": { "*": "nightshift dark" }
+}

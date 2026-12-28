@@ -25,7 +25,8 @@ const content = {
   name: 'Thaw',
   title: 'Know what is in the freezer',
   detail: 'Take a photo as you put it in. Thaw writes the label, counts the weeks and says when to eat it.',
-  action: { label: 'Get Thaw', href: '#get' },
+  /** The link to your page in the store. */
+  action: { label: 'Get Thaw', href: 'https://example.com/get-thaw' },
   facts: ['iPhone and Android', 'Free for one freezer'],
   shelves: [
     {
@@ -65,7 +66,12 @@ const Get = ({ size = 'lg' }: { size?: 'md' | 'lg' }) => (
 /** The edge of a phone around a real, small screen. */
 function Phone({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn('w-full max-w-88 rounded-2xl bg-foreground p-2.5 shadow-lg', className)}>
+    <div
+      className={cn(
+        'w-full max-w-88 rounded-2xl bg-foreground p-2.5 shadow-lg dark:bg-border-strong',
+        className,
+      )}
+    >
       <div className="overflow-hidden rounded-inner-2 bg-background [--outer-radius:var(--radius-2xl)]">
         <div className="flex justify-center pt-3">
           <span className="h-1.5 w-16 rounded-full bg-border-strong" />
@@ -301,7 +307,10 @@ export function LandingApp() {
               monthly: 1,
               yearly: 8,
               action: (
-                <a href="#more" className={buttonVariants({ variant: 'outline' })}>
+                <a
+                  href="https://example.com/more-freezers"
+                  className={buttonVariants({ variant: 'outline' })}
+                >
                   Add a second freezer
                 </a>
               ),
@@ -323,11 +332,11 @@ export function LandingApp() {
       </main>
       <SiteFooter
         links={[
-          { label: 'How long things keep', href: '#keep' },
-          { label: 'Privacy', href: '#privacy' },
+          { label: 'How long things keep', href: 'https://example.com/how-long' },
+          { label: 'Privacy', href: 'https://example.com/privacy' },
           { label: 'Write to us', href: 'mailto:hello@example.com' },
         ]}
-        note="Made by two people with one small freezer."
+        note="Thaw is invented for this page."
       />
     </>
   )

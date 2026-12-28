@@ -6,7 +6,13 @@ const at = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@tokens': at('./packages/tokens/src'), '@': at('./registry') } },
+  resolve: {
+    alias: {
+      '@tokens': at('./packages/tokens/src'),
+      '@': at('./registry'),
+      'virtual:parts': at('./tests/stand-ins/virtual-parts.ts'),
+    },
+  },
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx}'],

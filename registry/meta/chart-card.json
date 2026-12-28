@@ -1,0 +1,11 @@
+{
+  "name": "chart-card",
+  "title": "Chart card",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "A chart with the sentence it proves, a legend and a switch to the plain numbers.",
+  "useWhen": ["Any chart on a report or dashboard that others will read"],
+  "avoidWhen": ["A single figure: use Stat", "A chart inside a card already: use the chart alone"],
+  "rules": ["The title says the finding, the description says what is measured"],
+  "keywords": ["report", "figure", "panel", "table view", "dashboard"]
+}

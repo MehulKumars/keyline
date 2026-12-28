@@ -1,8 +1,8 @@
 import { Fragment, Suspense, use, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { cn } from '@/lib/cn'
-import { Command, LongCode } from '../code'
-import { addCommand, loadCatalog, type Part, partByName, parts, repoUrl } from '../lib/catalog'
+import { Command, CopyPrompt, LongCode } from '../code'
+import { addCommand, loadCatalog, type Part, partByName, parts, promptFor, repoUrl } from '../lib/catalog'
 import { useTitle } from '../lib/hooks'
 import { loadSource } from '../lib/sources'
 import { PartsColumn } from '../parts-index'
@@ -91,7 +91,10 @@ function Sheet({ name }: { name: string }) {
         <h1 className="type-display text-4xl">{part.title}</h1>
         <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">{part.summary}</p>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <Command>{addCommand(part.name)}</Command>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <Command>{addCommand(part.name)}</Command>
+            <CopyPrompt>{promptFor(part)}</CopyPrompt>
+          </div>
           {part.demos.length > 0 && (
             <Segmented label="Show the demos in" value={view} onChange={setView} options={VIEWS} />
           )}

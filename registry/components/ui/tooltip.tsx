@@ -18,7 +18,7 @@ export function TooltipContent({
   shortcut,
   side = 'top',
   align = 'center',
-  sideOffset = 6,
+  sideOffset = 8,
   ...props
 }: Omit<TooltipPrimitive.Popup.Props, 'className'> &
   Pick<TooltipPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> & {

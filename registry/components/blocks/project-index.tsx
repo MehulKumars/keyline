@@ -25,7 +25,9 @@ export interface ProjectIndexProps extends Omit<ComponentProps<'section'>, 'titl
  * list. On phones every picture sits under its own name.
  */
 export function ProjectIndex({ title, projects, className, ...props }: ProjectIndexProps) {
-  const [at, setAt] = useState(0)
+  // Nothing fades before someone has pointed at a project, so the page never arrives half faded.
+  const [pointed, setAt] = useState<number | null>(null)
+  const at = pointed ?? 0
   return (
     <section data-slot="project-index" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
       <h2 className="text-muted-foreground">{title}</h2>
@@ -45,16 +47,22 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
                   {p.name}
                 </AppLink>
               </h3>
-              <p className="mt-2 flex flex-wrap justify-between gap-x-6">
+              {/* The note keeps its own column, so it stands in the same place however long the line is. */}
+              <p className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6">
                 <span className="max-w-[46ch]">{p.line}</span>
-                {p.note && <span className="text-muted-foreground tabular-nums">{p.note}</span>}
+                {p.note && (
+                  <span className="max-w-[16ch] text-right text-muted-foreground tabular-nums">{p.note}</span>
+                )}
               </p>
             </div>
             <div className="max-lg:mt-4 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:right-0 lg:w-[38%] lg:pt-6">
               <div
                 className={cn(
                   'image-edge aspect-[4/3] overflow-hidden rounded-xl lg:sticky lg:top-24',
-                  'transition-opacity duration-base ease-out lg:opacity-0 lg:group-data-active/project:opacity-100',
+                  // They lie on top of each other. A hidden one leaves the page after its fade, so a clip in it stops.
+                  'lg:hidden lg:opacity-0 lg:group-data-active/project:block lg:group-data-active/project:opacity-100',
+                  pointed !== null &&
+                    'transition-[opacity,display] transition-discrete duration-base ease-out lg:group-data-active/project:starting:opacity-0',
                 )}
               >
                 {p.media}

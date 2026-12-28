@@ -1,0 +1,16 @@
+{
+  "name": "game-settings",
+  "title": "Game settings",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.",
+  "useWhen": ["The settings of a game, from the main menu or the pause menu"],
+  "avoidWhen": ["Two or three settings: put them in Game menu", "Settings of an app: use Settings section"],
+  "rules": [
+    "Changes apply at once. Never ask to save them",
+    "Put accessibility first, and offer it before the first scene",
+    "Say what a setting costs or changes, not only its name"
+  ],
+  "keywords": ["options", "graphics", "audio", "accessibility", "controls", "gamepad"],
+  "looks": { "*": "nightshift dark" }
+}

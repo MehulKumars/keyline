@@ -1,0 +1,11 @@
+{
+  "name": "funnel",
+  "title": "Funnel",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Steps people go through, with the loss between them said in words.",
+  "useWhen": ["Checkout, sign-up or hiring, where people drop out"],
+  "avoidWhen": ["Steps that can be done in any order: use Bar list", "Progress of one person: use Stepper"],
+  "rules": ["Say why people stopped in lost when it is known"],
+  "keywords": ["conversion", "drop-off", "steps", "checkout", "signup"]
+}
