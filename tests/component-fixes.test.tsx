@@ -9,6 +9,10 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { FileDrop } from '@/components/ui/file-drop'
 import { Form } from '@/components/ui/form'
 import { LoopVideo } from '@/components/ui/loop-video'
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { Slider } from '@/components/ui/slider'
+import { Textarea } from '@/components/ui/textarea'
+import { money } from '@/lib/money'
 
 /* jsdom has no layout, so it lacks these. Everything counts as on screen. */
 class Observer {
@@ -150,4 +154,53 @@ it('keeps the name of a button while it is loading', () => {
     </>,
   )
   expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy()
+})
+
+it('gives a form the words of a textarea that has its own name', () => {
+  const send = vi.fn()
+  render(
+    <Form onFormSubmit={send}>
+      <Field>
+        <FieldLabel>Note</FieldLabel>
+        <Textarea name="note" id="note" defaultValue="Two high chairs" />
+      </Field>
+      <button type="submit">Send</button>
+    </Form>,
+  )
+  expect(screen.getByText('Note').getAttribute('for')).toBe('note')
+  fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+  expect(send.mock.lastCall?.[0]).toEqual({ note: 'Two high chairs' })
+})
+
+it('names a slider after the label of its field', () => {
+  render(
+    <Field>
+      <FieldLabel>Volume</FieldLabel>
+      <Slider defaultValue={40} />
+    </Field>,
+  )
+  // Without layout the thumb counts as hidden, so the link to the label is checked and not the name.
+  const slider = screen.getByRole('slider', { hidden: true })
+  expect(slider.hasAttribute('aria-label')).toBe(false)
+  expect(document.getElementById(slider.getAttribute('aria-labelledby') ?? '')?.textContent).toBe('Volume')
+})
+
+it('opens the sidebar and says so, also when the trigger has its own onClick', () => {
+  const press = vi.fn()
+  render(
+    <SidebarProvider storageKey="component-fixes">
+      <SidebarTrigger onClick={press} />
+    </SidebarProvider>,
+  )
+  const trigger = screen.getByRole('button', { name: 'Toggle sidebar' })
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.click(trigger)
+  expect(press).toHaveBeenCalledOnce()
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
+})
+
+it('writes money with the decimals its currency has', () => {
+  expect(money(480)).toBe('₹480')
+  expect(money(4.5, 'GBP', 'en-GB')).toBe('£4.50')
+  expect(money(1.255, 'KWD', 'en')).toContain('1.255')
 })

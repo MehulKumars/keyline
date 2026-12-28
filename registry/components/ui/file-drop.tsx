@@ -185,7 +185,7 @@ export function FileList({
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.round(file.progress)}
-                  className="h-1 flex-1 overflow-hidden rounded-full bg-secondary-hover"
+                  className="rtl:-scale-x-100 h-1 flex-1 overflow-hidden rounded-full bg-secondary-hover"
                 >
                   <span
                     className="block h-full bg-active transition-[translate] duration-base ease-out"

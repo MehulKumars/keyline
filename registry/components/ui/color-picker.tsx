@@ -200,7 +200,7 @@ export function ColorPicker({
           max={360}
           text={`${Math.round(color.h)} degrees`}
           background={paint.hue}
-          onChange={(h) => change({ h: h % 360 })}
+          onChange={(h) => change({ h })}
         />
         {alpha && (
           <Strip
@@ -232,7 +232,12 @@ export function ColorPicker({
             if (next && typed.replace('#', '').length >= 6) change(alpha ? next : { ...next, a: 1 })
             setText(typed)
           }}
-          onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+          onKeyDown={(event) => {
+            const next = event.key === 'Enter' && text !== null ? readHex(text) : null
+            if (!next) return
+            event.preventDefault()
+            change(alpha ? next : { ...next, a: 1 })
+          }}
           onBlur={() => {
             const next = text === null ? null : readHex(text)
             if (next) change(alpha ? next : { ...next, a: 1 })

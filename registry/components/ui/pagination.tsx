@@ -42,7 +42,13 @@ export function Pagination({ page, count, onPageChange, hrefFor, className, ...p
         {label}
       </a>
     ) : (
-      <button type="button" disabled={off} {...shared}>
+      <button
+        type="button"
+        {...shared}
+        // Not `disabled`: the arrow that was just pressed would drop the focus.
+        aria-disabled={off || undefined}
+        onClick={() => off || onPageChange?.(to)}
+      >
         {label}
       </button>
     )

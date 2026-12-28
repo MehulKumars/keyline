@@ -9,7 +9,7 @@ export interface Box {
   radius: number
 }
 
-/** The size of an element while it is on the page. Null before the first measurement and on the server. */
+/** The size of an element that is there from the first render. Null before that and on the server. */
 export function useBox(ref: RefObject<Element | null>) {
   const [box, setBox] = useState<Box | null>(null)
   useLayoutEffect(() => {

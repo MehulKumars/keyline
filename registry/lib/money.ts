@@ -3,7 +3,6 @@ export function money(amount: number, currency = 'INR', locale = 'en-IN') {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-    maximumFractionDigits: 2,
+    trailingZeroDisplay: 'stripIfInteger',
   }).format(amount)
 }

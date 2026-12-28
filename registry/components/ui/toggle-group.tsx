@@ -13,7 +13,7 @@ const Segmented = createContext<{ value: readonly string[]; pill: string } | nul
 export type ToggleGroupProps = Omit<ToggleGroupPrimitive.Props<string>, 'className'> & {
   className?: string
   /**
-   * `segmented` picks exactly one, with a pill that slides to it.
+   * `segmented` keeps one chosen, with a pill that slides to it. Give it a `value` or a `defaultValue`.
    * `plain` is a row of toggles; add `multiple` to press several.
    */
   variant?: 'segmented' | 'plain'
@@ -44,7 +44,9 @@ export function ToggleGroup({
         }}
         className={cn(
           'inline-flex max-w-full items-center',
-          segmented ? 'h-control-md gap-0.5 rounded-md bg-accent p-[0.1875rem] dark:bg-muted' : 'flex-wrap gap-1',
+          segmented
+            ? 'h-control-md gap-0.5 rounded-md bg-accent p-[0.1875rem] dark:bg-muted'
+            : 'flex-wrap gap-1',
           className,
         )}
         {...props}

@@ -22,6 +22,8 @@ export interface ToastOptions {
 function show(type: string | undefined, title: ReactNode, { action, ...options }: ToastOptions = {}) {
   const id: string = manager.add({
     ...options,
+    // Said out loud, or a reused id keeps the words of the toast before.
+    description: options.description,
     title,
     type,
     priority: type === 'error' ? 'high' : 'low',
@@ -54,7 +56,12 @@ export const toast = Object.assign(
         success: string | ((value: T) => string)
         error: string | ((error: unknown) => string)
       },
-    ) => manager.promise(promise, text),
+    ) => {
+      const done = manager.promise(promise, text)
+      // The toast has told the person. Whoever awaits it still gets the error.
+      done.catch(() => {})
+      return done
+    },
     dismiss: (id?: string) => manager.close(id),
   },
 )
