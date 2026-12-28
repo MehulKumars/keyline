@@ -4890,6 +4890,149 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "type": "registry:block",
+      "title": "Announcement bar",
+      "description": "One sentence of news above the header, with a link and a way to close it that is remembered. Answers \"did something change that matters to me?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/announcement-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/announcement-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "closing-action",
+      "type": "registry:block",
+      "title": "Closing action",
+      "description": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/closing-action.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/closing-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-demo",
+      "type": "registry:block",
+      "title": "Hero demo",
+      "description": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/hero-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/hero-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-media",
+      "type": "registry:block",
+      "title": "Hero media",
+      "description": "An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers \"what does it feel like?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/hero-media.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/hero-media.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-statement",
+      "type": "registry:block",
+      "title": "Hero statement",
+      "description": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/hero-statement.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/hero-statement.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site footer",
+      "description": "The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers \"is there anything else, and who is behind this?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/link"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/site-footer.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site header",
+      "description": "The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers \"where am I and where can I go?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/site-header.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/site-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "use-box",
       "type": "registry:hook",
       "title": "useBox",

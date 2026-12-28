@@ -1,0 +1,129 @@
+import { ListIcon } from '@phosphor-icons/react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import { cn } from '@/lib/cn'
+
+export interface HeaderLink {
+  label: string
+  href: string
+  /** The page the visitor is on. */
+  current?: boolean
+}
+
+export interface SiteHeaderProps {
+  logo: ReactNode
+  /** Where the logo goes. */
+  home?: string
+  /** What the logo link is called for people who cannot see it. */
+  homeLabel: string
+  /** Up to about five. More belongs in the footer. */
+  links: HeaderLink[]
+  /** One button. It stays in the bar on phones too. */
+  action?: ReactNode
+  /** Stays at the top, and gets a line under it once the page has moved. */
+  sticky?: boolean
+  className?: string
+}
+
+export function SiteHeader({
+  logo,
+  home = '/',
+  homeLabel,
+  links,
+  action,
+  sticky,
+  className,
+}: SiteHeaderProps) {
+  const edge = useRef<HTMLDivElement>(null)
+  const [moved, setMoved] = useState(false)
+  const [open, setOpen] = useState(false)
+
+  // A watched line above the bar, so nothing runs on every scroll step.
+  useEffect(() => {
+    if (!sticky || !edge.current) return
+    const watch = new IntersectionObserver(([e]) => setMoved(e ? !e.isIntersecting : false))
+    watch.observe(edge.current)
+    return () => watch.disconnect()
+  }, [sticky])
+
+  return (
+    <>
+      <div ref={edge} aria-hidden className="-mb-px h-px" />
+      <header
+        data-slot="site-header"
+        data-moved={moved || undefined}
+        className={cn(
+          'w-full border-transparent border-b bg-background',
+          sticky && 'sticky top-0 z-40 transition-colors duration-quick data-moved:border-border',
+          className,
+        )}
+      >
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+          <a href={home} aria-label={homeLabel} className="mr-auto flex min-h-11 items-center rounded-sm">
+            {logo}
+          </a>
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    aria-current={l.current ? 'page' : undefined}
+                    className="flex h-control-md items-center rounded-md px-3 text-muted-foreground text-sm transition-colors duration-quick hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {action && <div className="flex shrink-0 items-center md:ml-2">{action}</div>}
+          {links.length > 0 && (
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger
+                render={<Button variant="ghost" size="icon" aria-label="Open menu" />}
+                className="-mr-2 md:hidden"
+              >
+                <ListIcon />
+              </SheetTrigger>
+              {/* From the bottom, where the thumb already is. */}
+              <SheetContent side="bottom" className="md:hidden">
+                <SheetHeader>
+                  <SheetTitle className="font-normal text-base text-muted-foreground">Menu</SheetTitle>
+                </SheetHeader>
+                <SheetBody>
+                  <nav aria-label="Main">
+                    <ul className="divide-y border-t">
+                      {links.map((l) => (
+                        <li key={l.href}>
+                          <a
+                            href={l.href}
+                            aria-current={l.current ? 'page' : undefined}
+                            onClick={() => setOpen(false)}
+                            className="block rounded-sm py-3.5 font-medium text-xl aria-[current=page]:text-brand-text"
+                          >
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </SheetBody>
+                {action && <SheetFooter className="*:flex-1">{action}</SheetFooter>}
+              </SheetContent>
+            </Sheet>
+          )}
+        </div>
+      </header>
+    </>
+  )
+}
