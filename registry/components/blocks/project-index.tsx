@@ -54,7 +54,9 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
               <div
                 className={cn(
                   'image-edge aspect-[4/3] overflow-hidden rounded-xl lg:sticky lg:top-24',
-                  'transition-opacity duration-base ease-out lg:opacity-0 lg:group-data-active/project:opacity-100',
+                  // They lie on top of each other. A hidden one leaves the page after its fade, so a clip in it stops.
+                  'transition-[opacity,display] transition-discrete duration-base ease-out lg:hidden lg:opacity-0',
+                  'lg:group-data-active/project:block lg:group-data-active/project:opacity-100 lg:group-data-active/project:starting:opacity-0',
                 )}
               >
                 {p.media}

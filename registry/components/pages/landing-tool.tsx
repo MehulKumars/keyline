@@ -23,8 +23,8 @@ const content = {
   links: [
     { label: 'Checks', href: '#checks' },
     { label: 'Compared', href: '#compared' },
-    { label: 'Documentation', href: '#docs' },
-    { label: 'Source', href: '#source' },
+    { label: 'Documentation', href: 'https://example.com/drydock/docs' },
+    { label: 'Source', href: 'https://example.com/drydock/source' },
   ],
   action: { label: 'Install Drydock', href: '#install' },
   title: 'See what a Postgres migration will lock before you run it',
@@ -228,7 +228,7 @@ export function LandingTool() {
               {
                 title: 'Try it on your last migration',
                 body: 'One program with no server. It does not need a database to give the first answer.',
-                picture: <CodeBlock code="npx @you/drydock check db/migrations" defaultWrap />,
+                picture: <CodeBlock code="npx @example/drydock check db/migrations" defaultWrap />,
               },
               {
                 title: 'Add it to your checks',
@@ -236,7 +236,7 @@ export function LandingTool() {
                 picture: (
                   <CodeBlock
                     filename=".github/workflows/check.yml"
-                    code={'- uses: actions/checkout@v5\n- run: npx @you/drydock check --changed'}
+                    code={'- uses: actions/checkout@v5\n- run: npx @example/drydock check --changed'}
                   />
                 ),
               },

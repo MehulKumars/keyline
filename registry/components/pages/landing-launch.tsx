@@ -218,8 +218,8 @@ export function LandingLaunch({
       <SiteFooter
         closing="Made by few, for whoever turns up."
         links={[
-          { label: 'Last year’s tables', href: '#last-year' },
-          { label: 'How to behave', href: '#conduct' },
+          { label: 'Last year’s tables', href: 'https://example.com/last-year' },
+          { label: 'How to behave', href: 'https://example.com/conduct' },
           { label: 'Write to us', href: 'mailto:fair@example.com' },
         ]}
         note="The fair is invented for this page."
