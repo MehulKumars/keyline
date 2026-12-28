@@ -1,0 +1,10 @@
+{
+  "name": "chart-base",
+  "title": "Chart base",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.",
+  "useWhen": ["Drawing a chart type the ready parts do not cover, in your own SVG"],
+  "avoidWhen": ["A recharts chart: use Chart"],
+  "keywords": ["svg", "axis", "tooltip", "keyboard"]
+}

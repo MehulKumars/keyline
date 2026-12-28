@@ -1,0 +1,273 @@
+'use client'
+
+import { MinusIcon, PlusIcon, WarningIcon } from '@phosphor-icons/react'
+import { useEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { useBox } from '@/hooks/use-box'
+import { ChartFigure, ChartPlot, clamp } from '@/lib/chart-base'
+import { cn } from '@/lib/cn'
+
+export interface TimelineSpan {
+  name: string
+  /** Who or what it runs on. Lanes appear in the order they first come up. */
+  lane: string
+  /** Milliseconds since 1970, or any number `formatTime` understands. */
+  start: number
+  end: number
+  /** `planned` is drawn hollow, `failed` in the warning colour with an icon. */
+  state?: 'done' | 'planned' | 'failed'
+}
+
+export interface TimelineChartProps {
+  label: string
+  spans: TimelineSpan[]
+  /** For the axis and the readout. */
+  formatTime: (time: number) => string
+  /** How long something took: "4 min", "3 weeks". */
+  formatLength: (length: number) => string
+  /** Distance between lines on the axis when not zoomed in. */
+  tick: number
+  /** Draws a line at this time, with a word on it. */
+  now?: { at: number; name: string }
+  className?: string
+}
+
+const ROW = 34
+const ZOOM = [1, 2, 4, 8]
+const WORD = { done: '', planned: 'planned', failed: 'failed' }
+
+/** What ran when, on which lane, and what overlapped. Plus and minus zoom, arrow keys go from span to span. */
+export function TimelineChart({
+  label,
+  spans,
+  formatTime,
+  formatLength,
+  tick,
+  now,
+  className,
+}: TimelineChartProps) {
+  const [at, setAt] = useState<number | null>(null)
+  const [level, setLevel] = useState(0)
+  const scroller = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const box = useBox(track)
+  const zoom = ZOOM[level] as number
+  const sorted = [...spans].sort((a, b) => a.start - b.start || a.end - b.end)
+  const low = Math.floor(Math.min(...spans.map((s) => s.start)) / tick) * tick
+  const high = Math.max(
+    low + tick,
+    Math.ceil(Math.max(...spans.map((s) => s.end), now?.at ?? -Infinity) / tick) * tick,
+  )
+  const x = (time: number) => ((time - low) / (high - low)) * 100
+
+  // Spans that overlap inside one lane go on rows of their own.
+  const names = [...new Set(spans.map((s) => s.lane))]
+  const lanes = names.map((name) => {
+    const ends: number[] = []
+    const rows = new Map<TimelineSpan, number>()
+    for (const span of sorted.filter((s) => s.lane === name)) {
+      const free = ends.findIndex((end) => end <= span.start)
+      const row = free < 0 ? ends.length : free
+      ends[row] = span.end
+      rows.set(span, row)
+    }
+    return { name, rows, height: ends.length * ROW + 10 }
+  })
+
+  const step = tick / zoom
+  const ticks = Array.from({ length: Math.round((high - low) / step) + 1 }, (_, i) => low + i * step)
+  const every = Math.max(1, Math.ceil((ticks.length * 64) / (box?.width || 640)))
+  const span = at === null ? undefined : sorted[at]
+  const say = (s?: TimelineSpan) =>
+    s
+      ? `${s.name} on ${s.lane}, ${formatTime(s.start)} to ${formatTime(s.end)}, ${formatLength(s.end - s.start)}${s.state && s.state !== 'done' ? `, ${WORD[s.state]}` : ''}`
+      : ''
+  const change = (by: number) => setLevel((l) => clamp(l + by, 0, ZOOM.length - 1))
+
+  // Keep the span being read in the middle while moving or zooming.
+  useEffect(() => {
+    const el = scroller.current
+    if (!el || !span || level === 0 || !el.contains(document.activeElement)) return
+    const middle = ((x((span.start + span.end) / 2) / 100) * (track.current?.offsetWidth ?? 0)) | 0
+    el.scrollLeft = middle - el.clientWidth / 2
+  })
+
+  return (
+    <ChartFigure
+      data-slot="timeline-chart"
+      label={label}
+      empty={!spans.length}
+      className={className}
+      table={{
+        head: ['Name', 'Lane', 'Start', 'End', 'Length', 'State'],
+        rows: sorted.map((s) => [
+          s.name,
+          s.lane,
+          formatTime(s.start),
+          formatTime(s.end),
+          formatLength(s.end - s.start),
+          s.state ?? 'done',
+        ]),
+      }}
+    >
+      <div className="mb-3 flex items-center gap-1">
+        <p aria-hidden className="mr-auto min-w-0 text-muted-foreground text-sm tabular-nums">
+          {span ? (
+            <>
+              <span className="font-medium text-foreground">{span.name}</span>, {formatTime(span.start)} to{' '}
+              {formatTime(span.end)}, {formatLength(span.end - span.start)}
+              {span.state && span.state !== 'done' && `, ${WORD[span.state]}`}
+            </>
+          ) : (
+            `${formatTime(low)} to ${formatTime(high)}`
+          )}
+        </p>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Zoom out"
+          disabled={level === 0}
+          onClick={() => change(-1)}
+        >
+          <MinusIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Zoom in"
+          disabled={level === ZOOM.length - 1}
+          onClick={() => change(1)}
+        >
+          <PlusIcon />
+        </Button>
+      </div>
+      <div className="grid @lg:grid-cols-[8rem_minmax(0,1fr)]">
+        <div aria-hidden className="@max-lg:hidden">
+          {lanes.map((lane) => (
+            <div
+              key={lane.name}
+              style={{ height: lane.height }}
+              className="flex items-center border-border border-t pr-3 text-sm"
+            >
+              <span className="truncate" title={lane.name}>
+                {lane.name}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div ref={scroller} className="overflow-x-auto overflow-y-hidden">
+          <ChartPlot
+            ref={track}
+            label={`${label}. Plus and minus zoom`}
+            count={sorted.length}
+            at={at}
+            onAt={setAt}
+            say={(i) => say(sorted[i])}
+            onKeyDown={(e) => {
+              if (e.key === '+' || e.key === '=') change(1)
+              else if (e.key === '-') change(-1)
+              else return
+              e.preventDefault()
+            }}
+            className="touch-auto pb-7 outline-offset-0"
+            style={{ width: `${zoom * 100}%` }}
+          >
+            {ticks.map((t, i) => (
+              <span
+                key={t}
+                className="absolute top-0 bottom-7 w-px bg-border"
+                style={{ left: `${x(t)}%`, translate: `${-x(t)}% 0` }}
+              >
+                {i % every === 0 && (
+                  <span
+                    className="absolute top-full mt-1.5 whitespace-nowrap text-muted-foreground text-xs tabular-nums"
+                    style={{ transform: `translateX(${-x(t)}%)` }}
+                  >
+                    {formatTime(t)}
+                  </span>
+                )}
+              </span>
+            ))}
+            {lanes.map((lane) => (
+              <div
+                key={lane.name}
+                className="relative border-border border-t @max-lg:pt-5 @max-lg:box-content"
+                style={{ height: lane.height }}
+              >
+                <span className="absolute top-1 left-0 bg-background pr-2 text-muted-foreground text-xs @lg:hidden">
+                  {lane.name}
+                </span>
+                <div className="relative h-full">
+                  {[...lane.rows].map(([s, row]) => {
+                    const i = sorted.indexOf(s)
+                    const width = ((x(s.end) - x(s.start)) / 100) * (box?.width ?? 640)
+                    // A name goes inside only when it fits with air on both sides, else after the bar.
+                    const inside = width > s.name.length * 7.2 + 20
+                    const failed = s.state === 'failed'
+                    return (
+                      <div
+                        key={`${s.name}${s.start}`}
+                        className="absolute flex items-center"
+                        onPointerEnter={() => setAt(i)}
+                        style={{
+                          left: `${x(s.start)}%`,
+                          width: `${x(s.end) - x(s.start)}%`,
+                          top: 5 + row * ROW + (ROW - 26) / 2,
+                          height: 26,
+                        }}
+                      >
+                        <span
+                          className={cn(
+                            'flex h-full w-full min-w-1 items-center rounded-sm border text-xs',
+                            inside && 'px-2',
+                            s.state === 'planned'
+                              ? 'border-muted-foreground border-dashed bg-background'
+                              : failed
+                                ? 'border-destructive bg-destructive/20'
+                                : 'border-chart-1 bg-chart-1/25',
+                            at === i && 'outline-2 outline-foreground outline-offset-1',
+                          )}
+                        >
+                          {inside && <Name span={s} />}
+                        </span>
+                        {!inside && (
+                          <span
+                            className={cn(
+                              'pointer-events-none absolute bg-background px-1.5 text-xs',
+                              x(s.end) > 80 ? 'right-full' : 'left-full',
+                            )}
+                          >
+                            <Name span={s} />
+                          </span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+            {now && (
+              <span
+                className="absolute top-0 bottom-7 border-foreground border-l-2"
+                style={{ left: `${x(now.at)}%` }}
+              >
+                <span className="-translate-x-1/2 absolute top-full mt-1 rounded-sm bg-foreground px-1.5 py-0.5 text-background text-xs">
+                  {now.name}
+                </span>
+              </span>
+            )}
+          </ChartPlot>
+        </div>
+      </div>
+    </ChartFigure>
+  )
+}
+
+function Name({ span }: { span: TimelineSpan }) {
+  return (
+    <span className="flex items-center gap-1 whitespace-nowrap text-foreground">
+      {span.state === 'failed' && <WarningIcon weight="bold" className="size-3.5 text-destructive-text" />}
+      {span.name}
+    </span>
+  )
+}

@@ -1,0 +1,10 @@
+{
+  "name": "timeline-chart",
+  "title": "Timeline chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Spans on lanes, with zoom, for jobs that overlap and projects over weeks.",
+  "useWhen": ["Which job blocked which", "A plan with several people or teams"],
+  "avoidWhen": ["Events without a length: use Timeline", "Only totals matter: use Bar list"],
+  "keywords": ["gantt", "schedule", "lanes", "trace", "jobs", "roadmap", "project plan"]
+}
