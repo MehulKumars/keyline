@@ -1,0 +1,1203 @@
+/*
+ * Keyline as ready classes, for sites without React and without Tailwind.
+ * Import after a theme and the base layer:
+ *
+ *   <link rel="stylesheet" href="keyline/theme.css">
+ *   <link rel="stylesheet" href="keyline/base.css">
+ *   <link rel="stylesheet" href="keyline/classes.css">
+ *
+ * Everything sits in a layer, so any rule of your own wins without tricks.
+ * How to use it: docs/without-react.md
+ */
+@layer base, keyline;
+
+@layer keyline {
+  /* ---------- Reset and plain tags ---------- */
+
+  :where(*, ::before, ::after) {
+    box-sizing: border-box;
+  }
+  :where(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote, pre, fieldset, hr) {
+    margin: 0;
+  }
+  :where(fieldset) {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(legend) {
+    padding: 0;
+  }
+  :where(button, input, select, textarea) {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  :where(img, svg, video, canvas, iframe) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(img, video) {
+    height: auto;
+  }
+  :where(hr) {
+    height: 0;
+    border: 0 solid var(--border);
+    border-top-width: 1px;
+  }
+  :where(h1, h2) {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+  }
+  :where(h1) {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    letter-spacing: var(--text-4xl--letter-spacing);
+  }
+  :where(h2) {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    letter-spacing: var(--text-2xl--letter-spacing);
+  }
+  :where(h3) {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: var(--text-lg--line-height);
+    letter-spacing: var(--text-lg--letter-spacing);
+  }
+  :where(h4, h5, h6) {
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--text-base--line-height);
+  }
+  :where(small) {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    letter-spacing: var(--text-sm--letter-spacing);
+  }
+  :where(strong, b) {
+    font-weight: 600;
+  }
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  :where(pre > code) {
+    font-size: inherit;
+  }
+  :where(a) {
+    border-radius: var(--radius-xs);
+    color: var(--brand-text);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-line);
+    text-underline-offset: 0.2em;
+  }
+  :where(a:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  /* ---------- Text ---------- */
+
+  :where(.k-display-1, .k-display-2, .k-display-3) {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    text-wrap: balance;
+  }
+  :where(.k-display-1) {
+    font-size: var(--text-6xl);
+    line-height: var(--text-6xl--line-height);
+    letter-spacing: var(--text-6xl--letter-spacing);
+  }
+  :where(.k-display-2) {
+    font-size: var(--text-5xl);
+    line-height: var(--text-5xl--line-height);
+    letter-spacing: var(--text-5xl--letter-spacing);
+  }
+  :where(.k-display-3) {
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
+    letter-spacing: var(--text-4xl--letter-spacing);
+  }
+  :where(.k-lead) {
+    max-width: 38rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    letter-spacing: var(--text-lg--letter-spacing);
+  }
+  :where(.k-muted) {
+    color: var(--muted-foreground);
+  }
+
+  /* ---------- Layout ---------- */
+
+  :where(.k-container) {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  :where(.k-container[data-size="sm"]) {
+    max-width: 46rem;
+  }
+  @media (min-width: 40rem) {
+    :where(.k-container) {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+
+  :where(.k-stack, .k-panel) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.k-stack, .k-panel) > :where(.k-button, .k-badge) {
+    align-self: flex-start;
+  }
+  :where(.k-row) {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+  }
+  :where(.k-row[data-align="between"]) {
+    justify-content: space-between;
+  }
+  :where(.k-row[data-align="end"]) {
+    justify-content: flex-end;
+  }
+  :where(.k-stack[data-gap="sm"], .k-row[data-gap="sm"]) {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  :where(.k-stack[data-gap="lg"], .k-row[data-gap="lg"]) {
+    gap: calc(var(--spacing) * 8);
+  }
+  :where(.k-stack[data-gap="xl"], .k-row[data-gap="xl"]) {
+    gap: calc(var(--spacing) * 16);
+  }
+
+  :where(.k-panel) {
+    padding: calc(var(--spacing) * 5);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+    box-shadow: var(--elevation-panel);
+    color: var(--card-foreground);
+  }
+
+  /* Rows with a line between them. */
+  :where(.k-list) {
+    padding: 0;
+    list-style: none;
+  }
+  :where(.k-list > li) {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  :where(.k-list > li + li) {
+    border-top: 1px solid var(--border);
+  }
+
+  /* ---------- Button ---------- */
+
+  :where(.k-button) {
+    --k-ink: var(--primary-foreground);
+    --k-press: 0.97;
+    position: relative;
+    display: inline-flex;
+    height: var(--control-md);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    padding: 0 calc(var(--spacing) * 3.5);
+    border: 0 solid var(--border-strong);
+    border-radius: var(--radius-md);
+    appearance: none;
+    background: var(--primary);
+    color: var(--k-ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+    text-decoration: none;
+    transition: var(--duration-press) var(--ease-out);
+    transition-property: scale, background-color, border-color, color, box-shadow, opacity;
+    user-select: none;
+    white-space: nowrap;
+  }
+  :where(.k-button > svg) {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  :where(.k-button:has(> svg:first-child)) {
+    padding-left: calc(var(--spacing) * 3);
+  }
+  :where(.k-button:has(> svg:last-child)) {
+    padding-right: calc(var(--spacing) * 3);
+  }
+
+  :where(.k-button[data-size="sm"]) {
+    height: var(--control-sm);
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 2.5);
+    border-radius: var(--radius-sm);
+  }
+  :where(.k-button[data-size="sm"] > svg) {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+  }
+  :where(.k-button[data-size="sm"]:has(> svg:first-child)) {
+    padding-left: calc(var(--spacing) * 2);
+  }
+  :where(.k-button[data-size="sm"]:has(> svg:last-child)) {
+    padding-right: calc(var(--spacing) * 2);
+  }
+  :where(.k-button[data-size="lg"]) {
+    height: var(--control-lg);
+    padding-inline: calc(var(--spacing) * 5);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-base);
+    letter-spacing: var(--text-base--letter-spacing);
+    line-height: var(--text-base--line-height);
+  }
+  :where(.k-button[data-size="lg"] > svg) {
+    width: 1.125em;
+    height: 1.125em;
+  }
+  :where(.k-button[data-size="lg"]:has(> svg:first-child)) {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  :where(.k-button[data-size="lg"]:has(> svg:last-child)) {
+    padding-right: calc(var(--spacing) * 4);
+  }
+  /* Only an icon inside. Give it an aria-label. */
+  :where(.k-button[data-size="icon"]) {
+    width: var(--control-md);
+    padding: 0;
+  }
+  :where(.k-button[data-size="icon-sm"]) {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    border-radius: var(--radius-sm);
+  }
+
+  :where(.k-button:hover) {
+    background: var(--primary-hover);
+  }
+  :where(.k-button[data-variant="secondary"]) {
+    --k-ink: var(--secondary-foreground);
+    background: var(--secondary);
+  }
+  :where(.k-button[data-variant="secondary"]:hover) {
+    background: var(--secondary-hover);
+  }
+  :where(.k-button[data-variant="outline"]) {
+    --k-ink: var(--foreground);
+    border-width: 1px;
+    background: var(--background);
+  }
+  :where(.k-button[data-variant="outline"]:hover) {
+    background: var(--muted);
+  }
+  :where(.k-button[data-variant="ghost"]) {
+    --k-ink: var(--foreground);
+    background: transparent;
+  }
+  :where(.k-button[data-variant="ghost"]:hover) {
+    background: var(--accent);
+  }
+  :where(.k-button[data-variant="soft"]) {
+    --k-ink: var(--brand-text);
+    background: var(--brand-soft);
+  }
+  :where(.k-button[data-variant="soft"]:hover) {
+    background: var(--brand-soft-hover);
+  }
+  :where(.k-button[data-variant="destructive"]) {
+    --k-ink: var(--destructive-foreground);
+    background: var(--destructive);
+  }
+  :where(.k-button[data-variant="destructive"]:hover) {
+    background: var(--destructive-hover);
+  }
+  :where(.k-button[data-variant="link"]) {
+    --k-ink: var(--brand-text);
+    --k-press: 1;
+    height: auto;
+    padding-inline: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-line);
+    text-underline-offset: 4px;
+  }
+  :where(.k-button[data-variant="link"]:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  :where(.k-button:active:not(:disabled, [aria-disabled="true"], [aria-busy="true"])) {
+    scale: var(--k-press);
+  }
+  :where(.k-button:is(:disabled, [aria-disabled="true"])) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* The label keeps its room, so the button does not change width while it waits. */
+  :where(.k-button[aria-busy="true"]) {
+    color: transparent;
+    cursor: progress;
+    opacity: 1;
+  }
+  :where(.k-button[aria-busy="true"])::before {
+    position: absolute;
+    top: calc(50% - 7px);
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    border: 1.75px solid color-mix(in oklab, var(--k-ink) 22%, transparent);
+    border-top-color: var(--k-ink);
+    border-radius: 50%;
+    animation: k-turn 700ms linear infinite;
+    content: "";
+  }
+
+  /* ---------- Form controls ---------- */
+
+  :where(.k-input) {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-md);
+    padding: 0 calc(var(--spacing) * 3);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    appearance: none;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+    transition: border-color var(--duration-quick);
+  }
+  :where(.k-input)::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  :where(.k-input:hover) {
+    border-color: var(--muted-foreground);
+  }
+  :where(.k-input:focus-visible) {
+    border-color: var(--ring);
+    outline: 2px solid var(--ring);
+    outline-offset: -1px;
+  }
+  :where(.k-input:is([aria-invalid="true"], :user-invalid)) {
+    border-color: var(--destructive);
+  }
+  :where(.k-input:disabled) {
+    border-color: var(--input);
+    background-color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  :where(textarea.k-input) {
+    height: auto;
+    min-height: calc(var(--spacing) * 20);
+    max-height: calc(var(--spacing) * 60);
+    padding-block: calc(var(--spacing) * 2);
+    field-sizing: content;
+    resize: none;
+  }
+  @supports not (field-sizing: content) {
+    :where(textarea.k-input) {
+      resize: vertical;
+    }
+  }
+  :where(select.k-input:not([multiple], [size])) {
+    --k-arrow: var(--muted-foreground);
+    padding-right: calc(var(--spacing) * 8);
+    background-image:
+      linear-gradient(45deg, transparent 40%, var(--k-arrow) 40% 60%, transparent 60%),
+      linear-gradient(-45deg, transparent 40%, var(--k-arrow) 40% 60%, transparent 60%);
+    background-position:
+      right calc(var(--spacing) * 3 + 4.5px) top calc(50% + 1px),
+      right calc(var(--spacing) * 3) top calc(50% + 1px);
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  :where(.k-check) {
+    position: relative;
+    display: inline-grid;
+    width: calc(var(--spacing) * 4.5);
+    height: calc(var(--spacing) * 4.5);
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-xs);
+    appearance: none;
+    background: var(--background);
+    cursor: pointer;
+    transition: var(--duration-quick);
+    transition-property: background-color, border-color, scale;
+  }
+  :where(.k-check)::before {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+    background: var(--active-foreground);
+    content: "";
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    opacity: 0;
+    scale: 0.5;
+    transition: var(--duration-quick) var(--ease-out);
+    transition-property: opacity, scale;
+  }
+  :where(.k-check:hover) {
+    border-color: var(--muted-foreground);
+  }
+  :where(.k-check:active:not(:disabled)) {
+    scale: 0.95;
+  }
+  :where(.k-check:is(:checked, :indeterminate):not([type="radio"])) {
+    border-color: var(--active);
+    background: var(--active);
+  }
+  :where(.k-check:is(:checked, :indeterminate))::before {
+    opacity: 1;
+    scale: 1;
+  }
+  :where(.k-check:indeterminate)::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z'/%3E%3C/svg%3E");
+  }
+  :where(.k-check[type="radio"]) {
+    border-radius: 50%;
+  }
+  :where(.k-check[type="radio"])::before {
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+    border-radius: 50%;
+    background: var(--active);
+    mask: none;
+  }
+  /* A group of radios with none chosen counts as :indeterminate. */
+  :where(.k-check[type="radio"]:indeterminate)::before {
+    opacity: 0;
+  }
+  :where(.k-check[type="radio"]:checked) {
+    border-color: var(--active);
+  }
+
+  :where(.k-switch) {
+    position: relative;
+    display: inline-flex;
+    width: calc(var(--spacing) * 9);
+    height: calc(var(--spacing) * 5);
+    flex-shrink: 0;
+    padding: calc(var(--spacing) * 0.5);
+    border-radius: 999px;
+    appearance: none;
+    background: var(--input);
+    cursor: pointer;
+    transition: background-color var(--duration-quick);
+  }
+  :where(.k-switch)::before {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow: var(--elevation-xs);
+    content: "";
+    transition: translate var(--duration-quick) var(--ease-out);
+  }
+  :where(.dark .k-switch:not(.light .k-switch))::before {
+    background: var(--foreground);
+  }
+  :where(.k-switch:checked) {
+    background: var(--active);
+  }
+  :where(.k-switch:checked)::before {
+    background: var(--active-foreground);
+    translate: calc(var(--spacing) * 4) 0;
+  }
+  :where(.k-check:is([aria-invalid="true"], :user-invalid)) {
+    border-color: var(--destructive);
+  }
+  :where(.k-switch:is([aria-invalid="true"], :user-invalid)) {
+    outline: 2px solid var(--destructive);
+  }
+  :where(.k-check:disabled, .k-switch:disabled) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* A label around a checkbox or switch puts the words beside it. */
+  :where(label:has(> .k-check, > .k-switch)) {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /* Fingers get 44px, and nothing looks different. */
+  :where(.k-button, .k-check, .k-switch)::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    content: "";
+    translate: -50% -50%;
+  }
+  @media (pointer: coarse) {
+    :where(.k-button, .k-check, .k-switch)::after {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    :where(.k-input) {
+      font-size: max(1rem, 16px);
+    }
+  }
+
+  /* Label, control, help and error. The error takes the place of the help, so nothing jumps. */
+  :where(.k-field) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1.5);
+  }
+  :where(.k-field > label:not(:has(> .k-check, > .k-switch)), .k-field > legend) {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+  :where(.k-help, .k-error) {
+    font-size: var(--text-xs);
+    letter-spacing: var(--text-xs--letter-spacing);
+    line-height: var(--text-xs--line-height);
+  }
+  :where(.k-help) {
+    color: var(--muted-foreground);
+  }
+  :where(.k-error) {
+    display: none;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 1.5);
+    color: var(--destructive-text);
+  }
+  :where(.k-error)::before {
+    width: calc(var(--spacing) * 3.5);
+    height: calc(var(--spacing) * 3.5);
+    flex-shrink: 0;
+    margin-top: calc(var(--spacing) * 0.5);
+    background: currentColor;
+    content: "";
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  :where(.k-field:has(:is([aria-invalid="true"], :user-invalid)) > .k-error) {
+    display: flex;
+  }
+  :where(.k-field:has(> .k-error):has(:is([aria-invalid="true"], :user-invalid)) > .k-help) {
+    display: none;
+  }
+
+  /* ---------- Badge ---------- */
+
+  :where(.k-badge) {
+    display: inline-flex;
+    max-width: 100%;
+    height: calc(var(--spacing) * 5.5);
+    flex-shrink: 0;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding-inline: calc(var(--spacing) * 2);
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--text-xs--letter-spacing);
+    line-height: var(--text-xs--line-height);
+    white-space: nowrap;
+  }
+  :where(.k-badge[data-dot])::before {
+    width: calc(var(--spacing) * 1.5);
+    height: calc(var(--spacing) * 1.5);
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+  }
+  :where(.k-badge > svg) {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+  :where(.k-badge[data-variant="brand"]) {
+    background: var(--brand-soft);
+    color: var(--brand-text);
+  }
+  :where(.k-badge[data-variant="success"]) {
+    background: var(--success-soft);
+    color: var(--success-text);
+  }
+  :where(.k-badge[data-variant="warning"]) {
+    background: var(--warning-soft);
+    color: var(--warning-text);
+  }
+  :where(.k-badge[data-variant="destructive"]) {
+    background: var(--destructive-soft);
+    color: var(--destructive-text);
+  }
+  :where(.k-badge[data-variant="info"]) {
+    background: var(--info-soft);
+    color: var(--info-text);
+  }
+
+  /* ---------- Table: put the class on a box around the table, and it scrolls in there ---------- */
+
+  :where(.k-table:not(table)) {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: auto;
+  }
+  :where(table.k-table, .k-table > table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+  :where(.k-table caption) {
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) 0;
+    caption-side: bottom;
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    letter-spacing: var(--text-xs--letter-spacing);
+    line-height: var(--text-xs--line-height);
+    text-align: left;
+  }
+  :where(.k-table :is(th, td)) {
+    height: calc(var(--spacing) * 12);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    border: 0 solid var(--border);
+    border-bottom-width: 1px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  :where(.k-table th) {
+    font-weight: 500;
+  }
+  :where(.k-table thead th) {
+    height: calc(var(--spacing) * 10);
+    padding-block: 0;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  :where(.k-table:not(table) thead th) {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: var(--background);
+  }
+  :where(.k-table tbody tr:last-child > *) {
+    border-bottom-width: 0;
+  }
+  :where(.k-table tfoot :is(th, td)) {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+    font-weight: 500;
+  }
+  :where(.k-table tbody tr:hover > *) {
+    background: var(--muted);
+  }
+  :where(.k-table [data-numeric]) {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- Code ---------- */
+
+  :where(code.k-code) {
+    padding: 0.12em 0.3em;
+    border-radius: var(--radius-xs);
+    background: var(--muted);
+  }
+  :where(pre.k-code) {
+    min-width: 0;
+    overflow-x: auto;
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--sunken);
+    font-size: var(--text-sm);
+    line-height: 1.5rem;
+    tab-size: 2;
+  }
+
+  /* ---------- Details ---------- */
+
+  :where(.k-details) {
+    border-block: 1px solid var(--border);
+    interpolate-size: allow-keywords;
+  }
+  :where(.k-details + .k-details) {
+    border-top: 0;
+  }
+  :where(.k-details > summary) {
+    display: flex;
+    min-height: var(--control-lg);
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-base);
+    font-weight: 500;
+    list-style: none;
+  }
+  :where(.k-details > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(.k-details > summary)::after {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    flex-shrink: 0;
+    background: var(--muted-foreground);
+    content: "";
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+  :where(.k-details > summary:hover)::after {
+    background: var(--foreground);
+  }
+  :where(.k-details[open] > summary)::after {
+    rotate: 180deg;
+  }
+  /* The answer grows open where the browser can do that, and is simply there where it cannot. */
+  :where(.k-details)::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--duration-base) var(--ease-out),
+      content-visibility var(--duration-base) allow-discrete;
+  }
+  :where(.k-details[open])::details-content {
+    height: auto;
+  }
+  :where(.k-details > :not(summary)) {
+    max-width: 65ch;
+    padding-right: calc(var(--spacing) * 8);
+    padding-bottom: calc(var(--spacing) * 4);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+
+  /* ---------- Dialog: the browser's own <dialog>, opened with showModal() ---------- */
+
+  :where(.k-dialog) {
+    position: fixed;
+    width: calc(100% - var(--spacing) * 8);
+    max-width: 28rem;
+    max-height: calc(100dvh - var(--spacing) * 8);
+    margin: auto;
+    padding: calc(var(--spacing) * 6);
+    border: 0;
+    border-radius: var(--radius-2xl);
+    background: var(--popover);
+    box-shadow: var(--elevation-lg);
+    color: var(--popover-foreground);
+    opacity: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scale: 0.98;
+    transition: var(--duration-quick) var(--ease-out);
+    transition-behavior: allow-discrete;
+    transition-property: opacity, scale, display, overlay;
+  }
+  :where(.k-dialog[open]) {
+    display: grid;
+    gap: calc(var(--spacing) * 5);
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--duration-panel);
+  }
+  @starting-style {
+    :where(.k-dialog[open]) {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  :where(.k-dialog)::backdrop {
+    background: var(--overlay);
+    opacity: 0;
+    transition: var(--duration-quick) var(--ease-out);
+    transition-behavior: allow-discrete;
+    transition-property: opacity, display, overlay;
+  }
+  :where(.k-dialog[open])::backdrop {
+    opacity: 1;
+    transition-duration: var(--duration-panel);
+  }
+  @starting-style {
+    :where(.k-dialog[open])::backdrop {
+      opacity: 0;
+    }
+  }
+  :where(.k-dialog > header) {
+    display: grid;
+    gap: calc(var(--spacing) * 1.5);
+    padding-right: calc(var(--spacing) * 8);
+  }
+  :where(.k-dialog > header > :is(h1, h2, h3)) {
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: var(--text-lg--letter-spacing);
+    line-height: var(--text-lg--line-height);
+  }
+  :where(.k-dialog > header > p) {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+  /* The main action comes last. On a phone they stack, main action on top. */
+  :where(.k-dialog > footer) {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: calc(var(--spacing) * 2);
+  }
+  @media (min-width: 40rem) {
+    :where(.k-dialog > footer) {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+  /* The close button in the corner. Left empty, it draws its own cross. */
+  :where(.k-dialog [data-close]) {
+    --k-ink: var(--muted-foreground);
+    position: absolute;
+    top: calc(var(--spacing) * 4);
+    right: calc(var(--spacing) * 4);
+  }
+  :where(.k-dialog [data-close]:hover) {
+    --k-ink: var(--foreground);
+  }
+  :where(.k-dialog [data-close]:empty)::before {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    background: currentColor;
+    content: "";
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  :where(html:has(.k-dialog:modal)) {
+    overflow: hidden;
+  }
+
+  /* ---------- Header and footer of a site ---------- */
+
+  :where(.k-header) {
+    width: 100%;
+    background: var(--background);
+  }
+  :where(.k-header[data-sticky]) {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  :where(.k-header > .k-container) {
+    display: flex;
+    min-height: calc(var(--spacing) * 16);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 calc(var(--spacing) * 3);
+  }
+  /* The first thing in the bar is the name, and it pushes the rest to the right. */
+  :where(.k-header > .k-container > :first-child) {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    margin-right: auto;
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :where(.k-header nav, .k-header nav > ul) {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing);
+    padding: 0;
+    list-style: none;
+  }
+  :where(.k-header nav a) {
+    display: flex;
+    height: var(--control-md);
+    align-items: center;
+    padding-inline: calc(var(--spacing) * 3);
+    border-radius: var(--radius-md);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    text-decoration: none;
+    transition: color var(--duration-quick);
+    white-space: nowrap;
+  }
+  :where(.k-header nav a:is(:hover, [aria-current="page"])) {
+    color: var(--foreground);
+  }
+  :where(.k-header nav a[aria-current="page"]) {
+    font-weight: 500;
+  }
+  /* On a phone the links get a row of their own that slides, so it works without a menu or a script. */
+  @media (max-width: 39.99rem) {
+    :where(.k-header nav) {
+      width: calc(100% + var(--spacing) * 6);
+      order: 1;
+      margin-inline: calc(var(--spacing) * -3);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    :where(.k-header nav a) {
+      height: 44px;
+    }
+  }
+
+  :where(.k-footer) {
+    padding-block: calc(var(--spacing) * 8);
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    letter-spacing: var(--text-sm--letter-spacing);
+    line-height: var(--text-sm--line-height);
+  }
+  :where(.k-footer > .k-container) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+  }
+  :where(.k-footer :is(nav, ul)) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+    padding: 0;
+    list-style: none;
+  }
+  :where(.k-footer a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  :where(.k-footer a:hover) {
+    color: var(--foreground);
+  }
+
+  /*
+   * ---------- Prose: long text from Markdown ----------
+   * --line is one line of text and --q a quarter of it. All heights are made of these.
+   */
+  :where(.k-prose) {
+    --read: var(--text-base);
+    --h2: var(--text-2xl);
+    --h3: var(--text-lg);
+    --line: round(calc(var(--read) * 1.62), 0.125rem);
+    --q: calc(var(--line) / 4);
+    min-width: 0;
+    max-width: 65ch;
+    font-size: var(--read);
+    line-height: var(--line);
+    overflow-wrap: break-word;
+
+    & > * + * {
+      margin-top: var(--line);
+    }
+    & > h2 {
+      margin-top: calc(var(--q) * 9);
+      font-size: var(--h2);
+      letter-spacing: inherit;
+      line-height: round(up, 1.14em, var(--q));
+    }
+    & > h3 {
+      margin-top: calc(var(--q) * 7);
+      font-size: var(--h3);
+      letter-spacing: inherit;
+      line-height: round(up, 1.2em, var(--q));
+    }
+    & > h4 {
+      margin-top: calc(var(--q) * 6);
+      font-size: inherit;
+      line-height: inherit;
+    }
+    & > :is(h1, h2, h3, h4) {
+      scroll-margin-top: calc(var(--spacing) * 20);
+    }
+    & > :is(h2, h3, h4) + :not(hr) {
+      margin-top: calc(var(--q) * 2);
+    }
+    & > :is(figure, pre, table, hr, .k-table) {
+      margin-block: calc(var(--q) * 6);
+    }
+    & > :first-child {
+      margin-top: 0;
+    }
+    & > :is(h2, h3, h4) > a {
+      color: inherit;
+      text-decoration-color: transparent;
+    }
+    & > :is(h2, h3, h4) > a:hover {
+      text-decoration-color: var(--brand-line);
+    }
+
+    & > :is(ul, ol) {
+      padding-left: 1.5em;
+    }
+    & > :is(ul, ol) > li {
+      padding-left: 0.25em;
+    }
+    & li + li,
+    & li > :is(ul, ol) {
+      margin-top: var(--q);
+    }
+    & li > :is(ul, ol) {
+      padding-left: 1.4em;
+    }
+    & li::marker {
+      color: var(--muted-foreground);
+    }
+    & > .contains-task-list {
+      padding-left: 0;
+      list-style: none;
+    }
+    & > dl > dt {
+      font-weight: 600;
+    }
+    & > dl > dd {
+      color: var(--muted-foreground);
+    }
+
+    & :not(pre) > code {
+      padding: 0.12em 0.3em;
+      border-radius: var(--radius-xs);
+      background: var(--muted);
+    }
+    & mark {
+      padding-inline: 0.15em;
+      border-radius: var(--radius-xs);
+      background: var(--selection);
+      color: var(--foreground);
+    }
+    & > blockquote {
+      padding-left: 1.1em;
+      border-left: 2px solid var(--brand-line);
+    }
+    & > blockquote > * + * {
+      margin-top: calc(var(--q) * 2);
+    }
+    & > pre {
+      overflow-x: auto;
+      padding: calc(var(--q) * 2) calc(var(--spacing) * 4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--sunken);
+      font-size: var(--text-sm);
+      line-height: round(up, 1.5em, calc(var(--line) / 8));
+    }
+    & > figure > :is(img, video),
+    & > p > img {
+      border-radius: var(--radius-lg);
+    }
+    & > figure > :is(img, video) {
+      width: 100%;
+    }
+    & > figure > figcaption {
+      margin-top: calc(var(--q) * 2);
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      line-height: calc(var(--q) * 3);
+    }
+    & > table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      line-height: calc(var(--q) * 3);
+    }
+    & > table :is(th, td) {
+      padding: var(--q) calc(var(--spacing) * 5) var(--q) 0;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: baseline;
+    }
+    & > table th {
+      font-weight: 500;
+    }
+    & > table thead th {
+      border-color: var(--border-strong);
+      color: var(--muted-foreground);
+    }
+    & > table :is([align="right"], [data-numeric]) {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+  }
+  :where(.k-prose[data-size="lg"]) {
+    --read: var(--text-lg);
+    --h2: var(--text-3xl);
+    --h3: var(--text-xl);
+  }
+  @media (max-width: 39.99rem) {
+    :where(.k-prose) > table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.k-button) {
+      --k-press: 1;
+    }
+    :where(.k-dialog) {
+      scale: 1;
+    }
+    :where(.k-switch)::before,
+    :where(.k-details > summary)::after,
+    :where(.k-details)::details-content {
+      transition: none;
+    }
+  }
+}
+
+@keyframes k-turn {
+  to {
+    rotate: 360deg;
+  }
+}
