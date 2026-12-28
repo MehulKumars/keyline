@@ -1,0 +1,19 @@
+{
+  "name": "under-repair",
+  "title": "Under repair",
+  "kind": "illustration",
+  "group": "System",
+  "summary": "A striped barrier with two lamps.",
+  "useWhen": ["Planned maintenance, or a part of the site that is closed for a while"],
+  "avoidWhen": [
+    "Something failed without warning: use Something broke",
+    "A feature that does not exist yet: leave it out until it does"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Say when it is back"
+  ],
+  "keywords": ["maintenance", "down", "coming back", "503", "construction"]
+}

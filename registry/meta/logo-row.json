@@ -1,0 +1,21 @@
+{
+  "name": "logo-row",
+  "title": "Logo row",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Names or marks in one quiet, static row with a line that says what they have to do with you. Answers \"does it work with what I have?\"",
+  "useWhen": [
+    "File formats, platforms and services you really work with",
+    "Customers who agreed to be named"
+  ],
+  "avoidWhen": [
+    "You have no such names: leave the section out",
+    "Each name needs a sentence: use Feature index"
+  ],
+  "rules": [
+    "The label says the relation, such as \"Runs on\"",
+    "No scrolling band: people cannot read moving names",
+    "Marks are svg in currentColor, all the same height"
+  ],
+  "keywords": ["logos", "integrations", "partners", "customers", "works with"]
+}

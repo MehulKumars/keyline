@@ -1,4 +1,4 @@
-import { NotFound } from '@/components/blocks/not-found'
+import { MissingPage } from '@/components/blocks/missing-page'
 import { Link } from '@/components/ui/link'
 
 /** Replace with the pages of your site. The nearest matches are worked out from this list. */
@@ -70,7 +70,7 @@ export function NotFoundPage({ path }: { path?: string }) {
         </div>
       </header>
       <main className="flex flex-1 items-center px-4 pt-6 pb-20 sm:px-6">
-        <NotFound
+        <MissingPage
           title="This box is empty"
           path={asked}
           pages={content.pages}

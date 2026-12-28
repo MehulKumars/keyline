@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { DialogueBox } from '@/components/blocks/dialogue-box'
 import { Exercise } from '@/components/blocks/exercise'
 import { GameMenu } from '@/components/blocks/game-menu'
-import { NotFound } from '@/components/blocks/not-found'
+import { MissingPage } from '@/components/blocks/missing-page'
 
 vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
 
@@ -47,12 +47,12 @@ describe('not found', () => {
     { label: 'Ingredients', href: '/ingredients' },
   ]
   it('offers the page that was probably meant', () => {
-    render(<NotFound path="/ingredents" pages={pages} />)
+    render(<MissingPage path="/ingredents" pages={pages} />)
     expect(screen.getByText('Did you mean')).toBeTruthy()
     expect(screen.queryByText('Opening hours')).toBeNull()
   })
   it('offers the usual pages when nothing is close', () => {
-    render(<NotFound path="/xyzzy-1984" pages={pages} />)
+    render(<MissingPage path="/xyzzy-1984" pages={pages} />)
     expect(screen.getByText('Pages people look for')).toBeTruthy()
     expect(screen.getByText('Opening hours')).toBeTruthy()
   })

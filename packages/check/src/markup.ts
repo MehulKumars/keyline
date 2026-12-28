@@ -33,6 +33,8 @@ export interface El {
   dynamic: boolean
   /** Written inside a .map(), so it repeats. */
   repeated: boolean
+  /** For `{on ? <A /> : <B />}`: which expression it is in, and which side of the colon. */
+  side: { at: number; n: number } | null
 }
 
 export interface Doc {
@@ -129,6 +131,7 @@ interface Frame {
   el: El
   depth: number
   expr: string
+  exprAt: number
 }
 
 function readTags(s: string, from: number, to: number, elements: El[], outer: El | null, host: El | null) {
@@ -161,6 +164,7 @@ function readTags(s: string, from: number, to: number, elements: El[], outer: El
           start = -1
           codeFrom = i + 1
           f.expr = ''
+          f.exprAt = i
         }
       } else if (s[i] === '}' && f.depth > 0 && --f.depth === 0) {
         const code = s.slice(codeFrom, i)
@@ -214,6 +218,7 @@ function readTags(s: string, from: number, to: number, elements: El[], outer: El
       order: [],
       dynamic: false,
       repeated: false,
+      side: null,
     }
     const nested: [number, number][] = []
     let j = i + m[0].length
@@ -274,6 +279,7 @@ function readTags(s: string, from: number, to: number, elements: El[], outer: El
     const f = stack.at(-1)
     if (f) {
       el.repeated = f.depth > 0 && /\.map\(/.test(f.expr)
+      if (f.depth > 0) el.side = { at: f.exprAt, n: f.expr.match(/[\s)]:\s/g)?.length ?? 0 }
       f.el.children.push(el)
       f.el.order.push(el)
     }
@@ -281,7 +287,7 @@ function readTags(s: string, from: number, to: number, elements: El[], outer: El
     for (const [a, b] of nested) readTags(s, a, b, elements, el, el)
     last = j
     i = j - 1
-    if (!selfClosed && !VOID.has(name)) stack.push({ el, depth: 0, expr: '' })
+    if (!selfClosed && !VOID.has(name)) stack.push({ el, depth: 0, expr: '', exprAt: 0 })
   }
   flush(to)
 }
@@ -327,4 +333,16 @@ export function textOf(el: El): string {
 export const within = (el: El, test: (e: El) => boolean): El | null => {
   for (let p = el.parent; p; p = p.parent) if (test(p)) return p
   return null
+}
+
+/** True when the two can never be on screen together: other sides of a condition, or other returns. */
+export function apart(a: El, b: El): boolean {
+  const path = (e: El) => {
+    const up = [e]
+    for (let p = e.parent; p; p = p.parent) up.push(p)
+    return up
+  }
+  const [pa, pb] = [path(a), path(b)]
+  if (pa.at(-1) !== pb.at(-1)) return true
+  return pa.some((x) => pb.some((y) => x.side && y.side && x.side.at === y.side.at && x.side.n !== y.side.n))
 }

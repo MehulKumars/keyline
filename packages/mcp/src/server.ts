@@ -238,8 +238,9 @@ export function createServer(data: Data): McpServer {
       for (const q of r.lookFor) {
         const { matches, fits } = findParts(data.parts, q)
         if (!fits) missing.push(q)
+        // A second one only when it is nearly as good.
         else
-          for (const { part } of matches.slice(0, 2))
+          for (const { part } of matches.slice(0, 2).filter((m) => m.score > (matches[0]?.score ?? 0) * 0.6))
             (part.kind === 'block' || part.kind === 'page' ? blocks : parts).add(part)
       }
       const themes = rankThemes(data.themes, `${page} ${audience ?? ''} ${r.title}`).slice(0, 2)

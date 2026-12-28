@@ -8,7 +8,7 @@
   "avoidWhen": [
     "One field is wrong: use Field",
     "A short message about one action: use Toast or Alert",
-    "A missing page: use Not found"
+    "A missing page: use Missing page"
   ],
   "rules": [
     "Start with what happened to their work",

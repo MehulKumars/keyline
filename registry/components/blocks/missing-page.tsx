@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Link } from '@/components/ui/link'
 import { cn } from '@/lib/cn'
 
-export interface NotFoundProps extends Omit<ComponentProps<'section'>, 'title'> {
+export interface MissingPageProps extends Omit<ComponentProps<'section'>, 'title'> {
   /** The address that was asked for, such as location.pathname. */
   path?: string
   /** Pages that exist. The ones spelled most like the address are offered first. */
@@ -57,7 +57,7 @@ function nearest(path: string, pages: { label: string; href: string }[]) {
 }
 
 /** Says which address is missing, guesses which page was meant, and leaves one way home. */
-export function NotFound({
+export function MissingPage({
   path,
   pages = [],
   home = { label: 'Go to the front page', href: '/' },
@@ -67,12 +67,12 @@ export function NotFound({
   media,
   className,
   ...props
-}: NotFoundProps) {
+}: MissingPageProps) {
   const close = path ? nearest(path, pages) : []
   const offer = close.length ? close : pages.slice(0, 4)
   return (
     <section
-      data-slot="not-found"
+      data-slot="missing-page"
       className={cn(
         'mx-auto grid w-full max-w-5xl items-center gap-x-16 gap-y-10',
         media != null && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]',

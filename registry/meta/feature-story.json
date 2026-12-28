@@ -1,0 +1,23 @@
+{
+  "name": "feature-story",
+  "title": "Feature story",
+  "kind": "block",
+  "group": "Site",
+  "summary": "One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers \"how would this go for me?\"",
+  "useWhen": [
+    "The feature that makes people choose you, told in the order it happens",
+    "The pictures show the same thing at different moments, so the change means something"
+  ],
+  "avoidWhen": [
+    "Many small features: use Feature index",
+    "Setting up in a few steps: use How it works",
+    "Pictures that have nothing to do with each other: use Feature pair"
+  ],
+  "rules": [
+    "Once per page",
+    "Three to five parts, one paragraph or two each",
+    "Give all pictures about the same height",
+    "The picture is a small working screen, not a screenshot in a fake window"
+  ],
+  "keywords": ["scroll", "sticky", "feature", "scrollytelling", "walkthrough"]
+}

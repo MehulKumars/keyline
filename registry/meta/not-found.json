@@ -1,11 +1,16 @@
 {
   "name": "not-found",
   "title": "Not found",
-  "kind": "block",
+  "kind": "illustration",
   "group": "System",
-  "summary": "Says which address is missing, works out which page was meant from the spelling, and leaves one way home.",
-  "useWhen": ["The 404 page of any site or app"],
-  "avoidWhen": ["Something broke on your side: use Error page", "A list with no results: use Empty"],
-  "rules": ["Pass the real list of pages, so the guess can be right", "No jokes that hide what happened"],
-  "keywords": ["404", "missing", "lost", "broken link"]
+  "summary": "A signpost whose two signs are blank.",
+  "useWhen": ["A 404 page", "A link to something that was deleted or moved"],
+  "avoidWhen": ["A search without results: use No results", "No permission: use Locked"],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Offer a way on: search, home, or the nearest page"
+  ],
+  "keywords": ["404", "missing page", "lost", "signpost"]
 }
