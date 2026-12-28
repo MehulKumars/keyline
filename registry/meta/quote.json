@@ -1,0 +1,19 @@
+{
+  "name": "quote",
+  "title": "Quote",
+  "kind": "block",
+  "group": "Site",
+  "summary": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+  "useWhen": [
+    "You have a real sentence from a real person who agreed to it",
+    "One quote says something you cannot say yourself"
+  ],
+  "avoidWhen": ["You have no real quote: leave the section out", "Several short ones: pick the best one"],
+  "rules": [
+    "Never invent or tidy up a quote",
+    "Pick one with a detail in it, not praise",
+    "Under 40 words",
+    "Link to where it was said when it was public"
+  ],
+  "keywords": ["testimonial", "review", "customer", "blockquote"]
+}
