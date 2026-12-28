@@ -1,6 +1,6 @@
 import { HeroStatement } from '@/components/blocks/hero-statement'
-import { buttonVariants } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
+import { buttonVariants } from '@/lib/button-variants'
 
 export function BirdingLog() {
   return (

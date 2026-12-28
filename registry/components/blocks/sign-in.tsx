@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type CodeProblem, VerifyCode } from '@/components/blocks/verify-code'
 import { Alert } from '@/components/ui/alert'

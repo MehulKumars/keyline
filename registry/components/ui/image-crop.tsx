@@ -1,3 +1,5 @@
+'use client'
+
 import { MinusIcon, PlusIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -106,6 +108,8 @@ export function ImageCrop({
   const fingers = useRef(new Map<number, { x: number; y: number }>())
   const help = useId()
   const area = cropArea(crop, picture ?? ratio, ratio)
+  /** The newest crop, also between two renders: two fingers move in the same frame, and both count. */
+  const live = useRef(crop)
 
   const change = (next: Crop) => {
     if (!picture) return
@@ -113,11 +117,12 @@ export function ImageCrop({
     const kept = cropArea({ ...next, zoom }, picture, ratio)
     // Stored inside the edges, so dragging back from an edge answers at once.
     const settled = { x: kept.x + kept.width / 2, y: kept.y + kept.height / 2, zoom }
+    live.current = settled
     setCrop(settled)
     onValueChange?.(kept, settled)
   }
-  const latest = useRef({ change, crop })
-  latest.current = { change, crop }
+  const latest = useRef(change)
+  latest.current = change
 
   const measure = (el: HTMLImageElement | null) => {
     if (el?.naturalWidth) setPicture(el.naturalWidth / el.naturalHeight)
@@ -131,7 +136,7 @@ export function ImageCrop({
 
   // Reports the first area too, so saving without moving anything works.
   useEffect(() => {
-    if (picture) latest.current.change(latest.current.crop)
+    if (picture) latest.current(live.current)
   }, [picture])
 
   // A trackpad pinch arrives as a wheel with Ctrl. React listens passively and could not stop the page zoom.
@@ -141,8 +146,7 @@ export function ImageCrop({
     const wheel = (event: WheelEvent) => {
       if (!event.ctrlKey) return
       event.preventDefault()
-      const { change: move, crop: now } = latest.current
-      move({ ...now, zoom: now.zoom * Math.exp(-event.deltaY / 200) })
+      latest.current({ ...live.current, zoom: live.current.zoom * Math.exp(-event.deltaY / 200) })
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
@@ -158,10 +162,12 @@ export function ImageCrop({
     const apart = (p: { x: number; y: number }) => (other ? Math.hypot(p.x - other.x, p.y - other.y) : 1)
     // With two fingers each one moves the picture half the way.
     const share = other ? 0.5 : 1
+    const from = live.current
+    const seen = cropArea(from, picture ?? ratio, ratio)
     change({
-      x: crop.x - ((now.x - before.x) / box.width) * area.width * share,
-      y: crop.y - ((now.y - before.y) / box.height) * area.height * share,
-      zoom: crop.zoom * (apart(now) / Math.max(1, apart(before))),
+      x: from.x - ((now.x - before.x) / box.width) * seen.width * share,
+      y: from.y - ((now.y - before.y) / box.height) * seen.height * share,
+      zoom: from.zoom * (apart(now) / Math.max(1, apart(before))),
     })
     all.set(event.pointerId, now)
   }

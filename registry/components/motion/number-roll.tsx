@@ -1,3 +1,5 @@
+'use client'
+
 import { AnimatePresence, motion } from 'motion/react'
 import { type ComponentProps, type CSSProperties, useState } from 'react'
 import { cn } from '@/lib/cn'

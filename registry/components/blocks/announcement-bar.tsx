@@ -1,3 +1,5 @@
+'use client'
+
 import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useLayoutEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'

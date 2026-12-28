@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'

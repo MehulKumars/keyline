@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowUpIcon, FileIcon, PaperclipIcon, StopIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, type Ref, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'

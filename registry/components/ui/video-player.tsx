@@ -1,3 +1,5 @@
+'use client'
+
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import {
   ArrowsInIcon,
@@ -12,6 +14,7 @@ import {
 import {
   type ComponentProps,
   type KeyboardEvent,
+  type RefObject,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -101,10 +104,13 @@ export function SpeedMenu({
   speed,
   speeds = [0.75, 1, 1.25, 1.5, 2],
   onSpeedChange,
+  container,
 }: {
   speed: number
   speeds?: number[]
   onSpeedChange: (speed: number) => void
+  /** The element that fills the screen, while one does. */
+  container?: RefObject<HTMLElement | null>
 }) {
   return (
     <DropdownMenu>
@@ -116,10 +122,10 @@ export function SpeedMenu({
         <span className="tabular-nums">{speed}×</span>
         <CaretDownIcon className="text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-28">
+      <DropdownMenuContent align="end" container={container} className="min-w-28">
         <DropdownMenuRadioGroup value={speed} onValueChange={onSpeedChange}>
           {speeds.map((n) => (
-            <DropdownMenuRadioItem key={n} value={n} className="tabular-nums">
+            <DropdownMenuRadioItem key={n} value={n} closeOnClick className="tabular-nums">
               {n}×
             </DropdownMenuRadioItem>
           ))}
@@ -219,7 +225,7 @@ export function VideoPlayer({
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
     const target = event.target as HTMLElement
     // Keys pressed in the open speed menu arrive here too, through React. They belong to the menu.
-    if (!event.currentTarget.contains(target)) return
+    if (!event.currentTarget.contains(target) || target.closest('[role=menu]')) return
     const onSlider = target.matches('input')
     const actions: Record<string, () => void> = {
       k: toggle,
@@ -342,16 +348,15 @@ export function VideoPlayer({
             <ClosedCaptioningIcon weight={words ? 'fill' : 'regular'} />
           </Button>
         )}
-        {/* The menu opens in the page, which is behind the film in full screen. */}
-        <span className={cn('contents', full && 'hidden')}>
-          <SpeedMenu
-            speed={speed}
-            onSpeedChange={(next) => {
-              setSpeed(next)
-              if (video.current) video.current.playbackRate = next
-            }}
-          />
-        </span>
+        <SpeedMenu
+          speed={speed}
+          // In full screen the browser shows only the frame, so the menu has to open inside it.
+          container={full ? frame : undefined}
+          onSpeedChange={(next) => {
+            setSpeed(next)
+            if (video.current) video.current.playbackRate = next
+          }}
+        />
         <Button
           variant="ghost"
           size="icon"

@@ -1,9 +1,9 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { squeeze } from '@/components/ui/audio-player'
 import { readHex, writeHex } from '@/components/ui/color-picker'
 import { parsePatch } from '@/components/ui/diff-view'
-import { cropArea } from '@/components/ui/image-crop'
+import { cropArea, ImageCrop } from '@/components/ui/image-crop'
 import { PromptInput } from '@/components/ui/prompt-input'
 import { addTags } from '@/components/ui/tag-input'
 import { clock } from '@/components/ui/video-player'
@@ -70,4 +70,35 @@ it('never cuts outside the picture and keeps the shape', () => {
   expect(corner.y).toBe(0)
   expect((corner.width * wide) / corner.height).toBeCloseTo(1)
   expect(cropArea({ x: 0.5, y: 0.5, zoom: 1 }, wide, 3)).toMatchObject({ x: 0, width: 1 })
+})
+
+it('counts both fingers of a pinch, also when they move in the same frame', () => {
+  const change = vi.fn()
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
+  render(<ImageCrop src="boat.png" alt="A boat" onValueChange={change} />)
+  const picture = screen.getByAltText('A boat')
+  Object.defineProperties(picture, { naturalWidth: { value: 800 }, naturalHeight: { value: 500 } })
+  fireEvent.load(picture)
+  const frame = screen.getByRole('application')
+  frame.getBoundingClientRect = () => ({ left: 0, top: 0, width: 300, height: 300 }) as DOMRect
+  // jsdom refuses to capture a pointer it did not make itself.
+  frame.setPointerCapture = () => {}
+  const finger = (type: string, pointerId: number, clientX: number) =>
+    frame.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX, clientY: 150 }))
+  act(() => {
+    finger('pointerdown', 1, 110)
+    finger('pointerdown', 2, 190)
+  })
+  act(() => {
+    finger('pointermove', 1, 70)
+    finger('pointermove', 2, 230)
+  })
+  expect(change.mock.lastCall?.[1].zoom).toBeCloseTo(2)
 })

@@ -15,6 +15,7 @@ export interface Guide {
 
 const FIRST: Record<string, string> = {
   'getting-started': 'Getting started',
+  'without-react': 'Without React',
   theming: 'Theming',
   design: 'Design rules',
   'building-parts': 'Building parts',

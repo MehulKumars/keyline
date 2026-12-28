@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'

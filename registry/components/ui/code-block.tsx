@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowElbowDownLeftIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'

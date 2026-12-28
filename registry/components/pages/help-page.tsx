@@ -1,3 +1,5 @@
+'use client'
+
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { SiteHeader } from '@/components/blocks/site-header'

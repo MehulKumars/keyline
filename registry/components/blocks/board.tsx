@@ -1,3 +1,5 @@
+'use client'
+
 import { DotsThreeIcon, PlusIcon } from '@phosphor-icons/react'
 import { MotionConfig, motion } from 'motion/react'
 import {

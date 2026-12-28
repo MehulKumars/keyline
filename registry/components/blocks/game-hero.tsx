@@ -1,3 +1,5 @@
+'use client'
+
 import { SpeakerHighIcon, SpeakerSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react'
 import { type PlatformLink, PlatformLinks } from '@/components/blocks/platform-links'
