@@ -1,0 +1,14 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "A bar for how far a task has got, with an unknown-length state.",
+  "useWhen": ["Uploads, exports, imports, setup steps being run"],
+  "avoidWhen": [
+    "How much of a quota is used: use Meter",
+    "Steps the person moves through: use Stepper",
+    "A very short wait: use Spinner"
+  ],
+  "keywords": ["loading", "percent", "upload", "bar"]
+}

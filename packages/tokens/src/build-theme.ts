@@ -79,7 +79,8 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
   let solid = { ...seed }
   if (mode === 'dark' && solid.l < 0.62) solid = { ...solid, l: solid.l + 0.06 }
   solid = fitGamut(solid)
-  const preferInk = contrast(solid, ink) > contrast(solid, paper)
+  // Bright colours take a dark label, everything else a white one, and the fill bends to suit.
+  const preferInk = seed.l > 0.68
   const onSolid = preferInk ? ink : paper
   if (contrast(solid, onSolid) < 4.6) {
     solid = solveLightness(solid, onSolid, 4.6, preferInk ? 'lighter' : 'darker')
