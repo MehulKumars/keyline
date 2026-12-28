@@ -4932,6 +4932,196 @@
       ]
     },
     {
+      "name": "empty-folder",
+      "type": "registry:component",
+      "title": "Empty folder",
+      "description": "An open folder, and a moth flying out of it.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/empty-folder.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/empty-folder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-inbox",
+      "type": "registry:component",
+      "title": "Empty inbox",
+      "description": "A letter tray with nothing in it but a bird on top.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/empty-inbox.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/empty-inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "first-project",
+      "type": "registry:component",
+      "title": "First project",
+      "description": "A sheet of paper with the first line on it and a pencil.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/first-project.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/first-project.tsx"
+        }
+      ]
+    },
+    {
+      "name": "no-results",
+      "type": "registry:component",
+      "title": "No results",
+      "description": "A magnifying glass next to a dashed outline of what is not there.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/no-results.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/no-results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "all-done",
+      "type": "registry:component",
+      "title": "All done",
+      "description": "A finished list with a round stamp on it.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/all-done.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/all-done.tsx"
+        }
+      ]
+    },
+    {
+      "name": "locked",
+      "type": "registry:component",
+      "title": "Locked",
+      "description": "A closed padlock.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/locked.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/locked.tsx"
+        }
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:component",
+      "title": "Not found",
+      "description": "A signpost whose two signs are blank.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "offline",
+      "type": "registry:component",
+      "title": "Offline",
+      "description": "A plug and a socket that are not connected.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/offline.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/offline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "something-broke",
+      "type": "registry:component",
+      "title": "Something broke",
+      "description": "A pencil snapped in two.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/something-broke.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/something-broke.tsx"
+        }
+      ]
+    },
+    {
+      "name": "under-repair",
+      "type": "registry:component",
+      "title": "Under repair",
+      "description": "A striped barrier with two lamps.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/under-repair.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/under-repair.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-header",
       "type": "registry:block",
       "title": "Article header",
@@ -5781,6 +5971,25 @@
           "path": "registry/lib/cn.ts",
           "type": "registry:lib",
           "target": "@lib/cn.ts"
+        }
+      ]
+    },
+    {
+      "name": "illustration",
+      "type": "registry:lib",
+      "title": "Illustration",
+      "description": "The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.",
+      "categories": [
+        "helpers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/illustration.tsx",
+          "type": "registry:lib",
+          "target": "@lib/illustration.tsx"
         }
       ]
     },

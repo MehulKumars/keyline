@@ -189,6 +189,24 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Surfaces**
 - `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
 
+### Illustrations
+
+**Empty**
+- `empty-folder`: An open folder, and a moth flying out of it.
+- `empty-inbox`: A letter tray with nothing in it but a bird on top.
+- `first-project`: A sheet of paper with the first line on it and a pencil.
+- `no-results`: A magnifying glass next to a dashed outline of what is not there.
+
+**Good moments**
+- `all-done`: A finished list with a round stamp on it.
+
+**System**
+- `locked`: A closed padlock.
+- `not-found`: A signpost whose two signs are blank.
+- `offline`: A plug and a socket that are not connected.
+- `something-broke`: A pencil snapped in two.
+- `under-repair`: A striped barrier with two lamps.
+
 ### Blocks (page sections)
 
 **Reading**
@@ -252,6 +270,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Helpers**
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
+- `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 
