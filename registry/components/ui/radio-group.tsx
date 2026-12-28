@@ -27,14 +27,14 @@ export function RadioGroupItem<Value>({
       className={cn(
         'hit-area inline-grid size-4.5 shrink-0 place-items-center rounded-full border border-input bg-background',
         'transition-[border-color,scale] duration-quick hover:border-muted-foreground active:scale-95',
-        'data-checked:border-brand data-invalid:border-destructive data-disabled:opacity-45',
+        'data-checked:border-active data-invalid:border-destructive data-disabled:opacity-45',
         className,
       )}
       {...props}
     >
       <Radio.Indicator
         data-slot="radio-group-indicator"
-        className="size-2.5 rounded-full bg-brand transition-[opacity,scale] duration-quick ease-out data-ending-style:scale-50 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
+        className="size-2.5 rounded-full bg-active transition-[opacity,scale] duration-quick ease-out data-ending-style:scale-50 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
       />
     </Radio.Root>
   )
@@ -64,7 +64,7 @@ export function RadioCard<Value>({
       className={cn(
         'flex cursor-pointer items-start gap-3 rounded-lg border border-border-strong bg-background p-3.5 text-sm',
         'transition-[border-color,background-color] duration-quick hover:border-input',
-        'has-data-checked:border-brand has-data-checked:bg-brand-soft',
+        'has-data-checked:border-active has-data-checked:bg-brand-soft',
         'has-data-disabled:cursor-not-allowed has-data-disabled:opacity-55',
         className,
       )}

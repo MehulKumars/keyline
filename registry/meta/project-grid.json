@@ -1,0 +1,14 @@
+{
+  "name": "project-grid",
+  "title": "Project grid",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?",
+  "useWhen": ["Games, films, illustration, anything judged by eye", "Four to nine projects"],
+  "avoidWhen": [
+    "Names and descriptions matter more: use Project index",
+    "Products for sale or search results: use Item or Card"
+  ],
+  "rules": ["Put the strongest picture first, it gets the most room", "Use Loop video for clips"],
+  "keywords": ["portfolio", "gallery", "work", "masonry", "bento"]
+}

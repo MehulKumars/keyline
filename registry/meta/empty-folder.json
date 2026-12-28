@@ -1,0 +1,20 @@
+{
+  "name": "empty-folder",
+  "title": "Empty folder",
+  "kind": "illustration",
+  "group": "Empty",
+  "summary": "An open folder, and a moth flying out of it.",
+  "useWhen": ["Files, documents, photos or a collection, and it is empty"],
+  "avoidWhen": [
+    "Things that are not files: use First project",
+    "Things others send: use Empty inbox",
+    "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Offer the upload right there"
+  ],
+  "keywords": ["files", "documents", "upload", "empty state"]
+}

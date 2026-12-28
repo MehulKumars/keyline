@@ -1,0 +1,15 @@
+{
+  "name": "case-section",
+  "title": "Case section",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?",
+  "useWhen": ["Case studies and project write-ups", "Showing a redesign"],
+  "avoidWhen": ["Long running text: use Prose", "Features of a product: use a features block"],
+  "rules": [
+    "One decision per section",
+    "No numbers unless you measured them",
+    "Before and after must show the same content at the same size"
+  ],
+  "keywords": ["before after", "case study", "problem", "result", "redesign"]
+}

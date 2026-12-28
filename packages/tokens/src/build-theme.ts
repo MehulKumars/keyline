@@ -138,6 +138,7 @@ export function colorTokens(spec: ThemeSpec, mode: Mode): Tokens {
   const dark = mode === 'dark'
   const brand = role(spec.brand, n, mode)
   const lift = spec.edge === 'lift'
+  const seen = contrast(brand.solid, step(1)) >= 3 && contrast(brand.solid, step(3)) >= 3
 
   const page = lift && !dark ? step(2) : step(1)
   const panel = dark ? { ...step(1), l: step(1).l + 0.03 } : step(1)
@@ -184,6 +185,9 @@ export function colorTokens(spec: ThemeSpec, mode: Mode): Tokens {
     'brand-soft': toCss(brand.soft),
     'brand-soft-hover': toCss(brand.softHover),
     'brand-line': toCss(brand.line),
+    // The fill of anything that is switched on. Pale brands would vanish on the page, so ink steps in.
+    active: toCss(seen ? brand.solid : step(12)),
+    'active-foreground': toCss(seen ? brand.onSolid : step(1)),
   }
 
   for (const [name, seed] of Object.entries(STATUS)) {
@@ -255,12 +259,16 @@ export function typeScale(spec: ThemeSpec) {
   })
 }
 
+/** Schibsted needs a helper for its punctuation, see packages/tokens/fonts/README.md. */
+const withPoints = (stack: string) => (stack.startsWith('"Schibsted') ? `"Keyline Points", ${stack}` : stack)
+
 /** Tokens that do not change between light and dark. */
 export function shapeTokens(spec: ThemeSpec): Tokens {
   const t: Tokens = {}
   const r = spec.radius
   t.radius = px(r)
-  t['radius-xs'] = px(Math.max(2, r * 0.5))
+  // Capped, or a round theme turns checkboxes into radio buttons.
+  t['radius-xs'] = px(Math.min(5, Math.max(2, r * 0.5)))
   t['radius-sm'] = px(Math.max(2, r * 0.75))
   t['radius-md'] = px(r)
   t['radius-lg'] = px(r * 1.25)
@@ -271,8 +279,8 @@ export function shapeTokens(spec: ThemeSpec): Tokens {
   t['control-sm'] = px(spec.control - 5)
   t['control-md'] = px(spec.control)
   t['control-lg'] = px(spec.control + 8)
-  t['font-sans'] = spec.type.sans
-  t['font-display'] = spec.type.display
+  t['font-sans'] = withPoints(spec.type.sans)
+  t['font-display'] = withPoints(spec.type.display)
   t['font-mono'] = spec.type.mono
   t['font-weight-display'] = String(spec.type.displayWeight)
   for (const s of typeScale(spec)) {

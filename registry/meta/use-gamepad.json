@@ -1,0 +1,11 @@
+{
+  "name": "use-gamepad",
+  "title": "useGamepad",
+  "kind": "hook",
+  "group": "Hooks",
+  "summary": "Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.",
+  "useWhen": ["Making a menu, a dialogue or a small game work with a controller"],
+  "avoidWhen": ["Reading analogue values for movement: use the Gamepad API directly"],
+  "rules": ["Pass false as the second argument while the screen is hidden, so two menus do not both answer"],
+  "keywords": ["controller", "xbox", "playstation", "input"]
+}

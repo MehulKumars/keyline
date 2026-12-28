@@ -1,0 +1,22 @@
+{
+  "name": "landing-tool",
+  "title": "Landing page: tool",
+  "kind": "page",
+  "group": "Landing pages",
+  "summary": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.",
+  "useWhen": [
+    "A tool people judge by its output: a linter, an analyser, a converter, a monitor",
+    "Visitors who distrust marketing and want to see the thing run"
+  ],
+  "avoidWhen": [
+    "An event or a launch that must be noticed: use Landing page: launch",
+    "A phone app for everyone: use Landing page: app",
+    "A single section: take the block you need"
+  ],
+  "rules": [
+    "Replace the content object, then the picture components",
+    "The demo must run real logic or real answers, not a recording",
+    "Take a section out when you have nothing true to put in it"
+  ],
+  "keywords": ["landing page", "developer tool", "saas", "homepage", "marketing site", "product page"]
+}

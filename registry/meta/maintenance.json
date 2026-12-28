@@ -1,0 +1,14 @@
+{
+  "name": "maintenance",
+  "title": "Maintenance",
+  "kind": "block",
+  "group": "System",
+  "summary": "Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?",
+  "useWhen": ["Planned work on a site or app", "A longer outage, without a time"],
+  "avoidWhen": ["Something broke for one person: use Error page", "No connection: use Offline notice"],
+  "rules": [
+    "Give a time you will keep, or none",
+    "List what still works, it is usually more than people think"
+  ],
+  "keywords": ["downtime", "503", "closed", "outage", "status"]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "prose",
+  "title": "Prose",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.",
+  "useWhen": [
+    "Showing Markdown, MDX or text from an editor or CMS",
+    "Articles, lessons, docs, release notes, legal pages"
+  ],
+  "avoidWhen": [
+    "Interface text such as labels and settings: use the text sizes directly",
+    "Comparing records in an app: use Table",
+    "Code people copy: put a Code block inside the prose"
+  ],
+  "rules": [
+    "Put the text straight inside, without wrapper elements: the styles reach direct children",
+    "size lg for one long article, base for docs and lessons",
+    "face display only in Folio, where the headline face is a book face",
+    "A quote inside a figure is a pull quote; a bare blockquote quotes a source"
+  ],
+  "keywords": ["typography", "article", "markdown", "mdx", "rich text", "blog", "content"]
+}

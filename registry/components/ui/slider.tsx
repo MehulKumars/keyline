@@ -22,14 +22,14 @@ export function Slider({ className, thumbLabels = ['Value'], formatValue = Strin
     >
       <SliderPrimitive.Control className="flex h-control-md w-full touch-none select-none items-center">
         <SliderPrimitive.Track className="h-1.5 w-full rounded-full bg-secondary-hover">
-          <SliderPrimitive.Indicator className="rounded-full bg-brand" />
+          <SliderPrimitive.Indicator className="rounded-full bg-active" />
           {labels.slice(0, range ? 2 : 1).map((label, index) => (
             <SliderPrimitive.Thumb
               key={label}
               index={index}
               getAriaLabel={() => label}
               getAriaValueText={(_, value) => formatValue(value)}
-              className="hit-area size-4.5 cursor-grab rounded-full border-2 border-brand bg-background shadow-sm transition-[scale] duration-press active:cursor-grabbing has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 data-dragging:scale-110"
+              className="hit-area size-4.5 cursor-grab rounded-full border-2 border-active bg-background shadow-sm transition-[scale] duration-press active:cursor-grabbing has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 data-dragging:scale-110"
               render={(thumb, state) => (
                 <div {...thumb}>
                   {thumb.children}

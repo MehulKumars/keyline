@@ -1,0 +1,15 @@
+{
+  "name": "game-menu",
+  "title": "Game menu",
+  "kind": "block",
+  "group": "Game",
+  "summary": "A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.",
+  "useWhen": ["Browser games and game prototypes", "Interfaces on a television, used from a distance"],
+  "avoidWhen": ["Menus in an app: use Dropdown menu", "Settings of an app: use Form"],
+  "rules": [
+    "One menu on screen at a time takes the gamepad",
+    "Give each line a hint, it is where the save or the warning is told",
+    "Leave out onClose on a main menu"
+  ],
+  "keywords": ["pause", "main menu", "controller", "gamepad", "settings"]
+}

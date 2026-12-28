@@ -1,0 +1,18 @@
+{
+  "name": "comparison",
+  "title": "Comparison",
+  "kind": "block",
+  "group": "Site",
+  "summary": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+  "useWhen": [
+    "The real rival is a habit: paper, a spreadsheet, a group chat",
+    "Two or three alternatives and four to ten rows"
+  ],
+  "avoidWhen": ["Comparing your own plans: use Pricing", "Sorting or filtering data: use Data table"],
+  "rules": [
+    "Write what happens, not only yes and no",
+    "Keep at least one row where the other way wins",
+    "Name another product only with facts you can show"
+  ],
+  "keywords": ["versus", "alternatives", "table", "compare", "why us"]
+}

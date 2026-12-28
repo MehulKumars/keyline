@@ -57,7 +57,7 @@ export function Meter({
         <span
           className={cn(
             'absolute inset-0 rounded-full transition-transform duration-panel ease-out',
-            tone === 'ok' && 'bg-brand',
+            tone === 'ok' && 'bg-active',
             tone === 'warn' && 'bg-warning',
             tone === 'danger' && 'bg-destructive',
           )}

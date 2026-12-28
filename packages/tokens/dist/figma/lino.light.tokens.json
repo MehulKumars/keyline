@@ -361,6 +361,30 @@
         "hex": "#f4b4c4"
       }
     },
+    "active": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7765,
+          0.1412,
+          0.4078
+        ],
+        "alpha": 1,
+        "hex": "#c62468"
+      }
+    },
+    "active-foreground": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9922,
+          0.9922,
+          0.9922
+        ],
+        "alpha": 1,
+        "hex": "#fdfdfd"
+      }
+    },
     "success": {
       "$value": {
         "colorSpace": "srgb",
@@ -822,7 +846,7 @@
     "$type": "dimension",
     "xs": {
       "$value": {
-        "value": 8,
+        "value": 5,
         "unit": "px"
       }
     },

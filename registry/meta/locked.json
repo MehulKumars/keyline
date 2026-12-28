@@ -1,0 +1,19 @@
+{
+  "name": "locked",
+  "title": "Locked",
+  "kind": "illustration",
+  "group": "System",
+  "summary": "A closed padlock.",
+  "useWhen": ["The person has no access to this page, and somebody can give it to them"],
+  "avoidWhen": [
+    "A feature that costs money: show the feature and its price",
+    "A sign-in page: the form is enough"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Say who can open it"
+  ],
+  "keywords": ["private", "permission", "403", "no access", "security"]
+}
