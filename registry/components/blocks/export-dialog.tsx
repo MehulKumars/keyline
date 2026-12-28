@@ -63,7 +63,7 @@ export function exportPlan(
 export interface ExportDialogProps {
   /** One and many of what a row is. */
   noun: [one: string, many: string]
-  /** Narrowest first. The first one is chosen. */
+  /** Narrowest first. The first one that has rows is chosen. */
   scopes: ExportScope[]
   columns: ExportColumn[]
   formats: ExportFormat[]
@@ -91,7 +91,7 @@ export function ExportDialog({
 }: ExportDialogProps) {
   const id = useId()
   const [open, setOpen] = useState(defaultOpen)
-  const [scope, setScope] = useState(scopes[0]?.value ?? '')
+  const [scope, setScope] = useState((scopes.find((s) => s.rows > 0) ?? scopes[0])?.value ?? '')
   const [format, setFormat] = useState(formats[0]?.value ?? '')
   const [picked, setPicked] = useState(columns.filter((c) => !c.sensitive).map((c) => c.key))
   const [busy, setBusy] = useState(false)

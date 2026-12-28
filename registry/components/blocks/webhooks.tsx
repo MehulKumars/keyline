@@ -181,7 +181,7 @@ function Hook({
           <Icon aria-hidden weight="fill" className={cn('mt-0.5 size-4.5 shrink-0', ink)} />
           <CollapsibleTrigger className="group grid min-w-0 flex-1 cursor-pointer gap-0.5 rounded-sm text-left">
             <span className="flex min-w-0 items-start gap-1.5">
-              <span className="min-w-0 break-all font-medium">{hook.url}</span>
+              <span className="wrap-anywhere min-w-0 font-medium">{hook.url}</span>
               <CaretDownIcon
                 aria-hidden
                 weight="bold"

@@ -297,7 +297,7 @@ export function ImportWizard({
                       ))}
                     </SelectContent>
                   </Select>
-                  <div className="flex min-w-0 gap-5 text-muted-foreground">
+                  <div className="flex min-w-0 gap-5 text-muted-foreground empty:hidden">
                     {samples.map((sample, i) => (
                       <span key={i} className="truncate" title={sample}>
                         {sample}
@@ -514,7 +514,7 @@ function FixRow({
       <Button
         variant="ghost"
         size="sm"
-        className="justify-self-start @2xl:mt-6 @2xl:justify-self-end"
+        className="-ml-2.5 justify-self-start @2xl:mt-6 @2xl:-mr-2.5 @2xl:ml-0 @2xl:justify-self-end"
         aria-label={out ? `Put row ${row.line} back` : `Leave out row ${row.line}`}
         onClick={() => onOut(!out)}
       >

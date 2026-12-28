@@ -48,8 +48,8 @@ export function TooLargeToWaitFor() {
       <ExportDialog
         {...shared}
         scopes={[
-          { value: 'all', label: 'Every ride since 2023', rows: 412_906 },
           { value: 'selected', label: 'Selected rides', rows: 0 },
+          { value: 'all', label: 'Every ride since 2023', rows: 412_906 },
         ]}
       />
     </div>
