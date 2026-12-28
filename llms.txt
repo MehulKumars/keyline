@@ -18,9 +18,13 @@
 - [Progress](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/progress.tsx): A bar for how far a task has got, with an unknown-length state.
 - [Skeleton](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/skeleton.tsx): Grey shapes with a shimmer that hold the layout while content loads.
 - [Spinner](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
+- [Calendar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/calendar.tsx): A month of days that picks one date or a range, with full keyboard support.
 - [Checkbox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
 - [Combobox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
+- [Date picker](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/date-picker.tsx): A date field that takes typed text or a pick from a calendar.
 - [Field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
+- [File drop](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/file-drop.tsx): Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
+- [Form](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/form.tsx): A form that names each problem under its field and focuses the first after submit.
 - [Input](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input.tsx): A single line of text.
 - [Input group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input-group.tsx): An input with an icon, unit or button inside one outline.
 - [Label](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/label.tsx): The words that name a control outside a Field.

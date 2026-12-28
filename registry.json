@@ -3189,6 +3189,29 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of days that picks one date or a range, with full keyboard support.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -3236,6 +3259,31 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A date field that takes typed text or a pick from a calendar.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/calendar",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -3255,6 +3303,52 @@
           "path": "registry/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A form that names each problem under its field and focuses the first after submit.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form.tsx"
         }
       ]
     },

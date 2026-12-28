@@ -602,6 +602,42 @@
       "packages": []
     },
     {
+      "name": "calendar",
+      "title": "Calendar",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A month of days that picks one date or a range, with full keyboard support.",
+      "useWhen": [
+        "Booking, stays and schedules where the month should stay visible"
+      ],
+      "avoidWhen": [
+        "A date inside a form: use Date picker",
+        "A date of birth or other far-off date: use Date picker and let people type"
+      ],
+      "keywords": [
+        "month",
+        "date range",
+        "schedule"
+      ],
+      "source": "registry/components/ui/calendar.tsx",
+      "demo": "registry/demos/calendar.tsx",
+      "demos": [
+        "Stay",
+        "SundayFirst"
+      ],
+      "exports": [
+        "addMonths",
+        "Calendar"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "checkbox",
       "title": "Checkbox",
       "kind": "ui",
@@ -678,6 +714,42 @@
       ]
     },
     {
+      "name": "date-picker",
+      "title": "Date picker",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A date field that takes typed text or a pick from a calendar.",
+      "useWhen": [
+        "Any single date in a form"
+      ],
+      "avoidWhen": [
+        "A range or an always visible month: use Calendar",
+        "Card expiry or month only: use Select or Input"
+      ],
+      "keywords": [
+        "date input",
+        "calendar popup"
+      ],
+      "source": "registry/components/ui/date-picker.tsx",
+      "demo": "registry/demos/date-picker.tsx",
+      "demos": [
+        "Appointment"
+      ],
+      "exports": [
+        "parseDate",
+        "DatePicker"
+      ],
+      "needs": [
+        "calendar",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "field",
       "title": "Field",
       "kind": "ui",
@@ -717,6 +789,80 @@
         "FieldGroup",
         "FieldSet",
         "FieldLegend"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "file-drop",
+      "title": "File drop",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+      "useWhen": [
+        "Attaching documents or pictures, one or many"
+      ],
+      "avoidWhen": [
+        "A profile picture with cropping: build on this and show a preview",
+        "Importing pasted text: use Textarea"
+      ],
+      "keywords": [
+        "upload",
+        "attachment",
+        "dropzone",
+        "progress"
+      ],
+      "source": "registry/components/ui/file-drop.tsx",
+      "demo": "registry/demos/file-drop.tsx",
+      "demos": [
+        "Receipts",
+        "Disabled"
+      ],
+      "exports": [
+        "formatBytes",
+        "checkFiles",
+        "FileDrop",
+        "FileList"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A form that names each problem under its field and focuses the first after submit.",
+      "useWhen": [
+        "Any form with validation or server errors"
+      ],
+      "avoidWhen": [
+        "A single search box: use Input group",
+        "A setting that saves itself: use Switch"
+      ],
+      "keywords": [
+        "validation",
+        "submit",
+        "errors"
+      ],
+      "source": "registry/components/ui/form.tsx",
+      "demo": "registry/demos/form.tsx",
+      "demos": [
+        "TableBooking"
+      ],
+      "exports": [
+        "Form",
+        "FormStatus"
       ],
       "needs": [
         "cn"
