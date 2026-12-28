@@ -1,0 +1,18 @@
+import { Link } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { useTitle } from '../lib/hooks'
+
+export default function NotFound({ what = 'page' }: { what?: 'page' | 'part' }) {
+  useTitle('Not found')
+  return (
+    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+      <h1 className="type-display text-4xl">There is no {what} here</h1>
+      <p className="mt-4 max-w-[52ch] text-lg text-muted-foreground">
+        The address may be old, or have a typing mistake in it. Every part is in the list.
+      </p>
+      <Button size="lg" className="mt-8" nativeButton={false} render={<Link to="/parts" />}>
+        See all parts
+      </Button>
+    </main>
+  )
+}

@@ -3,8 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Millwork</title>
+    <title>Keyline</title>
     <meta name="description" content="A themeable design system and React parts library that people and AI agents can build from." />
+    <script>
+      // Sets the remembered theme before the first paint, so nothing flashes. Kept in step with src/lib/theme.ts.
+      ;(() => {
+        const root = document.documentElement
+        const url = new URLSearchParams(location.search)
+        let saved = {}
+        try {
+          saved = JSON.parse(localStorage.getItem('keyline-look')) || {}
+        } catch {}
+        const theme = url.get('theme') || saved.theme
+        const mode = url.get('mode') || saved.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        if (/^(primer|chalkline|folio|enamel|lino|nightshift)$/.test(theme)) root.dataset.theme = theme
+        root.classList.toggle('dark', mode === 'dark')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

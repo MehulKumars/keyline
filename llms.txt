@@ -5,6 +5,14 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Sparkline](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
+- [Data table](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+- [Item](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
+- [Stat](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/stat.tsx): One figure with its label, what changed and an optional sparkline.
+- [Stepper](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/stepper.tsx): Where the person is in a short series of steps, across or down.
+- [Table](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
+- [Timeline](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
+- [Tree](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
 - [Avatar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
 - [Badge](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
 - [Card](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.

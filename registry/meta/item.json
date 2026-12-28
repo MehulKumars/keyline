@@ -1,0 +1,11 @@
+{
+  "name": "item",
+  "title": "Item",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "A list row with media, title, description, meta and actions.",
+  "useWhen": ["Members, files, notifications, settings and search results"],
+  "avoidWhen": ["Comparing fields across records: use Table", "One thing that stands alone: use Card"],
+  "rules": ["Prefer a group of Items to a grid of cards", "Make the row a link only when it has no actions"],
+  "keywords": ["list", "row", "list item"]
+}
