@@ -4277,6 +4277,305 @@
       ]
     },
     {
+      "name": "expand-card",
+      "type": "registry:component",
+      "title": "Expand card",
+      "description": "A list item grows into its own detail view and shrinks back to its place. Escape closes it.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/expand-card.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/expand-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "presence-list",
+      "type": "registry:component",
+      "title": "Presence list",
+      "description": "A list where items arrive, leave and close the gap, so a change is easy to follow.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/presence-list.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/presence-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:component",
+      "title": "Reorder list",
+      "description": "A list sorted by dragging a handle or with the arrow keys, and it says where the item went.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/reorder-list.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/reorder-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:component",
+      "title": "Compare",
+      "description": "Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/compare.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:component",
+      "title": "Scroll progress",
+      "description": "A thin line at the top that shows how much of an article is read.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/scroll-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/scroll-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-frame",
+      "type": "registry:component",
+      "title": "Tilt frame",
+      "description": "A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/tilt-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/tilt-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:component",
+      "title": "Confetti",
+      "description": "A short handful of paper trimmings in the colours of the theme, for one real success.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/confetti.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auto-height",
+      "type": "registry:component",
+      "title": "Auto height",
+      "description": "A box that follows the height of its content smoothly when the content changes.",
+      "categories": [
+        "state-changes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/auto-height.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/auto-height.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold button",
+      "description": "Runs only after being held down for a second, with a fill that shows how far you are.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/hold-button.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-roll",
+      "type": "registry:component",
+      "title": "Number roll",
+      "description": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/number-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/number-roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swap",
+      "type": "registry:component",
+      "title": "Swap",
+      "description": "Crossfades between two or more icons or short words in one place, without changing the width.",
+      "categories": [
+        "state-changes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/swap.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme toggle",
+      "description": "Switches between light and dark. Dark comes down over the page like a blind, light raises it.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/swap",
+        "MehulKumars/keyline/use-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-theme",
+      "type": "registry:hook",
+      "title": "useTheme",
+      "description": "Light, dark or system mode and the theme name, saved, and shared between components and tabs.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-theme.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",

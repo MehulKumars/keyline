@@ -67,6 +67,26 @@
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
 
+## Motion
+
+- [Expand card](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/expand-card.tsx): A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- [Presence list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/presence-list.tsx): A list where items arrive, leave and close the gap, so a change is easy to follow.
+- [Reorder list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reorder-list.tsx): A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+- [Compare](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/compare.tsx): Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- [Scroll progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-progress.tsx): A thin line at the top that shows how much of an article is read.
+- [Tilt frame](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/tilt-frame.tsx): A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- [Confetti](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/confetti.tsx): A short handful of paper trimmings in the colours of the theme, for one real success.
+- [Reveal](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reveal.tsx): One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+- [Auto height](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/auto-height.tsx): A box that follows the height of its content smoothly when the content changes.
+- [Hold button](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/hold-button.tsx): Runs only after being held down for a second, with a fill that shows how far you are.
+- [Number roll](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/number-roll.tsx): Digits turn to a new value in the direction of the change, with fixed widths.
+- [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
+- [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+
+## Hooks
+
+- [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
+
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
