@@ -119,7 +119,8 @@ export function DialogueBox({
       onKeyDown={(e) => {
         if (e.key === 'ArrowDown') step(1)
         else if (e.key === 'ArrowUp') step(-1)
-        else if (e.target === e.currentTarget && (e.key === ' ' || e.key === 'Enter')) on()
+        else if (e.target === e.currentTarget && (e.key === ' ' || e.key === 'Enter'))
+          choices ? choose(pick) : on()
         else return
         e.preventDefault()
       }}

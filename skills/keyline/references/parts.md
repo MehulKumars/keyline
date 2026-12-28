@@ -351,7 +351,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
   - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
-  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?
+  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
   - Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
@@ -369,7 +369,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
   - SetupChecklist: tasks: {id, title, description?, action?, done}[], title?, finished?, onDismiss?
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
-  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
+  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?
 
 **Booking**
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
@@ -405,6 +405,26 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
   - ReleaseTimeline: title, milestones: {when, title, text?, state: 'done'|'now'|'next'}[]
+
+**Learning**
+- `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
+  - AlgorithmView: title, steps: {say, items: {id, value}[], pointers?, look?: number[], settled?: number[], out?: number[]}[], every?, start?
+- `certificate`: A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?
+  - Certificate: issuer, person, course, shown: string[], date, locale?, check: {id, url}, signed?: {name, role, signature?}, actions?
+- `code-exercise`: A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?
+  - CodeEditor: value, onValueChange, onRun?, badLine?, indent?
+  - CodeExercise: title, task, starter, defaultCode?, onCodeChange?, run, hints?, solution?, explanation?, solutionAfter?, filename?, indent?, onSolved?, after?
+- `course-map`: The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?
+  - CourseMap: topics: {id, title, href, state: 'done'|'current'|'open'|'locked', needs?: string[], length?}[], label?
+- `flash-cards`: One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?
+  - FlashCards: title, cards: {id, front, back, source?: {title, href}}[], comesBack, onGrade?, after?
+- `progress-card`: What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?
+  - ProgressCard: skills: {can, proof?: {title, href}, when?}[], next?: {will, left?, title, href}, show?, allHref?
+- `quiz-result`: What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?
+  - QuizResult: quiz, topics: {title, lesson: {title, href, length?}, asked, missed: {question, yours, right, why?}[]}[], next?: {title, href}, onRetry?
+- `step-through`: Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?
+  - StepControls: steps
+  - StepThrough: title, code, steps: {line, say, values?, output?}[], draw?, every?, start?
 
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
@@ -483,8 +503,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HeroDemo: title, detail?, action
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
   - HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
-  - HeroStatement: statement, action?
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers "is this for me?"
+  - HeroStatement: statement, action?, standing?
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
   - HowItWorks: title, steps: {title, body, picture}[]
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
@@ -524,19 +544,20 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
   - ChatPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultPassage?
 - `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
-  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?
+  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
-  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?
+  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
   - MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
   - PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'
   - PhoneScreens: content?
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
-  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
+  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?
 
 **Booking**
 - `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+  - BookingPage: onBook?
 
 **Company pages**
 - `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
@@ -560,6 +581,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
   - LandingLaunch: onSubscribe?
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+
+**Learning pages**
+- `course-page`: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
+- `practice-page`: A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
 
 **Phone pages**
 - `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
@@ -585,6 +610,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 
 **Shop**
 - `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+  - ShopPage: onCheckout?
   - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
   - CoatHookSide: height?
 
@@ -622,12 +648,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `run-code`: Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.
 - `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
   - Scene: title?, plate
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

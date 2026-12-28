@@ -47,6 +47,7 @@ describe.each(themes.map((t) => [t.id, t] as const))('%s chart colours', (_, spe
     const series = [1, 2, 3, 4, 5].map((i) => tokens[`chart-${i}`] as string)
     series.forEach((value, i) => {
       expect(contrast(read(value), read(tokens.card)), `chart-${i + 1} on card`).toBeGreaterThanOrEqual(3)
+      expect(contrast(read(value), read(tokens.panel)), `chart-${i + 1} on panel`).toBeGreaterThanOrEqual(3)
       const next = series[i + 1]
       if (!next) return
       const [a, b] = [linear(value), linear(next)]

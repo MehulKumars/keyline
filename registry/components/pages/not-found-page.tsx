@@ -1,3 +1,6 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
 import { MissingPage } from '@/components/blocks/missing-page'
 import { Link } from '@/components/ui/link'
 
@@ -58,8 +61,16 @@ function EmptyBox() {
   )
 }
 
+const never = () => () => {}
+
 export function NotFoundPage({ path }: { path?: string }) {
-  const asked = path ?? (typeof location === 'undefined' ? undefined : location.pathname)
+  // Read after the first render, so the server and the browser draw the same page.
+  const here = useSyncExternalStore<string | undefined>(
+    never,
+    () => location.pathname,
+    () => undefined,
+  )
+  const asked = path ?? here
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <header className="px-4 py-6 sm:px-6">

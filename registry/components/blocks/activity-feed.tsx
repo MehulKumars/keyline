@@ -38,16 +38,20 @@ export interface ActivityFeedProps {
 export function ActivityFeed({ events, onComment, onOlder, you = 'You', className }: ActivityFeedProps) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
   const days = [...new Set(events.map((e) => e.day))]
 
   async function send() {
     if (!text.trim() || busy) return
     setBusy(true)
+    setFailed(false)
     try {
       await onComment?.(text.trim())
-      setText('')
+      // Words typed while it was on its way stay in the box.
+      setText((now) => (now.startsWith(text) ? now.slice(text.length).trimStart() : now))
+    } catch {
+      setFailed(true)
     } finally {
-      // Not saved: the words stay in the box.
       setBusy(false)
     }
   }
@@ -80,7 +84,7 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
                     <span className="my-1 w-px flex-1 bg-border group-last/event:hidden" />
                   </div>
                   <div className="grid min-w-0 content-start gap-2 pt-0.5 pb-4 group-last/event:pb-0">
-                    <p className="wrap-break-word">
+                    <p className="wrap-anywhere">
                       {e.who && <span className="font-medium">{e.who} </span>}
                       <span className="text-muted-foreground">
                         {e.what}{' '}
@@ -90,7 +94,7 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
                       </span>
                     </p>
                     {e.comment && (
-                      <div className="wrap-break-word w-fit max-w-[60ch] rounded-lg rounded-tl-xs bg-muted px-3 py-2">
+                      <div className="wrap-anywhere w-fit max-w-[60ch] rounded-lg rounded-tl-xs bg-muted px-3 py-2">
                         {e.comment}
                       </div>
                     )}
@@ -123,6 +127,11 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
               }}
               className="min-h-control-md"
             />
+            {failed && (
+              <p role="alert" className="text-destructive-text">
+                Not sent. Your words are still here. Check the connection and try again.
+              </p>
+            )}
             {text.trim() && (
               <div className="flex items-center gap-3">
                 <Button type="submit" size="sm" loading={busy}>

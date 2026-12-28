@@ -1,0 +1,22 @@
+{
+  "name": "flash-cards",
+  "title": "Flash cards",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?",
+  "useWhen": [
+    "Reviewing words, rules or syntax over days and weeks",
+    "The first two minutes of a learning session"
+  ],
+  "avoidWhen": [
+    "First contact with something new: use a lesson",
+    "Checking answers for the person: use Exercise"
+  ],
+  "rules": [
+    "One fact per card. Two facts are two cards",
+    "Ask before the answer shows. Never show both at once",
+    "Keep the grades honest: forgetting is information, not failure"
+  ],
+  "keywords": ["spaced repetition", "anki", "recall", "memory", "review", "learning"],
+  "looks": { "*": "folio" }
+}

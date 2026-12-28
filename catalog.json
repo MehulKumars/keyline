@@ -4,7 +4,7 @@
       "id": "primer",
       "title": "Primer",
       "look": "White surfaces, ink buttons and a deep evergreen that only marks what is active.",
-      "goodFor": "The safe start: product sites, web apps, developer tools, anything without a brand yet.",
+      "goodFor": "The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
       "notFor": "Products that need to be loud in the first second.",
       "leads": "light"
     },
@@ -20,8 +20,8 @@
       "id": "folio",
       "title": "Folio",
       "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
-      "goodFor": "Reading: courses, docs, blogs, case studies, long explanations.",
-      "notFor": "Data tables and settings screens.",
+      "goodFor": "Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
+      "notFor": "Data tables, settings screens, and docs people search in.",
       "leads": "light"
     },
     {
@@ -29,7 +29,7 @@
       "title": "Enamel",
       "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
       "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
-      "notFor": "Calm products, health, finance.",
+      "notFor": "Calm products, health, finance, and games, which want Nightshift.",
       "leads": "light"
     },
     {
@@ -47,6 +47,38 @@
       "goodFor": "Games, films, music and media sites where pictures and video do the talking.",
       "notFor": "Text-heavy pages read in daylight.",
       "leads": "dark"
+    },
+    {
+      "id": "assay",
+      "title": "Assay",
+      "look": "Deep petrol, wide banknote headlines and figures that cannot be misread.",
+      "goodFor": "Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
+      "notFor": "Playful brands and pages that sell with big pictures.",
+      "leads": "light"
+    },
+    {
+      "id": "awning",
+      "title": "Awning",
+      "look": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.",
+      "goodFor": "Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
+      "notFor": "Banks, clinics, and screens full of warnings, which its orange would drown.",
+      "leads": "light"
+    },
+    {
+      "id": "decal",
+      "title": "Decal",
+      "look": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.",
+      "goodFor": "Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
+      "notFor": "Formal products, long reading and anything about money.",
+      "leads": "light"
+    },
+    {
+      "id": "plumb",
+      "title": "Plumb",
+      "look": "Black, white and true grey with square corners, light headlines and a small touch of brass.",
+      "goodFor": "Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
+      "notFor": "Products that need energy, and forms that need a loud button.",
+      "leads": "light"
     }
   ],
   "parts": [
@@ -2300,7 +2332,8 @@
       ],
       "rules": [
         "Say in the description how to add one",
-        "Write reasons in check as a sentence that helps to correct it"
+        "Write reasons in check as a sentence that helps to correct it",
+        "Put name on Tag input, not on the Field, and read the tags from FormData or onValueChange: onFormSubmit does not see them"
       ],
       "keywords": [
         "tags",
@@ -6429,7 +6462,7 @@
       "exports": [
         "Members"
       ],
-      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?",
+      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?",
       "needs": [
         "avatar",
         "badge",
@@ -6786,7 +6819,7 @@
       "exports": [
         "SplitInbox"
       ],
-      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?",
+      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?",
       "needs": [
         "button",
         "cn",
@@ -6974,6 +7007,7 @@
       "needs": [
         "badge",
         "cn",
+        "money",
         "table"
       ],
       "packages": []
@@ -7356,6 +7390,389 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "algorithm-view",
+      "title": "Algorithm view",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?",
+      "useWhen": [
+        "Searching, sorting, two pointers and sliding windows",
+        "Next to a problem, as a way to see the idea"
+      ],
+      "avoidWhen": [
+        "Following source code line by line: use Step through",
+        "Showing data: use a chart"
+      ],
+      "rules": [
+        "Give every value a fixed id, so a swap is seen as two things changing places",
+        "Leave out steps in which nothing changes and nothing is decided",
+        "Name the pointers as the code names them"
+      ],
+      "keywords": [
+        "array",
+        "pointer",
+        "sorting",
+        "binary search",
+        "visualization",
+        "leetcode",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/algorithm-view.tsx",
+      "demo": "registry/demos/algorithm-view.tsx",
+      "demos": [
+        "FindingANumber",
+        "SortingBySwaps"
+      ],
+      "exports": [
+        "AlgorithmView"
+      ],
+      "props": "AlgorithmView: title, steps: {say, items: {id, value}[], pointers?, look?: number[], settled?: number[], out?: number[]}[], every?, start?",
+      "needs": [
+        "cn",
+        "motion",
+        "step-through"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "certificate",
+      "title": "Certificate",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?",
+      "useWhen": [
+        "The end of a course with work that was checked"
+      ],
+      "avoidWhen": [
+        "Ending a single lesson: use Progress card",
+        "Legal or state diplomas"
+      ],
+      "rules": [
+        "List what was built or shown, not hours spent",
+        "Give an address where anyone can check the number",
+        "Name only people who really stand behind it"
+      ],
+      "keywords": [
+        "diploma",
+        "print",
+        "award",
+        "course",
+        "completion",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/certificate.tsx",
+      "demo": "registry/demos/certificate.tsx",
+      "demos": [
+        "PythonCourse"
+      ],
+      "exports": [
+        "Certificate"
+      ],
+      "props": "Certificate: issuer, person, course, shown: string[], date, locale?, check: {id, url}, signed?: {name, role, signature?}, actions?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "code-exercise",
+      "title": "Code exercise",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?",
+      "useWhen": [
+        "Practice inside a lesson or a problem list",
+        "Any task where code can be run and checked"
+      ],
+      "avoidWhen": [
+        "Picking an answer or a short text: use Exercise",
+        "Editing whole projects: use a real code editor"
+      ],
+      "rules": [
+        "Write each check as a sentence about the result, such as: an empty basket costs 0",
+        "Order hints from a question to nearly the answer",
+        "Run other people's code in a worker or a sandboxed frame, never on the page itself"
+      ],
+      "keywords": [
+        "editor",
+        "practice",
+        "tests",
+        "coding",
+        "hints",
+        "solution",
+        "leetcode",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/code-exercise.tsx",
+      "demo": "registry/demos/code-exercise.tsx",
+      "demos": [
+        "BasketTotal",
+        "StoppedOnALine"
+      ],
+      "exports": [
+        "CodeEditor",
+        "CodeExercise"
+      ],
+      "props": "CodeEditor: value, onValueChange, onRun?, badLine?, indent?\nCodeExercise: title, task, starter, defaultCode?, onCodeChange?, run, hints?, solution?, explanation?, solutionAfter?, filename?, indent?, onSolved?, after?",
+      "needs": [
+        "button",
+        "cn",
+        "code-block"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "course-map",
+      "title": "Course map",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?",
+      "useWhen": [
+        "A course with more than one way through",
+        "Showing why a topic is still closed"
+      ],
+      "avoidWhen": [
+        "Lessons in one straight order: use Lesson layout",
+        "Three to five steps of a task: use Stepper"
+      ],
+      "rules": [
+        "Six to sixteen topics. Beyond that, draw one map per part of the course",
+        "Name only the direct need of a topic, not everything before it"
+      ],
+      "keywords": [
+        "roadmap",
+        "skill tree",
+        "path",
+        "prerequisites",
+        "curriculum",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/course-map.tsx",
+      "demo": "registry/demos/course-map.tsx",
+      "demos": [
+        "PythonFromZero"
+      ],
+      "exports": [
+        "CourseMap"
+      ],
+      "props": "CourseMap: topics: {id, title, href, state: 'done'|'current'|'open'|'locked', needs?: string[], length?}[], label?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "flash-cards",
+      "title": "Flash cards",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?",
+      "useWhen": [
+        "Reviewing words, rules or syntax over days and weeks",
+        "The first two minutes of a learning session"
+      ],
+      "avoidWhen": [
+        "First contact with something new: use a lesson",
+        "Checking answers for the person: use Exercise"
+      ],
+      "rules": [
+        "One fact per card. Two facts are two cards",
+        "Ask before the answer shows. Never show both at once",
+        "Keep the grades honest: forgetting is information, not failure"
+      ],
+      "keywords": [
+        "spaced repetition",
+        "anki",
+        "recall",
+        "memory",
+        "review",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/flash-cards.tsx",
+      "demo": "registry/demos/flash-cards.tsx",
+      "demos": [
+        "MorningReview",
+        "NothingDue"
+      ],
+      "exports": [
+        "FlashCards"
+      ],
+      "props": "FlashCards: title, cards: {id, front, back, source?: {title, href}}[], comesBack, onGrade?, after?",
+      "needs": [
+        "button",
+        "cn",
+        "kbd"
+      ],
+      "packages": []
+    },
+    {
+      "name": "progress-card",
+      "title": "Progress card",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?",
+      "useWhen": [
+        "The start screen of a learning product",
+        "The end of a chapter"
+      ],
+      "avoidWhen": [
+        "Tasks of a set-up: use Setup checklist",
+        "Exact figures over time: use Overview"
+      ],
+      "rules": [
+        "Each line starts with a verb and is something a stranger could check",
+        "Link the work that shows it. Leave out points, streaks and levels"
+      ],
+      "keywords": [
+        "skills",
+        "achievement",
+        "progress",
+        "learning",
+        "milestone",
+        "portfolio"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/progress-card.tsx",
+      "demo": "registry/demos/progress-card.tsx",
+      "demos": [
+        "FiveWeeksIn",
+        "FirstDay"
+      ],
+      "exports": [
+        "ProgressCard"
+      ],
+      "props": "ProgressCard: skills: {can, proof?: {title, href}, when?}[], next?: {will, left?, title, href}, show?, allHref?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "quiz-result",
+      "title": "Quiz result",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?",
+      "useWhen": [
+        "After a quiz or a check at the end of a chapter",
+        "A placement test that decides where to start"
+      ],
+      "avoidWhen": [
+        "Two or three questions in a lesson: Quiz ends by itself",
+        "Official grades: use a table"
+      ],
+      "rules": [
+        "Name the topic and link the lesson, not only the question",
+        "The score is a small line, never the headline"
+      ],
+      "keywords": [
+        "score",
+        "feedback",
+        "test",
+        "review",
+        "assessment",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/quiz-result.tsx",
+      "demo": "registry/demos/quiz-result.tsx",
+      "demos": [
+        "EndOfChapter",
+        "NothingMissed"
+      ],
+      "exports": [
+        "QuizResult"
+      ],
+      "props": "QuizResult: quiz, topics: {title, lesson: {title, href, length?}, asked, missed: {question, yours, right, why?}[]}[], next?: {title, href}, onRetry?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "step-through",
+      "title": "Step through",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?",
+      "useWhen": [
+        "Showing someone new to code what a loop or a function really does",
+        "Explaining a bug by the moment a value goes wrong"
+      ],
+      "avoidWhen": [
+        "Code to copy: use Code block",
+        "Moves inside one list: use Algorithm view"
+      ],
+      "rules": [
+        "One step is one thing that happens, not one line of the file",
+        "Say what happened and why, in one sentence without new terms",
+        "Give draw a picture when the value is a list or a place, not for a single number"
+      ],
+      "keywords": [
+        "debugger",
+        "trace",
+        "visualize",
+        "code",
+        "variables",
+        "learning",
+        "loop",
+        "execution"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/step-through.tsx",
+      "demo": "registry/demos/step-through.tsx",
+      "demos": [
+        "AddingPrices",
+        "TradingPlaces"
+      ],
+      "exports": [
+        "useSteps",
+        "StepControls",
+        "StepThrough"
+      ],
+      "props": "StepControls: steps\nStepThrough: title, code, steps: {line, say, values?, output?}[], draw?, every?, start?",
+      "needs": [
+        "button",
+        "cn",
+        "slider"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "article-header",
@@ -8341,6 +8758,7 @@
         "form",
         "input",
         "password-field",
+        "unwired",
         "verify-code"
       ],
       "packages": []
@@ -8387,7 +8805,8 @@
         "form",
         "input",
         "password-field",
-        "sign-in"
+        "sign-in",
+        "unwired"
       ],
       "packages": []
     },
@@ -8837,7 +9256,7 @@
       "title": "Hero statement",
       "kind": "block",
       "group": "Site",
-      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
       "useWhen": [
         "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
         "There is nothing to show yet, not even a small example"
@@ -8849,6 +9268,8 @@
       "rules": [
         "A full sentence with a verb, 12 to 25 words, about this product only",
         "Do not colour single words",
+        "Give `standing` whenever the sentence names something that can be drawn, shown or counted. It must be in the sentence: a bird for a bird log, the time left for something that leaves at a time",
+        "One thing only, and it touches the line. No pattern, no abstract shape",
         "Put price, platforms and limits under the line, in one or two short paragraphs"
       ],
       "keywords": [
@@ -8863,12 +9284,14 @@
       "demo": "registry/demos/hero-statement.tsx",
       "demos": [
         "BirdingLog",
+        "BoatRepair",
+        "NightBoat",
         "OnlyTheSentence"
       ],
       "exports": [
         "HeroStatement"
       ],
-      "props": "HeroStatement: statement, action?",
+      "props": "HeroStatement: statement, action?, standing?",
       "needs": [
         "cn"
       ],
@@ -9600,7 +10023,7 @@
         "dashboardContent",
         "DashboardPage"
       ],
-      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?",
+      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?",
       "needs": [
         "alert",
         "app-shell",
@@ -9618,7 +10041,8 @@
         "sheet",
         "skeleton",
         "table",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9664,7 +10088,7 @@
         "inboxContent",
         "InboxPage"
       ],
-      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?",
+      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?",
       "needs": [
         "app-shell",
         "avatar",
@@ -9676,7 +10100,8 @@
         "split-inbox",
         "textarea",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9842,7 +10267,7 @@
         "settingsContent",
         "SettingsPage"
       ],
-      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?",
+      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?",
       "needs": [
         "alert",
         "app-shell",
@@ -9861,7 +10286,8 @@
         "switch",
         "tabs",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9907,7 +10333,7 @@
       "exports": [
         "BookingPage"
       ],
-      "props": "",
+      "props": "BookingPage: onBook?",
       "needs": [
         "booking-summary",
         "button",
@@ -9915,7 +10341,8 @@
         "site-footer",
         "site-header",
         "slot-picker",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": []
     },
@@ -10013,7 +10440,8 @@
         "input",
         "link",
         "radio-group",
-        "textarea"
+        "textarea",
+        "unwired"
       ],
       "packages": []
     },
@@ -10254,7 +10682,8 @@
         "cn",
         "field",
         "form",
-        "input"
+        "input",
+        "unwired"
       ],
       "packages": []
     },
@@ -10527,6 +10956,108 @@
       ],
       "packages": [
         " items={content.reads.map((name) => ({ name }))} "
+      ]
+    },
+    {
+      "name": "course-page",
+      "title": "Course page",
+      "kind": "page",
+      "group": "Learning pages",
+      "summary": "The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.",
+      "useWhen": [
+        "A course people decide about before they begin",
+        "A free course with the first lesson readable without an account"
+      ],
+      "avoidWhen": [
+        "The lesson itself: use Lesson page",
+        "Selling software: use a site page"
+      ],
+      "rules": [
+        "Drawn for the Folio theme",
+        "Show the thing people will build, working if you can",
+        "Say what is needed beforehand, also when it is nothing"
+      ],
+      "keywords": [
+        "course",
+        "syllabus",
+        "curriculum",
+        "education",
+        "learning platform",
+        "outline"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/pages/course-page.tsx",
+      "demo": "registry/demos/course-page.tsx",
+      "demos": [
+        "PythonFromZeroPage"
+      ],
+      "exports": [
+        "CoursePage"
+      ],
+      "props": "",
+      "needs": [
+        "button",
+        "cn",
+        "course-map",
+        "exercise",
+        "prose",
+        "step-through",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "practice-page",
+      "title": "Practice page",
+      "kind": "page",
+      "group": "Learning pages",
+      "summary": "A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.",
+      "useWhen": [
+        "A problem collection for a programming course",
+        "Practice between lessons"
+      ],
+      "avoidWhen": [
+        "One exercise in a lesson: use Code exercise in Lesson layout"
+      ],
+      "rules": [
+        "Drawn for the Primer theme",
+        "Name problems by what they do, not by a pun",
+        "Say what a problem trains, so people can pick on purpose"
+      ],
+      "keywords": [
+        "leetcode",
+        "problems",
+        "practice",
+        "coding",
+        "editor",
+        "learning platform"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/practice-page.tsx",
+      "demo": "registry/demos/practice-page.tsx",
+      "demos": [
+        "ProblemCollection"
+      ],
+      "exports": [
+        "PracticePage"
+      ],
+      "props": "",
+      "needs": [
+        "algorithm-view",
+        "button",
+        "cn",
+        "code-exercise",
+        "input-group",
+        "run-code",
+        "select",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -11057,8 +11588,8 @@
         "tabs"
       ],
       "packages": [
-        "@phosphor-icons/react",
-        "larder"
+        "@example/larder",
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -11149,18 +11680,20 @@
       "exports": [
         "ShopPage"
       ],
-      "props": "CoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
+      "props": "ShopPage: onCheckout?\nCoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
       "needs": [
         "basket",
         "button",
         "cn",
         "description-list",
+        "money",
         "product-detail",
         "product-list",
         "sheet",
         "site-footer",
         "site-header",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -11408,7 +11941,8 @@
       "needs": [
         "cn",
         "sign-in",
-        "skeleton"
+        "skeleton",
+        "unwired"
       ],
       "packages": []
     },
@@ -11679,9 +12213,10 @@
       "title": "money",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Writes a price the way its country does, without empty decimals.",
+      "summary": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
       "useWhen": [
-        "Any price, total or fee on a screen"
+        "Any price, total or fee on a screen",
+        "Adding prices, tax or quantities: addUp, or toMinor and fromMinor for more than a sum"
       ],
       "avoidWhen": [
         "Bookkeeping, where every amount needs its decimals to line up"
@@ -11690,12 +12225,20 @@
         "currency",
         "price",
         "format",
-        "intl"
+        "intl",
+        "rounding",
+        "cents",
+        "total",
+        "tax"
       ],
       "source": "registry/lib/money.ts",
       "demo": null,
       "demos": [],
       "exports": [
+        "toMinor",
+        "fromMinor",
+        "percentOf",
+        "addUp",
         "money"
       ],
       "props": "",
@@ -11736,6 +12279,41 @@
       "packages": [
         "motion"
       ]
+    },
+    {
+      "name": "run-code",
+      "title": "Run code",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.",
+      "useWhen": [
+        "Checking an answer in Code exercise"
+      ],
+      "avoidWhen": [
+        "Running code by other people: use a sandboxed frame or a server",
+        "Other languages: use their own runner and return the same shape"
+      ],
+      "rules": [
+        "Results are compared as JSON, so ask for numbers, text, lists and plain objects",
+        "Write each case as a sentence a beginner understands"
+      ],
+      "keywords": [
+        "worker",
+        "eval",
+        "tests",
+        "javascript",
+        "sandbox",
+        "learning"
+      ],
+      "source": "registry/lib/run-code.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "runCode"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
     },
     {
       "name": "scene",
@@ -11833,6 +12411,35 @@
         "KEY",
         "DARK",
         "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "unwired",
+      "title": "unwired",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+      "useWhen": [
+        "A page or block with an optional onSend, onSave or similar, before it is connected"
+      ],
+      "avoidWhen": [
+        "A real failure: say what happened and what to do next"
+      ],
+      "keywords": [
+        "handler",
+        "missing",
+        "development",
+        "callback",
+        "warning"
+      ],
+      "source": "registry/lib/unwired.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "unwired"
       ],
       "props": "",
       "needs": [],

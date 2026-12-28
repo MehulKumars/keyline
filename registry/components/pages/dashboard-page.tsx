@@ -38,6 +38,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Toaster, toast } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 type State = 'ok' | 'late' | 'failed' | 'slow' | 'paused' | 'running'
 
@@ -54,6 +55,8 @@ export interface WatchedJob {
   /** Seconds each run took, oldest first. 0 is a run that never came, a negative number one that failed. */
   runs: number[]
   log: string
+  /** Why the last run failed, in one line. */
+  why?: string
 }
 
 /** Everything the page shows. Replace this object, the layout stays. */
@@ -85,6 +88,7 @@ export const dashboardContent = {
       next: 'Tomorrow, 07:30',
       runs: [38, 41, 36, 39, 44, 40, 37, 42, 39, 45, 41, 38, 43, -12, -11],
       log: '07:30:00 start, 64 invoices waiting\n07:30:11 smtp: 421 too many connections\n07:30:11 stopped, 0 of 64 sent\nexit 1',
+      why: 'smtp: 421 too many connections',
     },
     {
       id: 'thumbs',
@@ -233,6 +237,7 @@ export interface DashboardPageProps {
   state?: 'ready' | 'loading' | 'empty' | 'error'
   /** Id of a job whose panel is open at the start. */
   defaultOpen?: string
+  onAddJob?: () => void
   className?: string
 }
 
@@ -241,6 +246,7 @@ export function DashboardPage({
   content = dashboardContent,
   state = 'ready',
   defaultOpen,
+  onAddJob = () => toast(unwired('DashboardPage', 'onAddJob')),
   className,
 }: DashboardPageProps) {
   const [jobs, setJobs] = useState(content.jobs)
@@ -290,11 +296,11 @@ export function DashboardPage({
   const say = {
     late: (j: WatchedJob) => ({ title: `${j.name} did not report`, detail: `${j.next}, on ${j.server}` }),
     failed: (j: WatchedJob) => ({
-      title: `${j.name} failed twice in a row`,
-      detail: 'smtp: 421 too many connections',
+      title: (j.runs.at(-2) ?? 0) < 0 ? `${j.name} failed twice in a row` : `${j.name} failed`,
+      detail: j.why,
     }),
     slow: (j: WatchedJob) => ({
-      title: `${j.name} takes 5 times longer than last week`,
+      title: `${j.name} takes ${Math.round((j.runs.at(-1) ?? 0) / (j.runs[0] || 1))} times longer than ${j.runs.length} runs ago`,
       detail: `Now ${took(j.runs.at(-1) ?? 0)}`,
     }),
   }
@@ -312,7 +318,6 @@ export function DashboardPage({
       ]}
       footerNav={footerNav}
       current="jobs"
-      onNavigate={() => {}}
       crumbs={[
         { label: content.team, href: '#team' },
         { label: 'Jobs', href: '#jobs' },
@@ -335,8 +340,21 @@ export function DashboardPage({
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 p-4 md:p-6">
         <PageHeader
           title="Jobs"
-          primary={{ label: 'Add job', icon: <PlusIcon weight="bold" /> }}
-          actions={state === 'empty' ? [] : [{ label: 'Pause all', icon: <PauseIcon /> }]}
+          primary={{ label: 'Add job', icon: <PlusIcon weight="bold" />, onClick: onAddJob }}
+          actions={
+            state === 'empty'
+              ? []
+              : [
+                  {
+                    label: 'Pause all',
+                    icon: <PauseIcon />,
+                    onClick: () => {
+                      setJobs(jobs.map((j): WatchedJob => ({ ...j, state: 'paused', next: 'Paused' })))
+                      toast('All jobs paused', { action: { label: 'Undo', onClick: () => setJobs(jobs) } })
+                    },
+                  },
+                ]
+          }
         />
 
         {state === 'empty' ? (
@@ -364,7 +382,7 @@ export function DashboardPage({
                   reports are added once it is back.
                 </AlertDescription>
                 <AlertActions>
-                  <Button size="sm" variant="outline">
+                  <Button size="sm" variant="outline" onClick={() => location.reload()}>
                     Try again
                   </Button>
                 </AlertActions>
@@ -387,11 +405,11 @@ export function DashboardPage({
                   </div>
                 ),
               }))}
-              clear={`All ${jobs.length} jobs ran on time.`}
+              clear="No job needs you right now."
               lead={{
                 label: 'Runs in the last 24 hours',
-                value: '324',
-                note: '1 failed, 1 never came',
+                value: String(content.hours.reduce((sum, h) => sum + h.runs, 0)),
+                note: `${jobs.filter((j) => j.state === 'failed').length} failing now, ${jobs.filter((j) => j.state === 'late').length} late`,
                 chart: (
                   <BarChart
                     label="Runs per hour"

@@ -1,0 +1,18 @@
+{
+  "name": "course-map",
+  "title": "Course map",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?",
+  "useWhen": ["A course with more than one way through", "Showing why a topic is still closed"],
+  "avoidWhen": [
+    "Lessons in one straight order: use Lesson layout",
+    "Three to five steps of a task: use Stepper"
+  ],
+  "rules": [
+    "Six to sixteen topics. Beyond that, draw one map per part of the course",
+    "Name only the direct need of a topic, not everything before it"
+  ],
+  "keywords": ["roadmap", "skill tree", "path", "prerequisites", "curriculum", "learning"],
+  "looks": { "*": "folio" }
+}

@@ -27,6 +27,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs'
 import { Toaster, toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { unwired } from '@/lib/unwired'
 
 /** Everything the page shows. Replace this object, the layout stays. */
 export const settingsContent = {
@@ -80,7 +81,6 @@ export const settingsContent = {
   ] as Invoice[],
 }
 
-const wait = (ms = 700) => new Promise((done) => setTimeout(done, ms))
 const TABS = [
   { id: 'boat', label: 'Boat' },
   { id: 'alarms', label: 'Alarms' },
@@ -92,8 +92,11 @@ export interface SettingsPageProps {
   content?: typeof settingsContent
   defaultTab?: (typeof TABS)[number]['id']
   state?: 'ready' | 'loading' | 'error'
-  /** Return a sentence when saving fails. */
+  /** Return a sentence when saving fails. Without it the bar says that nothing was saved. */
   onSave?: (values: (typeof settingsContent)['saved']) => Promise<string | undefined>
+  /** Return a sentence when the invitations could not be sent. */
+  onInvite?: (emails: string[], role: string) => Promise<string | undefined>
+  onResend?: (id: string) => Promise<unknown>
   className?: string
 }
 
@@ -102,10 +105,9 @@ export function SettingsPage({
   content = settingsContent,
   defaultTab = 'boat',
   state = 'ready',
-  onSave = async () => {
-    await wait()
-    return undefined
-  },
+  onSave = async () => unwired('SettingsPage', 'onSave'),
+  onInvite = async () => unwired('SettingsPage', 'onInvite'),
+  onResend,
   className,
 }: SettingsPageProps) {
   const [saved, setSaved] = useState(content.saved)
@@ -158,7 +160,6 @@ export function SettingsPage({
       ]}
       footerNav={[{ id: 'settings', label: 'Settings', icon: <GearIcon />, href: '#settings' }]}
       current="settings"
-      onNavigate={() => {}}
       crumbs={[{ label: 'Settings', href: '#settings' }]}
       actions={<Avatar name={content.person} size="sm" />}
       className={className}
@@ -205,14 +206,15 @@ export function SettingsPage({
               Alarms still work with what you saved last. Check the connection and try again.
             </AlertDescription>
             <AlertActions>
-              <Button size="sm" variant="outline">
+              <Button size="sm" variant="outline" onClick={() => location.reload()}>
                 Try again
               </Button>
             </AlertActions>
           </Alert>
         ) : (
           <>
-            <TabsPanel value="boat" className="grid gap-6">
+            {/* Both stay in the page, so the browser asks about unsaved work from every tab. */}
+            <TabsPanel value="boat" keepMounted className="grid gap-6">
               {form(
                 <>
                   <SettingsSection
@@ -231,7 +233,7 @@ export function SettingsPage({
                         max={6}
                         step={0.1}
                         value={draft.draught}
-                        onValueChange={(v) => set('draught', v)}
+                        onValueChange={(v) => set('draught', v ?? saved.draught)}
                       />
                       <FieldDescription>We add 0.5 m to be safe.</FieldDescription>
                     </Field>
@@ -282,7 +284,6 @@ export function SettingsPage({
                     ],
                     typeToConfirm: saved.boat,
                     onConfirm: async () => {
-                      await wait()
                       return 'This is a demo, so nothing was deleted.'
                     },
                   },
@@ -290,7 +291,7 @@ export function SettingsPage({
               />
             </TabsPanel>
 
-            <TabsPanel value="alarms">
+            <TabsPanel value="alarms" keepMounted>
               {form(
                 <>
                   <SettingsSection
@@ -358,7 +359,8 @@ export function SettingsPage({
                 members={members}
                 roles={content.roles}
                 onInvite={async (emails, role) => {
-                  await wait()
+                  const problem = await onInvite(emails, role)
+                  if (problem) return problem
                   setMembers((now) => [
                     ...now,
                     ...emails.map(
@@ -371,10 +373,19 @@ export function SettingsPage({
                       }),
                     ),
                   ])
-                  toast.success('Invitation sent')
+                  toast.success(emails.length > 1 ? 'Invitations sent' : 'Invitation sent')
+                  return undefined
                 }}
                 onRole={(id, role) => setMembers((now) => now.map((m) => (m.id === id ? { ...m, role } : m)))}
-                onResend={() => toast.success('Invitation sent again')}
+                onResend={async (id) => {
+                  if (!onResend) return toast.error(unwired('SettingsPage', 'onResend'))
+                  try {
+                    await onResend(id)
+                    toast.success('Invitation sent again')
+                  } catch {
+                    toast.error('The invitation was not sent. Check the connection and try again.')
+                  }
+                }}
                 onRemove={(id) => {
                   const before = members
                   setMembers(members.filter((m) => m.id !== id))
