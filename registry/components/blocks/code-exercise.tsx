@@ -1,5 +1,6 @@
 'use client'
 
+import { Field as FieldPrimitive } from '@base-ui/react/field'
 import { CheckIcon, LightbulbIcon, WarningIcon, XIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -133,21 +134,25 @@ export function CodeEditor({
             </div>
           ))}
         </div>
-        <textarea
-          value={value}
-          onChange={(e) => onValueChange(e.target.value)}
-          onKeyDown={onKeyDown}
-          onBlur={() => {
-            leaving.current = false
-          }}
-          rows={lines}
-          wrap="off"
-          spellCheck={false}
-          autoCapitalize="off"
-          autoCorrect="off"
-          autoComplete="off"
-          className="block w-full resize-none overflow-x-auto overflow-y-hidden whitespace-pre bg-transparent py-3 pr-4 pl-1 outline-none"
-          {...props}
+        <FieldPrimitive.Control
+          render={
+            <textarea
+              value={value}
+              onChange={(e) => onValueChange(e.target.value)}
+              onKeyDown={onKeyDown}
+              onBlur={() => {
+                leaving.current = false
+              }}
+              rows={lines}
+              wrap="off"
+              spellCheck={false}
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              className="block w-full resize-none overflow-x-auto overflow-y-hidden whitespace-pre bg-transparent py-3 pr-4 pl-1 outline-none"
+              {...props}
+            />
+          }
         />
       </div>
     </div>

@@ -293,11 +293,11 @@ export function PracticePage({ className }: { className?: string }) {
                 const done = solved.includes(p.id)
                 return (
                   <li key={p.id}>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
                       onClick={() => pick(p.id)}
                       aria-current={p.id === open.id ? 'true' : undefined}
-                      className="flex w-full items-start gap-3 rounded-md px-2.5 py-2.5 text-left transition-colors duration-quick hover:bg-accent lg:aria-[current=true]:bg-accent"
+                      className="h-auto w-full items-start justify-start gap-3 whitespace-normal px-2.5 py-2.5 text-left font-normal lg:aria-[current=true]:bg-accent [&_svg]:size-2.5"
                     >
                       <span
                         aria-hidden
@@ -318,7 +318,7 @@ export function PracticePage({ className }: { className?: string }) {
                           <span>{p.level}</span>
                         </span>
                       </span>
-                    </button>
+                    </Button>
                   </li>
                 )
               })}
