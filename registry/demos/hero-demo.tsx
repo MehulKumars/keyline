@@ -139,11 +139,18 @@ function Booker() {
       </div>
       <div className="flex min-h-20 items-center justify-between gap-6 border-t bg-sunken px-4 py-3 sm:px-6">
         <p aria-live="polite" className="min-w-0">
-          {!pick
-            ? 'Pick an hour to see the price.'
-            : held
-              ? `${pick.room.name} is held for you until ${clock(pick.from - 1)}.`
-              : `${pick.room.name}, ${clock(pick.from)} to ${clock(pick.to + 1)}`}
+          {pick ? (
+            <>
+              <span className="block font-semibold">{pick.room.name}</span>
+              <span className="block text-muted-foreground text-sm">
+                {held
+                  ? `Held for you until ${clock(pick.from - 1)}`
+                  : `${clock(pick.from)} to ${clock(pick.to + 1)}`}
+              </span>
+            </>
+          ) : (
+            'Pick an hour to see the price.'
+          )}
         </p>
         {pick && (
           <div className="flex shrink-0 items-center gap-4 sm:gap-6">
