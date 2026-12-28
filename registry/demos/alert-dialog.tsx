@@ -10,6 +10,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
 export function DeleteInvoice() {
   return (
@@ -45,16 +46,16 @@ export function TypeTheName() {
             Its 14 pages and every upload are removed for everyone. This cannot be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
+        {/* biome-ignore lint/a11y/noLabelWithoutControl: the Input inside is the control */}
         <label className="grid gap-1.5 text-sm">
           <span>
             Type <span className="font-mono font-semibold">{name}</span> to confirm
           </span>
-          <input
+          <Input
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
             autoComplete="off"
             spellCheck={false}
-            className="h-control-md rounded-md border border-input bg-background px-3 text-sm"
           />
         </label>
         <AlertDialogFooter>

@@ -103,6 +103,26 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     write(path, stamp(body))
   }
 
+  // The saved light or dark choice has to be on <html> before anything is drawn.
+  if (p.kind === 'vite' || p.kind === 'html')
+    for (const file of files(p.dir, /\.html$/)) {
+      const text = read(file)
+      // Already there, by hand or from an earlier run that the person then changed.
+      if (text.includes('keyline-theme') && !text.includes('<!-- keyline-theme:start -->')) continue
+      const script = `<script>${kit.themeScript}</script>`
+      const next = between(
+        text,
+        '<!-- keyline-theme:start -->',
+        '<!-- keyline-theme:end -->',
+        script,
+        (b) => {
+          const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<script\b|<\/head>)/i.exec(text)
+          return spot ? `${text.slice(0, spot.index)}${b}\n${text.slice(spot.index)}` : text
+        },
+      )
+      if (next !== text) write(file, next)
+    }
+
   // 2. Bring them in.
   const linkIn = (file: string) => {
     const links = styles
@@ -210,7 +230,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
         components: '@/components',
         ui: '@/components/ui',
         lib: '@/lib',
-        utils: '@/lib/utils',
+        utils: '@/lib/cn',
         hooks: '@/hooks',
       },
     }
@@ -249,7 +269,11 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
       : 'Build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
   }
 - Only named colours (${tailwind ? '`bg-card`, `text-muted-foreground`, `text-brand-text`' : '`var(--card)`, `var(--brand-text)`'}). No hex, no Tailwind palette, no sizes off the scale.
-- Real content only. No invented customers, numbers or reviews.
+- Real content only. No invented customers, numbers or reviews.${
+    parts
+      ? '\n- On a landing page the first screen shows the product doing its job: \\`hero-demo\\` with a small working or honest example. \\`hero-statement\\` is for things that cannot be shown.'
+      : '\n- On a landing page the first screen shows the product doing its job, with a small working or honest example.'
+  }
 - The rules: \`.keyline/DESIGN.md\`. Read them once before the first page.
 - When done, run \`${check}\` and fix what it says. Then look at the page at phone and desktop width, in light and dark.${
     parts ? `\n\nParts, by group:\n\n${kit.index}` : ''

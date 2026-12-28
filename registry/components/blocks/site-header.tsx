@@ -29,6 +29,8 @@ export interface SiteHeaderProps {
   links: HeaderLink[]
   /** One button. It stays in the bar on phones too. */
   action?: ReactNode
+  /** Smaller things such as a theme toggle. In the bar from tablet width, in the menu on phones. */
+  extra?: ReactNode
   /** Stays at the top, and gets a line under it once the page has moved. */
   sticky?: boolean
   className?: string
@@ -40,6 +42,7 @@ export function SiteHeader({
   homeLabel,
   links,
   action,
+  extra,
   sticky,
   className,
 }: SiteHeaderProps) {
@@ -67,8 +70,12 @@ export function SiteHeader({
           className,
         )}
       >
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-          <a href={home} aria-label={homeLabel} className="mr-auto flex min-h-11 items-center rounded-sm">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+          <a
+            href={home}
+            aria-label={homeLabel}
+            className="mr-auto flex min-h-11 min-w-0 items-center overflow-hidden rounded-sm"
+          >
             {logo}
           </a>
           <nav aria-label="Main" className="hidden md:block">
@@ -86,7 +93,23 @@ export function SiteHeader({
               ))}
             </ul>
           </nav>
-          {action && <div className="flex shrink-0 items-center md:ml-2">{action}</div>}
+          {extra && (
+            <div className={cn('flex shrink-0 items-center gap-1', links.length > 0 && 'max-sm:hidden')}>
+              {extra}
+            </div>
+          )}
+          {action && (
+            <div
+              className={cn(
+                'flex shrink-0 items-center gap-2 md:ml-2',
+                // Narrow phones: buttons go small, and a theme toggle put in here waits in the menu.
+                'max-sm:[&_:is(a,button):not([aria-label])]:h-control-sm max-sm:[&_:is(a,button):not([aria-label])]:px-2.5',
+                links.length > 0 && 'max-sm:[&_[data-slot=theme-toggle]]:hidden',
+              )}
+            >
+              {action}
+            </div>
+          )}
           {links.length > 0 && (
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger
@@ -118,7 +141,12 @@ export function SiteHeader({
                     </ul>
                   </nav>
                 </SheetBody>
-                {action && <SheetFooter className="*:flex-1">{action}</SheetFooter>}
+                {(action || extra) && (
+                  <SheetFooter className="items-center *:flex-1 [&>[data-slot=theme-toggle]]:flex-none">
+                    {extra}
+                    {action}
+                  </SheetFooter>
+                )}
               </SheetContent>
             </Sheet>
           )}

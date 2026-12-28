@@ -164,7 +164,12 @@ const cases: Record<string, { bad: string[]; good: string[]; file?: string }> = 
   },
   'dot-meta': {
     bad: [page('<p>4 min read · March</p>'), page('<p>{a} · {b}</p>')],
-    good: [page('<p>4 min read, March</p>'), page("<p>{'••••'}</p>")],
+    good: [
+      page('<p>4 min read, March</p>'),
+      page("<p>{'••••'}</p>"),
+      page('<title>Tides · Harbour</title>'),
+      "export function P() {\n  document.title = 'Tides · Harbour'\n  return <p>ok</p>\n}",
+    ],
   },
   'step-numbers': {
     bad: ["const s = ['01', '02', '03']"],

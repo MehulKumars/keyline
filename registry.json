@@ -6191,7 +6191,7 @@
       "name": "comparison",
       "type": "registry:block",
       "title": "Comparison",
-      "description": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+      "description": "A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers \"why would I change?\"",
       "categories": [
         "site"
       ],

@@ -72,6 +72,13 @@ describe('Vite with Tailwind 4', () => {
     expect(first.out).toContain('npm install')
     expect(first.out).not.toContain('Make @/')
   })
+  it('sets light or dark before the page is drawn, once', () => {
+    expect(count(p.read('index.html'), "localStorage.getItem('keyline-theme')")).toBe(1)
+    p.setup('--theme', 'chalkline')
+    expect(count(p.read('index.html'), '<!-- keyline-theme:start -->')).toBe(1)
+    expect(JSON.parse(p.read('components.json')).aliases.utils).toBe('@/lib/cn')
+    expect(p.read('.keyline/parts.md')).toContain('- Props: ')
+  })
   it('tells agents, with the parts index in reach', () => {
     const agents = p.read('AGENTS.md')
     expect(agents).toMatch(/^# invoices/)

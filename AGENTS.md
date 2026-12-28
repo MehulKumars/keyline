@@ -9,6 +9,8 @@ A design system and React parts library, made so that people and AI agents can b
 3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
 4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
 
+On a landing page the first screen shows the product doing its job: `hero-demo` with a small working or honest example. `hero-statement` is for things that cannot be shown.
+
 ## What is where
 
 | Path | What it is |
@@ -264,7 +266,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Site**
 - `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
 - `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
-- `comparison`: A table that sets your product against the way people do it today. The first column stays put on phones. Answers "why would I change?"
+- `comparison`: A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers "why would I change?"
 - `feature-index`: Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
 - `feature-pair`: One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
 - `feature-story`: One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers "how would this go for me?"

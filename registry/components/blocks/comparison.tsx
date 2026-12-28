@@ -29,6 +29,10 @@ function Value({ value }: { value: CompareValue }) {
 }
 
 export function Comparison({ title, intro, columns, rows, fair, className }: ComparisonProps) {
+  // Two columns fit a phone when each row's label sits above them. Three or more scroll instead.
+  const pair = columns.length === 2
+  // Changing how a table is laid out can lose what it is for screen readers, so it is said again.
+  const as = (role: string) => (pair ? { role } : {})
   return (
     <section
       data-slot="comparison"
@@ -36,18 +40,24 @@ export function Comparison({ title, intro, columns, rows, fair, className }: Com
     >
       <h2 className="type-display max-w-[24ch] text-4xl">{title}</h2>
       {intro && <div className="mt-3 max-w-[60ch] text-lg text-muted-foreground">{intro}</div>}
-      {/* Runs to the edge on phones, so it is clear that there is more to the side. */}
-      <Table containerClassName="mt-10 max-sm:-mx-4 max-sm:w-auto" className="text-base lg:table-fixed">
-        <TableHeader>
-          <TableRow>
-            <TableHead className="sticky left-0 z-20 w-1/4 max-sm:pl-4">
+      {/* A table that scrolls runs to the edge on phones, so it is clear that there is more. */}
+      <Table
+        {...as('table')}
+        containerClassName={cn('mt-10', !pair && 'max-sm:-mx-4 max-sm:w-auto')}
+        className={cn('text-base lg:table-fixed', pair && 'max-sm:block')}
+      >
+        <TableHeader {...as('rowgroup')} className={cn(pair && 'max-sm:block')}>
+          <TableRow {...as('row')} className={cn(pair && 'max-sm:grid max-sm:grid-cols-2')}>
+            <TableHead className={cn('sticky left-0 z-20 w-1/4 max-sm:pl-4', pair && 'max-sm:hidden')}>
               <span className="sr-only">What it takes</span>
             </TableHead>
             {columns.map((c, i) => (
               <TableHead
                 key={c}
+                {...as('columnheader')}
                 className={cn(
                   'min-w-44 px-4 py-3 text-base',
+                  pair && 'max-sm:h-auto max-sm:min-w-0 max-sm:whitespace-normal max-sm:px-3 max-sm:text-sm',
                   i === 0 && 'rounded-t-lg border-b-brand-line bg-brand-soft font-semibold text-brand-text',
                 )}
               >
@@ -56,20 +66,32 @@ export function Comparison({ title, intro, columns, rows, fair, className }: Com
             ))}
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody {...as('rowgroup')} className={cn(pair && 'max-sm:block')}>
           {rows.map((r, n) => (
-            <TableRow key={r.label} className="[tbody>&]:hover:*:bg-background">
+            <TableRow
+              key={r.label}
+              {...as('row')}
+              className={cn('[tbody>&]:hover:*:bg-background', pair && 'max-sm:grid max-sm:grid-cols-2')}
+            >
               <TableHead
                 scope="row"
-                className="sticky left-0 z-10 min-w-32 whitespace-normal bg-background py-3.5 pr-4 pl-0 align-top font-medium text-foreground max-sm:w-32 max-sm:pl-4 max-sm:text-sm"
+                {...as('rowheader')}
+                className={cn(
+                  'sticky left-0 z-10 min-w-32 whitespace-normal bg-background py-3.5 pr-4 pl-0 align-top font-medium text-foreground max-sm:text-sm',
+                  pair
+                    ? 'max-sm:static max-sm:col-span-2 max-sm:h-auto max-sm:border-b-0 max-sm:pt-5 max-sm:pb-2'
+                    : 'max-sm:w-32 max-sm:pl-4',
+                )}
               >
                 {r.label}
               </TableHead>
               {r.values.map((v, i) => (
                 <TableCell
                   key={columns[i]}
+                  {...as('cell')}
                   className={cn(
                     'px-4 py-3.5 align-top',
+                    pair && 'max-sm:h-auto max-sm:px-3 max-sm:py-2.5 max-sm:text-sm',
                     i === 0
                       ? 'border-b-brand-line bg-brand-soft [tbody>tr:hover>&]:bg-brand-soft'
                       : 'text-muted-foreground',

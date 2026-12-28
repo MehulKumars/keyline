@@ -24,6 +24,7 @@ jobs:
       - name: Generated files are up to date
         run: git diff --exit-code
       - run: pnpm lint
+      - run: pnpm check-design registry apps/docs/src
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm exec vite build apps/docs

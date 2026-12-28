@@ -15,7 +15,7 @@ export function HeroStatement({ statement, children, action, className }: HeroSt
     <section
       data-slot="hero-statement"
       className={cn(
-        'mx-auto grid w-full max-w-6xl gap-x-16 gap-y-10 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,1fr)_17rem]',
+        'mx-auto grid w-full max-w-6xl gap-x-16 gap-y-10 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,1fr)_22rem]',
         className,
       )}
     >

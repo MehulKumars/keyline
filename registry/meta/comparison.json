@@ -3,7 +3,7 @@
   "title": "Comparison",
   "kind": "block",
   "group": "Site",
-  "summary": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+  "summary": "A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers \"why would I change?\"",
   "useWhen": [
     "The real rival is a habit: paper, a spreadsheet, a group chat",
     "Two or three alternatives and four to ten rows"

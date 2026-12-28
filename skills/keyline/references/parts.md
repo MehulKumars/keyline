@@ -1,51 +1,87 @@
 # Parts
 
-Every part in Keyline, by kind. This list is written by `pnpm generate`. Install one with `npx shadcn@latest add MehulKumars/keyline/<name>`.
+Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a part are the props of what it exports, without `className`, `children` and what the element or Base UI part takes. Install one with `npx shadcn@latest add MehulKumars/keyline/<name>`.
 
 <!-- parts:start -->
 ### Components
 
 **Actions**
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+  - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
+  - Logo: size?: 'sm'|'md'|'lg'|'xl', tone?: 'brand'|'plain', mark, name, markOnly?
 
 **Charts**
 - `area-chart`: A total over time, optionally stacked into what it is made of.
+  - AreaChart: label, data, x, series: {key, label}[], format?, height?, stacked?
 - `bar-chart`: Amounts across categories or periods, side by side or stacked.
+  - BarChart: label, data, x, series: {key, label}[], format?, height?, stacked?
 - `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+  - ChartTooltipContent: active?, payload?: {name?, value?, color?, payload?: {fill?}}[], label?, format?
+  - ChartTooltip: format?, cursor?
+  - ChartLegend: items: {label, value?}[]
+  - ChartContainer: label, table: {head: string[], rows}, legend?, height?
 - `donut-chart`: Shares of one total, with the total in the middle.
+  - DonutChart: label, data: {name, value}[], format?, totalLabel?, height?
 - `heatmap`: Activity per day as a calendar of weeks.
+  - Heatmap: label, data: {date, value}[], unit
 - `line-chart`: Change over time for up to five series.
+  - LineChart: label, data, x, series: {key, label}[], format?, height?
 - `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
+  - Sparkline: data: number[], label, format?, range?
 
 **Data**
 - `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+  - DataTable: columns, rows, getRowId, label, loading?, pageSize?, bulkActions?, empty?
 - `item`: A list row with media, title, description, meta and actions.
+  - Item: render?, variant?: 'default'|'comfortable'
 - `stat`: One figure with its label, what changed and an optional sparkline.
+  - Stat: label, value, change?: {text, direction: 'up'|'down'|'flat', tone?: 'good'|'bad'|'neutral'}, data?: number[]
 - `stepper`: Where the person is in a short series of steps, across or down.
+  - Stepper: steps: {title, description?}[], current, orientation?: 'horizontal'|'vertical'
 - `table`: Semantic table parts with a sticky header and right aligned numbers.
+  - Table: containerClassName?
+  - TableHead: numeric?
+  - TableCell: numeric?
 - `timeline`: Events in order, with time, icon and detail.
+  - TimelineItem: title, time?, dateTime?, icon?, tone?
 - `tree`: A file tree with full keyboard support.
+  - Tree: items: {id, name}[], label, defaultExpanded?: string[], selected?, defaultSelected?, onSelect?
 
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
+  - Avatar: name, src?, size?
+  - AvatarGroup: max?, total?, size?
 - `badge`: A short label for a state or a count, quiet by default, in six tones.
+  - Badge: variant?: 'neutral'|'brand'|'success'|'warning'|'destructive'|'info', dot?
 - `card`: A panel with header, action, content and footer for one thing that stands on its own.
+  - CardTitle: as?: 'h2'|'h3'|'h4'|'div'
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
+  - CodeBlock: code, filename?, highlight?: number[], defaultWrap?
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
+  - CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?
 - `description-list`: Names and values of one record, as rows or a grid.
+  - DescriptionList: layout?: 'rows'|'grid'
+  - DescriptionItem: term
 - `loop-video`: A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
+  - LoopVideo: src, label, poster?, showButton?
 - `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
+  - Prose: size?, face?: 'sans'|'display'
 - `separator`: A hairline between groups, across or down.
 
 **Feedback**
 - `alert`: A callout in the page for information, success, warnings and errors, with actions.
+  - Alert: variant?, icon?
 - `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
+  - EmptyTitle: as?: 'h1'|'h2'|'h3'|'h4'|'div'
 - `meter`: How much of a fixed amount is in use, turning amber then red with words.
+  - Meter: label, format?, warnAt?, dangerAt?, warnText?, dangerText?
 - `progress`: A bar for how far a task has got, with an unknown-length state.
+  - Progress: label?, showValue?
 - `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
+  - Skeleton: shape?: 'block'|'text'|'circle', lines?
 - `spinner`: A small ring for short waits of unknown length.
 
 **Forms**
@@ -54,33 +90,51 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
+  - FieldLabel: hint?
 - `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
+  - FileList: files: {id, name, size, progress?, error?}[], onRemove?
 - `form`: A form that names each problem under its field and focuses the first after submit.
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
+  - InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 - `label`: The words that name a control outside a Field.
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
+  - RadioCard: value, title, description?, aside?, disabled?
 - `select`: Pick one from a short known list that opens on click.
+  - SelectTrigger: placeholder?
+  - SelectGroupLabel: + SelectPrimitive props
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+  - ToggleGroupItem: value
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
 - `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
+  - Breadcrumb: items: {label, href}[], max?
 - `collapsible`: One block that can be shown or hidden.
 - `command`: A search box over actions, inline or as a Ctrl K palette.
+  - Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?
+  - CommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?, open?, onOpenChange?, trigger?, hotkey?, title?
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+  - Link: render?, external?, variant?: 'inline'|'quiet'
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
+  - Pagination: page, count, onPageChange?, hrefFor?
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
+  - ScrollArea: viewportClassName?, orientation?: 'vertical'|'horizontal'|'both', fade?, label?
 - `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
+  - SidebarProvider: defaultCollapsed?, storageKey?
+  - Sidebar: label?
+  - SidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
+  - SidebarGroup: label?
+  - SidebarItem: render?, icon, count?, active?
 - `tabs`: Switches between a few views of the same thing, with an indicator that slides.
 - `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
 
@@ -88,159 +142,270 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `alert-dialog`: A confirmation that must be answered before anything is lost.
 - `context-menu`: The right-click or long-press menu of an object.
 - `dialog`: A window over the page for one short decision or form. Traps focus and closes with Escape.
+  - DialogContent: showClose?
 - `drawer`: A bottom sheet for phones with a handle, drag to dismiss and snap points.
 - `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
 - `popover`: A small floating panel tied to the button that opened it.
 - `preview-card`: A peek at where a link goes, shown on hover.
+  - PreviewCardContent: side, align, sideOffset
 - `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
 - `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
+  - Toaster: limit?
 - `tooltip`: A short label that appears on hover or keyboard focus.
+  - TooltipContent: side, align, sideOffset, shortcut?
 
 ### Motion
 
 **Lists**
 - `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+  - ExpandCard: open?, onOpenChange?
+  - ExpandCardPicture: ratio, radius?
 - `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
 - `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+  - ReorderList: items, onReorder, onSettle?, getKey, getLabel, label, itemClassName?
 
 **Pictures and pages**
 - `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+  - Compare: before, after, beforeLabel?, afterLabel?, defaultValue?
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.
 - `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
 
 **Rare moments**
 - `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
+  - Confetti: count?, colors?: string[], fire
 - `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+  - RevealText: as?, step?, delay?
+  - Reveal: delay?
 
 **State changes**
 - `auto-height`: A box that follows the height of its content smoothly when the content changes.
 - `hold-button`: Runs only after being held down for a second, with a fill that shows how far you are.
+  - HoldButton: onConfirm, duration?, size?, hint?, done?
 - `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
+  - NumberRoll: value, format?, locale?, duration?
 - `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
+  - Swap: value, states, align?: 'start'|'center'|'end'
 - `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+  - ThemeToggle: + Button props
 
 ### Backgrounds
 
 **Drawn**
 - `contours`: Height lines of an invented landscape, like on a walking map. Every seed is another place.
+  - Contours: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', density?, seed?
 - `crop-marks`: What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
+  - CropMarks: bleed?, targets?, bar?, tone?: 'quiet'|'ink'
 - `dimensions`: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+  - Dimensions: format?, sides?: 'both'|'width'|'height', tone?: 'quiet'|'brand'
 - `hatching`: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
+  - Hatching: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', material?, density?, seed?
 - `keylines`: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
+  - Keylines: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', size?, at?, density?, draw?
 
 **Surfaces**
 - `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+  - Relief: tone?, density?, rings?, seed?, at?, depth?
 
 ### Illustrations
 
 **Empty**
 - `empty-folder`: An open folder, and a moth flying out of it.
+  - EmptyFolderArt: title?
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
+  - EmptyInboxArt: title?
 - `first-project`: A sheet of paper with the first line on it and a pencil.
+  - FirstProjectArt: title?
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+  - NoResultsArt: title?
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+  - AllDoneArt: title?
 
 **System**
 - `locked`: A closed padlock.
+  - LockedArt: title?
 - `not-found`: A signpost whose two signs are blank.
+  - NotFoundArt: title?
 - `offline`: A plug and a socket that are not connected.
+  - OfflineArt: title?
 - `something-broke`: A pencil snapped in two.
+  - SomethingBrokeArt: title?
 - `under-repair`: A striped barrier with two lamps.
+  - UnderRepairArt: title?
 
 ### Blocks (page sections)
 
 **App**
 - `activity-feed`: Who did what to one thing, by day, with comments and a box to write one. Answers "what happened here while I was away?"
+  - ActivityFeed: events: {id, who?, avatar?, icon?, what, time, dateTime?, day, comment?}[], onComment?, onOlder?, you?
 - `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
+  - AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?
 - `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
+  - Billing: plan: {name, price, includes?}, next?, usage, invoices: {id, date, amount, status: 'paid'|'due'|'failed', href}[], onChangePlan, onChangePayment, failed?
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
+  - Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
+  - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
+  - DangerZone: actions: {id, title, description, label, consequences?: string[], typeToConfirm?, onConfirm, blocked?}[], title?
 - `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
+  - FileBrowser: path: {label, href}[], files: {id, name, kind, size, bytes?, changed, changedAt?, preview?}[], onOpen, onPath, actions?, toolbar?, defaultView?: 'list'|'grid', empty?, loading?
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
+  - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
+  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
+  - Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
+  - Overview: attention: {id, tone, title, detail?, action?}[], attentionTitle?, clear?, lead, figures: {label, value, note?}[], figuresTitle?, loading?
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
+  - PageHeader: title, badge?, meta?, primary?: {label, icon?, onClick?, destructive?, disabled?}, actions?: {label, icon?, onClick?, destructive?, disabled?}[], tabs?, as?: 'h1'|'h2'
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
+  - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
+  - SettingsForm: changes, onSave, onDiscard
+  - SettingsSection: title, description?, id?
+  - SettingsRow: label, description?, htmlFor?
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
+  - SetupChecklist: tasks: {id, title, description?, action?, done}[], title?, finished?, onDismiss?
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
+  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
 
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
+  - DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
+  - GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+  - GameMenu: title, label, items: {label, hint?, disabled?}[], onClose?, autoFocus?
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+  - HudBar: label, value, max?, tone?, parts?, low?, icon?, showValue?
+  - HudCount: label, value, max?, spare?, icon?
+  - Hud: lower?, lowerRight?, upper?, upperRight?
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+  - MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
+  - PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
+  - ReleaseTimeline: title, milestones: {when, title, text?, state: 'done'|'now'|'next'}[]
 
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+  - ArticleHeader: title, summary?, author?: {name, href?, src?}, date, dateTime, updated?, readingTime?, topic?: {label, href}, media?, caption?
 - `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+  - ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime, readingTime?, topic?}[], action?
 - `changelog-entry`: One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+  - ChangelogEntry: version, date, dateTime, title, media?, changes?: {kind, items}[]
 - `docs-layout`: Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+  - DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?
 - `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+  - Exercise: question, onDone?, after?
+  - Quiz: title?, questions, after?
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+  - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+  - TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'
 
 **Showcase**
 - `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
+  - CaseSection: title, problem, decision, result, compare?: {before, after, beforeLabel?, afterLabel?, defaultValue?}, media?, caption?, side?: 'left'|'right'
 - `contact-panel`: One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
+  - ContactPanel: title, email, note?, channels?: {label, handle, href, use?}[], timeZone?, place?
 - `experience-list`: Jobs or studies with the years in one column. Answers: where has this person learned their trade?
+  - ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]
 - `person-intro`: Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
+  - PersonIntro: name, does, about?, availability?: {open, text}, email?, links?: {label, href}[], portrait?
 - `project-grid`: Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
+  - ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]
 - `project-hero`: The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
+  - ProjectHero: title, summary, facts?: {name, value}[], media, actions?
 - `project-index`: Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
+  - ProjectIndex: title, projects: {name, href, line, note?, media}[]
 
 **Sign in**
 - `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+  - OnboardingSteps: steps: {id, title, description?, content, optional?, action?}[], onFinish, onStep?, finishLabel?, preview?, defaultStep?
 - `reset-password`: Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+  - ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?
+  - NewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?
 - `sign-in`: Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+  - SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}
 - `sign-up`: An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+  - SignUp: onSubmit, providers?: {id, label, icon?}[], onProvider?, title?, description?, submitLabel?, terms?, footer?, minLength?, defaultProblem?: {message, field?: 'email'|'password'}
 - `verify-code`: Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
+  - VerifyCode: sentTo, onVerify, onResend, onChangeAddress?, title?, length?, resendAfter?, defaultProblem?: {reason: 'wrong'|'expired', message?}
 
 **Site**
 - `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
+  - AnnouncementBar: link?: {label, href}, remember?
 - `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
-- `comparison`: A table that sets your product against the way people do it today. The first column stays put on phones. Answers "why would I change?"
+  - ClosingAction: title, action, after, doubts?: {worry, answer}[]
+- `comparison`: A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers "why would I change?"
+  - Comparison: title, intro?, columns: string[], rows: {label, values}[], fair?
 - `feature-index`: Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
+  - FeatureIndex: title, intro?, groups: {title, items: {name, detail}[]}[]
 - `feature-pair`: One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
+  - FeaturePair: title?, main, others
 - `feature-story`: One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers "how would this go for me?"
+  - FeatureStory: title, intro?, parts: {title, body, picture}[]
 - `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
+  - Gallery: title?, pictures: {title, note?, picture, large?, size?}[]
 - `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
+  - HeroDemo: title, detail?, action
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
+  - HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'
 - `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+  - HeroStatement: statement, action?
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
+  - HowItWorks: title, steps: {title, body, picture}[]
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
+  - LogoRow: label, items
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
+  - Newsletter: title, onSubscribe, submit?, primary?, done?, promise?
 - `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
+  - Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?
 - `questions`: Questions on the right, title and a way to ask the rest on the left. Answers "what about my case?"
+  - Questions: title, contact?, items: {question, answer}[], open?
 - `quote`: One quote, set large, with who said it. Answers "does someone like me use this?"
+  - Quote: name, about?, picture?, source?
 - `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
+  - SiteFooter: closing?, links: {label, href, external?}[], note?
 - `site-header`: The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+  - SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?
 - `specs`: Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
+  - Specs: title, picture?, facts: {name, value}[], action?
 - `team`: A list of the people, with large names, what they do and what to ask them. Answers "who will I be dealing with?"
+  - Team: title, intro?, people: {name, role, about?, picture?, contact?: {label, href}}[]
 
 **System**
 - `cookie-notice`: Asks before storing anything that needs a yes. No and yes have the same size and colour, and one press each.
+  - CookieNotice: title?, text, purposes: {id, name, text}[], onChoice?, storageKey?, place?: 'corner'|'page'
 - `error-page`: When something broke: what it means for the person's work, what to try, and an id to send. Answers: did I lose anything?
+  - ErrorPage: title, kept?, steps?, onRetry?, retryLabel?, retrying?, actions?, code?, contact?
 - `maintenance`: Closed on purpose for a while, with the time it opens as the largest thing, and what still works. Answers: when can I come back?
+  - Maintenance: title, until?, late?, works?, stopped?, contact?
 - `missing-page`: Says which address is missing, works out which page was meant from the spelling, and leaves one way home.
+  - MissingPage: path?, pages?: {label, href}[], home?: {label, href}, title?, search?, report?, media?
 - `offline-notice`: A small bar while there is no connection, that says what is safe and leaves by itself when it is back.
+  - OfflineNotice: text?, backText?, offline?
 
 ### Pages (whole screens)
 
 **App pages**
 - `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
+  - ChatPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultPassage?
 - `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
+  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
+  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
+  - MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
+  - PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'
+  - PhoneScreens: content?
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
+  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
 
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
@@ -249,6 +414,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 **Landing pages**
 - `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
 - `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
+  - LandingLaunch: onSubscribe?
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 
 **Reading**
@@ -261,6 +427,11 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
 - `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
 - `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+  - HouseScene: label?
+  - HallScene: label?
+  - StairScene: label?
+  - TracksScene: label?
+  - BoatScene: label?
 - `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 
 **Sign in**
@@ -268,6 +439,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 
 **System**
 - `not-found-page`: A whole 404 page with a drawing, the page that was probably meant, and a way to report the link.
+  - NotFoundPage: path?
 
 ### Hooks
 
@@ -281,6 +453,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 **Helpers**
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
+  - Illustration: title?, ground, plate
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 

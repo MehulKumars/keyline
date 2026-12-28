@@ -86,6 +86,7 @@
         "buttonVariants",
         "Button"
       ],
+      "props": "Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
       "needs": [
         "cn",
         "spinner"
@@ -135,6 +136,7 @@
       "exports": [
         "Logo"
       ],
+      "props": "Logo: size?: 'sm'|'md'|'lg'|'xl', tone?: 'brand'|'plain', mark, name, markOnly?",
       "needs": [
         "cn"
       ],
@@ -167,6 +169,7 @@
       "exports": [
         "AreaChart"
       ],
+      "props": "AreaChart: label, data, x, series: {key, label}[], format?, height?, stacked?",
       "needs": [
         "chart"
       ],
@@ -200,6 +203,7 @@
       "exports": [
         "BarChart"
       ],
+      "props": "BarChart: label, data, x, series: {key, label}[], format?, height?, stacked?",
       "needs": [
         "chart"
       ],
@@ -247,6 +251,7 @@
         "ChartContainer",
         "xyParts"
       ],
+      "props": "ChartTooltipContent: active?, payload?: {name?, value?, color?, payload?: {fill?}}[], label?, format?\nChartTooltip: format?, cursor?\nChartLegend: items: {label, value?}[]\nChartContainer: label, table: {head: string[], rows}, legend?, height?",
       "needs": [
         "cn",
         "empty"
@@ -282,6 +287,7 @@
       "exports": [
         "DonutChart"
       ],
+      "props": "DonutChart: label, data: {name, value}[], format?, totalLabel?, height?",
       "needs": [
         "chart",
         "cn"
@@ -317,6 +323,7 @@
       "exports": [
         "Heatmap"
       ],
+      "props": "Heatmap: label, data: {date, value}[], unit",
       "needs": [
         "cn"
       ],
@@ -350,6 +357,7 @@
       "exports": [
         "LineChart"
       ],
+      "props": "LineChart: label, data, x, series: {key, label}[], format?, height?",
       "needs": [
         "chart"
       ],
@@ -381,6 +389,7 @@
       "exports": [
         "Sparkline"
       ],
+      "props": "Sparkline: data: number[], label, format?, range?",
       "needs": [
         "cn"
       ],
@@ -421,6 +430,7 @@
       "exports": [
         "DataTable"
       ],
+      "props": "DataTable: columns, rows, getRowId, label, loading?, pageSize?, bulkActions?, empty?",
       "needs": [
         "button",
         "checkbox",
@@ -442,7 +452,8 @@
       "group": "Data",
       "summary": "A list row with media, title, description, meta and actions.",
       "useWhen": [
-        "Members, files, notifications, settings and search results"
+        "Members, files, notifications, settings",
+        "Search results and comments: variant comfortable, with the meta line inside the content"
       ],
       "avoidWhen": [
         "Comparing fields across records: use Table",
@@ -455,13 +466,17 @@
       "keywords": [
         "list",
         "row",
-        "list item"
+        "list item",
+        "results",
+        "comments",
+        "search results"
       ],
       "source": "registry/components/ui/item.tsx",
       "demo": "registry/demos/item.tsx",
       "demos": [
         "Members",
-        "Links"
+        "Links",
+        "Comments"
       ],
       "exports": [
         "ItemGroup",
@@ -473,6 +488,7 @@
         "ItemMeta",
         "ItemActions"
       ],
+      "props": "Item: render?, variant?: 'default'|'comfortable'",
       "needs": [
         "cn"
       ],
@@ -513,6 +529,7 @@
       "exports": [
         "Stat"
       ],
+      "props": "Stat: label, value, change?: {text, direction: 'up'|'down'|'flat', tone?: 'good'|'bad'|'neutral'}, data?: number[]",
       "needs": [
         "cn",
         "sparkline"
@@ -550,6 +567,7 @@
       "exports": [
         "Stepper"
       ],
+      "props": "Stepper: steps: {title, description?}[], current, orientation?: 'horizontal'|'vertical'",
       "needs": [
         "cn"
       ],
@@ -595,6 +613,7 @@
         "TableHead",
         "TableCell"
       ],
+      "props": "Table: containerClassName?\nTableHead: numeric?\nTableCell: numeric?",
       "needs": [
         "cn"
       ],
@@ -627,6 +646,7 @@
         "Timeline",
         "TimelineItem"
       ],
+      "props": "TimelineItem: title, time?, dateTime?, icon?, tone?",
       "needs": [
         "cn"
       ],
@@ -659,6 +679,7 @@
       "exports": [
         "Tree"
       ],
+      "props": "Tree: items: {id, name}[], label, defaultExpanded?: string[], selected?, defaultSelected?, onSelect?",
       "needs": [
         "cn"
       ],
@@ -700,6 +721,7 @@
         "Avatar",
         "AvatarGroup"
       ],
+      "props": "Avatar: name, src?, size?\nAvatarGroup: max?, total?, size?",
       "needs": [
         "cn"
       ],
@@ -741,6 +763,7 @@
         "badgeVariants",
         "Badge"
       ],
+      "props": "Badge: variant?: 'neutral'|'brand'|'success'|'warning'|'destructive'|'info', dot?",
       "needs": [
         "cn"
       ],
@@ -790,6 +813,7 @@
         "CardContent",
         "CardFooter"
       ],
+      "props": "CardTitle: as?: 'h2'|'h3'|'h4'|'div'",
       "needs": [
         "cn"
       ],
@@ -829,6 +853,7 @@
       "exports": [
         "CodeBlock"
       ],
+      "props": "CodeBlock: code, filename?, highlight?: number[], defaultWrap?",
       "needs": [
         "button",
         "cn",
@@ -867,6 +892,7 @@
       "exports": [
         "CopyButton"
       ],
+      "props": "CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?",
       "needs": [
         "button",
         "cn"
@@ -906,6 +932,7 @@
         "DescriptionList",
         "DescriptionItem"
       ],
+      "props": "DescriptionList: layout?: 'rows'|'grid'\nDescriptionItem: term",
       "needs": [
         "cn"
       ],
@@ -944,6 +971,7 @@
       "exports": [
         "LoopVideo"
       ],
+      "props": "LoopVideo: src, label, poster?, showButton?",
       "needs": [
         "button",
         "cn"
@@ -991,6 +1019,7 @@
       "exports": [
         "Prose"
       ],
+      "props": "Prose: size?, face?: 'sans'|'display'",
       "needs": [
         "cn"
       ],
@@ -1023,6 +1052,7 @@
       "exports": [
         "Separator"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1066,6 +1096,7 @@
         "AlertDescription",
         "AlertActions"
       ],
+      "props": "Alert: variant?, icon?",
       "needs": [
         "cn"
       ],
@@ -1107,6 +1138,7 @@
         "EmptyDescription",
         "EmptyActions"
       ],
+      "props": "EmptyTitle: as?: 'h1'|'h2'|'h3'|'h4'|'div'",
       "needs": [
         "cn"
       ],
@@ -1143,6 +1175,7 @@
       "exports": [
         "Meter"
       ],
+      "props": "Meter: label, format?, warnAt?, dangerAt?, warnText?, dangerText?",
       "needs": [
         "cn"
       ],
@@ -1179,6 +1212,7 @@
       "exports": [
         "Progress"
       ],
+      "props": "Progress: label?, showValue?",
       "needs": [
         "cn"
       ],
@@ -1217,6 +1251,7 @@
       "exports": [
         "Skeleton"
       ],
+      "props": "Skeleton: shape?: 'block'|'text'|'circle', lines?",
       "needs": [
         "cn"
       ],
@@ -1252,6 +1287,7 @@
       "exports": [
         "Spinner"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1285,6 +1321,7 @@
         "addMonths",
         "Calendar"
       ],
+      "props": "",
       "needs": [
         "button",
         "cn"
@@ -1322,6 +1359,7 @@
       "exports": [
         "Checkbox"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1360,6 +1398,7 @@
       "exports": [
         "Combobox"
       ],
+      "props": "",
       "needs": [
         "cn",
         "input"
@@ -1395,6 +1434,7 @@
         "parseDate",
         "DatePicker"
       ],
+      "props": "",
       "needs": [
         "calendar",
         "cn",
@@ -1446,6 +1486,7 @@
         "FieldSet",
         "FieldLegend"
       ],
+      "props": "FieldLabel: hint?",
       "needs": [
         "cn"
       ],
@@ -1485,6 +1526,7 @@
         "FileDrop",
         "FileList"
       ],
+      "props": "FileList: files: {id, name, size, progress?, error?}[], onRemove?",
       "needs": [
         "button",
         "cn"
@@ -1520,6 +1562,7 @@
         "Form",
         "FormStatus"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1563,6 +1606,7 @@
         "controlClass",
         "Input"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1604,6 +1648,7 @@
         "InputGroupAddon",
         "InputGroupButton"
       ],
+      "props": "InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
       "needs": [
         "button",
         "cn",
@@ -1637,6 +1682,7 @@
       "exports": [
         "Label"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1670,6 +1716,7 @@
       "exports": [
         "NumberField"
       ],
+      "props": "",
       "needs": [
         "cn",
         "input"
@@ -1707,6 +1754,7 @@
       "exports": [
         "OTPField"
       ],
+      "props": "",
       "needs": [
         "cn",
         "input"
@@ -1744,6 +1792,7 @@
         "passwordStrength",
         "PasswordField"
       ],
+      "props": "",
       "needs": [
         "cn",
         "input"
@@ -1785,6 +1834,7 @@
         "RadioGroupItem",
         "RadioCard"
       ],
+      "props": "RadioCard: value, title, description?, aside?, disabled?",
       "needs": [
         "cn"
       ],
@@ -1827,6 +1877,7 @@
         "SelectGroupLabel",
         "SelectSeparator"
       ],
+      "props": "SelectTrigger: placeholder?\nSelectGroupLabel: + SelectPrimitive props",
       "needs": [
         "cn",
         "input"
@@ -1863,6 +1914,7 @@
       "exports": [
         "Slider"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1896,6 +1948,7 @@
       "exports": [
         "Switch"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -1930,6 +1983,7 @@
       "exports": [
         "Textarea"
       ],
+      "props": "",
       "needs": [
         "cn",
         "input"
@@ -1964,6 +2018,7 @@
         "toggleClass",
         "Toggle"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2001,6 +2056,7 @@
         "ToggleGroup",
         "ToggleGroupItem"
       ],
+      "props": "ToggleGroupItem: value",
       "needs": [
         "cn",
         "motion",
@@ -2042,6 +2098,7 @@
         "AccordionTrigger",
         "AccordionContent"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2077,6 +2134,7 @@
       "exports": [
         "Breadcrumb"
       ],
+      "props": "Breadcrumb: items: {label, href}[], max?",
       "needs": [
         "cn",
         "dropdown-menu"
@@ -2113,6 +2171,7 @@
         "CollapsibleTrigger",
         "CollapsibleContent"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2153,6 +2212,7 @@
         "Command",
         "CommandDialog"
       ],
+      "props": "Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?\nCommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?, open?, onOpenChange?, trigger?, hotkey?, title?",
       "needs": [
         "cn"
       ],
@@ -2188,6 +2248,7 @@
         "Kbd",
         "KbdGroup"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2220,6 +2281,7 @@
       "exports": [
         "Link"
       ],
+      "props": "Link: render?, external?, variant?: 'inline'|'quiet'",
       "needs": [
         "cn"
       ],
@@ -2264,6 +2326,7 @@
         "NavigationMenuLink",
         "NavigationMenuTopLink"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2302,6 +2365,7 @@
       "exports": [
         "Pagination"
       ],
+      "props": "Pagination: page, count, onPageChange?, hrefFor?",
       "needs": [
         "button",
         "cn"
@@ -2339,6 +2403,7 @@
       "exports": [
         "ScrollArea"
       ],
+      "props": "ScrollArea: viewportClassName?, orientation?: 'vertical'|'horizontal'|'both', fade?, label?",
       "needs": [
         "cn"
       ],
@@ -2386,6 +2451,7 @@
         "SidebarGroup",
         "SidebarItem"
       ],
+      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
       "needs": [
         "button",
         "cn",
@@ -2429,6 +2495,7 @@
         "TabsTab",
         "TabsPanel"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2468,6 +2535,7 @@
         "ToolbarGroup",
         "ToolbarSeparator"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2514,6 +2582,7 @@
         "AlertDialogDescription",
         "AlertDialogFooter"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2559,6 +2628,7 @@
         "ContextMenuSubTrigger",
         "ContextMenuSubContent"
       ],
+      "props": "",
       "needs": [
         "cn",
         "menu-styles"
@@ -2609,6 +2679,7 @@
         "DialogDescription",
         "DialogFooter"
       ],
+      "props": "DialogContent: showClose?",
       "needs": [
         "button",
         "cn"
@@ -2658,6 +2729,7 @@
         "DrawerTitle",
         "DrawerDescription"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2711,6 +2783,7 @@
         "DropdownMenuSubTrigger",
         "DropdownMenuSubContent"
       ],
+      "props": "",
       "needs": [
         "cn",
         "menu-styles"
@@ -2752,6 +2825,7 @@
         "PopoverTitle",
         "PopoverDescription"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -2787,6 +2861,7 @@
         "PreviewCardTrigger",
         "PreviewCardContent"
       ],
+      "props": "PreviewCardContent: side, align, sideOffset",
       "needs": [
         "cn"
       ],
@@ -2835,6 +2910,7 @@
         "SheetTitle",
         "SheetDescription"
       ],
+      "props": "",
       "needs": [
         "button",
         "cn"
@@ -2878,6 +2954,7 @@
         "toast",
         "Toaster"
       ],
+      "props": "Toaster: limit?",
       "needs": [
         "button",
         "cn",
@@ -2922,6 +2999,7 @@
         "TooltipTrigger",
         "TooltipContent"
       ],
+      "props": "TooltipContent: side, align, sideOffset, shortcut?",
       "needs": [
         "cn"
       ],
@@ -2970,6 +3048,7 @@
         "ExpandCardDetail",
         "ExpandCardContent"
       ],
+      "props": "ExpandCard: open?, onOpenChange?\nExpandCardPicture: ratio, radius?",
       "needs": [
         "button",
         "cn",
@@ -3016,6 +3095,7 @@
         "PresenceList",
         "PresenceItem"
       ],
+      "props": "",
       "needs": [
         "cn",
         "motion"
@@ -3057,6 +3137,7 @@
       "exports": [
         "ReorderList"
       ],
+      "props": "ReorderList: items, onReorder, onSettle?, getKey, getLabel, label, itemClassName?",
       "needs": [
         "cn",
         "motion"
@@ -3100,6 +3181,7 @@
       "exports": [
         "Compare"
       ],
+      "props": "Compare: before, after, beforeLabel?, afterLabel?, defaultValue?",
       "needs": [
         "cn"
       ],
@@ -3136,6 +3218,7 @@
       "exports": [
         "ScrollProgress"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -3174,6 +3257,7 @@
       "exports": [
         "TiltFrame"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -3214,6 +3298,7 @@
         "throwConfetti",
         "Confetti"
       ],
+      "props": "Confetti: count?, colors?: string[], fire",
       "needs": [
         "cn"
       ],
@@ -3254,6 +3339,7 @@
         "RevealText",
         "Reveal"
       ],
+      "props": "RevealText: as?, step?, delay?\nReveal: delay?",
       "needs": [
         "cn"
       ],
@@ -3293,6 +3379,7 @@
       "exports": [
         "AutoHeight"
       ],
+      "props": "",
       "needs": [
         "cn"
       ],
@@ -3332,6 +3419,7 @@
       "exports": [
         "HoldButton"
       ],
+      "props": "HoldButton: onConfirm, duration?, size?, hint?, done?",
       "needs": [
         "button",
         "cn",
@@ -3376,6 +3464,7 @@
       "exports": [
         "NumberRoll"
       ],
+      "props": "NumberRoll: value, format?, locale?, duration?",
       "needs": [
         "cn",
         "motion"
@@ -3419,6 +3508,7 @@
       "exports": [
         "Swap"
       ],
+      "props": "Swap: value, states, align?: 'start'|'center'|'end'",
       "needs": [
         "cn"
       ],
@@ -3455,6 +3545,7 @@
       "exports": [
         "ThemeToggle"
       ],
+      "props": "ThemeToggle: + Button props",
       "needs": [
         "button",
         "swap",
@@ -3500,6 +3591,7 @@
       "exports": [
         "Contours"
       ],
+      "props": "Contours: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', density?, seed?",
       "needs": [
         "cn",
         "surface"
@@ -3540,6 +3632,7 @@
       "exports": [
         "CropMarks"
       ],
+      "props": "CropMarks: bleed?, targets?, bar?, tone?: 'quiet'|'ink'",
       "needs": [
         "cn"
       ],
@@ -3579,6 +3672,7 @@
       "exports": [
         "Dimensions"
       ],
+      "props": "Dimensions: format?, sides?: 'both'|'width'|'height', tone?: 'quiet'|'brand'",
       "needs": [
         "cn",
         "use-box"
@@ -3622,6 +3716,7 @@
       "exports": [
         "Hatching"
       ],
+      "props": "Hatching: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', material?, density?, seed?",
       "needs": [
         "cn",
         "surface"
@@ -3670,6 +3765,7 @@
       "exports": [
         "Keylines"
       ],
+      "props": "Keylines: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', size?, at?, density?, draw?",
       "needs": [
         "cn",
         "surface",
@@ -3715,6 +3811,7 @@
       "exports": [
         "Relief"
       ],
+      "props": "Relief: tone?, density?, rings?, seed?, at?, depth?",
       "needs": [
         "cn"
       ],
@@ -3754,6 +3851,7 @@
       "exports": [
         "EmptyFolderArt"
       ],
+      "props": "EmptyFolderArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3793,6 +3891,7 @@
       "exports": [
         "EmptyInboxArt"
       ],
+      "props": "EmptyInboxArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3832,6 +3931,7 @@
       "exports": [
         "FirstProjectArt"
       ],
+      "props": "FirstProjectArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3871,6 +3971,7 @@
       "exports": [
         "NoResultsArt"
       ],
+      "props": "NoResultsArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3908,6 +4009,7 @@
       "exports": [
         "AllDoneArt"
       ],
+      "props": "AllDoneArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3947,6 +4049,7 @@
       "exports": [
         "LockedArt"
       ],
+      "props": "LockedArt: title?",
       "needs": [
         "illustration"
       ],
@@ -3986,6 +4089,7 @@
       "exports": [
         "NotFoundArt"
       ],
+      "props": "NotFoundArt: title?",
       "needs": [
         "illustration"
       ],
@@ -4024,6 +4128,7 @@
       "exports": [
         "OfflineArt"
       ],
+      "props": "OfflineArt: title?",
       "needs": [
         "illustration"
       ],
@@ -4064,6 +4169,7 @@
       "exports": [
         "SomethingBrokeArt"
       ],
+      "props": "SomethingBrokeArt: title?",
       "needs": [
         "illustration"
       ],
@@ -4103,6 +4209,7 @@
       "exports": [
         "UnderRepairArt"
       ],
+      "props": "UnderRepairArt: title?",
       "needs": [
         "illustration"
       ],
@@ -4140,6 +4247,7 @@
       "exports": [
         "ActivityFeed"
       ],
+      "props": "ActivityFeed: events: {id, who?, avatar?, icon?, what, time, dateTime?, day, comment?}[], onComment?, onOlder?, you?",
       "needs": [
         "avatar",
         "button",
@@ -4186,6 +4294,7 @@
       "exports": [
         "AppShell"
       ],
+      "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
         "breadcrumb",
         "button",
@@ -4232,6 +4341,7 @@
       "exports": [
         "Billing"
       ],
+      "props": "Billing: plan: {name, price, includes?}, next?, usage, invoices: {id, date, amount, status: 'paid'|'due'|'failed', href}[], onChangePlan, onChangePayment, failed?",
       "needs": [
         "alert",
         "badge",
@@ -4283,6 +4393,7 @@
         "moveCard",
         "Board"
       ],
+      "props": "Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label",
       "needs": [
         "button",
         "cn",
@@ -4333,6 +4444,7 @@
       "exports": [
         "Chat"
       ],
+      "props": "Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?",
       "needs": [
         "button",
         "cn",
@@ -4375,6 +4487,7 @@
       "exports": [
         "DangerZone"
       ],
+      "props": "DangerZone: actions: {id, title, description, label, consequences?: string[], typeToConfirm?, onConfirm, blocked?}[], title?",
       "needs": [
         "alert-dialog",
         "button",
@@ -4419,6 +4532,7 @@
       "exports": [
         "FileBrowser"
       ],
+      "props": "FileBrowser: path: {label, href}[], files: {id, name, kind, size, bytes?, changed, changedAt?, preview?}[], onOpen, onPath, actions?, toolbar?, defaultView?: 'list'|'grid', empty?, loading?",
       "needs": [
         "breadcrumb",
         "button",
@@ -4466,6 +4580,7 @@
         "filterRows",
         "FilterBar"
       ],
+      "props": "FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?",
       "needs": [
         "button",
         "cn",
@@ -4513,6 +4628,7 @@
       "exports": [
         "Members"
       ],
+      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?",
       "needs": [
         "avatar",
         "badge",
@@ -4562,6 +4678,7 @@
       "exports": [
         "Notifications"
       ],
+      "props": "Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?",
       "needs": [
         "button",
         "cn",
@@ -4611,6 +4728,7 @@
       "exports": [
         "Overview"
       ],
+      "props": "Overview: attention: {id, tone, title, detail?, action?}[], attentionTitle?, clear?, lead, figures: {label, value, note?}[], figuresTitle?, loading?",
       "needs": [
         "cn",
         "skeleton"
@@ -4653,6 +4771,7 @@
       "exports": [
         "PageHeader"
       ],
+      "props": "PageHeader: title, badge?, meta?, primary?: {label, icon?, onClick?, destructive?, disabled?}, actions?: {label, icon?, onClick?, destructive?, disabled?}[], tabs?, as?: 'h1'|'h2'",
       "needs": [
         "button",
         "cn",
@@ -4694,6 +4813,7 @@
       "exports": [
         "RecordDetail"
       ],
+      "props": "RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?",
       "needs": [
         "cn"
       ],
@@ -4736,6 +4856,7 @@
         "SettingsSection",
         "SettingsRow"
       ],
+      "props": "SettingsForm: changes, onSave, onDiscard\nSettingsSection: title, description?, id?\nSettingsRow: label, description?, htmlFor?",
       "needs": [
         "button",
         "cn"
@@ -4775,6 +4896,7 @@
       "exports": [
         "SetupChecklist"
       ],
+      "props": "SetupChecklist: tasks: {id, title, description?, action?, done}[], title?, finished?, onDismiss?",
       "needs": [
         "button",
         "cn",
@@ -4820,6 +4942,7 @@
       "exports": [
         "SplitInbox"
       ],
+      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?",
       "needs": [
         "button",
         "cn",
@@ -4866,6 +4989,7 @@
       "exports": [
         "DialogueBox"
       ],
+      "props": "DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?",
       "needs": [
         "button",
         "cn",
@@ -4911,6 +5035,7 @@
       "exports": [
         "GameHero"
       ],
+      "props": "GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
       "needs": [
         "button",
         "cn",
@@ -4958,6 +5083,7 @@
       "exports": [
         "GameMenu"
       ],
+      "props": "GameMenu: title, label, items: {label, hint?, disabled?}[], onClose?, autoFocus?",
       "needs": [
         "button",
         "cn",
@@ -5004,6 +5130,7 @@
         "HudCount",
         "Hud"
       ],
+      "props": "HudBar: label, value, max?, tone?, parts?, low?, icon?, showValue?\nHudCount: label, value, max?, spare?, icon?\nHud: lower?, lowerRight?, upper?, upperRight?",
       "needs": [
         "cn"
       ],
@@ -5044,6 +5171,7 @@
       "exports": [
         "MediaStrip"
       ],
+      "props": "MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]",
       "needs": [
         "button",
         "cn",
@@ -5090,6 +5218,7 @@
       "exports": [
         "PlatformLinks"
       ],
+      "props": "PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'",
       "needs": [
         "button",
         "cn"
@@ -5133,6 +5262,7 @@
       "exports": [
         "ReleaseTimeline"
       ],
+      "props": "ReleaseTimeline: title, milestones: {when, title, text?, state: 'done'|'now'|'next'}[]",
       "needs": [
         "cn"
       ],
@@ -5176,6 +5306,7 @@
       "exports": [
         "ArticleHeader"
       ],
+      "props": "ArticleHeader: title, summary?, author?: {name, href?, src?}, date, dateTime, updated?, readingTime?, topic?: {label, href}, media?, caption?",
       "needs": [
         "avatar",
         "cn",
@@ -5221,6 +5352,7 @@
       "exports": [
         "ArticleList"
       ],
+      "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime, readingTime?, topic?}[], action?",
       "needs": [
         "cn"
       ],
@@ -5259,6 +5391,7 @@
       "exports": [
         "ChangelogEntry"
       ],
+      "props": "ChangelogEntry: version, date, dateTime, title, media?, changes?: {kind, items}[]",
       "needs": [
         "cn"
       ],
@@ -5299,6 +5432,7 @@
       "exports": [
         "DocsLayout"
       ],
+      "props": "DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?",
       "needs": [
         "button",
         "cn",
@@ -5352,6 +5486,7 @@
         "Exercise",
         "Quiz"
       ],
+      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?",
       "needs": [
         "button",
         "cn",
@@ -5399,6 +5534,7 @@
       "exports": [
         "LessonLayout"
       ],
+      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
         "button",
         "cn",
@@ -5443,6 +5579,7 @@
       "exports": [
         "TableOfContents"
       ],
+      "props": "TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'",
       "needs": [
         "button",
         "cn",
@@ -5486,6 +5623,7 @@
       "exports": [
         "CaseSection"
       ],
+      "props": "CaseSection: title, problem, decision, result, compare?: {before, after, beforeLabel?, afterLabel?, defaultValue?}, media?, caption?, side?: 'left'|'right'",
       "needs": [
         "cn",
         "compare"
@@ -5523,6 +5661,7 @@
       "exports": [
         "ContactPanel"
       ],
+      "props": "ContactPanel: title, email, note?, channels?: {label, handle, href, use?}[], timeZone?, place?",
       "needs": [
         "cn",
         "copy-button"
@@ -5561,6 +5700,7 @@
       "exports": [
         "ExperienceList"
       ],
+      "props": "ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]",
       "needs": [
         "cn"
       ],
@@ -5599,6 +5739,7 @@
       "exports": [
         "PersonIntro"
       ],
+      "props": "PersonIntro: name, does, about?, availability?: {open, text}, email?, links?: {label, href}[], portrait?",
       "needs": [
         "cn",
         "copy-button",
@@ -5639,6 +5780,7 @@
       "exports": [
         "ProjectGrid"
       ],
+      "props": "ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]",
       "needs": [
         "cn"
       ],
@@ -5677,6 +5819,7 @@
       "exports": [
         "ProjectHero"
       ],
+      "props": "ProjectHero: title, summary, facts?: {name, value}[], media, actions?",
       "needs": [
         "cn"
       ],
@@ -5714,6 +5857,7 @@
       "exports": [
         "ProjectIndex"
       ],
+      "props": "ProjectIndex: title, projects: {name, href, line, note?, media}[]",
       "needs": [
         "cn"
       ],
@@ -5753,6 +5897,7 @@
       "exports": [
         "OnboardingSteps"
       ],
+      "props": "OnboardingSteps: steps: {id, title, description?, content, optional?, action?}[], onFinish, onStep?, finishLabel?, preview?, defaultStep?",
       "needs": [
         "button",
         "cn",
@@ -5795,6 +5940,7 @@
         "ResetPassword",
         "NewPassword"
       ],
+      "props": "ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?\nNewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?",
       "needs": [
         "alert",
         "button",
@@ -5848,6 +5994,7 @@
       "exports": [
         "SignIn"
       ],
+      "props": "SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
         "button",
@@ -5893,6 +6040,7 @@
       "exports": [
         "SignUp"
       ],
+      "props": "SignUp: onSubmit, providers?: {id, label, icon?}[], onProvider?, title?, description?, submitLabel?, terms?, footer?, minLength?, defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
         "button",
@@ -5941,6 +6089,7 @@
       "exports": [
         "VerifyCode"
       ],
+      "props": "VerifyCode: sentTo, onVerify, onResend, onChangeAddress?, title?, length?, resendAfter?, defaultProblem?: {reason: 'wrong'|'expired', message?}",
       "needs": [
         "alert",
         "button",
@@ -5987,6 +6136,7 @@
       "exports": [
         "AnnouncementBar"
       ],
+      "props": "AnnouncementBar: link?: {label, href}, remember?",
       "needs": [
         "button",
         "cn"
@@ -6030,6 +6180,7 @@
       "exports": [
         "ClosingAction"
       ],
+      "props": "ClosingAction: title, action, after, doubts?: {worry, answer}[]",
       "needs": [
         "cn"
       ],
@@ -6040,7 +6191,7 @@
       "title": "Comparison",
       "kind": "block",
       "group": "Site",
-      "summary": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+      "summary": "A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers \"why would I change?\"",
       "useWhen": [
         "The real rival is a habit: paper, a spreadsheet, a group chat",
         "Two or three alternatives and four to ten rows"
@@ -6064,11 +6215,13 @@
       "source": "registry/components/blocks/comparison.tsx",
       "demo": "registry/demos/comparison.tsx",
       "demos": [
-        "AgainstPaper"
+        "AgainstPaper",
+        "TwoWays"
       ],
       "exports": [
         "Comparison"
       ],
+      "props": "Comparison: title, intro?, columns: string[], rows: {label, values}[], fair?",
       "needs": [
         "cn",
         "table"
@@ -6112,6 +6265,7 @@
       "exports": [
         "FeatureIndex"
       ],
+      "props": "FeatureIndex: title, intro?, groups: {title, items: {name, detail}[]}[]",
       "needs": [
         "cn"
       ],
@@ -6152,6 +6306,7 @@
       "exports": [
         "FeaturePair"
       ],
+      "props": "FeaturePair: title?, main, others",
       "needs": [
         "cn"
       ],
@@ -6193,6 +6348,7 @@
       "exports": [
         "FeatureStory"
       ],
+      "props": "FeatureStory: title, intro?, parts: {title, body, picture}[]",
       "needs": [
         "cn"
       ],
@@ -6233,6 +6389,7 @@
       "exports": [
         "Gallery"
       ],
+      "props": "Gallery: title?, pictures: {title, note?, picture, large?, size?}[]",
       "needs": [
         "button",
         "cn",
@@ -6278,6 +6435,7 @@
       "exports": [
         "HeroDemo"
       ],
+      "props": "HeroDemo: title, detail?, action",
       "needs": [
         "cn"
       ],
@@ -6323,6 +6481,7 @@
       "exports": [
         "HeroMedia"
       ],
+      "props": "HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'",
       "needs": [
         "cn"
       ],
@@ -6364,6 +6523,7 @@
       "exports": [
         "HeroStatement"
       ],
+      "props": "HeroStatement: statement, action?",
       "needs": [
         "cn"
       ],
@@ -6403,6 +6563,7 @@
       "exports": [
         "HowItWorks"
       ],
+      "props": "HowItWorks: title, steps: {title, body, picture}[]",
       "needs": [
         "cn"
       ],
@@ -6442,6 +6603,7 @@
       "exports": [
         "LogoRow"
       ],
+      "props": "LogoRow: label, items",
       "needs": [
         "cn"
       ],
@@ -6484,6 +6646,7 @@
       "exports": [
         "Newsletter"
       ],
+      "props": "Newsletter: title, onSubscribe, submit?, primary?, done?, promise?",
       "needs": [
         "button",
         "cn",
@@ -6531,6 +6694,7 @@
       "exports": [
         "Pricing"
       ],
+      "props": "Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?",
       "needs": [
         "cn",
         "table",
@@ -6575,6 +6739,7 @@
       "exports": [
         "Questions"
       ],
+      "props": "Questions: title, contact?, items: {question, answer}[], open?",
       "needs": [
         "accordion",
         "cn"
@@ -6615,6 +6780,7 @@
       "exports": [
         "Quote"
       ],
+      "props": "Quote: name, about?, picture?, source?",
       "needs": [
         "cn"
       ],
@@ -6654,6 +6820,7 @@
       "exports": [
         "SiteFooter"
       ],
+      "props": "SiteFooter: closing?, links: {label, href, external?}[], note?",
       "needs": [
         "cn",
         "link"
@@ -6691,11 +6858,13 @@
       "demo": "registry/demos/site-header.tsx",
       "demos": [
         "WhileScrolling",
+        "WithExtras",
         "OnThePage"
       ],
       "exports": [
         "SiteHeader"
       ],
+      "props": "SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?",
       "needs": [
         "button",
         "cn",
@@ -6739,6 +6908,7 @@
       "exports": [
         "Specs"
       ],
+      "props": "Specs: title, picture?, facts: {name, value}[], action?",
       "needs": [
         "cn"
       ],
@@ -6777,6 +6947,7 @@
       "exports": [
         "Team"
       ],
+      "props": "Team: title, intro?, people: {name, role, about?, picture?, contact?: {label, href}}[]",
       "needs": [
         "cn"
       ],
@@ -6815,6 +6986,7 @@
       "exports": [
         "CookieNotice"
       ],
+      "props": "CookieNotice: title?, text, purposes: {id, name, text}[], onChoice?, storageKey?, place?: 'corner'|'page'",
       "needs": [
         "button",
         "checkbox",
@@ -6857,6 +7029,7 @@
       "exports": [
         "ErrorPage"
       ],
+      "props": "ErrorPage: title, kept?, steps?, onRetry?, retryLabel?, retrying?, actions?, code?, contact?",
       "needs": [
         "button",
         "cn",
@@ -6898,6 +7071,7 @@
       "exports": [
         "Maintenance"
       ],
+      "props": "Maintenance: title, until?, late?, works?, stopped?, contact?",
       "needs": [
         "cn"
       ],
@@ -6936,6 +7110,7 @@
       "exports": [
         "MissingPage"
       ],
+      "props": "MissingPage: path?, pages?: {label, href}[], home?: {label, href}, title?, search?, report?, media?",
       "needs": [
         "cn",
         "link"
@@ -6973,6 +7148,7 @@
       "exports": [
         "OfflineNotice"
       ],
+      "props": "OfflineNotice: text?, backText?, offline?",
       "needs": [
         "cn"
       ],
@@ -7022,6 +7198,7 @@
         "chatContent",
         "ChatPage"
       ],
+      "props": "ChatPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultPassage?",
       "needs": [
         "alert",
         "avatar",
@@ -7077,6 +7254,7 @@
         "dashboardContent",
         "DashboardPage"
       ],
+      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?",
       "needs": [
         "alert",
         "app-shell",
@@ -7140,6 +7318,7 @@
         "inboxContent",
         "InboxPage"
       ],
+      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?",
       "needs": [
         "app-shell",
         "avatar",
@@ -7200,6 +7379,7 @@
         "monitorContent",
         "MonitorPage"
       ],
+      "props": "MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'",
       "needs": [
         "button",
         "cn",
@@ -7259,6 +7439,7 @@
         "PhoneApp",
         "PhoneScreens"
       ],
+      "props": "PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'\nPhoneScreens: content?",
       "needs": [
         "avatar",
         "button",
@@ -7315,6 +7496,7 @@
         "settingsContent",
         "SettingsPage"
       ],
+      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?",
       "needs": [
         "alert",
         "app-shell",
@@ -7376,6 +7558,7 @@
       "exports": [
         "GamePage"
       ],
+      "props": "",
       "needs": [
         "description-list",
         "dialogue-box",
@@ -7427,6 +7610,7 @@
       "exports": [
         "PressKitPage"
       ],
+      "props": "",
       "needs": [
         "button",
         "copy-button",
@@ -7476,6 +7660,7 @@
       "exports": [
         "LandingApp"
       ],
+      "props": "",
       "needs": [
         "avatar",
         "badge",
@@ -7533,6 +7718,7 @@
       "exports": [
         "LandingLaunch"
       ],
+      "props": "LandingLaunch: onSubscribe?",
       "needs": [
         "button",
         "cn",
@@ -7587,6 +7773,7 @@
       "exports": [
         "LandingTool"
       ],
+      "props": "",
       "needs": [
         "badge",
         "button",
@@ -7640,6 +7827,7 @@
       "exports": [
         "ArticlePage"
       ],
+      "props": "",
       "needs": [
         "article-header",
         "article-list",
@@ -7684,6 +7872,7 @@
       "exports": [
         "ChangelogPage"
       ],
+      "props": "",
       "needs": [
         "button",
         "changelog-entry",
@@ -7729,6 +7918,7 @@
         "forecast",
         "DocsPage"
       ],
+      "props": "",
       "needs": [
         "alert",
         "button",
@@ -7779,6 +7969,7 @@
       "exports": [
         "LessonPage"
       ],
+      "props": "",
       "needs": [
         "button",
         "cn",
@@ -7826,6 +8017,7 @@
       "exports": [
         "CaseStudyPage"
       ],
+      "props": "",
       "needs": [
         "case-section",
         "cn",
@@ -7875,6 +8067,7 @@
       "exports": [
         "OpenSourcePage"
       ],
+      "props": "",
       "needs": [
         "code-block",
         "copy-button",
@@ -7929,6 +8122,7 @@
         "PortfolioPage",
         "GamePortfolioPage"
       ],
+      "props": "HouseScene: label?\nHallScene: label?\nStairScene: label?\nTracksScene: label?\nBoatScene: label?",
       "needs": [
         "article-list",
         "avatar",
@@ -7980,6 +8174,7 @@
       "exports": [
         "ResumePage"
       ],
+      "props": "",
       "needs": [
         "button",
         "experience-list",
@@ -8025,6 +8220,7 @@
         "signInContent",
         "SignInPage"
       ],
+      "props": "",
       "needs": [
         "cn",
         "sign-in",
@@ -8064,6 +8260,7 @@
       "exports": [
         "NotFoundPage"
       ],
+      "props": "NotFoundPage: path?",
       "needs": [
         "link",
         "missing-page"
@@ -8094,6 +8291,7 @@
       "exports": [
         "useBox"
       ],
+      "props": "",
       "needs": [],
       "packages": []
     },
@@ -8124,6 +8322,7 @@
       "exports": [
         "useGamepad"
       ],
+      "props": "",
       "needs": [],
       "packages": []
     },
@@ -8156,6 +8355,7 @@
         "useTheme",
         "themeScript"
       ],
+      "props": "",
       "needs": [],
       "packages": []
     },
@@ -8181,6 +8381,7 @@
       "exports": [
         "cn"
       ],
+      "props": "",
       "needs": [],
       "packages": [
         "clsx",
@@ -8214,6 +8415,7 @@
       "exports": [
         "Illustration"
       ],
+      "props": "Illustration: title?, ground, plate",
       "needs": [
         "cn"
       ],
@@ -8248,6 +8450,7 @@
         "stagger",
         "rise"
       ],
+      "props": "",
       "needs": [],
       "packages": [
         "motion"
@@ -8279,6 +8482,7 @@
         "surface",
         "random"
       ],
+      "props": "",
       "needs": [],
       "packages": [
         "class-variance-authority"
@@ -8306,6 +8510,7 @@
       "exports": [
         "menuStyles"
       ],
+      "props": "",
       "needs": [],
       "packages": []
     }
