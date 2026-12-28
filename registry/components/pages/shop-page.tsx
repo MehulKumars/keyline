@@ -150,7 +150,7 @@ export function ShopPage() {
               detail: labels.map((v) => v?.label).join(', '),
               price: hook.price + extra,
               quantity,
-              media: <CoatHook finish={choice.finish === 'painted' ? 'yellow' : 'black'} />,
+              media: <CoatHook finish={choice.finish === 'painted' ? 'painted' : 'raw'} />,
             },
           ],
     )

@@ -106,7 +106,12 @@ function Steps({ steps, current, trouble }: Pick<OrderStatusProps, 'steps' | 'cu
               done ? (
                 <CheckIcon weight="bold" />
               ) : here ? (
-                <span className="size-3 rounded-full bg-current ring-4 ring-brand-soft" />
+                <span
+                  className={cn(
+                    'size-3 rounded-full bg-current ring-4',
+                    trouble ? 'ring-warning-soft' : 'ring-brand-soft',
+                  )}
+                />
               ) : (
                 <span className="size-2 rounded-full border border-current" />
               )

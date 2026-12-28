@@ -35,7 +35,7 @@ export function OnItsWay() {
     >
       <ItemGroup>
         <Item className="px-0">
-          <ItemMedia className="image-edge size-14 overflow-hidden rounded-md">
+          <ItemMedia className="image-edge size-14 overflow-hidden rounded-md [&>svg]:size-full">
             <PictureNails />
           </ItemMedia>
           <ItemContent>
