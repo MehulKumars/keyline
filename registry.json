@@ -3431,6 +3431,50 @@
       ]
     },
     {
+      "name": "file-tree-diff",
+      "type": "registry:ui",
+      "title": "Changed files",
+      "description": "The files a change touches, in their folders, with lines added and removed and which ones were viewed.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/file-tree-diff.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-tree-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "install-command",
+      "type": "registry:ui",
+      "title": "Install command",
+      "description": "One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/install-command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/install-command.tsx"
+        }
+      ]
+    },
+    {
       "name": "json-view",
       "type": "registry:ui",
       "title": "JSON view",
@@ -6075,6 +6119,28 @@
           "path": "registry/components/blocks/invoice.tsx",
           "type": "registry:component",
           "target": "@components/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-reference",
+      "type": "registry:block",
+      "title": "API reference",
+      "description": "One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers \"what do I send, and what comes back?\"",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/api-reference.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/api-reference.tsx"
         }
       ]
     },

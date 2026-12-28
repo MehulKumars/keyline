@@ -40,10 +40,13 @@ export interface LogViewerProps extends Omit<ComponentProps<'section'>, 'childre
   label: string
   /** Lines are still arriving. Stays at the end until the person scrolls up. */
   live?: boolean
+  /** Starts with long lines wrapped. Good for short logs. */
+  defaultWrap?: boolean
   /** Shown when there are no lines at all. */
   empty?: ReactNode
 }
 
+/** In pixels, set on each row, because the spacing of a theme would change it. */
 const ROW = 24
 const SPARE = 12
 const levels: LogLevel[] = ['error', 'warn', 'info', 'debug']
@@ -79,6 +82,7 @@ export function LogViewer({
   lines,
   label,
   live = false,
+  defaultWrap = false,
   empty = 'No lines yet. They appear here as soon as something is written.',
   className,
   ...props
@@ -87,7 +91,7 @@ export function LogViewer({
   const [shown, setShown] = useState<LogLevel[]>([])
   const [search, setSearch] = useState('')
   const [hit, setHit] = useState(0)
-  const [wrap, setWrap] = useState(false)
+  const [wrap, setWrap] = useState(defaultWrap)
   const [follow, setFollow] = useState(live)
   const [view, setView] = useState({ top: 0, height: 480 })
   /** Numbers of the first and last chosen line, in the whole log. */
@@ -255,7 +259,9 @@ export function LogViewer({
             .map((level) => (
               <ToggleGroupItem key={level} value={level}>
                 {names[level]}
-                <span className="font-normal text-muted-foreground tabular-nums">{counts[level]}</span>
+                <span className="font-normal text-muted-foreground tabular-nums">
+                  {counts[level].toLocaleString('en')}
+                </span>
               </ToggleGroupItem>
             ))}
         </ToggleGroup>
@@ -271,6 +277,7 @@ export function LogViewer({
             <ArrowElbowDownLeftIcon />
           </Button>
           <CopyButton
+            disabled={rows.length === 0}
             value={picked.map((row) => asText(row.line)).join('\n')}
             label={chosen ? `Copy ${picked.length} chosen lines` : 'Copy all lines shown'}
           />
@@ -307,8 +314,9 @@ export function LogViewer({
                       key={index}
                       data-line={index}
                       data-chosen={(index >= from && index <= to) || undefined}
+                      style={{ minHeight: ROW, lineHeight: `${ROW}px` }}
                       className={cn(
-                        'flex min-h-6 items-start gap-3 pr-4 leading-6 hover:bg-accent',
+                        'flex items-start gap-3 pr-4 hover:bg-accent',
                         line.level === 'error' && 'bg-destructive-soft hover:bg-destructive-soft',
                         isHit && 'shadow-[inset_2px_0_0_var(--warning)]',
                         'data-chosen:bg-brand-soft data-chosen:hover:bg-brand-soft',
@@ -357,9 +365,11 @@ export function LogViewer({
         <span>
           {chosen
             ? `${picked.length} ${picked.length === 1 ? 'line' : 'lines'} chosen, Shift and click for a range`
-            : `${rows.length.toLocaleString('en')} of ${lines.length.toLocaleString('en')} lines`}
+            : lines.length === 0
+              ? 'No lines'
+              : `${rows.length.toLocaleString('en')} of ${lines.length.toLocaleString('en')} lines`}
         </span>
-        {live && <span>{follow ? 'Following the end' : 'Paused where you are'}</span>}
+        {live && lines.length > 0 && <span>{follow ? 'Following the end' : 'Paused where you are'}</span>}
       </p>
     </section>
   )

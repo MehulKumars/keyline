@@ -1,0 +1,16 @@
+{
+  "name": "api-reference",
+  "title": "API reference",
+  "kind": "block",
+  "group": "Developer",
+  "summary": "One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers \"what do I send, and what comes back?\"",
+  "useWhen": ["Reference pages of an HTTP API", "Showing the one request people start with"],
+  "avoidWhen": ["Options of a function or a component: use Table", "Reading a real answer: use JSON view"],
+  "rules": [
+    "Name it by what it does, not by its path",
+    "Show the errors people will meet, with the body they get",
+    "Use the same example values in the request and the answer"
+  ],
+  "keywords": ["endpoint", "rest", "http", "openapi", "docs", "curl", "parameters", "swagger"],
+  "looks": { "*": "chalkline", "Delete": "primer dark" }
+}

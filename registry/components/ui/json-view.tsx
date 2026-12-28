@@ -14,7 +14,7 @@ export interface JsonViewProps extends Omit<ComponentProps<'div'>, 'children'> {
   name?: string
   /** How many levels are open at first. */
   defaultDepth?: number
-  /** Leave out for a few keys that fit on one screen. */
+  /** The search at the top and the path at the bottom. Turn off for a few keys. */
   searchable?: boolean
 }
 
@@ -40,6 +40,25 @@ const pathOf = (parent: string, key: string, inList: boolean) =>
     : /^[A-Za-z_$][\w$]*$/.test(key)
       ? `${parent}.${key}`
       : `${parent}[${JSON.stringify(key)}]`
+
+/** The start of a folded branch, so a long list can be read without opening each item. */
+function preview(value: Json[] | { [key: string]: Json }) {
+  const list = Array.isArray(value)
+  const shown = Object.entries(value)
+    .slice(0, 3)
+    .map(([key, item]) => {
+      const text = isBranch(item) ? (Array.isArray(item) ? '[…]' : '{…}') : JSON.stringify(item)
+      const short = text.length > 24 ? `${text.slice(0, 22)}…` : text
+      return list ? short : `${key}: ${short}`
+    })
+  if (Object.keys(value).length > 3) shown.push('…')
+  return list ? `[${shown.join(', ')}]` : `{ ${shown.join(', ')} }`
+}
+
+function amount(value: Json, size: number) {
+  const word = Array.isArray(value) ? 'item' : 'key'
+  return `${size.toLocaleString('en')} ${size === 1 ? word : `${word}s`}`
+}
 
 function branches(value: Json, path: string, depth: number, limit: number, into: Set<string>) {
   if (!isBranch(value) || depth >= limit) return into
@@ -100,7 +119,7 @@ function Value({ value, full, onFull }: { value: Json; full: boolean; onFull: ()
   )
 }
 
-/** Data as a tree that folds. Arrow keys move and fold, Enter opens, and every row can copy its path or value. */
+/** Data as a tree that folds. Arrow keys move and fold, Enter opens, and the row in use can copy its path. */
 export function JsonView({
   value,
   name = 'data',
@@ -173,7 +192,7 @@ export function JsonView({
   function press(event: KeyboardEvent, row: Row, i: number) {
     // The copy buttons inside a row keep their own keys.
     if (event.target !== event.currentTarget) return
-    const branch = row.size !== null
+    const branch = row.size !== null && row.size > 0
     const isOpen = open.has(row.path) || found?.above.has(row.path)
     if (event.key === 'ArrowDown') focus(rows[i + 1]?.path)
     else if (event.key === 'ArrowUp') focus(rows[i - 1]?.path)
@@ -223,10 +242,10 @@ export function JsonView({
         ref={tree}
         role="tree"
         aria-label={name}
-        className="max-h-112 overflow-auto overscroll-contain p-1.5 font-mono text-sm"
+        className="relative max-h-112 overflow-auto overscroll-contain p-1.5 font-mono text-sm"
       >
         {rows.map((row, i) => {
-          const branch = row.size !== null
+          const branch = row.size !== null && row.size > 0
           const isOpen = branch && (open.has(row.path) || found?.above.has(row.path) === true)
           const [left, right] = Array.isArray(row.value) ? ['[', ']'] : ['{', '}']
           return (
@@ -245,7 +264,10 @@ export function JsonView({
               )}
               style={{ paddingLeft: `${row.depth * 1.125 + 0.25}rem` }}
               onFocus={() => setActive(row.path)}
-              onClick={() => (branch || row.more) && act(row)}
+              onClick={(event) => {
+                if ((event.target as Element).closest('button')) return
+                if (branch || row.more) act(row)
+              }}
               onKeyDown={(event) => press(event, row, i)}
             >
               <CaretRightIcon
@@ -265,16 +287,12 @@ export function JsonView({
                   <span className="min-w-0 flex-1">
                     <span className="font-medium text-foreground">{row.label}</span>
                     <span className="text-muted-foreground">: </span>
-                    {branch ? (
+                    {isBranch(row.value) ? (
                       <span className="text-muted-foreground">
-                        {left}
-                        {!isOpen && (row.size ?? 0) > 0 && '…'}
-                        {!isOpen || row.size === 0 ? right : ''}
-                        <span className="ml-2 font-sans text-xs">
-                          {row.size === 0
-                            ? 'empty'
-                            : `${row.size?.toLocaleString('en')} ${Array.isArray(row.value) ? (row.size === 1 ? 'item' : 'items') : row.size === 1 ? 'key' : 'keys'}`}
-                        </span>
+                        {isOpen ? left : row.size === 0 ? left + right : preview(row.value)}
+                        {row.size !== 0 && (
+                          <span className="ml-2 font-sans text-xs">{amount(row.value, row.size ?? 0)}</span>
+                        )}
                       </span>
                     ) : (
                       <Value
@@ -290,9 +308,6 @@ export function JsonView({
                       'flex shrink-0 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 group-focus:opacity-100',
                       row.path !== current && 'max-sm:hidden',
                     )}
-                    onClick={(event) => event.stopPropagation()}
-                    onKeyDown={(event) => event.stopPropagation()}
-                    role="presentation"
                   >
                     <CopyButton
                       size="sm"
@@ -309,12 +324,14 @@ export function JsonView({
           )
         })}
       </div>
-      <p
-        className="truncate border-border border-t px-3 py-1.5 font-mono text-muted-foreground text-xs"
-        title={current}
-      >
-        {current.replace(/#more$/, '')}
-      </p>
+      {searchable && (
+        <p
+          className="truncate border-border border-t px-3 py-1.5 font-mono text-muted-foreground text-xs"
+          title={current}
+        >
+          {current.replace(/#more$/, '')}
+        </p>
+      )}
     </div>
   )
 }

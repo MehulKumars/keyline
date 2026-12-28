@@ -12,7 +12,7 @@ export function Production() {
   ])
   return (
     <KeyValues
-      className="max-w-2xl"
+      className="panel max-w-2xl p-5"
       label="Variables for production"
       value={value}
       onValueChange={setValue}
@@ -27,13 +27,23 @@ export function Problems() {
     { id: 'c', name: 'TIDE_STATION', value: 'brest' },
   ])
   return (
-    <KeyValues className="max-w-2xl" label="Variables for preview" value={value} onValueChange={setValue} />
+    <KeyValues
+      className="panel max-w-2xl p-5"
+      label="Variables for preview"
+      value={value}
+      onValueChange={setValue}
+    />
   )
 }
 
 export function NothingYet() {
   const [value, setValue] = useState<{ id: string; name: string; value: string }[]>([])
   return (
-    <KeyValues className="max-w-2xl" label="Variables for staging" value={value} onValueChange={setValue} />
+    <KeyValues
+      className="panel max-w-2xl p-5"
+      label="Variables for staging"
+      value={value}
+      onValueChange={setValue}
+    />
   )
 }

@@ -112,14 +112,15 @@ export function KeyValues({ label, value, onValueChange, disabled, className, ..
   return (
     <fieldset
       data-slot="key-values"
+      aria-labelledby={`${id}-label`}
       disabled={disabled}
       className={cn('@container grid w-full min-w-0 gap-3', className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-3">
-        <legend className="contents">
-          <span className="font-semibold">{label}</span>
-        </legend>
+        <p id={`${id}-label`} className="font-semibold">
+          {label}
+        </p>
         {value.length > 0 && (
           <Button
             variant="ghost"
@@ -133,7 +134,6 @@ export function KeyValues({ label, value, onValueChange, disabled, className, ..
       </div>
 
       {value.length === 0 ? (
-        // biome-ignore lint/a11y/noStaticElementInteractions: the button inside is the way in, pasting is a shortcut
         <div
           className="grid justify-items-start gap-3 rounded-lg border border-border border-dashed p-5"
           onPaste={paste}

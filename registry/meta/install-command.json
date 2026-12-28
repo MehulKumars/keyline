@@ -1,0 +1,21 @@
+{
+  "name": "install-command",
+  "title": "Install command",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.",
+  "useWhen": [
+    "The way to install a package, on its site or in its docs",
+    "The same step for several systems, such as Homebrew, apt and Docker"
+  ],
+  "avoidWhen": [
+    "Several commands with what they print: use Terminal",
+    "Source in several languages: use Code block in Tabs"
+  ],
+  "rules": [
+    "Test every command you list before you publish it",
+    "Use another storageKey for tabs that are not package managers"
+  ],
+  "keywords": ["npm", "pnpm", "yarn", "bun", "package manager", "install", "copy", "homebrew"],
+  "looks": { "*": "chalkline", "Systems": "primer dark" }
+}

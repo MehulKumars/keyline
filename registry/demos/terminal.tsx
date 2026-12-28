@@ -20,7 +20,11 @@ export function WhatWentWrong() {
       className="max-w-xl"
       title="deploy@eu-west"
       steps={[
-        { command: 'df -h /var/lib/postgresql', output: '/dev/sdb1   200G  199G  1.0G  100%' },
+        {
+          command: 'df -h /var/lib/postgresql',
+          output:
+            'Filesystem  Size  Used  Avail  Use%  Mounted on\n/dev/sdb1   200G  199G   1.0G  100%  /var/lib/postgresql',
+        },
         {
           command: 'tidepool restore nightly.dump --into bookings_copy',
           output: 'error: needs 38 GB, 1 GB is free on /dev/sdb1\nNothing was written.',

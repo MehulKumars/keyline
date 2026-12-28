@@ -976,6 +976,106 @@
       ]
     },
     {
+      "name": "file-tree-diff",
+      "title": "Changed files",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "The files a change touches, in their folders, with lines added and removed and which ones were viewed.",
+      "useWhen": [
+        "Beside a diff in a code review",
+        "Showing what a generator or an assistant changed before it is accepted"
+      ],
+      "avoidWhen": [
+        "Browsing a whole project: use Tree",
+        "Choosing files to move or delete: use File browser"
+      ],
+      "rules": [
+        "Give paths from the root of the project, the folders are worked out",
+        "Count real lines, both numbers can be zero for a file that only moved"
+      ],
+      "keywords": [
+        "diff",
+        "pull request",
+        "review",
+        "git",
+        "commit",
+        "patch",
+        "changes"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "SmallChange": "chalkline"
+      },
+      "source": "registry/components/ui/file-tree-diff.tsx",
+      "demo": "registry/demos/file-tree-diff.tsx",
+      "demos": [
+        "PullRequest",
+        "SmallChange",
+        "NothingChanged"
+      ],
+      "exports": [
+        "FileTreeDiff"
+      ],
+      "props": "FileTreeDiff: files: {path, change: 'added'|'changed'|'removed'|'moved', added, removed, from?, viewed?}[], value?, defaultValue?, onValueChange?, label?",
+      "needs": [
+        "cn",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "install-command",
+      "title": "Install command",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.",
+      "useWhen": [
+        "The way to install a package, on its site or in its docs",
+        "The same step for several systems, such as Homebrew, apt and Docker"
+      ],
+      "avoidWhen": [
+        "Several commands with what they print: use Terminal",
+        "Source in several languages: use Code block in Tabs"
+      ],
+      "rules": [
+        "Test every command you list before you publish it",
+        "Use another storageKey for tabs that are not package managers"
+      ],
+      "keywords": [
+        "npm",
+        "pnpm",
+        "yarn",
+        "bun",
+        "package manager",
+        "install",
+        "copy",
+        "homebrew"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "Systems": "primer dark"
+      },
+      "source": "registry/components/ui/install-command.tsx",
+      "demo": "registry/demos/install-command.tsx",
+      "demos": [
+        "Package",
+        "Systems",
+        "OneTool"
+      ],
+      "exports": [
+        "InstallCommand"
+      ],
+      "props": "InstallCommand: package?, dev?, commands?, storageKey?",
+      "needs": [
+        "cn",
+        "copy-button",
+        "tabs"
+      ],
+      "packages": []
+    },
+    {
       "name": "json-view",
       "title": "JSON view",
       "kind": "ui",
@@ -1123,7 +1223,7 @@
       "exports": [
         "LogViewer"
       ],
-      "props": "LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, empty?",
+      "props": "LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, defaultWrap?, empty?",
       "needs": [
         "button",
         "cn",
@@ -6011,6 +6111,57 @@
         "badge",
         "cn",
         "table"
+      ],
+      "packages": []
+    },
+    {
+      "name": "api-reference",
+      "title": "API reference",
+      "kind": "block",
+      "group": "Developer",
+      "summary": "One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers \"what do I send, and what comes back?\"",
+      "useWhen": [
+        "Reference pages of an HTTP API",
+        "Showing the one request people start with"
+      ],
+      "avoidWhen": [
+        "Options of a function or a component: use Table",
+        "Reading a real answer: use JSON view"
+      ],
+      "rules": [
+        "Name it by what it does, not by its path",
+        "Show the errors people will meet, with the body they get",
+        "Use the same example values in the request and the answer"
+      ],
+      "keywords": [
+        "endpoint",
+        "rest",
+        "http",
+        "openapi",
+        "docs",
+        "curl",
+        "parameters",
+        "swagger"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "Delete": "primer dark"
+      },
+      "source": "registry/components/blocks/api-reference.tsx",
+      "demo": "registry/demos/api-reference.tsx",
+      "demos": [
+        "BookBerth",
+        "Delete"
+      ],
+      "exports": [
+        "ApiReference"
+      ],
+      "props": "ApiReference: title, description?, method: 'GET'|'POST'|'PUT'|'PATCH'|'DELETE', path, baseUrl?, parameters?: {name, type, in: 'path'|'query'|'header'|'body', required?, description, default?, options?: string[]}[], requests, responses: {status, title, body?}[], headingLevel?",
+      "needs": [
+        "badge",
+        "cn",
+        "copy-button",
+        "tabs"
       ],
       "packages": []
     },

@@ -28,7 +28,7 @@ function line(i: number): LogLine {
         level: 'info',
         text: `GET /moorings/falmouth?length=${8 + (i % 6)}m 200 in ${12 + (i % 23)} ms`,
       }
-    : { time, level: 'info', text: `${boat} booked berth ${1 + (i % 38)} for ${1 + (i % 4)} nights` }
+    : { time, level: 'info', text: `${boat} booked berth ${1 + (i % 38)} for ${2 + (i % 4)} nights` }
 }
 
 const start = Array.from({ length: 4200 }, (_, i) => line(i))
@@ -56,7 +56,7 @@ const nightly: LogLine[] = [
 ]
 
 export function Finished() {
-  return <LogViewer className="h-80 max-w-4xl" label="Nightly backup" lines={nightly} />
+  return <LogViewer className="h-80 max-w-4xl" label="Nightly backup" lines={nightly} defaultWrap />
 }
 
 export function NothingYet() {

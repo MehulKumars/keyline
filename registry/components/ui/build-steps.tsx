@@ -21,8 +21,8 @@ export interface BuildStep {
 
 export interface BuildStepsProps extends Omit<ComponentProps<'ol'>, 'children'> {
   steps: BuildStep[]
-  /** Shows a retry button on a step that failed. */
-  onRetry?: (step: BuildStep) => void | Promise<unknown>
+  /** Shows a retry button on a step that failed. Return a promise and the button waits for it. */
+  onRetry?: (step: BuildStep) => unknown
 }
 
 const words = { waiting: 'Waiting', running: 'Running', done: 'Done', failed: 'Failed', skipped: 'Skipped' }
