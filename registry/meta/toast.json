@@ -3,7 +3,7 @@
   "title": "Toast",
   "kind": "ui",
   "group": "Overlays",
-  "summary": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+  "summary": "A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.",
   "useWhen": [
     "Confirming something that just happened, with Undo if it can be reversed",
     "Following a task from loading to done"

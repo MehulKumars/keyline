@@ -14,5 +14,15 @@
     "Say while waiting what it is doing",
     "Always offer Stop"
   ],
-  "keywords": ["ai", "assistant", "llm", "conversation", "streaming", "composer", "prompt"]
+  "keywords": [
+    "ai",
+    "assistant",
+    "llm",
+    "conversation",
+    "streaming",
+    "composer",
+    "prompt",
+    "chatbot",
+    "chat widget"
+  ]
 }

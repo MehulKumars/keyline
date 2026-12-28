@@ -3,13 +3,17 @@
   "title": "Dialog",
   "kind": "ui",
   "group": "Overlays",
-  "summary": "A window over the page for one short decision or form. Traps focus and closes with Escape.",
+  "summary": "A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.",
   "useWhen": ["A short task that needs an answer before going on", "Forms with up to about five fields"],
   "avoidWhen": [
     "Destructive confirmation: use Alert dialog",
     "Long or many-step content: use a page or Sheet",
     "Showing that something worked: use Toast"
   ],
-  "rules": ["Always include DialogTitle", "The main button repeats the verb of the trigger"],
+  "rules": [
+    "Always include DialogTitle",
+    "The main button repeats the verb of the trigger",
+    "Without the Keyline theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
+  ],
   "keywords": ["modal", "popup", "confirm", "window"]
 }

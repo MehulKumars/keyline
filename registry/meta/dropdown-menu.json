@@ -11,5 +11,16 @@
     "Actions on right click: use Context menu as well as a visible button"
   ],
   "rules": ["Destructive items go last, after a separator"],
-  "keywords": ["menu", "actions", "overflow", "more"]
+  "keywords": [
+    "menu",
+    "actions",
+    "overflow",
+    "more",
+    "user menu",
+    "profile menu",
+    "account menu",
+    "kebab menu",
+    "three dots",
+    "row actions"
+  ]
 }

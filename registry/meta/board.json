@@ -7,8 +7,8 @@
   "useWhen": ["Work that goes through three to six stages", "People move things themselves"],
   "avoidWhen": [
     "More than about 50 cards in a column: use Filter bar with a list",
-    "Order matters more than stage: use a sorted list",
-    "Dates matter most: use Calendar"
+    "Order matters more than stage: use Reorder list",
+    "Dates matter most: use Week view"
   ],
   "rules": [
     "Keep the result of onMove in your state with moveCard",

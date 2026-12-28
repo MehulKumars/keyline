@@ -18,5 +18,15 @@
     "Set current on the page the visitor is on",
     "Turn sticky on for long pages only"
   ],
-  "keywords": ["navbar", "navigation", "header", "menu", "top bar"]
+  "keywords": [
+    "navbar",
+    "navigation",
+    "header",
+    "menu",
+    "top bar",
+    "mobile menu",
+    "burger menu",
+    "hamburger",
+    "sticky header"
+  ]
 }

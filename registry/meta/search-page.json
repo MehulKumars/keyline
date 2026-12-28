@@ -1,0 +1,20 @@
+{
+  "name": "search-page",
+  "title": "Search page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.",
+  "useWhen": [
+    "A search that covers more than one kind of thing",
+    "The page behind the search field of an app"
+  ],
+  "avoidWhen": ["Jumping to a page or an action: use Command", "One list: use Filter bar"],
+  "rules": [
+    "Show the words around the hit, not the start of the file",
+    "When filters hide every result, say how many there are without them"
+  ],
+  "keywords": ["results", "find", "filters", "global search", "query"],
+  "looks": {
+    "*": "chalkline"
+  }
+}

@@ -3,10 +3,13 @@
   "title": "Switch",
   "kind": "ui",
   "group": "Forms",
-  "summary": "An on or off setting that applies immediately.",
-  "useWhen": ["Settings that take effect without a save button"],
+  "summary": "An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.",
+  "useWhen": [
+    "A setting that takes effect without a save button",
+    "On or off rows inside Settings section, whose bar saves all changes together"
+  ],
   "avoidWhen": [
-    "A choice saved with the form: use Checkbox",
+    "A yes or no in a form that is sent once, such as terms: use Checkbox",
     "Two named options such as monthly and yearly: use Toggle group"
   ],
   "keywords": ["toggle", "on off", "setting"]

@@ -3,16 +3,26 @@
   "title": "Data table",
   "kind": "ui",
   "group": "Data",
-  "summary": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+  "summary": "A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.",
   "useWhen": [
     "An admin list the person searches and acts on",
     "Up to a few thousand rows already in the browser"
   ],
   "avoidWhen": [
+    "Filters by state, person or date: use Filter bar above a Table",
     "A small fixed table: use Table",
     "Server side paging or virtual rows: build on Table",
     "Browsing on a phone first: use Item"
   ],
   "rules": ["The first column names the row and stays pinned on phones"],
-  "keywords": ["datagrid", "sort", "filter", "pagination", "admin"]
+  "keywords": [
+    "datagrid",
+    "sort",
+    "filter",
+    "pagination",
+    "admin",
+    "table with filters",
+    "sortable table",
+    "crud table"
+  ]
 }

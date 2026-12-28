@@ -23,6 +23,8 @@ export interface Kit {
   /** The short index that every session sees, and the long list it points to. */
   index: string
   parts: string
+  /** What to settle and what comes first, for each kind of page. */
+  pages: string
   design: string
   check: string
   /** Plain script for <head> that sets light or dark before the page is drawn. */

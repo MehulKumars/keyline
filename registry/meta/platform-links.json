@@ -7,7 +7,16 @@
   "useWhen": ["Game and app pages, in the hero as a row and at the end as a list"],
   "avoidWhen": ["One plain call to action: use Button", "Site navigation: use Site header"],
   "rules": ["Labels are actions: Wishlist on Steam, Play the demo", "Only stores where the page exists"],
-  "keywords": ["steam", "store", "download", "app store", "google play", "wishlist"],
+  "keywords": [
+    "steam",
+    "store",
+    "download",
+    "app store",
+    "google play",
+    "wishlist",
+    "steam button",
+    "store button"
+  ],
   "looks": {
     "*": "nightshift dark"
   }

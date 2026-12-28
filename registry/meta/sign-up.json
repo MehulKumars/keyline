@@ -9,6 +9,18 @@
     "Coming back: use Sign in",
     "Asking about the team, role or preferences: do it after, with Onboarding steps"
   ],
-  "rules": ["Ask only what is needed in the first minute", "When the address is taken, link to signing in"],
-  "keywords": ["register", "create account", "join", "password strength", "auth"]
+  "rules": [
+    "Ask only what is needed in the first minute",
+    "When the address is taken, link to signing in",
+    "Errors from the server are returned from onSubmit: { field, message }. defaultProblem only sets the first state, for tests and pictures"
+  ],
+  "keywords": [
+    "register",
+    "create account",
+    "join",
+    "password strength",
+    "auth",
+    "sign up form",
+    "registration form"
+  ]
 }

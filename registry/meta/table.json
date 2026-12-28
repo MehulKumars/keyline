@@ -3,7 +3,7 @@
   "title": "Table",
   "kind": "ui",
   "group": "Data",
-  "summary": "Semantic table parts with a sticky header and right aligned numbers.",
+  "summary": "A plain table to read and compare. Sorting and selecting rows: Data table.",
   "useWhen": ["Comparing a few records across the same fields", "Quotes, invoices, price or spec tables"],
   "avoidWhen": [
     "Sorting, filtering or selecting rows: use Data table",

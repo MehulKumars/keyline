@@ -9,8 +9,8 @@
     "Play and pause, sun and moon, mute and unmute"
   ],
   "avoidWhen": [
-    "The new content has a different size or more than a few words: use AutoHeight",
-    "A number that goes up or down: use NumberRoll",
+    "The new content has a different size or more than a few words: use Auto height",
+    "A number that goes up or down: use Number roll",
     "The change happens many times a minute, such as a live status: switch it with no animation"
   ],
   "rules": [

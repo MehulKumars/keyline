@@ -3,7 +3,7 @@
   "title": "Toggle group",
   "kind": "ui",
   "group": "Forms",
-  "summary": "A segmented control with a sliding pill, or a row of toggles.",
+  "summary": "A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.",
   "useWhen": ["Switching between two to five views or ranges", "Text formatting (plain, multiple)"],
   "avoidWhen": [
     "Switching whole panels of content: use Tabs",

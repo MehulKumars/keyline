@@ -83,6 +83,52 @@
   ],
   "parts": [
     {
+      "name": "action-bar",
+      "title": "Action bar",
+      "kind": "ui",
+      "group": "Actions",
+      "summary": "Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.",
+      "useWhen": [
+        "A list, grid or board where several things can be selected",
+        "The same few actions for one or many"
+      ],
+      "avoidWhen": [
+        "Tools that are always there: use Toolbar",
+        "Saving a form: put the button in the form",
+        "Inside Data table: it has its own place for bulk actions"
+      ],
+      "rules": [
+        "Four actions at most",
+        "Offer Undo in a toast and ask first only for what cannot be undone",
+        "Leave room under the list so the bar never covers the last row"
+      ],
+      "keywords": [
+        "bulk actions",
+        "selection",
+        "multi select",
+        "floating bar",
+        "batch"
+      ],
+      "source": "registry/components/ui/action-bar.tsx",
+      "demo": "registry/demos/action-bar.tsx",
+      "demos": [
+        "ParcelsToSend",
+        "Working"
+      ],
+      "exports": [
+        "ActionBar"
+      ],
+      "props": "ActionBar: count, onClear, actions: {id, label, icon, onClick, disabled?}[], total?, onSelectAll?, busy?, position?: 'sticky'|'fixed'",
+      "needs": [
+        "button",
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "button",
       "title": "Button",
       "kind": "ui",
@@ -1019,12 +1065,13 @@
       "title": "Data table",
       "kind": "ui",
       "group": "Data",
-      "summary": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+      "summary": "A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.",
       "useWhen": [
         "An admin list the person searches and acts on",
         "Up to a few thousand rows already in the browser"
       ],
       "avoidWhen": [
+        "Filters by state, person or date: use Filter bar above a Table",
         "A small fixed table: use Table",
         "Server side paging or virtual rows: build on Table",
         "Browsing on a phone first: use Item"
@@ -1037,7 +1084,10 @@
         "sort",
         "filter",
         "pagination",
-        "admin"
+        "admin",
+        "table with filters",
+        "sortable table",
+        "crud table"
       ],
       "source": "registry/components/ui/data-table.tsx",
       "demo": "registry/demos/data-table.tsx",
@@ -1070,7 +1120,7 @@
       "title": "Item",
       "kind": "ui",
       "group": "Data",
-      "summary": "A list row with media, title, description, meta and actions.",
+      "summary": "A list row with picture, title, description, facts and actions. For people, files, settings and search results.",
       "useWhen": [
         "Members, files, notifications, settings",
         "Search results and comments: variant comfortable, with the meta line inside the content"
@@ -1089,7 +1139,9 @@
         "list item",
         "results",
         "comments",
-        "search results"
+        "search results",
+        "settings row",
+        "list of settings"
       ],
       "source": "registry/components/ui/item.tsx",
       "demo": "registry/demos/item.tsx",
@@ -1138,7 +1190,11 @@
         "metric",
         "kpi",
         "number",
-        "figure"
+        "figure",
+        "kpi card",
+        "kpi cards",
+        "stat card",
+        "stat cards"
       ],
       "source": "registry/components/ui/stat.tsx",
       "demo": "registry/demos/stat.tsx",
@@ -1200,7 +1256,7 @@
       "title": "Table",
       "kind": "ui",
       "group": "Data",
-      "summary": "Semantic table parts with a sticky header and right aligned numbers.",
+      "summary": "A plain table to read and compare. Sorting and selecting rows: Data table.",
       "useWhen": [
         "Comparing a few records across the same fields",
         "Quotes, invoices, price or spec tables"
@@ -1810,7 +1866,7 @@
       "title": "Card",
       "kind": "ui",
       "group": "Display",
-      "summary": "A panel with header, action, content and footer for one thing that stands on its own.",
+      "summary": "A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.",
       "useWhen": [
         "One self-contained object or setting the person acts on",
         "A grid of things that really are equal, such as projects or search results"
@@ -1880,7 +1936,6 @@
       "source": "registry/components/ui/code-block.tsx",
       "demo": "registry/demos/code-block.tsx",
       "demos": [
-        "Storage",
         "Highlighted",
         "Command"
       ],
@@ -1908,7 +1963,7 @@
       ],
       "avoidWhen": [
         "Code with a filename: Code block already has one",
-        "Sharing to apps: use a Share button"
+        "Sharing to apps: build a Button on navigator.share, there is no part for it"
       ],
       "rules": [
         "Set label to say what is copied"
@@ -2027,7 +2082,8 @@
       "avoidWhen": [
         "Interface text such as labels and settings: use the text sizes directly",
         "Comparing records in an app: use Table",
-        "Code people copy: put a Code block inside the prose"
+        "Code people copy: put a Code block inside the prose",
+        "People write formatted text: Keyline has no editor. Use Tiptap or Lexical, with a Toolbar above it"
       ],
       "rules": [
         "Put the text straight inside, without wrapper elements: the styles reach direct children",
@@ -2099,7 +2155,7 @@
       "title": "Alert",
       "kind": "ui",
       "group": "Feedback",
-      "summary": "A callout in the page for information, success, warnings and errors, with actions.",
+      "summary": "A message that stays in the page until it is solved. After a click: Toast.",
       "useWhen": [
         "Something about this page that stays true until fixed",
         "An error that concerns a whole form or screen"
@@ -2117,7 +2173,12 @@
         "banner",
         "warning",
         "error",
-        "notice"
+        "notice",
+        "admonition",
+        "tip",
+        "info box",
+        "error banner",
+        "error message"
       ],
       "source": "registry/components/ui/alert.tsx",
       "demo": "registry/demos/alert.tsx",
@@ -2183,7 +2244,7 @@
       "title": "Meter",
       "kind": "ui",
       "group": "Feedback",
-      "summary": "How much of a fixed amount is in use, turning amber then red with words.",
+      "summary": "How much of a limit is used, such as storage or seats, turning amber then red with words.",
       "useWhen": [
         "Storage, seats, API quota, budget used"
       ],
@@ -2223,7 +2284,7 @@
       "title": "Progress",
       "kind": "ui",
       "group": "Feedback",
-      "summary": "A bar for how far a task has got, with an unknown-length state.",
+      "summary": "A bar for a task that is running. A limit being used up: Meter.",
       "useWhen": [
         "Uploads, exports, imports, setup steps being run"
       ],
@@ -2454,7 +2515,7 @@
       "title": "Combobox",
       "kind": "ui",
       "group": "Forms",
-      "summary": "A searchable list for one choice or several shown as chips.",
+      "summary": "A list people search by typing, for one choice or several shown as chips.",
       "useWhen": [
         "Long lists such as cities, people or tags",
         "Picking several items (multiple)"
@@ -2593,7 +2654,8 @@
         "upload",
         "attachment",
         "dropzone",
-        "progress"
+        "progress",
+        "file upload"
       ],
       "source": "registry/components/ui/file-drop.tsx",
       "demo": "registry/demos/file-drop.tsx",
@@ -2632,7 +2694,9 @@
       "keywords": [
         "validation",
         "submit",
-        "errors"
+        "errors",
+        "error summary",
+        "form with errors"
       ],
       "source": "registry/components/ui/form.tsx",
       "demo": "registry/demos/form.tsx",
@@ -2670,12 +2734,15 @@
         "One-time codes: use OTP field"
       ],
       "rules": [
-        "Set autoComplete and inputMode"
+        "Set autoComplete and inputMode",
+        "For a phone number: type=\"tel\", inputMode=\"tel\" and autoComplete=\"tel\", with the country code typed by the person"
       ],
       "keywords": [
         "text",
         "email",
-        "textbox"
+        "textbox",
+        "phone number",
+        "email field"
       ],
       "source": "registry/components/ui/input.tsx",
       "demo": "registry/demos/input.tsx",
@@ -2888,7 +2955,7 @@
       "title": "Radio group",
       "kind": "ui",
       "group": "Forms",
-      "summary": "One choice out of a few, as plain radios or cards.",
+      "summary": "One choice out of two to six, all visible at once, as plain radios or cards.",
       "useWhen": [
         "Two to five options worth seeing side by side",
         "Plans or delivery methods that need a price or a sentence (RadioCard)"
@@ -2973,7 +3040,7 @@
       "title": "Select",
       "kind": "ui",
       "group": "Forms",
-      "summary": "Pick one from a short known list that opens on click.",
+      "summary": "Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.",
       "useWhen": [
         "About five to fifteen fixed options",
         "Options that need icons or groups"
@@ -3053,12 +3120,13 @@
       "title": "Switch",
       "kind": "ui",
       "group": "Forms",
-      "summary": "An on or off setting that applies immediately.",
+      "summary": "An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.",
       "useWhen": [
-        "Settings that take effect without a save button"
+        "A setting that takes effect without a save button",
+        "On or off rows inside Settings section, whose bar saves all changes together"
       ],
       "avoidWhen": [
-        "A choice saved with the form: use Checkbox",
+        "A yes or no in a form that is sent once, such as terms: use Checkbox",
         "Two named options such as monthly and yearly: use Toggle group"
       ],
       "keywords": [
@@ -3204,7 +3272,7 @@
       "title": "Toggle group",
       "kind": "ui",
       "group": "Forms",
-      "summary": "A segmented control with a sliding pill, or a row of toggles.",
+      "summary": "A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.",
       "useWhen": [
         "Switching between two to five views or ranges",
         "Text formatting (plain, multiple)"
@@ -3443,7 +3511,7 @@
       "title": "Accordion",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "Headings that open to show their answer.",
+      "summary": "Several headings that open to show their answer. On a website for questions: the block Questions.",
       "useWhen": [
         "Questions and answers",
         "Long settings that most people skip"
@@ -3489,11 +3557,10 @@
       ],
       "avoidWhen": [
         "A flat site with one level: leave it out",
-        "Steps in a process: use a numbered flow"
+        "Steps in a process: use Stepper"
       ],
       "keywords": [
         "path",
-        "trail",
         "hierarchy"
       ],
       "source": "registry/components/ui/breadcrumb.tsx",
@@ -3520,7 +3587,7 @@
       "title": "Collapsible",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "One block that can be shown or hidden.",
+      "summary": "One block that can be shown or hidden, such as advanced options.",
       "useWhen": [
         "Advanced options",
         "A long detail under a summary"
@@ -3714,7 +3781,7 @@
       "title": "Navigation menu",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "A site header menu whose panel changes size as you move between items.",
+      "summary": "Panels of links that open from a website header. Up to five plain links: Site header alone.",
       "useWhen": [
         "Site headers with groups of pages"
       ],
@@ -3836,7 +3903,7 @@
       "title": "Sidebar",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+      "summary": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
       "useWhen": [
         "Tools and dashboards with four or more sections used all day"
       ],
@@ -3889,20 +3956,22 @@
       "title": "Tabs",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "Switches between a few views of the same thing, with an indicator that slides.",
+      "summary": "Two to six panels of one thing at the same level, with an indicator that slides.",
       "useWhen": [
         "Two to six views at one level",
         "A pill switch for day, week, month"
       ],
       "avoidWhen": [
-        "Steps that must be done in order: use a numbered flow",
+        "Steps that must be done in order: use Onboarding steps, or Stepper to only show them",
         "Moving between pages of a site: use Navigation menu or Sidebar",
         "Picking a value in a form: use Radio group"
       ],
       "keywords": [
         "tab",
         "segmented",
-        "views"
+        "views",
+        "npm pnpm yarn",
+        "code tabs"
       ],
       "source": "registry/components/ui/tabs.tsx",
       "demo": "registry/demos/tabs.tsx",
@@ -4067,7 +4136,7 @@
       "title": "Dialog",
       "kind": "ui",
       "group": "Overlays",
-      "summary": "A window over the page for one short decision or form. Traps focus and closes with Escape.",
+      "summary": "A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.",
       "useWhen": [
         "A short task that needs an answer before going on",
         "Forms with up to about five fields"
@@ -4079,7 +4148,8 @@
       ],
       "rules": [
         "Always include DialogTitle",
-        "The main button repeats the verb of the trigger"
+        "The main button repeats the verb of the trigger",
+        "Without the Keyline theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
       ],
       "keywords": [
         "modal",
@@ -4118,7 +4188,7 @@
       "title": "Drawer",
       "kind": "ui",
       "group": "Overlays",
-      "summary": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+      "summary": "A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.",
       "useWhen": [
         "Actions or choices on a phone, within reach of the thumb",
         "A list that rests half open over a map or page"
@@ -4183,7 +4253,13 @@
         "menu",
         "actions",
         "overflow",
-        "more"
+        "more",
+        "user menu",
+        "profile menu",
+        "account menu",
+        "kebab menu",
+        "three dots",
+        "row actions"
       ],
       "source": "registry/components/ui/dropdown-menu.tsx",
       "demo": "registry/demos/dropdown-menu.tsx",
@@ -4298,7 +4374,7 @@
       "title": "Sheet",
       "kind": "ui",
       "group": "Overlays",
-      "summary": "A panel from the edge of the screen for details or a longer form beside the page.",
+      "summary": "A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.",
       "useWhen": [
         "Looking at or editing one item without losing the list behind it",
         "Filters or settings with more content than a dialog holds"
@@ -4349,7 +4425,7 @@
       "title": "Toast",
       "kind": "ui",
       "group": "Overlays",
-      "summary": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+      "summary": "A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.",
       "useWhen": [
         "Confirming something that just happened, with Undo if it can be reversed",
         "Following a task from loading to done"
@@ -4890,9 +4966,7 @@
         "FromAStranger"
       ],
       "exports": [
-        "safeUrl",
-        "parseMarkdown",
-        "Markdown"
+        "safeUrl"
       ],
       "props": "Markdown: size?, face?: 'sans'|'display', source, topHeading?, idPrefix?, onSourceChange?, renderCode?, images?",
       "needs": [
@@ -4936,9 +5010,7 @@
         "ReleaseNotes",
         "Empty"
       ],
-      "exports": [
-        "MarkdownEditor"
-      ],
+      "exports": [],
       "props": "MarkdownEditor: value, onValueChange, label?, placeholder?, disabled?, emptyPreview?, footer?, preview?",
       "needs": [
         "cn",
@@ -5248,7 +5320,7 @@
       "avoidWhen": [
         "Filtering or searching: results should be there at once, with no animation",
         "More than about 50 rows",
-        "The order can be changed by hand: use ReorderList"
+        "The order can be changed by hand: use Reorder list"
       ],
       "rules": [
         "Every item needs a stable key, never the index",
@@ -5506,7 +5578,7 @@
       ],
       "avoidWhen": [
         "Marketing pages and apps: the scrollbar is enough",
-        "Steps in a form: use Steps",
+        "Steps in a form: use Stepper",
         "Loading or uploading: use Progress"
       ],
       "rules": [
@@ -5855,7 +5927,10 @@
         "text animation",
         "entrance",
         "split text",
-        "fade in"
+        "fade in",
+        "fade in on scroll",
+        "scroll animation",
+        "animate on scroll"
       ],
       "source": "registry/components/motion/reveal.tsx",
       "demo": "registry/demos/reveal.tsx",
@@ -6011,8 +6086,8 @@
         "Play and pause, sun and moon, mute and unmute"
       ],
       "avoidWhen": [
-        "The new content has a different size or more than a few words: use AutoHeight",
-        "A number that goes up or down: use NumberRoll",
+        "The new content has a different size or more than a few words: use Auto height",
+        "A number that goes up or down: use Number roll",
         "The change happens many times a minute, such as a live status: switch it with no animation"
       ],
       "rules": [
@@ -6190,7 +6265,6 @@
       "keywords": [
         "print",
         "registration",
-        "proof",
         "frame",
         "bleed"
       ],
@@ -7294,6 +7368,55 @@
       "packages": []
     },
     {
+      "name": "agenda",
+      "title": "Agenda",
+      "kind": "block",
+      "group": "App",
+      "summary": "Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.",
+      "useWhen": [
+        "The first screen of someone whose day is made of appointments",
+        "A side panel next to other work"
+      ],
+      "avoidWhen": [
+        "Finding a free time in a week: use Week view",
+        "The shape of a whole month: use Month view",
+        "Steps that already happened: use Timeline"
+      ],
+      "rules": [
+        "Give the event that is on now one action, not three",
+        "Write the place the way people say it, with the door to use"
+      ],
+      "keywords": [
+        "calendar",
+        "today",
+        "schedule",
+        "day",
+        "upcoming",
+        "events"
+      ],
+      "source": "registry/components/blocks/agenda.tsx",
+      "demo": "registry/demos/agenda.tsx",
+      "demos": [
+        "TunersDay",
+        "InAGap",
+        "FreeDay",
+        "Loading"
+      ],
+      "exports": [
+        "agendaOf",
+        "spell",
+        "Agenda"
+      ],
+      "props": "Agenda: events: {id, title, start, end, allDay?, place?, detail?, action?}[], now?, onOpen?, ahead?, locale?, empty?, loading?",
+      "needs": [
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "app-shell",
       "title": "App shell",
       "kind": "block",
@@ -7404,8 +7527,8 @@
       ],
       "avoidWhen": [
         "More than about 50 cards in a column: use Filter bar with a list",
-        "Order matters more than stage: use a sorted list",
-        "Dates matter most: use Calendar"
+        "Order matters more than stage: use Reorder list",
+        "Dates matter most: use Week view"
       ],
       "rules": [
         "Keep the result of onMove in your state with moveCard",
@@ -7469,7 +7592,9 @@
         "conversation",
         "streaming",
         "composer",
-        "prompt"
+        "prompt",
+        "chatbot",
+        "chat widget"
       ],
       "source": "registry/components/blocks/chat.tsx",
       "demo": "registry/demos/chat.tsx",
@@ -7536,6 +7661,66 @@
       "packages": []
     },
     {
+      "name": "edit-grid",
+      "title": "Edit grid",
+      "kind": "block",
+      "group": "App",
+      "summary": "A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.",
+      "useWhen": [
+        "People enter or correct many short values at once",
+        "Values come from a spreadsheet and go back to one"
+      ],
+      "avoidWhen": [
+        "Rows to read, sort and act on: use Data table",
+        "One record at a time: use Form",
+        "More than about 500 rows: load them in parts",
+        "Formulas that read other cells: Keyline has no spreadsheet. Use a library made for it"
+      ],
+      "rules": [
+        "Give every column that can be wrong a check that says how to fix it",
+        "Lock columns that come from elsewhere",
+        "Enter moves down and Tab moves right while typing. When not typing, Tab leaves the grid",
+        "Save on its own or with one button, never per cell"
+      ],
+      "keywords": [
+        "spreadsheet",
+        "excel",
+        "cells",
+        "bulk edit",
+        "inline edit",
+        "paste",
+        "sheet"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/blocks/edit-grid.tsx",
+      "demo": "registry/demos/edit-grid.tsx",
+      "demos": [
+        "SaturdayBake",
+        "StockCount",
+        "NothingYet",
+        "Loading"
+      ],
+      "exports": [
+        "gridBox",
+        "gridToText",
+        "textToGrid",
+        "gridPaste",
+        "gridErrors",
+        "EditGrid"
+      ],
+      "props": "EditGrid: label, columns: {id, header, width?, numeric?, locked?, check?}[], rows, onRowsChange, canAddRows?, addLabel?, empty?, loading?",
+      "needs": [
+        "button",
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "file-browser",
       "title": "File browser",
       "kind": "block",
@@ -7599,6 +7784,7 @@
         "Finding a page or a command: use Command"
       ],
       "rules": [
+        "Put it above Table or a group of Items and pass the rows through filterRows. Not above Data table, which has its own search and order",
         "Show how many are left",
         "When nothing matches, offer to take the filters off"
       ],
@@ -7613,7 +7799,8 @@
       "source": "registry/components/blocks/filter-bar.tsx",
       "demo": "registry/demos/filter-bar.tsx",
       "demos": [
-        "RepairJobs"
+        "RepairJobs",
+        "JobsAsTable"
       ],
       "exports": [
         "filterRows",
@@ -7634,6 +7821,100 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "integrations",
+      "title": "Integrations",
+      "kind": "block",
+      "group": "App",
+      "summary": "Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.",
+      "useWhen": [
+        "The page in settings where other services are connected"
+      ],
+      "avoidWhen": [
+        "Keys for developers: use a table with Copy button",
+        "Showing off partners on a site: use Logo row"
+      ],
+      "rules": [
+        "Say what a service does for the person, not what it is",
+        "List what stops and what stays before someone disconnects",
+        "Say since when something is broken and what was missed"
+      ],
+      "keywords": [
+        "connections",
+        "apps",
+        "oauth",
+        "connect",
+        "services",
+        "plugins"
+      ],
+      "source": "registry/components/blocks/integrations.tsx",
+      "demo": "registry/demos/integrations.tsx",
+      "demos": [
+        "ShopConnections",
+        "Loading"
+      ],
+      "exports": [
+        "Integrations"
+      ],
+      "props": "Integrations: items: {id, name, mark, does, status: 'off'|'on'|'attention', account?, last?, problem?, stops?: string[], keeps?, blocked?}[], onConnect, onDisconnect, onSettings?, empty?, loading?",
+      "needs": [
+        "alert-dialog",
+        "button",
+        "cn",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "title": "Leaderboard",
+      "kind": "block",
+      "group": "App",
+      "summary": "Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.",
+      "useWhen": [
+        "Friendly contests in a team, a class or a game",
+        "Scores that change by week or month"
+      ],
+      "avoidWhen": [
+        "Amounts to compare without a contest: use Bar chart",
+        "Judging people at work"
+      ],
+      "rules": [
+        "Let people leave the board",
+        "Always set you when the person is on the board",
+        "Say when it was last counted"
+      ],
+      "keywords": [
+        "ranking",
+        "scores",
+        "top",
+        "contest",
+        "points",
+        "high score"
+      ],
+      "source": "registry/components/blocks/leaderboard.tsx",
+      "demo": "registry/demos/leaderboard.tsx",
+      "demos": [
+        "CycleToWork",
+        "BestRuns",
+        "NobodyYet",
+        "Loading"
+      ],
+      "exports": [
+        "ranked",
+        "Leaderboard"
+      ],
+      "props": "Leaderboard: title, entries: {id, name, score, src?, detail?}[], you?, top?, format?, periods?: {value, label}[], period?, onPeriodChange?, note?, empty?, loading?",
+      "needs": [
+        "avatar",
+        "cn",
+        "skeleton",
+        "toggle-group"
+      ],
+      "packages": []
     },
     {
       "name": "members",
@@ -7680,6 +7961,51 @@
         "select",
         "table",
         "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "month-view",
+      "title": "Month view",
+      "kind": "block",
+      "group": "App",
+      "summary": "Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.",
+      "useWhen": [
+        "Events that last days, or a few per day",
+        "Seeing how full a month is"
+      ],
+      "avoidWhen": [
+        "Hours matter more than days: use Week view",
+        "Choosing a date: use Calendar",
+        "Only today counts: use Agenda"
+      ],
+      "rules": [
+        "Keep titles short, they get one line",
+        "Use the strong tone only for the person's own events"
+      ],
+      "keywords": [
+        "calendar",
+        "events",
+        "schedule",
+        "planner",
+        "month"
+      ],
+      "source": "registry/components/blocks/month-view.tsx",
+      "demo": "registry/demos/month-view.tsx",
+      "demos": [
+        "PotteryMonth"
+      ],
+      "exports": [
+        "monthWeeks",
+        "MonthView"
+      ],
+      "props": "MonthView: month, onMonthChange, events: {id, title, start, end, allDay?, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, lines?, now?, weekStartsOn?, locale?",
+      "needs": [
+        "button",
+        "cn",
+        "popover"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -7789,7 +8115,7 @@
         "Three or more actions on one thing"
       ],
       "avoidWhen": [
-        "The top of a website: use a hero block",
+        "The top of a website: use Hero demo, Hero media or Hero statement",
         "The top of a dialog or panel: use its own header"
       ],
       "rules": [
@@ -8034,6 +8360,102 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "survey",
+      "title": "Survey",
+      "kind": "block",
+      "group": "App",
+      "summary": "Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.",
+      "useWhen": [
+        "Asking for opinions, where people may stop halfway",
+        "Short questions after a visit, a repair or a course"
+      ],
+      "avoidWhen": [
+        "Details you need to do something: use Form",
+        "Setting up an account: use Onboarding steps",
+        "Questions with a right answer: use Exercise"
+      ],
+      "rules": [
+        "Ask only what will change something",
+        "Say in the thanks what happens with the answers and when",
+        "Use the page layout for up to six short questions"
+      ],
+      "keywords": [
+        "questionnaire",
+        "feedback",
+        "poll",
+        "nps",
+        "form",
+        "typeform"
+      ],
+      "source": "registry/components/blocks/survey.tsx",
+      "demo": "registry/demos/survey.tsx",
+      "demos": [
+        "PoolSurvey",
+        "AfterARepair"
+      ],
+      "exports": [
+        "Survey"
+      ],
+      "props": "Survey: questions, layout?: 'steps'|'page', saved?, onSave?, onSend, sendLabel?, thanks",
+      "needs": [
+        "button",
+        "checkbox",
+        "cn",
+        "progress",
+        "radio-group",
+        "textarea",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "usage",
+      "title": "Usage",
+      "kind": "block",
+      "group": "App",
+      "summary": "What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.",
+      "useWhen": [
+        "A plan has limits that people can reach",
+        "Costs or pauses that come with use"
+      ],
+      "avoidWhen": [
+        "Invoices and payment: use Billing",
+        "One amount without a period: use Meter",
+        "Use over months: use Area chart"
+      ],
+      "rules": [
+        "Always say what happens at the limit, as a full sentence",
+        "Storage and seats do not start again, so set stays"
+      ],
+      "keywords": [
+        "quota",
+        "limits",
+        "metering",
+        "plan",
+        "consumption",
+        "allowance"
+      ],
+      "source": "registry/components/blocks/usage.tsx",
+      "demo": "registry/demos/usage.tsx",
+      "demos": [
+        "RadioStation",
+        "LimitReached",
+        "Loading"
+      ],
+      "exports": [
+        "pace",
+        "Usage"
+      ],
+      "props": "Usage: plan, from, reset, items: {id, label, used, limit, format?, atLimit, stays?, parts?: {label, amount}[]}[], onChangePlan?, now?, locale?, loading?",
+      "needs": [
+        "button",
+        "cn",
+        "meter",
+        "skeleton"
+      ],
+      "packages": []
     },
     {
       "name": "api-keys",
@@ -9445,7 +9867,9 @@
         "download",
         "app store",
         "google play",
-        "wishlist"
+        "wishlist",
+        "steam button",
+        "store button"
       ],
       "looks": {
         "*": "nightshift dark"
@@ -9490,7 +9914,9 @@
         "roadmap",
         "early access",
         "milestones",
-        "plan"
+        "plan",
+        "countdown",
+        "release date"
       ],
       "looks": {
         "*": "nightshift dark"
@@ -10048,7 +10474,7 @@
         "A page where date, author and reading time help someone decide"
       ],
       "avoidWhen": [
-        "The top of a product page: use a hero block",
+        "The top of a product page: use Hero demo, Hero media or Hero statement",
         "Docs and lessons, which bring their own title: use Docs layout or Lesson layout"
       ],
       "rules": [
@@ -10614,7 +11040,7 @@
       ],
       "avoidWhen": [
         "Long running text: use Prose",
-        "Features of a product: use a features block"
+        "Features of a product: use Feature story or Feature pair"
       ],
       "rules": [
         "One decision per section",
@@ -10730,7 +11156,7 @@
         "The top of a personal site or portfolio"
       ],
       "avoidWhen": [
-        "The top of a product site: use a hero block",
+        "The top of a product site: use Hero demo, Hero media or Hero statement",
         "A profile inside an app: use Avatar with Description list"
       ],
       "rules": [
@@ -10812,7 +11238,7 @@
       ],
       "avoidWhen": [
         "A list of projects: use Project index or Project grid",
-        "The front page of a product: use a hero block",
+        "The front page of a product: use Hero demo, Hero media or Hero statement",
         "An article: use Article header"
       ],
       "rules": [
@@ -10999,7 +11425,10 @@
         "oauth",
         "sso",
         "passkey",
-        "auth"
+        "auth",
+        "google login",
+        "social login",
+        "magic link"
       ],
       "source": "registry/components/blocks/sign-in.tsx",
       "demo": "registry/demos/sign-in.tsx",
@@ -11041,14 +11470,17 @@
       ],
       "rules": [
         "Ask only what is needed in the first minute",
-        "When the address is taken, link to signing in"
+        "When the address is taken, link to signing in",
+        "Errors from the server are returned from onSubmit: { field, message }. defaultProblem only sets the first state, for tests and pictures"
       ],
       "keywords": [
         "register",
         "create account",
         "join",
         "password strength",
-        "auth"
+        "auth",
+        "sign up form",
+        "registration form"
       ],
       "source": "registry/components/blocks/sign-up.tsx",
       "demo": "registry/demos/sign-up.tsx",
@@ -11171,14 +11603,14 @@
       "title": "Closing action",
       "kind": "block",
       "group": "Site",
-      "summary": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+      "summary": "The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.",
       "useWhen": [
         "The end of a landing page",
         "People like the thing but do not click: the reasons are written down here"
       ],
       "avoidWhen": [
         "Many detailed questions: use Questions",
-        "Opening a page: use a hero"
+        "Opening a page: use Hero demo, Hero media or Hero statement"
       ],
       "rules": [
         "The button has the same words as at the top",
@@ -11449,6 +11881,9 @@
         "live demo",
         "interactive",
         "product",
+        "browser frame",
+        "device mockup",
+        "app screenshot",
         "saas",
         "app",
         "tool",
@@ -11479,7 +11914,7 @@
         "You have a strong still or a silent loop with room for words on one side"
       ],
       "avoidWhen": [
-        "The picture is a screenshot of software: use Hero demo",
+        "You only have a screenshot of software: build one small working piece of it for Hero demo, or use Hero statement",
         "You have no real picture: use Hero statement"
       ],
       "rules": [
@@ -11521,7 +11956,7 @@
       "group": "Site",
       "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
       "useWhen": [
-        "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
+        "The thing cannot be tried or pictured: a service, a studio, a repair shop, an app that is not built yet",
         "There is nothing to show yet, not even a small example"
       ],
       "avoidWhen": [
@@ -11624,7 +12059,10 @@
         "integrations",
         "partners",
         "customers",
-        "works with"
+        "works with",
+        "marquee",
+        "tech stack",
+        "logo strip"
       ],
       "source": "registry/components/blocks/logo-row.tsx",
       "demo": "registry/demos/logo-row.tsx",
@@ -11638,9 +12076,7 @@
       "needs": [
         "cn"
       ],
-      "packages": [
-        ", "
-      ]
+      "packages": []
     },
     {
       "name": "newsletter",
@@ -11666,7 +12102,9 @@
         "subscribe",
         "signup",
         "waitlist",
-        "updates"
+        "updates",
+        "notify me",
+        "email signup"
       ],
       "source": "registry/components/blocks/newsletter.tsx",
       "demo": "registry/demos/newsletter.tsx",
@@ -11740,7 +12178,7 @@
       "title": "Questions",
       "kind": "block",
       "group": "Site",
-      "summary": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+      "summary": "The FAQ of a website: questions on the right, title and a way to ask the rest on the left.",
       "useWhen": [
         "Four to twelve real questions people send you",
         "The last doubts before Closing action"
@@ -11782,7 +12220,7 @@
       "title": "Quote",
       "kind": "block",
       "group": "Site",
-      "summary": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+      "summary": "A testimonial: one real sentence from one real person, set large.",
       "useWhen": [
         "You have a real sentence from a real person who agreed to it",
         "One quote says something you cannot say yourself"
@@ -11801,7 +12239,10 @@
         "testimonial",
         "review",
         "customer",
-        "blockquote"
+        "blockquote",
+        "testimonials",
+        "social proof",
+        "reviews"
       ],
       "source": "registry/components/blocks/quote.tsx",
       "demo": "registry/demos/quote.tsx",
@@ -11883,7 +12324,11 @@
         "navigation",
         "header",
         "menu",
-        "top bar"
+        "top bar",
+        "mobile menu",
+        "burger menu",
+        "hamburger",
+        "sticky header"
       ],
       "source": "registry/components/blocks/site-header.tsx",
       "demo": "registry/demos/site-header.tsx",
@@ -12256,7 +12701,7 @@
       ],
       "avoidWhen": [
         "States that are read from across the room: use Monitor page",
-        "A public site: use a site page",
+        "Live figures for the public: use Status page",
         "Only the summary: use Overview"
       ],
       "rules": [
@@ -12433,14 +12878,14 @@
       "title": "Phone app",
       "kind": "page",
       "group": "App pages",
-      "summary": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+      "summary": "Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.",
       "useWhen": [
         "An app or web app that is used on a phone, with one thumb",
         "Consumer products with two to four areas"
       ],
       "avoidWhen": [
         "Dense tools on a desk: use App shell",
-        "A website that also has to work on phones: use site blocks"
+        "A website that also has to work on phones: use Landing page: app"
       ],
       "rules": [
         "Best in Lino",
@@ -12454,7 +12899,10 @@
         "tab bar",
         "bottom sheet",
         "safe area",
-        "consumer"
+        "consumer",
+        "bottom navigation",
+        "bottom nav",
+        "settings on a phone"
       ],
       "looks": {
         "*": "lino"
@@ -12484,6 +12932,67 @@
         "label",
         "skeleton",
         "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "search-page",
+      "title": "Search page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.",
+      "useWhen": [
+        "A search that covers more than one kind of thing",
+        "The page behind the search field of an app"
+      ],
+      "avoidWhen": [
+        "Jumping to a page or an action: use Command",
+        "One list: use Filter bar"
+      ],
+      "rules": [
+        "Show the words around the hit, not the start of the file",
+        "When filters hide every result, say how many there are without them"
+      ],
+      "keywords": [
+        "results",
+        "find",
+        "filters",
+        "global search",
+        "query"
+      ],
+      "looks": {
+        "*": "chalkline"
+      },
+      "source": "registry/components/pages/search-page.tsx",
+      "demo": "registry/demos/search-page.tsx",
+      "demos": [
+        "BoatyardSearch",
+        "NothingFound",
+        "BeforeTyping",
+        "NotAnswering"
+      ],
+      "exports": [
+        "hits",
+        "searchResults",
+        "nearest",
+        "searchContent",
+        "SearchPage"
+      ],
+      "props": "SearchPage: content?, defaultQuery?, state?: 'ready'|'loading'|'error', onRetry?",
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "badge",
+        "button",
+        "cn",
+        "empty",
+        "input-group",
+        "kbd",
+        "select",
+        "skeleton"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -12847,9 +13356,7 @@
         "site-footer",
         "site-header"
       ],
-      "packages": [
-        ",\n      },\n      {\n        what: "
-      ]
+      "packages": []
     },
     {
       "name": "status-page",
@@ -12967,7 +13474,8 @@
       "rules": [
         "Drawn for Nightshift in dark mode",
         "Replace the scenes with your key art. Keep one light in the picture",
-        "Say what may be too much. It brings more people in than it keeps out"
+        "Say what may be too much. It brings more people in than it keeps out",
+        "The project needs the theme Nightshift and class=\"dark\" on <html>. The data-theme wrapper in the example is only for the Keyline website"
       ],
       "keywords": [
         "horror",
@@ -13217,9 +13725,7 @@
         "site-header",
         "toggle-group"
       ],
-      "packages": [
-        " items={content.reads.map((name) => ({ name }))} "
-      ]
+      "packages": []
     },
     {
       "name": "course-page",
@@ -13710,7 +14216,6 @@
         "toggle-group"
       ],
       "packages": [
-        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
         "@phosphor-icons/react"
       ]
     },
@@ -13820,7 +14325,8 @@
       ],
       "rules": [
         "Drawn for the Primer theme",
-        "Feed nav from your files, so the list and the search never disagree"
+        "Feed nav from your files, so the list and the search never disagree",
+        "One page of many: keep content.nav in one file, and give every page its own title, toc and Body"
       ],
       "keywords": [
         "documentation",
@@ -13837,7 +14343,6 @@
         "LibraryDocs"
       ],
       "exports": [
-        "forecast",
         "DocsPage"
       ],
       "props": "",
@@ -13851,7 +14356,6 @@
         "tabs"
       ],
       "packages": [
-        "@example/larder",
         "@phosphor-icons/react"
       ]
     },
@@ -14021,7 +14525,7 @@
       ],
       "avoidWhen": [
         "Docs: use Docs page",
-        "A paid product with plans: use a landing page"
+        "A paid product with plans: use Landing page: tool"
       ],
       "rules": [
         "Drawn for the Enamel theme. It has the one full brand band a site gets",
@@ -14061,7 +14565,7 @@
       "title": "Portfolio page",
       "kind": "page",
       "group": "Showcase",
-      "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "summary": "A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.",
       "useWhen": [
         "The site of a developer, designer or game maker",
         "PortfolioPage for tools and web work, GamePortfolioPage for anything visual"
@@ -14072,7 +14576,7 @@
         "The site of one game: use Game page"
       ],
       "rules": [
-        "Replace the content object at the top, not the layout",
+        "Replace the object at the top, developer for PortfolioPage or maker for GamePortfolioPage, and keep the layout. In maker, scene takes any element, such as a Loop video",
         "Three to six projects. Leave weak ones out",
         "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
       ],

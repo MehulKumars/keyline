@@ -7,7 +7,7 @@
   "useWhen": ["Long reading over about five screens: guides, essays, reports"],
   "avoidWhen": [
     "Marketing pages and apps: the scrollbar is enough",
-    "Steps in a form: use Steps",
+    "Steps in a form: use Stepper",
     "Loading or uploading: use Progress"
   ],
   "rules": [

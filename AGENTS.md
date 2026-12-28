@@ -66,6 +66,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Components
 
 **Actions**
+- `action-bar`: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 
 **Assistant**
@@ -97,11 +98,11 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `timeline-chart`: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
 
 **Data**
-- `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
-- `item`: A list row with media, title, description, meta and actions.
+- `data-table`: A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.
+- `item`: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
 - `stat`: One figure with its label, what changed and an optional sparkline.
 - `stepper`: Where the person is in a short series of steps, across or down.
-- `table`: Semantic table parts with a sticky header and right aligned numbers.
+- `table`: A plain table to read and compare. Sorting and selecting rows: Data table.
 - `timeline`: Events in order, with time, icon and detail.
 - `tree`: A file tree with full keyboard support.
 
@@ -118,7 +119,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
 - `badge`: A short label for a state or a count, quiet by default, in six tones.
-- `card`: A panel with header, action, content and footer for one thing that stands on its own.
+- `card`: A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
 - `description-list`: Names and values of one record, as rows or a grid.
@@ -127,10 +128,10 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `separator`: A hairline between groups, across or down.
 
 **Feedback**
-- `alert`: A callout in the page for information, success, warnings and errors, with actions.
+- `alert`: A message that stays in the page until it is solved. After a click: Toast.
 - `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
-- `meter`: How much of a fixed amount is in use, turning amber then red with words.
-- `progress`: A bar for how far a task has got, with an unknown-length state.
+- `meter`: How much of a limit is used, such as storage or seats, turning amber then red with words.
+- `progress`: A bar for a task that is running. A limit being used up: Meter.
 - `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
 - `spinner`: A small ring for short waits of unknown length.
 
@@ -138,7 +139,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
 - `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
-- `combobox`: A searchable list for one choice or several shown as chips.
+- `combobox`: A list people search by typing, for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
 - `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
@@ -149,15 +150,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
-- `radio-group`: One choice out of a few, as plain radios or cards.
+- `radio-group`: One choice out of two to six, all visible at once, as plain radios or cards.
 - `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
-- `select`: Pick one from a short known list that opens on click.
+- `select`: Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.
 - `slider`: Drag to set a rough number or a range.
-- `switch`: An on or off setting that applies immediately.
+- `switch`: An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.
 - `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
-- `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+- `toggle-group`: A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.
 
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
@@ -166,30 +167,30 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
-- `accordion`: Headings that open to show their answer.
+- `accordion`: Several headings that open to show their answer. On a website for questions: the block Questions.
 - `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
-- `collapsible`: One block that can be shown or hidden.
+- `collapsible`: One block that can be shown or hidden, such as advanced options.
 - `command`: A search box over actions, inline or as a Ctrl K palette.
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
 - `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
-- `navigation-menu`: A site header menu whose panel changes size as you move between items.
+- `navigation-menu`: Panels of links that open from a website header. Up to five plain links: Site header alone.
 - `pagination`: Page numbers with previous and next, shortened on phones.
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
-- `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
-- `tabs`: Switches between a few views of the same thing, with an indicator that slides.
+- `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
+- `tabs`: Two to six panels of one thing at the same level, with an indicator that slides.
 - `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
 
 **Overlays**
 - `alert-dialog`: A confirmation that must be answered before anything is lost.
 - `context-menu`: The right-click or long-press menu of an object.
-- `dialog`: A window over the page for one short decision or form. Traps focus and closes with Escape.
-- `drawer`: A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- `dialog`: A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.
+- `drawer`: A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.
 - `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
 - `popover`: A small floating panel tied to the button that opened it.
 - `preview-card`: A peek at where a link goes, shown on hover.
-- `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
-- `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
+- `sheet`: A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.
+- `toast`: A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.
 - `tooltip`: A short label that appears on hover or keyboard focus.
 
 **Phone**
@@ -293,14 +294,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **App**
 - `activity-feed`: Who did what to one thing, by day, with comments and a box to write one. Answers "what happened here while I was away?"
+- `agenda`: Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.
 - `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
 - `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
+- `edit-grid`: A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.
 - `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
+- `integrations`: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
+- `leaderboard`: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
+- `month-view`: Events in a month. Long ones run across the days, a full day opens to show all of it, and arrow keys move by day. On a phone the chosen day is a list below.
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
@@ -309,6 +315,8 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
+- `survey`: Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.
+- `usage`: What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.
 
 **App flows**
 - `api-keys`: Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers "what has access, and is it still needed?"
@@ -399,7 +407,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Site**
 - `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
-- `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- `closing-action`: The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.
 - `comparison`: A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers "why would I change?"
 - `feature-index`: Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
 - `feature-pair`: One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
@@ -412,8 +420,8 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
 - `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
-- `questions`: Questions on the right, title and a way to ask the rest on the left. Answers "what about my case?"
-- `quote`: One quote, set large, with who said it. Answers "does someone like me use this?"
+- `questions`: The FAQ of a website: questions on the right, title and a way to ask the rest on the left.
+- `quote`: A testimonial: one real sentence from one real person, set large.
 - `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
 - `site-header`: The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
 - `specs`: Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
@@ -433,7 +441,8 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
-- `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
+- `phone-app`: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
+- `search-page`: Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
 
 **Booking**
@@ -482,7 +491,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Showcase**
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
 - `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
-- `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- `portfolio-page`: A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.
 - `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 
 **Sign in**
