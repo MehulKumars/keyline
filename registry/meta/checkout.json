@@ -1,0 +1,18 @@
+{
+  "name": "checkout",
+  "title": "Checkout",
+  "kind": "block",
+  "group": "Shop",
+  "summary": "Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers \"what do you need from me, and what will it cost in the end?\"",
+  "useWhen": ["Paying for a basket of physical things without an account"],
+  "avoidWhen": [
+    "Changing a plan inside an app: use Billing",
+    "Confirming a rented time: use Booking summary"
+  ],
+  "rules": [
+    "Never build card inputs. Put the provider's own fields in the payment slot",
+    "Throw errors that say whether money was taken and what to do next",
+    "Ask for a phone number only if you say why"
+  ],
+  "keywords": ["payment", "order", "address", "delivery", "stripe", "razorpay", "form"]
+}

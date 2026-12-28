@@ -9,11 +9,15 @@ export interface Kit {
     fonts: Record<string, string>
     /** What to @import for those fonts. */
     fontImports: string[]
+    /** @font-face rules that point at ./fonts/<name>/, for projects that copy the files. */
+    fontFaces: string
   }[]
   tailwind: string
   /** Base styles for Tailwind, and the part of them that works without it. */
   base: string
   plainBase: string
+  /** The parts as ready classes, for projects without React and Tailwind. */
+  classes: string
   /** The short index that every session sees, and the long list it points to. */
   index: string
   parts: string
