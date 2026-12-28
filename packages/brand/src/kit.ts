@@ -141,8 +141,7 @@ export function makeKit(input: BrandInput): BrandKit {
   files.set('icon-maskable-512.png', png(icon(0, 0.56, 0.36), 512))
 
   // Browser tab
-  const pale = light.mark !== light.brand
-  const bare = (input.favicon ?? (pale || !mark.oneColor ? 'tile' : 'mark')) === 'mark'
+  const bare = (input.favicon ?? (light.pale || !mark.oneColor ? 'tile' : 'mark')) === 'mark'
   const square = { x: 0, y: 0, width: 32, height: 32 }
   const tabTile = (color = figure) =>
     `<rect width="32" height="32" rx="7" fill="${ground}"/>${centre(mark, 32, onTile(mark, 32, 0.74, 0.47), color)}`

@@ -47,8 +47,8 @@ export function monogram(name: string, face: Face, style: MonogramStyle = 'count
     measure(`<g fill="currentColor">${body}</g>`, { x: -20, y: -20, width: 320, height: 160 }, true)
 
   if (style === 'counter') {
-    const l = letter(a, 74)
-    const half = Math.max(48, l.w / 2 + 11)
+    const l = letter(a, 78)
+    const half = Math.max(48, l.w / 2 + 10)
     const [left, top] = [half - l.w / 2, (96 - l.h) / 2]
     return done(
       `<clipPath id="${id}-a"><rect width="${round(half)}" height="96"/></clipPath>` +
