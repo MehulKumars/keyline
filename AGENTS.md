@@ -216,16 +216,25 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Lists**
 - `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- `layout-switch`: The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.
 - `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
 - `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+- `stack-cards`: A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
 
 **Pictures and pages**
 - `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- `cursor-preview`: A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
+- `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.
+- `scroll-steps`: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
 - `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- `zoom-image`: A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
 
 **Rare moments**
 - `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
+- `draw-in`: The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
+- `flip-digits`: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
+- `product-tour`: Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
 - `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
 
 **State changes**
@@ -234,6 +243,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
 - `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
 - `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+- `timed-undo`: The action waits a few seconds in plain sight and can be stopped, then it really happens.
 
 ### Backgrounds
 

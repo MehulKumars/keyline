@@ -1,0 +1,18 @@
+{
+  "name": "stack-cards",
+  "title": "Stack cards",
+  "kind": "motion",
+  "group": "Lists",
+  "summary": "A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.",
+  "useWhen": [
+    "Things to take one at a time: flash cards, checks, prompts, short tips",
+    "Used in one hand on a phone"
+  ],
+  "avoidWhen": [
+    "People compare the items: use a list or a grid",
+    "They look for one of them: a deck hides all but one",
+    "Pictures to look through: use the Gallery block"
+  ],
+  "rules": ["Up to about thirty cards", "Each card makes sense alone", "Cards of similar length"],
+  "keywords": ["deck", "swipe", "flash cards", "carousel", "tinder"]
+}

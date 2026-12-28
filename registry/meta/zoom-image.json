@@ -1,0 +1,22 @@
+{
+  "name": "zoom-image",
+  "title": "Zoom image",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.",
+  "useWhen": [
+    "Details matter: a map, a chart, a plan, a scan, a screenshot in a guide",
+    "One picture inside an article"
+  ],
+  "avoidWhen": [
+    "Several pictures to look through: use the Gallery block",
+    "More information should open with it: use Expand card",
+    "The picture has nothing more to show when it is larger"
+  ],
+  "rules": [
+    "Show the whole picture in the page, not a crop",
+    "Pass a larger file as full when the one in the page is small",
+    "The name says what it shows, not that it is a picture"
+  ],
+  "keywords": ["lightbox", "pinch", "enlarge", "magnify", "medium zoom"]
+}

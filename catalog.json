@@ -5264,6 +5264,50 @@
       ]
     },
     {
+      "name": "layout-switch",
+      "title": "Layout switch",
+      "kind": "motion",
+      "group": "Lists",
+      "summary": "The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.",
+      "useWhen": [
+        "People look at one collection in different ways: what is due, what it looks like, where it is stuck",
+        "Up to about forty items on the screen"
+      ],
+      "avoidWhen": [
+        "Hundreds of rows: switch at once, without movement",
+        "The views show different things: use Tabs",
+        "Cards are dragged between columns: this part only shows the board"
+      ],
+      "rules": [
+        "The title of an item looks the same in every view",
+        "Items in the board have one height",
+        "Remember the choice for the next visit"
+      ],
+      "keywords": [
+        "view switcher",
+        "list grid board",
+        "kanban",
+        "flip",
+        "layout animation"
+      ],
+      "source": "registry/components/motion/layout-switch.tsx",
+      "demo": "registry/demos/layout-switch.tsx",
+      "demos": [
+        "Workshop"
+      ],
+      "exports": [
+        "LayoutSwitch"
+      ],
+      "props": "LayoutSwitch: view: 'list'|'grid'|'board', items, getKey, groups?: {id, name}[], getGroup?, renderItem",
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
       "name": "presence-list",
       "title": "Presence list",
       "kind": "motion",
@@ -5351,6 +5395,52 @@
       ]
     },
     {
+      "name": "stack-cards",
+      "title": "Stack cards",
+      "kind": "motion",
+      "group": "Lists",
+      "summary": "A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.",
+      "useWhen": [
+        "Things to take one at a time: flash cards, checks, prompts, short tips",
+        "Used in one hand on a phone"
+      ],
+      "avoidWhen": [
+        "People compare the items: use a list or a grid",
+        "They look for one of them: a deck hides all but one",
+        "Pictures to look through: use the Gallery block"
+      ],
+      "rules": [
+        "Up to about thirty cards",
+        "Each card makes sense alone",
+        "Cards of similar length"
+      ],
+      "keywords": [
+        "deck",
+        "swipe",
+        "flash cards",
+        "carousel",
+        "tinder"
+      ],
+      "source": "registry/components/motion/stack-cards.tsx",
+      "demo": "registry/demos/stack-cards.tsx",
+      "demos": [
+        "FlatViewing"
+      ],
+      "exports": [
+        "StackCards"
+      ],
+      "props": "StackCards: label, index?, defaultIndex?, onIndexChange?",
+      "needs": [
+        "button",
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
       "name": "compare",
       "title": "Compare",
       "kind": "motion",
@@ -5385,6 +5475,93 @@
         "Compare"
       ],
       "props": "Compare: before, after, beforeLabel?, afterLabel?, defaultValue?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "cursor-preview",
+      "title": "Cursor preview",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.",
+      "useWhen": [
+        "Names people do not know but would recognise: shapes, places, typefaces, plants",
+        "A long list of text that pictures would make too long"
+      ],
+      "avoidWhen": [
+        "People choose by the picture: use a grid with pictures",
+        "The preview holds text or controls: use Popover",
+        "One link inside a paragraph: use Tooltip"
+      ],
+      "rules": [
+        "The row must make sense without the picture",
+        "Pictures of one format, or they jump in size",
+        "Leave about 270 pixels free on one side of the list if the pictures should float"
+      ],
+      "keywords": [
+        "hover image",
+        "pointer",
+        "follow cursor",
+        "image reveal",
+        "index"
+      ],
+      "source": "registry/components/motion/cursor-preview.tsx",
+      "demo": "registry/demos/cursor-preview.tsx",
+      "demos": [
+        "Mouldings"
+      ],
+      "exports": [
+        "CursorPreview",
+        "CursorPreviewItem"
+      ],
+      "props": "CursorPreview: side?: 'left'|'right', gap?, previewClassName?\nCursorPreviewItem: href, preview",
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "page-transition",
+      "title": "Page transition",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.",
+      "useWhen": [
+        "From a list to one of its things and back",
+        "Both pages show the same picture or title"
+      ],
+      "avoidWhen": [
+        "Pages with nothing in common in a tool used all day: change at once",
+        "Details that open over the page: use Expand card or Dialog",
+        "The next page still has to load: the old one would freeze"
+      ],
+      "rules": [
+        "A name may stand only once on a page",
+        "Mark the heading or the row that should get the focus with data-page-focus",
+        "In goes deeper, out goes back. Do not mix them up"
+      ],
+      "keywords": [
+        "view transitions",
+        "route",
+        "shared element",
+        "hero",
+        "navigation"
+      ],
+      "source": "registry/components/motion/page-transition.tsx",
+      "demo": "registry/demos/page-transition.tsx",
+      "demos": [
+        "Walks"
+      ],
+      "exports": [
+        "movePage",
+        "PageShared"
+      ],
+      "props": "PageShared: name, as?: 'picture'|'title'",
       "needs": [
         "cn"
       ],
@@ -5430,6 +5607,47 @@
       ]
     },
     {
+      "name": "scroll-steps",
+      "title": "Scroll steps",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.",
+      "useWhen": [
+        "Something with parts that move or build up: a machine, a process, a method",
+        "Three to six steps that all happen in the same picture"
+      ],
+      "avoidWhen": [
+        "Every step has its own unrelated picture: use a list with pictures",
+        "The reader only wants to look one thing up: use a table or Accordion",
+        "Inside a dialog or a small panel, because it needs the height of the page"
+      ],
+      "rules": [
+        "Change one thing in the drawing per step",
+        "The text must be complete without the drawing",
+        "Leave content below it, so the last step can reach the reading line"
+      ],
+      "keywords": [
+        "scrollytelling",
+        "sticky",
+        "steps",
+        "explainer",
+        "how it works"
+      ],
+      "source": "registry/components/motion/scroll-steps.tsx",
+      "demo": "registry/demos/scroll-steps.tsx",
+      "demos": [
+        "CanalLock"
+      ],
+      "exports": [
+        "ScrollSteps"
+      ],
+      "props": "ScrollSteps: steps: {title, text}[], drawing",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "tilt-frame",
       "title": "Tilt frame",
       "kind": "motion",
@@ -5465,6 +5683,53 @@
         "cn"
       ],
       "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "zoom-image",
+      "title": "Zoom image",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.",
+      "useWhen": [
+        "Details matter: a map, a chart, a plan, a scan, a screenshot in a guide",
+        "One picture inside an article"
+      ],
+      "avoidWhen": [
+        "Several pictures to look through: use the Gallery block",
+        "More information should open with it: use Expand card",
+        "The picture has nothing more to show when it is larger"
+      ],
+      "rules": [
+        "Show the whole picture in the page, not a crop",
+        "Pass a larger file as full when the one in the page is small",
+        "The name says what it shows, not that it is a picture"
+      ],
+      "keywords": [
+        "lightbox",
+        "pinch",
+        "enlarge",
+        "magnify",
+        "medium zoom"
+      ],
+      "source": "registry/components/motion/zoom-image.tsx",
+      "demo": "registry/demos/zoom-image.tsx",
+      "demos": [
+        "MittenChart"
+      ],
+      "exports": [
+        "ZoomImage"
+      ],
+      "props": "ZoomImage: name, full?, caption?, most?",
+      "needs": [
+        "button",
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
         "motion"
       ]
     },
@@ -5506,6 +5771,137 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "draw-in",
+      "title": "Draw in",
+      "kind": "motion",
+      "group": "Rare moments",
+      "summary": "The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.",
+      "useWhen": [
+        "A diagram whose order matters: a route, a circuit, how water or money flows",
+        "A signature at the moment somebody signs"
+      ],
+      "avoidWhen": [
+        "Icons and logos in a tool that is opened every day",
+        "Charts: the numbers should be there at once",
+        "More than one drawing on a page"
+      ],
+      "rules": [
+        "Put the lines in the code in the order they should be drawn",
+        "Give the svg a name that says what the drawing shows",
+        "Under three seconds in total"
+      ],
+      "keywords": [
+        "line drawing",
+        "svg",
+        "stroke",
+        "signature",
+        "path",
+        "diagram"
+      ],
+      "source": "registry/components/motion/draw-in.tsx",
+      "demo": "registry/demos/draw-in.tsx",
+      "demos": [
+        "RainwaterPlan",
+        "SignDelivery"
+      ],
+      "exports": [
+        "DrawIn"
+      ],
+      "props": "DrawIn: duration?, delay?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "flip-digits",
+      "title": "Flip digits",
+      "kind": "motion",
+      "group": "Rare moments",
+      "summary": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
+      "useWhen": [
+        "A date people wait for: an opening, a launch, the end of an auction",
+        "The countdown is the main thing on the page"
+      ],
+      "avoidWhen": [
+        "Pushing people to buy with a deadline that is not real",
+        "Any other number that changes: use Number roll",
+        "How long a task still takes: use Progress"
+      ],
+      "rules": [
+        "Write the date and time in words next to it",
+        "Say what is true after zero, for people who come later",
+        "Give the time with its time zone"
+      ],
+      "keywords": [
+        "countdown",
+        "timer",
+        "split flap",
+        "clock",
+        "launch date"
+      ],
+      "source": "registry/components/motion/flip-digits.tsx",
+      "demo": "registry/demos/flip-digits.tsx",
+      "demos": [
+        "SeedSwap",
+        "Bidding"
+      ],
+      "exports": [
+        "FlipDigits"
+      ],
+      "props": "FlipDigits: to, onZero?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "product-tour",
+      "title": "Product tour",
+      "kind": "motion",
+      "group": "Rare moments",
+      "summary": "Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.",
+      "useWhen": [
+        "Two to five things a new person would otherwise not find or misread",
+        "A screen that was rebuilt, for people who knew the old one"
+      ],
+      "avoidWhen": [
+        "Explaining what a clear label could say",
+        "One hint about one control: use Popover",
+        "Nothing is on the screen yet: use an empty state with the first step"
+      ],
+      "rules": [
+        "At most five stops",
+        "Open it when the screen has its content, because it only shows what is there",
+        "Say something the control itself does not say",
+        "Leave a button somewhere that starts it again"
+      ],
+      "keywords": [
+        "onboarding",
+        "spotlight",
+        "walkthrough",
+        "coach marks",
+        "guide"
+      ],
+      "source": "registry/components/motion/product-tour.tsx",
+      "demo": "registry/demos/product-tour.tsx",
+      "demos": [
+        "FirstVisit"
+      ],
+      "exports": [
+        "useTourOnce",
+        "ProductTour"
+      ],
+      "props": "ProductTour: open, onClose, stops: {target, title, text}[], room?, doneLabel?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "reveal",
@@ -5760,6 +6156,49 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "timed-undo",
+      "title": "Timed undo",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "The action waits a few seconds in plain sight and can be stopped, then it really happens.",
+      "useWhen": [
+        "Something that cannot be taken back once it is out: sending mail, telling people, charging a card",
+        "The slip is noticed right after the click"
+      ],
+      "avoidWhen": [
+        "It can be reversed afterwards: do it at once and offer undo in a Toast",
+        "It destroys a lot of work: use Alert dialog or Hold button",
+        "The person must leave the page straight away, because leaving stops it"
+      ],
+      "rules": [
+        "The label says what is about to happen, in the -ing form",
+        "Never say it is done before it is",
+        "Four to ten seconds"
+      ],
+      "keywords": [
+        "undo send",
+        "delay",
+        "countdown",
+        "cancel",
+        "grace period"
+      ],
+      "source": "registry/components/motion/timed-undo.tsx",
+      "demo": "registry/demos/timed-undo.tsx",
+      "demos": [
+        "SendIssue",
+        "CancelFiring"
+      ],
+      "exports": [
+        "TimedUndo"
+      ],
+      "props": "TimedUndo: onRun, onStop?, label, delay?, stopLabel?, nowLabel?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "contours",

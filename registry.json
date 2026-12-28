@@ -7624,6 +7624,29 @@
       ]
     },
     {
+      "name": "layout-switch",
+      "type": "registry:component",
+      "title": "Layout switch",
+      "description": "The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/layout-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/layout-switch.tsx"
+        }
+      ]
+    },
+    {
       "name": "presence-list",
       "type": "registry:component",
       "title": "Presence list",
@@ -7671,6 +7694,31 @@
       ]
     },
     {
+      "name": "stack-cards",
+      "type": "registry:component",
+      "title": "Stack cards",
+      "description": "A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/stack-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/stack-cards.tsx"
+        }
+      ]
+    },
+    {
       "name": "compare",
       "type": "registry:component",
       "title": "Compare",
@@ -7686,6 +7734,48 @@
           "path": "registry/components/motion/compare.tsx",
           "type": "registry:component",
           "target": "@components/motion/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cursor-preview",
+      "type": "registry:component",
+      "title": "Cursor preview",
+      "description": "A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/cursor-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/cursor-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-transition",
+      "type": "registry:component",
+      "title": "Page transition",
+      "description": "Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/page-transition.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/page-transition.tsx"
         }
       ]
     },
@@ -7712,6 +7802,25 @@
       ]
     },
     {
+      "name": "scroll-steps",
+      "type": "registry:component",
+      "title": "Scroll steps",
+      "description": "A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/scroll-steps.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/scroll-steps.tsx"
+        }
+      ]
+    },
+    {
       "name": "tilt-frame",
       "type": "registry:component",
       "title": "Tilt frame",
@@ -7734,6 +7843,32 @@
       ]
     },
     {
+      "name": "zoom-image",
+      "type": "registry:component",
+      "title": "Zoom image",
+      "description": "A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/zoom-image.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/zoom-image.tsx"
+        }
+      ]
+    },
+    {
       "name": "confetti",
       "type": "registry:component",
       "title": "Confetti",
@@ -7749,6 +7884,67 @@
           "path": "registry/components/motion/confetti.tsx",
           "type": "registry:component",
           "target": "@components/motion/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "draw-in",
+      "type": "registry:component",
+      "title": "Draw in",
+      "description": "The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/draw-in.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/draw-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-digits",
+      "type": "registry:component",
+      "title": "Flip digits",
+      "description": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/flip-digits.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/flip-digits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-tour",
+      "type": "registry:component",
+      "title": "Product tour",
+      "description": "Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.",
+      "categories": [
+        "rare-moments"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/product-tour.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/product-tour.tsx"
         }
       ]
     },
@@ -7877,6 +8073,26 @@
           "path": "registry/components/motion/theme-toggle.tsx",
           "type": "registry:component",
           "target": "@components/motion/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timed-undo",
+      "type": "registry:component",
+      "title": "Timed undo",
+      "description": "The action waits a few seconds in plain sight and can be stopped, then it really happens.",
+      "categories": [
+        "state-changes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/timed-undo.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/timed-undo.tsx"
         }
       ]
     },

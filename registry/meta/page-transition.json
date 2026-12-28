@@ -1,0 +1,19 @@
+{
+  "name": "page-transition",
+  "title": "Page transition",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.",
+  "useWhen": ["From a list to one of its things and back", "Both pages show the same picture or title"],
+  "avoidWhen": [
+    "Pages with nothing in common in a tool used all day: change at once",
+    "Details that open over the page: use Expand card or Dialog",
+    "The next page still has to load: the old one would freeze"
+  ],
+  "rules": [
+    "A name may stand only once on a page",
+    "Mark the heading or the row that should get the focus with data-page-focus",
+    "In goes deeper, out goes back. Do not mix them up"
+  ],
+  "keywords": ["view transitions", "route", "shared element", "hero", "navigation"]
+}

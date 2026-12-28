@@ -1,0 +1,23 @@
+{
+  "name": "product-tour",
+  "title": "Product tour",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.",
+  "useWhen": [
+    "Two to five things a new person would otherwise not find or misread",
+    "A screen that was rebuilt, for people who knew the old one"
+  ],
+  "avoidWhen": [
+    "Explaining what a clear label could say",
+    "One hint about one control: use Popover",
+    "Nothing is on the screen yet: use an empty state with the first step"
+  ],
+  "rules": [
+    "At most five stops",
+    "Open it when the screen has its content, because it only shows what is there",
+    "Say something the control itself does not say",
+    "Leave a button somewhere that starts it again"
+  ],
+  "keywords": ["onboarding", "spotlight", "walkthrough", "coach marks", "guide"]
+}

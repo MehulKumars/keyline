@@ -1,0 +1,22 @@
+{
+  "name": "timed-undo",
+  "title": "Timed undo",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "The action waits a few seconds in plain sight and can be stopped, then it really happens.",
+  "useWhen": [
+    "Something that cannot be taken back once it is out: sending mail, telling people, charging a card",
+    "The slip is noticed right after the click"
+  ],
+  "avoidWhen": [
+    "It can be reversed afterwards: do it at once and offer undo in a Toast",
+    "It destroys a lot of work: use Alert dialog or Hold button",
+    "The person must leave the page straight away, because leaving stops it"
+  ],
+  "rules": [
+    "The label says what is about to happen, in the -ing form",
+    "Never say it is done before it is",
+    "Four to ten seconds"
+  ],
+  "keywords": ["undo send", "delay", "countdown", "cancel", "grace period"]
+}

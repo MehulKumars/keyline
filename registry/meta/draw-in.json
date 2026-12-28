@@ -1,0 +1,22 @@
+{
+  "name": "draw-in",
+  "title": "Draw in",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.",
+  "useWhen": [
+    "A diagram whose order matters: a route, a circuit, how water or money flows",
+    "A signature at the moment somebody signs"
+  ],
+  "avoidWhen": [
+    "Icons and logos in a tool that is opened every day",
+    "Charts: the numbers should be there at once",
+    "More than one drawing on a page"
+  ],
+  "rules": [
+    "Put the lines in the code in the order they should be drawn",
+    "Give the svg a name that says what the drawing shows",
+    "Under three seconds in total"
+  ],
+  "keywords": ["line drawing", "svg", "stroke", "signature", "path", "diagram"]
+}
