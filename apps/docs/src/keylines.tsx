@@ -130,14 +130,16 @@ function Lines({ drawing }: { drawing: Drawing }) {
             </Label>
           )
         })}
-        {y.slice(1).map((g, i) => {
-          const from = (y[i] as Guide).at
-          return (
-            <Label key={g.at} x={w - 28} y={(from + g.at) / 2 + 4}>
-              {px(g.at - from)}
-            </Label>
-          )
-        })}
+        {/* On a phone there is no margin to write these in. */}
+        {w > 900 &&
+          y.slice(1).map((g, i) => {
+            const from = (y[i] as Guide).at
+            return (
+              <Label key={g.at} x={w - 28} y={(from + g.at) / 2 + 4}>
+                {px(g.at - from)}
+              </Label>
+            )
+          })}
       </g>
     </>
   )
