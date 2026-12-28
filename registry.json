@@ -2914,6 +2914,262 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person or team as a picture or initials, alone or in a group with an overflow count.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short label for a state or a count, quiet by default, in six tones.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A panel with header, action, content and footer for one thing that stands on its own.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Source with a filename, copy, wrap toggle and marked lines.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value, turns into a tick and tells screen readers.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Names and values of one record, as rows or a grid.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/description-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline between groups, across or down.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A callout in the page for information, success, warnings and errors, with actions.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "The state of a list or screen with nothing in it: what will be here and the first step.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How much of a fixed amount is in use, turning amber then red with words.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A bar for how far a task has got, with an unknown-length state.",
+      "categories": [
+        "feedback"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Grey shapes with a shimmer that hold the layout while content loads.",
+      "categories": [
+        "feedback"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -2929,6 +3185,230 @@
           "path": "registry/components/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A tick box for yes or no, with a mixed state.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label, help text and error around one control, plus field sets for related ones.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single line of text.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "An input with an icon, unit or button inside one outline.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The words that name a control outside a Field.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice out of a few, as plain radios or cards.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on or off setting that applies immediately.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of text in a box that grows as you type.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A confirmation that must be answered before anything is lost.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The right-click or long-press menu of an object.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/menu-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
         }
       ]
     },
@@ -2953,6 +3433,167 @@
           "path": "registry/components/ui/dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A list of actions or view settings under a button, with shortcuts, ticks and submenus.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/menu-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small floating panel tied to the button that opened it.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview card",
+      "description": "A peek at where a link goes, shown on hover.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/preview-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/preview-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel from the edge of the screen for details or a longer form beside the page.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label that appears on hover or keyboard focus.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
         }
       ]
     },
@@ -2992,6 +3633,22 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "menu-styles",
+      "type": "registry:lib",
+      "title": "Menu styles",
+      "description": "Class names shared by the dropdown and context menus.",
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/menu-styles.ts",
+          "type": "registry:lib",
+          "target": "@lib/menu-styles.ts"
         }
       ]
     }

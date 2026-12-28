@@ -1,0 +1,17 @@
+{
+  "name": "radio-group",
+  "title": "Radio group",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "One choice out of a few, as plain radios or cards.",
+  "useWhen": [
+    "Two to five options worth seeing side by side",
+    "Plans or delivery methods that need a price or a sentence (RadioCard)"
+  ],
+  "avoidWhen": [
+    "More than about six options: use Select or Combobox",
+    "A compact switch between views: use Toggle group",
+    "Yes or no: use Checkbox"
+  ],
+  "keywords": ["radio", "choice", "plan picker", "options"]
+}

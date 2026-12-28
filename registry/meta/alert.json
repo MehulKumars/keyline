@@ -1,0 +1,18 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "A callout in the page for information, success, warnings and errors, with actions.",
+  "useWhen": [
+    "Something about this page that stays true until fixed",
+    "An error that concerns a whole form or screen"
+  ],
+  "avoidWhen": [
+    "Confirming an action just done: use Toast",
+    "Needs an answer before going on: use Alert dialog",
+    "A single field error: show it under the field"
+  ],
+  "rules": ["Say what happened and what to do next"],
+  "keywords": ["callout", "banner", "warning", "error", "notice"]
+}

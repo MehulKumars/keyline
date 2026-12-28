@@ -1,0 +1,14 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert dialog",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A confirmation that must be answered before anything is lost.",
+  "useWhen": ["Deleting or revoking something that cannot be undone"],
+  "avoidWhen": [
+    "It can be undone: do it at once and offer Undo in a toast",
+    "A form or a choice with no risk: use Dialog"
+  ],
+  "rules": ["The title names the thing", "The safe button comes first and the red one repeats the verb"],
+  "keywords": ["confirm", "delete", "destructive", "warning"]
+}

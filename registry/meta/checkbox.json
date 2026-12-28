@@ -1,0 +1,10 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A tick box for yes or no, with a mixed state.",
+  "useWhen": ["Picking any number of items", "Agreeing to terms", "A select-all row (indeterminate)"],
+  "avoidWhen": ["A setting that applies at once: use Switch", "Exactly one of several: use Radio group"],
+  "keywords": ["tick", "multi select", "agree"]
+}

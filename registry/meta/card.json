@@ -1,0 +1,23 @@
+{
+  "name": "card",
+  "title": "Card",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "A panel with header, action, content and footer for one thing that stands on its own.",
+  "useWhen": [
+    "One self-contained object or setting the person acts on",
+    "A grid of things that really are equal, such as projects or search results"
+  ],
+  "avoidWhen": [
+    "Wrapping every section of a page: use headings and space",
+    "Rows in a list: use Item",
+    "Comparing records: use Table or Data table",
+    "One figure: use Stat"
+  ],
+  "rules": [
+    "Do not wrap everything in cards",
+    "Never put a card inside a card",
+    "Set CardTitle as= to fit the page's heading levels"
+  ],
+  "keywords": ["panel", "box", "tile", "container"]
+}
