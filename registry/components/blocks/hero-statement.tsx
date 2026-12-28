@@ -15,16 +15,22 @@ export function HeroStatement({ statement, children, action, className }: HeroSt
     <section
       data-slot="hero-statement"
       className={cn(
-        'mx-auto grid w-full max-w-6xl gap-x-16 gap-y-10 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:grid-cols-[minmax(0,1fr)_22rem]',
+        'mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-28 sm:pb-28 lg:pt-36',
         className,
       )}
     >
-      <h1 className="type-display text-pretty text-6xl">{statement}</h1>
-      {/* Ends on the last line of the sentence, so reading on is one step to the right. */}
-      <div className="grid max-w-[46ch] content-end gap-7 lg:pb-2">
-        {children && <div className="grid gap-3 text-muted-foreground">{children}</div>}
-        {action && <div className="flex flex-wrap items-center gap-3">{action}</div>}
-      </div>
+      {/* The sentence has the whole width to itself. Nothing beside it, so nothing competes. */}
+      <h1 className="type-display max-w-[34ch] text-6xl">{statement}</h1>
+      {(children || action) && (
+        <div className="mt-12 grid gap-x-16 gap-y-8 border-current/25 border-t pt-6 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_auto]">
+          {children && (
+            <div className="grid content-start gap-x-12 gap-y-3 text-muted-foreground *:max-w-[46ch] md:grid-flow-col lg:pt-2.5 md:auto-cols-fr">
+              {children}
+            </div>
+          )}
+          {action && <div className="flex flex-wrap items-center gap-3 self-start">{action}</div>}
+        </div>
+      )}
     </section>
   )
 }

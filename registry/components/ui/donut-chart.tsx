@@ -48,7 +48,7 @@ export function DonutChart({
               outerRadius="96%"
               startAngle={90}
               endAngle={-270}
-              stroke="var(--background)"
+              stroke="var(--surface)"
               strokeWidth={2}
               isAnimationActive={false}
             />

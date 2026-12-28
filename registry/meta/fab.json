@@ -1,0 +1,22 @@
+{
+  "name": "fab",
+  "title": "Floating action button",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+  "useWhen": ["A list people mostly add to: notes, costs, tasks"],
+  "avoidWhen": [
+    "Two or more equal actions: use Toolbar",
+    "Saving a form: use a button at its end",
+    "Wide screens: use a button in the page header"
+  ],
+  "rules": [
+    "One per screen",
+    "The label is a verb and a noun",
+    "Give the list pb-28 so the last row can be read"
+  ],
+  "keywords": ["floating button", "add", "create", "compose", "mobile"],
+  "looks": {
+    "*": "lino"
+  }
+}

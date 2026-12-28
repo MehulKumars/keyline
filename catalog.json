@@ -671,6 +671,7 @@
         "cn",
         "empty",
         "input",
+        "menu-styles",
         "skeleton",
         "table"
       ],
@@ -2536,6 +2537,56 @@
       ]
     },
     {
+      "name": "image-crop",
+      "title": "Image crop",
+      "kind": "ui",
+      "group": "Media",
+      "summary": "Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.",
+      "useWhen": [
+        "Profile pictures and covers that must have one shape",
+        "Straight after someone picked a picture"
+      ],
+      "avoidWhen": [
+        "Choosing the file: use File drop first",
+        "Showing a picture in a shape: use CSS object-fit, no one has to decide",
+        "Turning, colours or free shapes: use a real picture editor"
+      ],
+      "rules": [
+        "Put it in a Dialog with the button that saves",
+        "Set round only when the picture is shown as a circle",
+        "Cut with cutImage when the person saves, not while they move"
+      ],
+      "keywords": [
+        "crop",
+        "avatar",
+        "photo",
+        "zoom",
+        "picture",
+        "cover",
+        "upload"
+      ],
+      "source": "registry/components/ui/image-crop.tsx",
+      "demo": "registry/demos/image-crop.tsx",
+      "demos": [
+        "ProfilePicture",
+        "PageCover"
+      ],
+      "exports": [
+        "cropArea",
+        "cutImage",
+        "ImageCrop"
+      ],
+      "props": "ImageCrop: src, alt, ratio?, round?, defaultValue?: {x, y, zoom}, onValueChange?, maxZoom?",
+      "needs": [
+        "button",
+        "cn",
+        "slider"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "video-player",
       "title": "Video player",
       "kind": "ui",
@@ -2575,7 +2626,7 @@
         "SpeedMenu",
         "VideoPlayer"
       ],
-      "props": "Scrubber: time, length, onSeek, label?\nSpeedMenu: speed, speeds?: number[], onSpeedChange\nVideoPlayer: src, title, captions?: {src, lang, label}, ratio?",
+      "props": "Scrubber: time, length, onSeek, label?\nSpeedMenu: speed, speeds?: number[], onSpeedChange, container?\nVideoPlayer: src, title, captions?: {src, lang, label}, ratio?",
       "needs": [
         "button",
         "cn",
@@ -2656,6 +2707,7 @@
       ],
       "props": "Breadcrumb: items: {label, href}[], max?",
       "needs": [
+        "app-link",
         "cn",
         "dropdown-menu"
       ],
@@ -2803,6 +2855,7 @@
       ],
       "props": "Link: render?, external?, variant?: 'inline'|'quiet'",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": [
@@ -2933,6 +2986,7 @@
       ],
       "props": "Pagination: page, count, onPageChange?, hrefFor?",
       "needs": [
+        "app-link",
         "button-variants",
         "cn"
       ],
@@ -3019,6 +3073,7 @@
       ],
       "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet",
@@ -3574,6 +3629,387 @@
       ],
       "packages": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "action-sheet",
+      "title": "Action sheet",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+      "useWhen": [
+        "Three to eight actions for one photo, message or file on a phone"
+      ],
+      "avoidWhen": [
+        "With a mouse: use Dropdown menu",
+        "A question that must be answered: use Alert dialog",
+        "A form or a long list: use Drawer"
+      ],
+      "rules": [
+        "The title is the name of the thing, not the word Options",
+        "Deleting gets a group of its own",
+        "A choice that cannot be used says why"
+      ],
+      "keywords": [
+        "bottom sheet",
+        "options",
+        "menu",
+        "mobile",
+        "ios"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/action-sheet.tsx",
+      "demo": "registry/demos/action-sheet.tsx",
+      "demos": [
+        "Recording"
+      ],
+      "exports": [
+        "ActionSheet",
+        "ActionSheetTrigger",
+        "ActionSheetContent",
+        "ActionSheetGroup",
+        "ActionSheetItem"
+      ],
+      "props": "ActionSheetContent: + DrawerContent props, title, description?, media?, cancel?\nActionSheetItem: icon?, description?, destructive?",
+      "needs": [
+        "button",
+        "cn",
+        "drawer"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "fab",
+      "title": "Floating action button",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+      "useWhen": [
+        "A list people mostly add to: notes, costs, tasks"
+      ],
+      "avoidWhen": [
+        "Two or more equal actions: use Toolbar",
+        "Saving a form: use a button at its end",
+        "Wide screens: use a button in the page header"
+      ],
+      "rules": [
+        "One per screen",
+        "The label is a verb and a noun",
+        "Give the list pb-28 so the last row can be read"
+      ],
+      "keywords": [
+        "floating button",
+        "add",
+        "create",
+        "compose",
+        "mobile"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/fab.tsx",
+      "demo": "registry/demos/fab.tsx",
+      "demos": [
+        "TripCosts"
+      ],
+      "exports": [
+        "useKeyboardInset",
+        "Fab"
+      ],
+      "props": "Fab: + Button props, icon, label, scroller?, aboveTabBar?",
+      "needs": [
+        "button",
+        "cn",
+        "tab-bar"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "grouped-list",
+      "title": "Grouped list",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+      "useWhen": [
+        "Settings of a phone app",
+        "Facts about one thing where some rows open another screen"
+      ],
+      "avoidWhen": [
+        "Settings on a wide screen: use Settings section",
+        "Search results or people: use Item"
+      ],
+      "rules": [
+        "Switches apply at once, without a save button",
+        "A chevron means another screen opens. Turn it off for actions that happen here"
+      ],
+      "keywords": [
+        "settings",
+        "table view",
+        "cells",
+        "preferences",
+        "ios"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/grouped-list.tsx",
+      "demo": "registry/demos/grouped-list.tsx",
+      "demos": [
+        "HeatingSettings",
+        "LoadingAndLongText"
+      ],
+      "exports": [
+        "GroupedList",
+        "GroupedListItem",
+        "GroupedListSwitch"
+      ],
+      "props": "GroupedList: title?, note?, loading?\nGroupedListItem: icon?, description?, value?, render?, onClick?, chevron?, destructive?, pending?, disabled?\nGroupedListSwitch: icon?, description?, + Switch props",
+      "needs": [
+        "cn",
+        "skeleton",
+        "spinner",
+        "switch"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "title": "Pull refresh",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+      "useWhen": [
+        "Lists that change while you look: departures, messages, deliveries"
+      ],
+      "avoidWhen": [
+        "Content that updates by itself",
+        "Pages that never change"
+      ],
+      "rules": [
+        "Reject the promise when it fails, the old content stays with a note",
+        "Give the parent a height, the part scrolls inside"
+      ],
+      "keywords": [
+        "reload",
+        "update",
+        "gesture",
+        "mobile",
+        "pull to refresh"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/pull-refresh.tsx",
+      "demo": "registry/demos/pull-refresh.tsx",
+      "demos": [
+        "TramStop",
+        "NoAnswer"
+      ],
+      "exports": [
+        "PullRefresh"
+      ],
+      "props": "PullRefresh: onRefresh, busy?, failed?, ref?",
+      "needs": [
+        "button",
+        "cn",
+        "motion",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "safe-area",
+      "title": "Safe area",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+      "useWhen": [
+        "A web app that fills the whole screen of a phone",
+        "Showing a phone screen on a desk, with PhoneFrame"
+      ],
+      "avoidWhen": [
+        "Normal web pages inside browser bars: they need no extra padding"
+      ],
+      "rules": [
+        "Set viewport-fit=cover in the viewport meta tag, or the insets are always zero",
+        "Let colour reach the edge and pad only the content"
+      ],
+      "keywords": [
+        "notch",
+        "home indicator",
+        "inset",
+        "phone frame",
+        "pwa"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/safe-area.tsx",
+      "demo": "registry/demos/safe-area.tsx",
+      "demos": [
+        "FerryTicket"
+      ],
+      "exports": [
+        "SafeArea",
+        "PhoneFrame"
+      ],
+      "props": "SafeArea: edge?, min?\nPhoneFrame: time?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "screen-header",
+      "title": "Screen header",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+      "useWhen": [
+        "The top of every screen of a phone app"
+      ],
+      "avoidWhen": [
+        "The title of a page in a desktop tool: use Page header",
+        "The top of a website: use Site header"
+      ],
+      "rules": [
+        "Put it first inside the box that scrolls",
+        "Back names the screen it goes to",
+        "One action at most"
+      ],
+      "keywords": [
+        "large title",
+        "navigation bar",
+        "app bar",
+        "back button"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/screen-header.tsx",
+      "demo": "registry/demos/screen-header.tsx",
+      "demos": [
+        "LibraryLoans",
+        "LongTitle"
+      ],
+      "exports": [
+        "ScreenHeader"
+      ],
+      "props": "ScreenHeader: title, description?, backLabel?, onBack?, action?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "title": "Swipe row",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A list row that slides aside to show its actions, with the same actions in a menu.",
+      "useWhen": [
+        "Mail, messages or tasks that people clear one after another on a phone"
+      ],
+      "avoidWhen": [
+        "One action per row: show it as a button",
+        "Lists used mostly with a mouse: use Item with a menu"
+      ],
+      "rules": [
+        "Never hide an action behind the swipe only. The menu stays",
+        "Offer undo after deleting, for example with Toast",
+        "One to three actions, one word each"
+      ],
+      "keywords": [
+        "swipe actions",
+        "delete",
+        "archive",
+        "gesture",
+        "mobile"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/swipe-row.tsx",
+      "demo": "registry/demos/swipe-row.tsx",
+      "demos": [
+        "Voicemail"
+      ],
+      "exports": [
+        "SwipeRow"
+      ],
+      "props": "SwipeRow: label, actions: {label, icon, tone?: 'default'|'destructive', onSelect}[], defaultOpen?",
+      "needs": [
+        "button",
+        "cn",
+        "dropdown-menu",
+        "motion"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "title": "Tab bar",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+      "useWhen": [
+        "Moving between the main places of an app on a phone"
+      ],
+      "avoidWhen": [
+        "Views of the same thing: use Tabs",
+        "Tools on a wide screen: use Sidebar",
+        "A single action: use Fab"
+      ],
+      "rules": [
+        "Three to five places, each with one short word",
+        "Pressing the open place again goes back to its top",
+        "Give the content pb-24 when you pass scroller"
+      ],
+      "keywords": [
+        "bottom navigation",
+        "bottom bar",
+        "mobile",
+        "badge"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/tab-bar.tsx",
+      "demo": "registry/demos/tab-bar.tsx",
+      "demos": [
+        "SwimmingSpots"
+      ],
+      "exports": [
+        "useScrolledAway",
+        "TabBar",
+        "TabBarItem"
+      ],
+      "props": "TabBar: value?, onValueChange?, onReselect?, scroller?\nTabBarItem: render?, value, icon, label, badge?, badgeLabel?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -4547,6 +4983,48 @@
       "packages": []
     },
     {
+      "name": "nothing-yet",
+      "title": "Nothing yet",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A pot with a name tag in it, and nothing growing so far.",
+      "useWhen": [
+        "Something is set up and will fill by itself with time: numbers, sales, answers, a history"
+      ],
+      "avoidWhen": [
+        "The person has to make the first thing: use First project",
+        "Files: use Empty folder",
+        "Messages from others: use Empty inbox",
+        "A search or a filter found nothing: use No results"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say when the first thing will show up"
+      ],
+      "keywords": [
+        "empty state",
+        "waiting for data",
+        "no data yet",
+        "plant",
+        "collecting"
+      ],
+      "source": "registry/components/illustrations/nothing-yet.tsx",
+      "demo": "registry/demos/nothing-yet.tsx",
+      "demos": [
+        "FirstReadings"
+      ],
+      "exports": [
+        "NothingYetArt"
+      ],
+      "props": "NothingYetArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "all-done",
       "title": "All done",
       "kind": "illustration",
@@ -4581,6 +5059,346 @@
       "props": "AllDoneArt: title?",
       "needs": [
         "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "message-sent",
+      "title": "Message sent",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A letter with a stamp and a fresh postmark.",
+      "useWhen": [
+        "A contact form, an application or an invitation is on its way, and the page has nothing else left to show"
+      ],
+      "avoidWhen": [
+        "A message in a chat: the message itself is the proof",
+        "Small things that were sent or saved: use Toast"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say where the answer will come and how long it usually takes"
+      ],
+      "keywords": [
+        "mail",
+        "letter",
+        "contact form",
+        "success",
+        "delivered",
+        "postmark"
+      ],
+      "source": "registry/components/illustrations/message-sent.tsx",
+      "demo": "registry/demos/message-sent.tsx",
+      "demos": [
+        "QuestionSent"
+      ],
+      "exports": [
+        "MessageSentArt"
+      ],
+      "props": "MessageSentArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "payment-received",
+      "title": "Payment received",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A card reader with a tick on it, and the receipt coming out.",
+      "useWhen": [
+        "A payment went through, on the last page of a checkout",
+        "An invoice was paid, for the person who sent it"
+      ],
+      "avoidWhen": [
+        "The payment is still being checked: use Waiting for approval",
+        "It failed: use an Alert beside the form, so the card can be changed"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Name the amount, what it was for, and where the receipt is"
+      ],
+      "keywords": [
+        "checkout",
+        "receipt",
+        "paid",
+        "success",
+        "card reader",
+        "invoice"
+      ],
+      "source": "registry/components/illustrations/payment-received.tsx",
+      "demo": "registry/demos/payment-received.tsx",
+      "demos": [
+        "OrderPaid"
+      ],
+      "exports": [
+        "PaymentReceivedArt"
+      ],
+      "props": "PaymentReceivedArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "trash-emptied",
+      "title": "Trash emptied",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A bin turned over, and the last ball of paper that fell out.",
+      "useWhen": [
+        "The trash or an archive has just been emptied for good",
+        "The trash was opened and there is nothing in it"
+      ],
+      "avoidWhen": [
+        "Before it happens: ask in an Alert dialog, without a drawing",
+        "One thing was deleted: use Toast with Undo"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say how much was removed, and that it cannot be brought back"
+      ],
+      "keywords": [
+        "bin",
+        "delete",
+        "clean up",
+        "recycle",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/trash-emptied.tsx",
+      "demo": "registry/demos/trash-emptied.tsx",
+      "demos": [
+        "BinEmptied"
+      ],
+      "exports": [
+        "TrashEmptiedArt"
+      ],
+      "props": "TrashEmptiedArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "pattern-tiles",
+      "title": "Pattern tiles",
+      "kind": "illustration",
+      "group": "Patterns",
+      "summary": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+      "useWhen": [
+        "Covers of courses, notebooks, playlists or projects that have no picture of their own",
+        "Telling things in a list apart when colour alone is not enough"
+      ],
+      "avoidWhen": [
+        "There is a real picture: use it",
+        "Behind reading text or a whole page: use a Background",
+        "Marking something as unavailable: use Hatching"
+      ],
+      "rules": [
+        "The parent needs relative and isolate, and overflow-clip when it has round corners",
+        "Text goes beside the pattern or on a plain field of its own, never straight on it",
+        "Keep one pattern per thing, so people learn it. Take it from the id, not from chance",
+        "Quiet for many covers, soft for a few, brand for one"
+      ],
+      "keywords": [
+        "cover",
+        "pattern",
+        "repeat",
+        "tile",
+        "thumbnail",
+        "texture",
+        "placeholder"
+      ],
+      "source": "registry/components/illustrations/pattern-tiles.tsx",
+      "demo": "registry/demos/pattern-tiles.tsx",
+      "demos": [
+        "Notebooks",
+        "Booklet",
+        "Soft"
+      ],
+      "exports": [
+        "patterns",
+        "PatternTiles"
+      ],
+      "props": "PatternTiles: pattern?, tone?, size?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "game-shelf-scene",
+      "title": "Game shelf scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+      "useWhen": [
+        "The head of a games collection, a wish list or a small studio’s page"
+      ],
+      "avoidWhen": [
+        "The page of one game: show the game",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Put the collection right under it"
+      ],
+      "keywords": [
+        "games",
+        "cartridge",
+        "handheld",
+        "console",
+        "collection",
+        "retro",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/game-shelf-scene.tsx",
+      "demo": "registry/demos/game-shelf-scene.tsx",
+      "demos": [
+        "Collection"
+      ],
+      "exports": [
+        "GameShelfScene"
+      ],
+      "props": "GameShelfScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "lecture-desk-scene",
+      "title": "Lecture desk scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+      "useWhen": [
+        "The head of a course, a study tool or a page of notes"
+      ],
+      "avoidWhen": [
+        "Inside a lesson: the lesson is the picture",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Name the course or the subject beside it"
+      ],
+      "keywords": [
+        "study",
+        "notes",
+        "course",
+        "lecture",
+        "learning",
+        "notebook",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/lecture-desk-scene.tsx",
+      "demo": "registry/demos/lecture-desk-scene.tsx",
+      "demos": [
+        "CourseNotes"
+      ],
+      "exports": [
+        "LectureDeskScene"
+      ],
+      "props": "LectureDeskScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "shop-front-scene",
+      "title": "Shop front scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A small shop at evening. The window, the door and the street lamp are lit.",
+      "useWhen": [
+        "The head of a page for a small shop, a market or a tool for shopkeepers",
+        "Opening hours, or a shop that is closed right now"
+      ],
+      "avoidWhen": [
+        "The shop is real and has a front: use a photo of it",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Say when it is open"
+      ],
+      "keywords": [
+        "store",
+        "retail",
+        "evening",
+        "opening hours",
+        "street",
+        "bicycle",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/shop-front-scene.tsx",
+      "demo": "registry/demos/shop-front-scene.tsx",
+      "demos": [
+        "OpeningHours"
+      ],
+      "exports": [
+        "ShopFrontScene"
+      ],
+      "props": "ShopFrontScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "workbench-scene",
+      "title": "Workbench scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+      "useWhen": [
+        "The head of a page about tools, making or repair",
+        "Setup, maintenance or a changelog, where something is being worked on"
+      ],
+      "avoidWhen": [
+        "The site is down: use Under repair, which is smaller and says it faster",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Say what is being made in the headline"
+      ],
+      "keywords": [
+        "tools",
+        "workshop",
+        "carpentry",
+        "maintenance",
+        "hero",
+        "banner"
+      ],
+      "source": "registry/components/illustrations/workbench-scene.tsx",
+      "demo": "registry/demos/workbench-scene.tsx",
+      "demos": [
+        "ToolLibrary"
+      ],
+      "exports": [
+        "WorkbenchScene"
+      ],
+      "props": "WorkbenchScene: title?",
+      "needs": [
+        "scene"
       ],
       "packages": []
     },
@@ -4704,6 +5522,48 @@
       "packages": []
     },
     {
+      "name": "reading-file",
+      "title": "Reading a file",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A sheet with a pair of glasses halfway down. The lines below them are not read yet.",
+      "useWhen": [
+        "A file is being read, checked or turned into something, and it takes more than ten seconds"
+      ],
+      "avoidWhen": [
+        "Shorter waits: use Spinner or Skeleton",
+        "The upload itself: use File drop, which shows how far it is",
+        "A search: use No results when it is over"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Put a Progress bar or a count under it, because the drawing does not move"
+      ],
+      "keywords": [
+        "processing",
+        "scanning",
+        "parsing",
+        "import",
+        "document",
+        "glasses"
+      ],
+      "source": "registry/components/illustrations/reading-file.tsx",
+      "demo": "registry/demos/reading-file.tsx",
+      "demos": [
+        "ReadingStatement"
+      ],
+      "exports": [
+        "ReadingFileArt"
+      ],
+      "props": "ReadingFileArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "something-broke",
       "title": "Something broke",
       "kind": "illustration",
@@ -4785,6 +5645,48 @@
       "packages": []
     },
     {
+      "name": "waiting-approval",
+      "title": "Waiting for approval",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A sheet with an open ring where the stamp will go, and the stamp beside it.",
+      "useWhen": [
+        "The person has done their part and somebody else has to decide",
+        "A request, a sign-up or a post that a person checks before it counts"
+      ],
+      "avoidWhen": [
+        "A computer is working on it: use Progress or Reading a file",
+        "The person may not see the page at all: use Locked",
+        "One line in a list: use a Badge with the word"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say who decides, by when, and what can be done until then"
+      ],
+      "keywords": [
+        "pending",
+        "review",
+        "approval",
+        "request",
+        "stamp"
+      ],
+      "source": "registry/components/illustrations/waiting-approval.tsx",
+      "demo": "registry/demos/waiting-approval.tsx",
+      "demos": [
+        "LeaveRequest"
+      ],
+      "exports": [
+        "WaitingApprovalArt"
+      ],
+      "props": "WaitingApprovalArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "activity-feed",
       "title": "Activity feed",
       "kind": "block",
@@ -4821,6 +5723,7 @@
         "avatar",
         "button",
         "cn",
+        "kbd",
         "textarea"
       ],
       "packages": []
@@ -4865,6 +5768,7 @@
       ],
       "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
+        "app-link",
         "breadcrumb",
         "button",
         "cn",
@@ -5013,12 +5917,13 @@
       "exports": [
         "Chat"
       ],
-      "props": "Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?",
+      "props": "Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?",
       "needs": [
         "button",
         "cn",
         "code-block",
-        "copy-button"
+        "copy-button",
+        "kbd"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -5158,6 +6063,7 @@
         "form",
         "input",
         "input-group",
+        "kbd",
         "popover"
       ],
       "packages": [
@@ -5249,6 +6155,7 @@
       ],
       "props": "Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "popover",
@@ -5349,6 +6256,48 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "phone-stage",
+      "title": "Phone stage",
+      "kind": "block",
+      "group": "App",
+      "summary": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+      "useWhen": [
+        "Showing several states or steps of a phone app at once"
+      ],
+      "avoidWhen": [
+        "A picture of an app on a website: use an image",
+        "The product itself: render the screen alone"
+      ],
+      "rules": [
+        "Two or three screens, each a different moment",
+        "The label says what is happening, not the name of the screen",
+        "Pass the frame to DrawerContent as container, so that drawers open inside it"
+      ],
+      "keywords": [
+        "mobile",
+        "frame",
+        "device",
+        "mockup",
+        "preview"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/blocks/phone-stage.tsx",
+      "demo": "registry/demos/phone-stage.tsx",
+      "demos": [
+        "TwoMoments"
+      ],
+      "exports": [
+        "PhoneStage"
+      ],
+      "props": "PhoneStage: screens: {label, render}[]",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "record-detail",
@@ -5598,12 +6547,13 @@
       "exports": [
         "SlotPicker"
       ],
-      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?",
       "needs": [
         "button",
         "calendar",
         "cn",
-        "money"
+        "money",
+        "skeleton"
       ],
       "packages": [
         "@base-ui/react"
@@ -5765,7 +6715,9 @@
       "rules": [
         "Sound never starts by itself",
         "The first platform link is the one that counts, usually the wishlist",
-        "Say what is hard to take in plain words"
+        "Say what is hard to take in plain words",
+        "No key art yet: leave media out and a marked stand-in is drawn. Never ship it",
+        "With trailer, media is the poster and the film opens large from a button"
       ],
       "keywords": [
         "game",
@@ -5780,15 +6732,19 @@
       "source": "registry/components/blocks/game-hero.tsx",
       "demo": "registry/demos/game-hero.tsx",
       "demos": [
-        "HerringRun"
+        "HerringRun",
+        "BeforeTheArt",
+        "WithTrailer"
       ],
       "exports": [
         "GameHero"
       ],
-      "props": "GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
+      "props": "GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
       "needs": [
         "button",
         "cn",
+        "dialog",
+        "media-strip",
         "platform-links"
       ],
       "packages": [
@@ -5901,7 +6857,9 @@
       ],
       "rules": [
         "Set --edge to the page's side padding, so the first picture lines up with the text",
-        "Labels say what is happening, not Screenshot 3"
+        "Labels say what is happening, not Screenshot 3",
+        "A picture that is still to be made: give only its label and a marked stand-in is drawn",
+        "A trailer is a clip with its poster as media, the film as large and a length"
       ],
       "keywords": [
         "gallery",
@@ -5910,22 +6868,27 @@
         "carousel",
         "trailer"
       ],
+      "files": [
+        "components/blocks/art-to-come.tsx"
+      ],
       "looks": {
         "*": "nightshift dark"
       },
       "source": "registry/components/blocks/media-strip.tsx",
       "demo": "registry/demos/media-strip.tsx",
       "demos": [
-        "PicturesAndAClip"
+        "PicturesAndAClip",
+        "TrailerAndEmptyFrames"
       ],
       "exports": [
         "MediaStrip"
       ],
-      "props": "MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]",
+      "props": "MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]\nArtToCome: label?, note?, seed?",
       "needs": [
         "button",
         "cn",
-        "dialog"
+        "dialog",
+        "surface"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -6104,6 +7067,7 @@
       ],
       "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6184,6 +7148,7 @@
       ],
       "props": "DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "kbd",
@@ -6236,7 +7201,7 @@
         "Exercise",
         "Quiz"
       ],
-      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?",
+      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?, onFinish?",
       "needs": [
         "button",
         "cn",
@@ -6284,8 +7249,9 @@
       "exports": [
         "LessonLayout"
       ],
-      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
+      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "progress",
@@ -6693,6 +7659,7 @@
       ],
       "props": "ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6773,6 +7740,7 @@
       ],
       "props": "ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6850,6 +7818,7 @@
       ],
       "props": "ProjectIndex: title, projects: {name, href, line, note?, media}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6934,6 +7903,7 @@
       "props": "ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?\nNewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "checkbox",
         "cn",
@@ -6988,6 +7958,7 @@
       "props": "SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "cn",
         "field",
@@ -7129,6 +8100,7 @@
       ],
       "props": "AnnouncementBar: link?: {label, href}, remember?",
       "needs": [
+        "app-link",
         "button",
         "cn"
       ],
@@ -7397,16 +8369,18 @@
       "group": "Site",
       "summary": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
       "useWhen": [
+        "The first choice for any tool, app or service: one filled-in example with two or three things to change is enough",
         "The core of the product can run in the page: a calculator, an editor, a planner, a converter",
         "People understand it faster by trying than by reading"
       ],
       "avoidWhen": [
-        "The product needs an account or real data before it makes sense: use Hero statement",
+        "There is nothing to show even with made-up example data: use Hero statement",
         "The thing is a game, a film or a place: use Hero media"
       ],
       "rules": [
         "The slot takes a real, working piece, never a screenshot or a fake window",
-        "Start it half done, so there is something to change",
+        "Start it half done, so there is something to change, and one thing in it already in the brand colour",
+        "A product behind a sign-in is shown with example data. Say in the detail that it is an example",
         "The title says what it is in one line. No slogan",
         "Keep the primary button of the page out of the demo"
       ],
@@ -7416,7 +8390,11 @@
         "opening",
         "live demo",
         "interactive",
-        "product"
+        "product",
+        "saas",
+        "app",
+        "tool",
+        "try it"
       ],
       "source": "registry/components/blocks/hero-demo.tsx",
       "demo": "registry/demos/hero-demo.tsx",
@@ -7483,19 +8461,19 @@
       "title": "Hero statement",
       "kind": "block",
       "group": "Site",
-      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
       "useWhen": [
         "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
-        "There is no good picture yet"
+        "There is nothing to show yet, not even a small example"
       ],
       "avoidWhen": [
-        "People can try it on the page: use Hero demo",
+        "It can be shown at all, even as one filled-in example: use Hero demo",
         "A picture says more than a sentence: use Hero media"
       ],
       "rules": [
         "A full sentence with a verb, 12 to 25 words, about this product only",
         "Do not colour single words",
-        "Put price, platforms and limits in the second column"
+        "Put price, platforms and limits under the line, in one or two short paragraphs"
       ],
       "keywords": [
         "hero",
@@ -7857,6 +8835,7 @@
       ],
       "props": "SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet"
@@ -9175,6 +10154,397 @@
       ]
     },
     {
+      "name": "phone-camera",
+      "title": "Phone camera",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+      "useWhen": [
+        "A form needs a photo: damage, a meter, a receipt, a document",
+        "The person has to check the picture before it is sent"
+      ],
+      "avoidWhen": [
+        "Files that exist already: use File drop",
+        "Reading codes without taking a picture"
+      ],
+      "rules": [
+        "Ask for the camera only after the press on Open the camera",
+        "Choosing a picture instead is always possible",
+        "Pass scene for demos and tests, then nothing is asked"
+      ],
+      "keywords": [
+        "mobile",
+        "photo",
+        "capture",
+        "permission",
+        "retake",
+        "getusermedia",
+        "viewfinder"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/phone-camera.tsx",
+      "demo": "registry/demos/phone-camera.tsx",
+      "demos": [
+        "HandoverPicture",
+        "RealCamera"
+      ],
+      "exports": [
+        "PhoneCamera",
+        "PhoneCameraScreens"
+      ],
+      "props": "PhoneCamera: title, reason?, hint?, scene?, state?: 'ask'|'opening'|'live'|'taken'|'blocked'|'used', onUse?, onClose?",
+      "needs": [
+        "button",
+        "cn",
+        "input",
+        "phone-stage",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-detail",
+      "title": "Phone detail",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.",
+      "useWhen": [
+        "Something that can be booked, bought or borrowed",
+        "A page people reach from a list on a phone"
+      ],
+      "avoidWhen": [
+        "A record in a work tool: use Record detail",
+        "A finished project to look at: use Project hero"
+      ],
+      "rules": [
+        "One main action, and it says what is missing when it cannot be pressed",
+        "The bar at the bottom repeats the choice in words",
+        "The title moves into the top bar once it is scrolled away"
+      ],
+      "keywords": [
+        "mobile",
+        "product",
+        "booking",
+        "listing",
+        "sticky bar",
+        "item page"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/phone-detail.tsx",
+      "demo": "registry/demos/phone-detail.tsx",
+      "demos": [
+        "BikeOfTheStreet"
+      ],
+      "exports": [
+        "detailContent",
+        "PhoneDetail",
+        "PhoneDetailScreens"
+      ],
+      "props": "PhoneDetail: content?, days?: string[], sent?, onBack?, onAsk?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "description-list",
+        "phone-stage",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-onboarding",
+      "title": "Phone onboarding",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.",
+      "useWhen": [
+        "The first minute of a consumer app",
+        "The answers build something the person can see"
+      ],
+      "avoidWhen": [
+        "Setting up a work tool: use Onboarding steps",
+        "Tasks over the first days: use Setup checklist"
+      ],
+      "rules": [
+        "Every step leaves something behind",
+        "The last step can be done later",
+        "No slides about features"
+      ],
+      "keywords": [
+        "mobile",
+        "first run",
+        "welcome",
+        "tutorial",
+        "setup",
+        "steps"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-onboarding.tsx",
+      "demo": "registry/demos/phone-onboarding.tsx",
+      "demos": [
+        "PlantsOnASill",
+        "FromTheStart"
+      ],
+      "exports": [
+        "onboardingContent",
+        "PhoneOnboarding",
+        "PhoneOnboardingScreens"
+      ],
+      "props": "PhoneOnboarding: content?, step?, plants?: string[], onDone?",
+      "needs": [
+        "button",
+        "cn",
+        "hold-button",
+        "phone-stage",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-paywall",
+      "title": "Phone paywall",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.",
+      "useWhen": [
+        "An app asks for a subscription or a one-time price",
+        "A trial that turns into a paid plan"
+      ],
+      "avoidWhen": [
+        "Plans on a website: use Pricing",
+        "Changing a plan that is already paid: use Billing"
+      ],
+      "rules": [
+        "The close button is there from the first moment",
+        "Name the renewal date and the amount",
+        "No countdowns, no crossed-out prices, no shaming words on the free choice",
+        "Restore is always visible, because the stores ask for it"
+      ],
+      "keywords": [
+        "mobile",
+        "subscription",
+        "trial",
+        "upgrade",
+        "purchase",
+        "restore",
+        "in-app purchase",
+        "premium"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/phone-paywall.tsx",
+      "demo": "registry/demos/phone-paywall.tsx",
+      "demos": [
+        "FreeOrPlus",
+        "NothingToRestore"
+      ],
+      "exports": [
+        "paywallContent",
+        "PhonePaywall",
+        "PhonePaywallScreens"
+      ],
+      "props": "PhonePaywall: content?, state?: 'offer'|'buying'|'declined'|'nothing-to-restore'|'bought', plan?, onBuy?, onRestore?, onClose?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "phone-stage",
+        "radio-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-profile",
+      "title": "Phone profile",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+      "useWhen": [
+        "Consumer products where people look at each other",
+        "A page for what one person did over time"
+      ],
+      "avoidWhen": [
+        "A person on a website: use Person intro",
+        "Account settings: use Settings page"
+      ],
+      "rules": [
+        "Lead with the one figure this community cares about, not with follower counts",
+        "Editing opens a drawer over the page, so the result is visible at once"
+      ],
+      "keywords": [
+        "mobile",
+        "account",
+        "user",
+        "follow",
+        "edit profile",
+        "member"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-profile.tsx",
+      "demo": "registry/demos/phone-profile.tsx",
+      "demos": [
+        "BirdWatchers"
+      ],
+      "exports": [
+        "profilePeople",
+        "PhoneProfile",
+        "PhoneProfileScreens"
+      ],
+      "props": "PhoneProfile: person: {name, place, about?, months: number[], sightings: {id, bird, place, when, first?}[], following?}, own?, onSave?, frame?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "field",
+        "input",
+        "phone-stage",
+        "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-screenshots",
+      "title": "Phone screenshots",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+      "useWhen": [
+        "A gallery, scans or receipts that people look for by remembering a word",
+        "Many things have to be moved or deleted at once on a phone"
+      ],
+      "avoidWhen": [
+        "Files with folders on a desk: use File browser",
+        "A handful of pictures to look at: use Gallery"
+      ],
+      "rules": [
+        "Every result says why it is there",
+        "Related words can be switched off one by one",
+        "Deleting has an undo instead of a question",
+        "Say where the pictures are read, on the phone or elsewhere"
+      ],
+      "keywords": [
+        "mobile",
+        "gallery",
+        "photos",
+        "ocr",
+        "search",
+        "tags",
+        "multi select",
+        "long press"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/phone-screenshots.tsx",
+      "demo": "registry/demos/phone-screenshots.tsx",
+      "demos": [
+        "FindingAPicture",
+        "QuietMoments"
+      ],
+      "exports": [
+        "screenshotsContent",
+        "PhoneScreenshots",
+        "PhoneScreenshotsScreens"
+      ],
+      "props": "PhoneScreenshots: content?, state?: 'ready'|'loading'|'empty', search?, chosen?: string[], frame?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "drawer",
+        "empty",
+        "input-group",
+        "no-results",
+        "phone-stage",
+        "progress",
+        "toggle"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-search",
+      "title": "Phone search",
+      "kind": "page",
+      "group": "Phone pages",
+      "summary": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+      "useWhen": [
+        "Finding one thing among many on a phone",
+        "Lists with two to four filters that matter"
+      ],
+      "avoidWhen": [
+        "Pictures found by the words in them: use Phone screenshots",
+        "Commands in a tool: use Command"
+      ],
+      "rules": [
+        "Mark the letters that match",
+        "Tell nothing found apart from hidden by filters",
+        "The button of the drawer says how many are left"
+      ],
+      "keywords": [
+        "mobile",
+        "filter",
+        "recent",
+        "live results",
+        "nothing found",
+        "no results"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/pages/phone-search.tsx",
+      "demo": "registry/demos/phone-search.tsx",
+      "demos": [
+        "FilmsTonight",
+        "QuietMoments"
+      ],
+      "exports": [
+        "searchContent",
+        "PhoneSearch",
+        "PhoneSearchScreens"
+      ],
+      "props": "PhoneSearch: content?, search?, filters?, loading?, onBack?, onPick?, frame?",
+      "needs": [
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "input-group",
+        "label",
+        "no-results",
+        "phone-stage",
+        "skeleton",
+        "switch",
+        "toggle-group"
+      ],
+      "packages": [
+        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "article-page",
       "title": "Article page",
       "kind": "page",
@@ -9799,6 +11169,44 @@
       "packages": []
     },
     {
+      "name": "app-link",
+      "title": "App link",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "useWhen": [
+        "Next, React Router or another router: put LinkProvider once around the app",
+        "Writing your own part that links to pages of the app: use AppLink in place of a"
+      ],
+      "avoidWhen": [
+        "A site of plain pages without a router",
+        "Styled links in text: use Link, which already includes it"
+      ],
+      "rules": [
+        "The router's link must take href. Wrap one that takes to",
+        "Pass navigate as well, for places that open a page without a link, such as the search in AppShell"
+      ],
+      "keywords": [
+        "router",
+        "next",
+        "navigation",
+        "href",
+        "provider",
+        "spa"
+      ],
+      "source": "registry/lib/app-link.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "LinkProvider",
+        "useLinks",
+        "AppLink"
+      ],
+      "props": "LinkProvider: component?, navigate?",
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "button-variants",
       "title": "Button variants",
       "kind": "lib",
@@ -9952,6 +11360,40 @@
       "packages": [
         "motion"
       ]
+    },
+    {
+      "name": "scene",
+      "title": "Scene",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+      "useWhen": [
+        "Drawing another wide picture in the same style: read the comments here and in Illustration first"
+      ],
+      "avoidWhen": [
+        "Using a picture from the set: each one already includes it"
+      ],
+      "rules": [
+        "Keep to the units in the comment, then look at it at 288 and at 960 pixels"
+      ],
+      "keywords": [
+        "svg",
+        "drawing",
+        "style",
+        "hero",
+        "wide"
+      ],
+      "source": "registry/lib/scene.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "Scene"
+      ],
+      "props": "Scene: title?, plate",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "surface",

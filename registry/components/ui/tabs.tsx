@@ -27,7 +27,7 @@ export function TabsList({
           'no-scrollbar relative isolate flex max-w-full overflow-x-auto',
           variant === 'underline'
             ? 'gap-1 shadow-[inset_0_-1px_0_var(--border)]'
-            : 'w-fit gap-0.5 rounded-lg bg-muted p-1 [--outer-radius:var(--radius-lg)]',
+            : 'h-control-md w-fit gap-0.5 rounded-md bg-accent p-[0.1875rem] dark:bg-muted pointer-coarse:h-auto',
           className,
         )}
         {...props}
@@ -40,7 +40,7 @@ export function TabsList({
             'absolute left-0 -z-10 w-(--active-tab-width) translate-x-(--active-tab-left) transition-[translate,width] duration-base ease-out motion-reduce:transition-none',
             variant === 'underline'
               ? 'bottom-0 h-0.5 rounded-full bg-active'
-              : 'top-1 h-(--active-tab-height) rounded-inner-1 bg-background shadow-md dark:bg-accent',
+              : 'top-[0.1875rem] h-(--active-tab-height) rounded-sm bg-background shadow-sm dark:bg-accent',
           )}
         />
       </TabsPrimitive.List>
@@ -54,9 +54,9 @@ export function TabsTab({ className, ...props }: Styled<TabsPrimitive.Tab.Props>
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
       className={cn(
-        'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap px-3 font-medium text-muted-foreground text-sm transition-colors duration-quick',
+        'inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap px-3 font-medium text-muted-foreground text-sm -outline-offset-2 transition-colors duration-quick',
         'hover:text-foreground data-active:text-foreground data-disabled:opacity-45 [&_svg]:size-4',
-        look === 'underline' ? 'h-control-md -outline-offset-2' : 'h-control-sm rounded-inner-1',
+        look === 'underline' ? 'h-control-md' : 'h-full rounded-sm',
         'pointer-coarse:min-h-11',
         className,
       )}
