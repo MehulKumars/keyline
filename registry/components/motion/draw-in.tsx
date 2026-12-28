@@ -22,7 +22,7 @@ export function DrawIn({ duration = 1600, delay = 0, className, children, ...pro
 
   useLayoutEffect(() => {
     const box = root.current
-    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!box || !box.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const shapes = [...box.querySelectorAll<SVGElement>(SHAPES)]
       .filter((shape) => !shape.closest('defs, mask, clipPath'))
