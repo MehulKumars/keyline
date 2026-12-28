@@ -1,0 +1,17 @@
+{
+  "name": "field",
+  "title": "Field",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A label, help text and error around one control, plus field sets for related ones.",
+  "useWhen": [
+    "Any control in a form that needs a visible label, help or an error",
+    "Grouping fields that answer one question, with a legend"
+  ],
+  "avoidWhen": [
+    "A lone checkbox or switch with its words beside it: use Label",
+    "A search box with an icon and no visible label: use Input group"
+  ],
+  "rules": ["Every control has a label. A placeholder is not a label", "The error says what to do next"],
+  "keywords": ["form", "label", "error", "validation", "fieldset", "legend"]
+}

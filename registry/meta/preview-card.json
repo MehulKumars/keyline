@@ -1,0 +1,14 @@
+{
+  "name": "preview-card",
+  "title": "Preview card",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A peek at where a link goes, shown on hover.",
+  "useWhen": ["Links in text to people, documents or articles"],
+  "avoidWhen": [
+    "Information that exists only in the card: put it on the page",
+    "Labels for buttons: use Tooltip",
+    "Content opened by click: use Popover"
+  ],
+  "keywords": ["hover card", "link preview"]
+}

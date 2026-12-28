@@ -1,0 +1,13 @@
+{
+  "name": "date-picker",
+  "title": "Date picker",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A date field that takes typed text or a pick from a calendar.",
+  "useWhen": ["Any single date in a form"],
+  "avoidWhen": [
+    "A range or an always visible month: use Calendar",
+    "Card expiry or month only: use Select or Input"
+  ],
+  "keywords": ["date input", "calendar popup"]
+}

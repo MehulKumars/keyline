@@ -1,0 +1,14 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "A person or team as a picture or initials, alone or in a group with an overflow count.",
+  "useWhen": ["Showing who did or owns something", "Who is on a board or file: use AvatarGroup"],
+  "avoidWhen": [
+    "Product or file icons: use an icon or image",
+    "A full profile row: put the Avatar inside Item"
+  ],
+  "rules": ["Always pass name; it gives the initials, the tint and the spoken label"],
+  "keywords": ["user", "profile", "initials", "face", "people"]
+}

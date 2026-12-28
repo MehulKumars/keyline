@@ -1,12 +1,12 @@
 {
-  "name": "millwork",
+  "name": "keyline",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "A themeable design system and React parts library that people and AI agents can build from.",
   "license": "MIT",
   "author": "Mehul Kumar",
-  "repository": "github:MehulKumars/millwork",
+  "repository": "github:MehulKumars/keyline",
   "engines": {
     "node": ">=22.18"
   },
@@ -15,11 +15,12 @@
     "dev": "vite apps/docs",
     "build": "pnpm generate && vite build apps/docs",
     "preview": "vite preview apps/docs",
-    "generate": "node packages/tokens/build.ts && node scripts/build-registry.ts",
+    "generate": "node packages/tokens/build.ts && node scripts/build-theme-items.ts && node scripts/build-registry.ts && node scripts/build-bundles.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "check-design": "node packages/check/bin/check.ts",
     "shot": "node scripts/shot.ts",
     "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test"
   },

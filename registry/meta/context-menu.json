@@ -1,0 +1,10 @@
+{
+  "name": "context-menu",
+  "title": "Context menu",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "The right-click or long-press menu of an object.",
+  "useWhen": ["A shortcut to actions on files, rows or canvas objects"],
+  "avoidWhen": ["The only way to reach an action: also give a Dropdown menu button"],
+  "keywords": ["right click", "long press", "menu"]
+}
