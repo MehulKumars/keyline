@@ -7,6 +7,65 @@
 
 A design system, a React parts library, and the instructions that let an AI agent build with both.
 
+**[See every part live](https://mehulkumars.github.io/keyline/parts)**, or [make a theme](https://mehulkumars.github.io/keyline/editor).
+
+[![Nine of the pages in Keyline, each in its own theme](docs/images/readme.webp)](https://mehulkumars.github.io/keyline/parts)
+
 A keyline is the guide line designers align things to. Here it is six themes, one set of variables, and parts that line up whatever you do with them.
 
-Being built right now. See [docs/plan.md](docs/plan.md).
+## Use it
+
+Set up a project once. Works with Vite, Next, Astro and plain HTML.
+
+```bash
+git clone https://github.com/MehulKumars/keyline
+node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
+```
+
+Then add what you need. The files are copied into your project and are yours to change.
+
+```bash
+npx shadcn@latest add MehulKumars/keyline/button
+npx shadcn@latest add MehulKumars/keyline/dashboard-page
+```
+
+## Let Claude build with it
+
+```bash
+claude plugin marketplace add MehulKumars/keyline
+claude plugin install keyline@keyline
+```
+
+Now ask for what you want, in your own words:
+
+> Make a landing page for my screenshot app with Keyline. Use the Lino theme.
+
+The agent gets an index of every part, the design rules, a way to look parts up, and a checker that points out raw colours, sizes off the scale, and the habits that make a page look machine-made.
+
+## What is inside
+
+| | |
+|---|---|
+| **Themes** | Primer, Chalkline, Folio, Enamel, Lino and Nightshift, in light and dark. Each comes from about 20 decisions. The rest is worked out, with readable contrast tested in every pair |
+| **Pages** | Landing pages, dashboard, inbox, chat, settings, sign-in, docs, lesson, article, portfolio, case study, résumé, game site, phone app |
+| **Sections** | Heroes, pricing, comparison, questions, app shell, board, filters, billing, onboarding, game menus and more |
+| **Components** | Built on Base UI, so keyboard and screen reader behaviour comes with them |
+| **Motion** | Small parts that explain a change, with a calm version for people who prefer less movement |
+| **Drawings** | Backgrounds and empty-state illustrations that take the colours of the theme |
+| **[Brand kit](docs/brand-kit.md)** | One mark in; favicons, app icons, share pictures and lockups out |
+| **Tokens** | CSS, Tailwind, design token JSON, [Figma](docs/figma.md) variables, and plain hex for apps without CSS |
+
+## Read more
+
+[Getting started](docs/getting-started.md), [theming](docs/theming.md), [design rules](DESIGN.md), [building parts](docs/building-parts.md), [the plan](docs/plan.md).
+
+## Work on it
+
+```bash
+pnpm install
+pnpm dev        # the site
+pnpm check      # everything CI runs
+pnpm shot button --themes all
+```
+
+MIT licence. Fonts are under the SIL Open Font License, icons are [Phosphor](https://phosphoricons.com) (MIT).
