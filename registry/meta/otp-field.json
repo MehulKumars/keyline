@@ -1,0 +1,10 @@
+{
+  "name": "otp-field",
+  "title": "OTP field",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Separate boxes for a one-time code, filled by typing or pasting.",
+  "useWhen": ["Sign-in and verification codes of known length"],
+  "avoidWhen": ["Passwords: use Password field", "Numbers of unknown length: use Input"],
+  "keywords": ["otp", "verification code", "pin", "2fa"]
+}

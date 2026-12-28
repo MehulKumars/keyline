@@ -7,13 +7,21 @@
 - [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 - [Spinner](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/spinner.tsx): A small ring for short waits of unknown length.
 - [Checkbox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/checkbox.tsx): A tick box for yes or no, with a mixed state.
+- [Combobox](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/combobox.tsx): A searchable list for one choice or several shown as chips.
 - [Field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/field.tsx): A label, help text and error around one control, plus field sets for related ones.
 - [Input](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input.tsx): A single line of text.
 - [Input group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/input-group.tsx): An input with an icon, unit or button inside one outline.
 - [Label](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/label.tsx): The words that name a control outside a Field.
+- [Number field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/number-field.tsx): An exact number with step buttons and a label you can drag.
+- [OTP field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/otp-field.tsx): Separate boxes for a one-time code, filled by typing or pasting.
+- [Password field](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/password-field.tsx): A password box with show and hide, and an optional length and variety hint.
 - [Radio group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/radio-group.tsx): One choice out of a few, as plain radios or cards.
+- [Select](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/select.tsx): Pick one from a short known list that opens on click.
+- [Slider](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/slider.tsx): Drag to set a rough number or a range.
 - [Switch](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/switch.tsx): An on or off setting that applies immediately.
 - [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
+- [Toggle](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
+- [Toggle group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
 - [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
 
 ## Helpers
