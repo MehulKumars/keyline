@@ -5,7 +5,17 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { buildTheme, type Tokens } from './src/build-theme.ts'
-import { toHex } from './src/color.ts'
+import {
+  baseTokens,
+  cssName,
+  figmaTokens,
+  isColor,
+  modeTokens,
+  nativeTokens,
+  resolverTokens,
+  scopedThemeCss,
+  themeCss,
+} from './src/export.ts'
 import { type ThemeSpec, themes } from './src/themes.ts'
 
 const out = join(import.meta.dirname, 'dist')
@@ -17,33 +27,13 @@ function write(path: string, body: string) {
   writeFileSync(file, body.endsWith('\n') ? body : `${body}\n`)
 }
 
-const isColor = (v: string) => /^oklch\([^)]*\)$/.test(v)
-/** Shadows are stored as elevation-*, because Tailwind owns the name shadow-*. */
-const cssName = (k: string) => (k.startsWith('shadow-') ? k.replace('shadow-', 'elevation-') : k)
-const lines = (t: Tokens, pad = '  ') =>
-  Object.entries(t)
-    .map(([k, v]) => `${pad}--${cssName(k)}: ${v};`)
-    .join('\n')
-
 rmSync(out, { recursive: true, force: true })
 
 // 1. Plain CSS. Works in any site, with or without Tailwind.
-const all: string[] = []
-themes.forEach((spec, i) => {
-  const t = buildTheme(spec)
-  const own = `[data-theme="${spec.id}"]`
-  const light =
-    i === 0 ? `:root, ${own}, .light${own}, .dark .light${own}` : `${own}, .light${own}, .dark .light${own}`
-  const dark = i === 0 ? `.dark, .dark ${own}, .dark${own}` : `.dark ${own}, .dark${own}`
-  all.push(
-    `/* ${spec.title}: ${spec.look} */\n${light} {\n  color-scheme: light;\n${lines(t.shape)}\n${lines(t.light)}\n}\n${dark} {\n  color-scheme: dark;\n${lines(t.dark)}\n}`,
-  )
-  write(
-    `css/${spec.id}.css`,
-    `${banner}/* ${spec.title}: ${spec.look} */\n:root {\n  color-scheme: light;\n${lines(t.shape)}\n${lines(t.light)}\n}\n\n.dark {\n  color-scheme: dark;\n${lines(t.dark)}\n}\n`,
-  )
+themes.forEach((spec) => {
+  write(`css/${spec.id}.css`, `${banner}${themeCss(spec)}`)
 })
-write('css/themes.css', `${banner}${all.join('\n\n')}\n`)
+write('css/themes.css', `${banner}${themes.map((spec, i) => scopedThemeCss(spec, i === 0)).join('\n\n')}\n`)
 
 // 2. The Tailwind side: which utilities exist and which variable each one reads.
 const primer = buildTheme(themes[0] as ThemeSpec)
@@ -84,135 +74,21 @@ ${Object.entries(theme)
 `,
 )
 
-// 3. Design token files in the 2025.10 community format, one per mode plus a resolver.
-type Json = Record<string, unknown>
-const parse = (v: string) => {
-  const m = v.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+)%)?\)$/)
-  if (!m) return undefined
-  const [l, c, h] = [Number(m[1]), Number(m[2]), Number(m[3])]
-  return { l, c, h, alpha: m[4] ? Number(m[4]) / 100 : 1 }
-}
-const colorGroup = (t: Tokens): Json => {
-  const g: Json = { $type: 'color' }
-  for (const [k, v] of Object.entries(t)) {
-    const p = parse(v)
-    if (p)
-      g[k] = { $value: { colorSpace: 'oklch', components: [p.l, p.c, p.h], alpha: p.alpha, hex: toHex(p) } }
-  }
-  return g
-}
-const rem = (v: string) => ({ value: Number.parseFloat(v), unit: 'rem' })
 for (const spec of themes) {
-  const t = buildTheme(spec)
-  const pick = (re: RegExp) => Object.entries(t.shape).filter(([k]) => re.test(k))
-  const base: Json = {
-    $description: `${spec.title}. ${spec.look}`,
-    radius: Object.fromEntries([
-      ['$type', 'dimension'],
-      ...pick(/^radius-/).map(([k, v]) => [k.slice(7), { $value: rem(v) }]),
-    ]),
-    control: Object.fromEntries([
-      ['$type', 'dimension'],
-      ...pick(/^control-/).map(([k, v]) => [k.slice(8), { $value: rem(v) }]),
-    ]),
-    spacing: { $type: 'dimension', unit: { $value: rem(t.shape.spacing as string) } },
-    duration: Object.fromEntries([
-      ['$type', 'duration'],
-      ...pick(/^duration-/).map(([k, v]) => [
-        k.slice(9),
-        { $value: { value: Number.parseFloat(v), unit: 'ms' } },
-      ]),
-    ]),
-    ease: Object.fromEntries([
-      ['$type', 'cubicBezier'],
-      ...pick(/^ease-/).map(([k, v]) => [k.slice(5), { $value: v.match(/[\d.]+/g)?.map(Number) }]),
-    ]),
-    font: Object.fromEntries([
-      ['$type', 'fontFamily'],
-      ...pick(/^font-(sans|display|mono)$/).map(([k, v]) => [
-        k.slice(5),
-        { $value: v.split(', ').map((f) => f.replaceAll('"', '')) },
-      ]),
-    ]),
-  }
-  write(`tokens/${spec.id}/base.tokens.json`, JSON.stringify(base, null, 2))
-  write(`tokens/${spec.id}/light.tokens.json`, JSON.stringify({ color: colorGroup(t.light) }, null, 2))
-  write(`tokens/${spec.id}/dark.tokens.json`, JSON.stringify({ color: colorGroup(t.dark) }, null, 2))
-  write(
-    `tokens/${spec.id}/${spec.id}.resolver.json`,
-    JSON.stringify(
-      {
-        version: '2025.10',
-        sets: { base: { sources: [{ $ref: 'base.tokens.json' }] } },
-        modifiers: {
-          mode: {
-            default: 'light',
-            contexts: { light: [{ $ref: 'light.tokens.json' }], dark: [{ $ref: 'dark.tokens.json' }] },
-          },
-        },
-        resolutionOrder: [{ $ref: '#/sets/base' }, { $ref: '#/modifiers/mode' }],
-      },
-      null,
-      2,
-    ),
-  )
+  const put = (path: string, value: unknown) => write(path, JSON.stringify(value, null, 2))
 
-  // 4. Figma can import variables natively, but only sRGB colours and pixel sizes.
-  for (const mode of ['light', 'dark'] as const) {
-    const color: Json = { $type: 'color' }
-    for (const [k, v] of Object.entries(t[mode])) {
-      const p = parse(v)
-      if (!p) continue
-      const hex = toHex(p)
-      const components = [1, 3, 5].map((i) =>
-        Number((Number.parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(4)),
-      )
-      color[k] = { $value: { colorSpace: 'srgb', components, alpha: p.alpha, hex } }
-    }
-    const size = (re: RegExp, cut: number) =>
-      Object.fromEntries([
-        ['$type', 'dimension'],
-        ...pick(re).map(([k, v]) => [
-          k.slice(cut),
-          { $value: { value: Number.parseFloat(v) * 16, unit: 'px' } },
-        ]),
-      ])
-    write(
-      `figma/${spec.id}.${mode}.tokens.json`,
-      JSON.stringify({ color, radius: size(/^radius-/, 7), control: size(/^control-/, 8) }, null, 2),
-    )
-  }
+  // 3. Design token files in the 2025.10 community format, one per mode plus a resolver.
+  put(`tokens/${spec.id}/base.tokens.json`, baseTokens(spec))
+  put(`tokens/${spec.id}/light.tokens.json`, modeTokens(spec, 'light'))
+  put(`tokens/${spec.id}/dark.tokens.json`, modeTokens(spec, 'dark'))
+  put(`tokens/${spec.id}/${spec.id}.resolver.json`, resolverTokens())
 
-  // 5. Flat hex values for places without CSS: React Native, games, desktop bars, email.
-  const flat = (tk: Tokens) =>
-    Object.fromEntries(
-      Object.entries(tk).flatMap(([k, v]) => {
-        const p = parse(v)
-        return p && p.alpha === 1 ? [[k, toHex(p)]] : []
-      }),
-    )
-  write(
-    `native/${spec.id}.json`,
-    JSON.stringify(
-      {
-        theme: spec.id,
-        light: flat(t.light),
-        dark: flat(t.dark),
-        px: Object.fromEntries(
-          pick(/^(radius|control)-|^spacing$/).map(([k, v]) => [k, Number.parseFloat(v) * 16]),
-        ),
-        ms: Object.fromEntries(pick(/^duration-/).map(([k, v]) => [k.slice(9), Number.parseFloat(v)])),
-        font: Object.fromEntries(
-          pick(/^font-(sans|display|mono)$/).map(([k, v]) => [
-            k.slice(5),
-            (v.split(',')[0] as string).replaceAll('"', '').replace(' Variable', ''),
-          ]),
-        ),
-      },
-      null,
-      2,
-    ),
-  )
+  // 4. Figma, one file per mode.
+  put(`figma/${spec.id}.light.tokens.json`, figmaTokens(spec, 'light'))
+  put(`figma/${spec.id}.dark.tokens.json`, figmaTokens(spec, 'dark'))
+
+  // 5. Hex values and pixels for places without CSS.
+  put(`native/${spec.id}.json`, nativeTokens(spec))
 }
 console.log(
   `tokens: ${themes.length} themes, ${Object.keys(primer.light).length + Object.keys(primer.shape).length} variables each`,
