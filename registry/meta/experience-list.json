@@ -1,0 +1,11 @@
+{
+  "name": "experience-list",
+  "title": "Experience list",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "Jobs or studies with the years in one column. Answers: where has this person learned their trade?",
+  "useWhen": ["Résumés and about pages"],
+  "avoidWhen": ["Events in an app: use Timeline", "Releases: use Changelog entry"],
+  "rules": ["Newest first", "Points say what came out of it, starting with a verb"],
+  "keywords": ["resume", "cv", "jobs", "work history", "education"]
+}

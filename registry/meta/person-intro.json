@@ -1,0 +1,17 @@
+{
+  "name": "person-intro",
+  "title": "Person intro",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
+  "useWhen": ["The top of a personal site or portfolio"],
+  "avoidWhen": [
+    "The top of a product site: use a hero block",
+    "A profile inside an app: use Avatar with Description list"
+  ],
+  "rules": [
+    "The sentence names what you make and for whom, not a job title",
+    "Keep the availability line true or leave it out"
+  ],
+  "keywords": ["portfolio", "about", "hire", "freelance", "hero"]
+}

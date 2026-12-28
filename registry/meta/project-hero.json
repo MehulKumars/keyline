@@ -1,0 +1,15 @@
+{
+  "name": "project-hero",
+  "title": "Project hero",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?",
+  "useWhen": ["The top of a case study or a project page"],
+  "avoidWhen": [
+    "A list of projects: use Project index or Project grid",
+    "The front page of a product: use a hero block",
+    "An article: use Article header"
+  ],
+  "rules": ["Show the real thing, not a phone floating in the air", "Say what you did yourself, by name"],
+  "keywords": ["case study", "portfolio", "title", "cover"]
+}

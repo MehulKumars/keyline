@@ -94,6 +94,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
 - `description-list`: Names and values of one record, as rows or a grid.
+- `loop-video`: A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
 - `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - `separator`: A hairline between groups, across or down.
 
@@ -199,6 +200,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
 
+**Showcase**
+- `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
+- `contact-panel`: One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
+- `experience-list`: Jobs or studies with the years in one column. Answers: where has this person learned their trade?
+- `person-intro`: Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
+- `project-grid`: Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
+- `project-hero`: The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
+- `project-index`: Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
+
 **Sign in**
 - `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
 - `reset-password`: Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
@@ -222,6 +232,12 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Showcase**
+- `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
+- `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
+- `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
 
 **Sign in**
 - `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.

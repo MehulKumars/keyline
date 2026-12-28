@@ -912,6 +912,47 @@
       "packages": []
     },
     {
+      "name": "loop-video",
+      "title": "Loop video",
+      "kind": "ui",
+      "group": "Display",
+      "summary": "A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.",
+      "useWhen": [
+        "Showing how something moves in a few seconds: a game, an interaction, a product",
+        "Moving pictures inside Project grid, Project index or a hero"
+      ],
+      "avoidWhen": [
+        "Video with sound or a story: use a normal video with controls",
+        "Movement you can draw: use CSS or an illustration"
+      ],
+      "rules": [
+        "Keep clips under ten seconds and two megabytes",
+        "The label says what happens, not what the file is"
+      ],
+      "keywords": [
+        "gif",
+        "clip",
+        "autoplay",
+        "background video",
+        "media"
+      ],
+      "source": "registry/components/ui/loop-video.tsx",
+      "demo": "registry/demos/loop-video.tsx",
+      "demos": [
+        "Pendulums"
+      ],
+      "exports": [
+        "LoopVideo"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "prose",
       "title": "Prose",
       "kind": "ui",
@@ -3982,6 +4023,273 @@
       ]
     },
     {
+      "name": "case-section",
+      "title": "Case section",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?",
+      "useWhen": [
+        "Case studies and project write-ups",
+        "Showing a redesign"
+      ],
+      "avoidWhen": [
+        "Long running text: use Prose",
+        "Features of a product: use a features block"
+      ],
+      "rules": [
+        "One decision per section",
+        "No numbers unless you measured them",
+        "Before and after must show the same content at the same size"
+      ],
+      "keywords": [
+        "before after",
+        "case study",
+        "problem",
+        "result",
+        "redesign"
+      ],
+      "source": "registry/components/blocks/case-section.tsx",
+      "demo": "registry/demos/case-section.tsx",
+      "demos": [
+        "BakeryOrder"
+      ],
+      "exports": [
+        "CaseSection"
+      ],
+      "needs": [
+        "cn",
+        "compare"
+      ],
+      "packages": []
+    },
+    {
+      "name": "contact-panel",
+      "title": "Contact panel",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?",
+      "useWhen": [
+        "The end of a portfolio or a small studio site"
+      ],
+      "avoidWhen": [
+        "Support with categories: use Form",
+        "A sign-up: use a closing action block"
+      ],
+      "rules": [
+        "One main way in. The rest goes in the list with what it is for",
+        "Promise only the answer time you keep"
+      ],
+      "keywords": [
+        "email",
+        "contact",
+        "hire",
+        "reach"
+      ],
+      "source": "registry/components/blocks/contact-panel.tsx",
+      "demo": "registry/demos/contact-panel.tsx",
+      "demos": [
+        "WriteToMe"
+      ],
+      "exports": [
+        "ContactPanel"
+      ],
+      "needs": [
+        "cn",
+        "copy-button"
+      ],
+      "packages": []
+    },
+    {
+      "name": "experience-list",
+      "title": "Experience list",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Jobs or studies with the years in one column. Answers: where has this person learned their trade?",
+      "useWhen": [
+        "Résumés and about pages"
+      ],
+      "avoidWhen": [
+        "Events in an app: use Timeline",
+        "Releases: use Changelog entry"
+      ],
+      "rules": [
+        "Newest first",
+        "Points say what came out of it, starting with a verb"
+      ],
+      "keywords": [
+        "resume",
+        "cv",
+        "jobs",
+        "work history",
+        "education"
+      ],
+      "source": "registry/components/blocks/experience-list.tsx",
+      "demo": "registry/demos/experience-list.tsx",
+      "demos": [
+        "Jobs"
+      ],
+      "exports": [
+        "ExperienceList"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "person-intro",
+      "title": "Person intro",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
+      "useWhen": [
+        "The top of a personal site or portfolio"
+      ],
+      "avoidWhen": [
+        "The top of a product site: use a hero block",
+        "A profile inside an app: use Avatar with Description list"
+      ],
+      "rules": [
+        "The sentence names what you make and for whom, not a job title",
+        "Keep the availability line true or leave it out"
+      ],
+      "keywords": [
+        "portfolio",
+        "about",
+        "hire",
+        "freelance",
+        "hero"
+      ],
+      "source": "registry/components/blocks/person-intro.tsx",
+      "demo": "registry/demos/person-intro.tsx",
+      "demos": [
+        "Developer",
+        "Busy"
+      ],
+      "exports": [
+        "PersonIntro"
+      ],
+      "needs": [
+        "cn",
+        "copy-button",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-grid",
+      "title": "Project grid",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?",
+      "useWhen": [
+        "Games, films, illustration, anything judged by eye",
+        "Four to nine projects"
+      ],
+      "avoidWhen": [
+        "Names and descriptions matter more: use Project index",
+        "Products for sale or search results: use Item or Card"
+      ],
+      "rules": [
+        "Put the strongest picture first, it gets the most room",
+        "Use Loop video for clips"
+      ],
+      "keywords": [
+        "portfolio",
+        "gallery",
+        "work",
+        "masonry",
+        "bento"
+      ],
+      "source": "registry/components/blocks/project-grid.tsx",
+      "demo": "registry/demos/project-grid.tsx",
+      "demos": [
+        "GamesAndToys"
+      ],
+      "exports": [
+        "ProjectGrid"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-hero",
+      "title": "Project hero",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?",
+      "useWhen": [
+        "The top of a case study or a project page"
+      ],
+      "avoidWhen": [
+        "A list of projects: use Project index or Project grid",
+        "The front page of a product: use a hero block",
+        "An article: use Article header"
+      ],
+      "rules": [
+        "Show the real thing, not a phone floating in the air",
+        "Say what you did yourself, by name"
+      ],
+      "keywords": [
+        "case study",
+        "portfolio",
+        "title",
+        "cover"
+      ],
+      "source": "registry/components/blocks/project-hero.tsx",
+      "demo": "registry/demos/project-hero.tsx",
+      "demos": [
+        "WebApp",
+        "SmallGame"
+      ],
+      "exports": [
+        "ProjectHero"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "project-index",
+      "title": "Project index",
+      "kind": "block",
+      "group": "Showcase",
+      "summary": "Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?",
+      "useWhen": [
+        "Three to eight projects with good names",
+        "A portfolio of a developer or designer whose work is hard to judge from thumbnails"
+      ],
+      "avoidWhen": [
+        "Pictures say more than names: use Project grid",
+        "One project in depth: use Case section"
+      ],
+      "rules": [
+        "Names carry this, so keep them short",
+        "Media fills a 4 by 3 frame"
+      ],
+      "keywords": [
+        "portfolio",
+        "work",
+        "projects",
+        "hover list"
+      ],
+      "source": "registry/components/blocks/project-index.tsx",
+      "demo": "registry/demos/project-index.tsx",
+      "demos": [
+        "FourProjects"
+      ],
+      "exports": [
+        "ProjectIndex"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "onboarding-steps",
       "title": "Onboarding steps",
       "kind": "block",
@@ -4683,6 +4991,195 @@
         "prose"
       ],
       "packages": []
+    },
+    {
+      "name": "case-study-page",
+      "title": "Case study page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "One project told through its decisions, each beside a picture that can be compared before and after.",
+      "useWhen": [
+        "Showing how you work, for a portfolio",
+        "A write-up of a redesign"
+      ],
+      "avoidWhen": [
+        "Showing many projects: use Portfolio page",
+        "A technical article: use Article page"
+      ],
+      "rules": [
+        "Two to four Case sections, one decision each",
+        "Say what did not work. It is the part people believe"
+      ],
+      "keywords": [
+        "portfolio",
+        "case study",
+        "redesign",
+        "project"
+      ],
+      "source": "registry/components/pages/case-study-page.tsx",
+      "demo": "registry/demos/case-study-page.tsx",
+      "demos": [
+        "BusStop"
+      ],
+      "exports": [
+        "CaseStudyPage"
+      ],
+      "needs": [
+        "case-section",
+        "cn",
+        "link",
+        "project-hero",
+        "prose"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "open-source-page",
+      "title": "Open source page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "enamel",
+      "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
+      "useWhen": [
+        "The site of a library, command line tool or small app",
+        "A project that can show itself in the browser"
+      ],
+      "avoidWhen": [
+        "Docs: use Docs page",
+        "A paid product with plans: use a landing page"
+      ],
+      "rules": [
+        "Drawn for the Enamel theme. It has the one full brand band a site gets",
+        "The proof must be real: run the tool or a small version of it, not a recording of it",
+        "No download counts or stars unless they are read live"
+      ],
+      "keywords": [
+        "repository",
+        "github",
+        "library",
+        "cli",
+        "launch",
+        "install"
+      ],
+      "source": "registry/components/pages/open-source-page.tsx",
+      "demo": "registry/demos/open-source-page.tsx",
+      "demos": [
+        "LogCleaner"
+      ],
+      "exports": [
+        "OpenSourcePage"
+      ],
+      "needs": [
+        "code-block",
+        "copy-button",
+        "link",
+        "textarea"
+      ],
+      "packages": []
+    },
+    {
+      "name": "portfolio-page",
+      "title": "Portfolio page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "useWhen": [
+        "The site of a developer, designer or game maker",
+        "PortfolioPage for tools and web work, GamePortfolioPage for anything visual"
+      ],
+      "avoidWhen": [
+        "A single project in depth: use Case study page",
+        "A page to print or attach: use Resume page",
+        "The site of one game: use Game page"
+      ],
+      "rules": [
+        "Replace the content object at the top, not the layout",
+        "Three to six projects. Leave weak ones out",
+        "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
+      ],
+      "keywords": [
+        "portfolio",
+        "personal site",
+        "about",
+        "freelance",
+        "developer",
+        "game developer"
+      ],
+      "files": [
+        "components/pages/project-pictures.tsx",
+        "components/pages/game-scenes.tsx"
+      ],
+      "source": "registry/components/pages/portfolio-page.tsx",
+      "demo": "registry/demos/portfolio-page.tsx",
+      "demos": [
+        "Developer",
+        "GameDeveloper"
+      ],
+      "exports": [
+        "PortfolioPage",
+        "GamePortfolioPage"
+      ],
+      "needs": [
+        "article-list",
+        "avatar",
+        "badge",
+        "button",
+        "cn",
+        "contact-panel",
+        "experience-list",
+        "link",
+        "person-intro",
+        "project-grid",
+        "project-index"
+      ],
+      "packages": []
+    },
+    {
+      "name": "resume-page",
+      "title": "Resume page",
+      "kind": "page",
+      "group": "Showcase",
+      "theme": "primer",
+      "summary": "A résumé on the web that prints cleanly on one A4 page, black on white in every theme.",
+      "useWhen": [
+        "A CV or résumé with its own address",
+        "When people will print it or save it as a PDF"
+      ],
+      "avoidWhen": [
+        "A personal site: use Portfolio page"
+      ],
+      "rules": [
+        "Check the print view after changing the text: one page is the goal",
+        "Write points that someone could ask you about"
+      ],
+      "keywords": [
+        "cv",
+        "resume",
+        "print",
+        "a4",
+        "pdf",
+        "job"
+      ],
+      "source": "registry/components/pages/resume-page.tsx",
+      "demo": "registry/demos/resume-page.tsx",
+      "demos": [
+        "OnePage"
+      ],
+      "exports": [
+        "ResumePage"
+      ],
+      "needs": [
+        "button",
+        "experience-list",
+        "link"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "sign-in-page",

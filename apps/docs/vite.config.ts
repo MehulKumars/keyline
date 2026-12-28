@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { copyFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
@@ -16,6 +17,26 @@ const spa404 = (): Plugin => {
       out = `${c.root}/${c.build.outDir}`
     },
     closeBundle: () => copyFileSync(`${out}/index.html`, `${out}/404.html`),
+  }
+}
+
+/** Every part and theme as r/<name>.json, so a project can use `shadcn add @keyline/button`. */
+const registryFiles = (): Plugin => {
+  let out = ''
+  return {
+    name: 'registry-files',
+    apply: 'build',
+    configResolved: (c) => {
+      out = `${c.root}/${c.build.outDir}/r`
+    },
+    closeBundle: () => {
+      const cli = at('../../node_modules/shadcn/dist/index.js')
+      execFileSync(process.execPath, [cli, 'build', 'registry.json', '--output', out], {
+        cwd: at('../..'),
+        // Quiet when it works. When it fails, the error holds what the tool said.
+        stdio: 'pipe',
+      })
+    },
   }
 }
 
@@ -46,7 +67,7 @@ const partLines = (): Plugin => {
 export default defineConfig({
   root: at('.'),
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), partLines(), spa404()],
+  plugins: [react(), tailwindcss(), partLines(), spa404(), registryFiles()],
   resolve: {
     alias: { '@tokens': at('../../packages/tokens/src'), '@': at('../../registry') },
     dedupe: ['react', 'react-dom'],
