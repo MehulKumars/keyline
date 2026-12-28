@@ -1,0 +1,11 @@
+{
+  "name": "chat-page",
+  "title": "Chat page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.",
+  "useWhen": ["Asking documents, manuals or records", "Answers people have to be able to check"],
+  "avoidWhen": ["A small helper inside another page: use Chat", "Mail between people: use Inbox page"],
+  "rules": ["Best in Primer", "Show where an answer is from next to it, not in another tab"],
+  "keywords": ["ai", "assistant", "rag", "sources", "citations", "history", "knowledge base"]
+}

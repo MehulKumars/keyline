@@ -6930,6 +6930,347 @@
       ]
     },
     {
+      "name": "chat-page",
+      "title": "Chat page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.",
+      "useWhen": [
+        "Asking documents, manuals or records",
+        "Answers people have to be able to check"
+      ],
+      "avoidWhen": [
+        "A small helper inside another page: use Chat",
+        "Mail between people: use Inbox page"
+      ],
+      "rules": [
+        "Best in Primer",
+        "Show where an answer is from next to it, not in another tab"
+      ],
+      "keywords": [
+        "ai",
+        "assistant",
+        "rag",
+        "sources",
+        "citations",
+        "history",
+        "knowledge base"
+      ],
+      "source": "registry/components/pages/chat-page.tsx",
+      "demo": "registry/demos/chat-page.tsx",
+      "demos": [
+        "CooperativeMinutes",
+        "FirstQuestion",
+        "Loading",
+        "AnswersDown"
+      ],
+      "exports": [
+        "chatContent",
+        "ChatPage"
+      ],
+      "needs": [
+        "alert",
+        "avatar",
+        "button",
+        "chat",
+        "cn",
+        "sidebar",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "dashboard-page",
+      "title": "Dashboard page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.",
+      "useWhen": [
+        "The first screen of a monitoring, operations or admin tool",
+        "A list where a few rows need attention and the rest should stay quiet"
+      ],
+      "avoidWhen": [
+        "States that are read from across the room: use Monitor page",
+        "A public site: use a site page",
+        "Only the summary: use Overview"
+      ],
+      "rules": [
+        "Best in Chalkline",
+        "Sort by trouble first, never by name, when people open it in the morning"
+      ],
+      "keywords": [
+        "admin",
+        "operations",
+        "jobs",
+        "cron",
+        "table",
+        "monitoring"
+      ],
+      "source": "registry/components/pages/dashboard-page.tsx",
+      "demo": "registry/demos/dashboard-page.tsx",
+      "demos": [
+        "ScheduledJobs",
+        "Loading",
+        "FirstVisit",
+        "CannotReachServer"
+      ],
+      "exports": [
+        "dashboardContent",
+        "DashboardPage"
+      ],
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "badge",
+        "bar-chart",
+        "button",
+        "cn",
+        "code-block",
+        "description-list",
+        "empty",
+        "filter-bar",
+        "overview",
+        "page-header",
+        "sheet",
+        "skeleton",
+        "table",
+        "toast"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "inbox-page",
+      "title": "Inbox page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.",
+      "useWhen": [
+        "A team answers messages, reviews or reports one after the other"
+      ],
+      "avoidWhen": [
+        "A chat that is live on both sides: use Chat page",
+        "Notifications of the system: use Notifications"
+      ],
+      "rules": [
+        "Finishing one opens the next one",
+        "Everything that moves away can be undone"
+      ],
+      "keywords": [
+        "support",
+        "helpdesk",
+        "mail",
+        "tickets",
+        "triage",
+        "keyboard"
+      ],
+      "source": "registry/components/pages/inbox-page.tsx",
+      "demo": "registry/demos/inbox-page.tsx",
+      "demos": [
+        "MapEditorMail",
+        "Loading",
+        "AllAnswered",
+        "DidNotLoad"
+      ],
+      "exports": [
+        "inboxContent",
+        "InboxPage"
+      ],
+      "needs": [
+        "app-shell",
+        "avatar",
+        "badge",
+        "button",
+        "description-list",
+        "empty",
+        "kbd",
+        "split-inbox",
+        "textarea",
+        "toast",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "monitor-page",
+      "title": "Monitor page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.",
+      "useWhen": [
+        "A screen that hangs on a wall or stays open all day",
+        "Ten to sixty things of one kind, each with one value that matters"
+      ],
+      "avoidWhen": [
+        "A list people edit: use Dashboard page",
+        "A few figures with their history: use Overview"
+      ],
+      "rules": [
+        "Best in Chalkline, dark",
+        "When readings stop, say so and show how old the values are",
+        "Fill with colour only what needs a person"
+      ],
+      "keywords": [
+        "status wall",
+        "live",
+        "noc",
+        "kiosk",
+        "alarms",
+        "sensors",
+        "dark"
+      ],
+      "source": "registry/components/pages/monitor-page.tsx",
+      "demo": "registry/demos/monitor-page.tsx",
+      "demos": [
+        "BreweryCellar",
+        "NoReadings",
+        "Loading",
+        "NoTanks"
+      ],
+      "exports": [
+        "monitorContent",
+        "MonitorPage"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "description-list",
+        "empty",
+        "sheet",
+        "skeleton",
+        "sparkline",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "phone-app",
+      "title": "Phone app",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+      "useWhen": [
+        "An app or web app that is used on a phone, with one thumb",
+        "Consumer products with two to four areas"
+      ],
+      "avoidWhen": [
+        "Dense tools on a desk: use App shell",
+        "A website that also has to work on phones: use site blocks"
+      ],
+      "rules": [
+        "Best in Lino",
+        "Rows are at least 52px high",
+        "Use PhoneApp in the product and PhoneScreens to show it"
+      ],
+      "keywords": [
+        "mobile",
+        "ios",
+        "android",
+        "tab bar",
+        "bottom sheet",
+        "safe area",
+        "consumer"
+      ],
+      "source": "registry/components/pages/phone-app.tsx",
+      "demo": "registry/demos/phone-app.tsx",
+      "demos": [
+        "ThreeScreens",
+        "OnAPhone",
+        "NothingPlanned",
+        "Loading",
+        "Offline"
+      ],
+      "exports": [
+        "phoneContent",
+        "PhoneApp",
+        "PhoneScreens"
+      ],
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "drawer",
+        "empty",
+        "input",
+        "label",
+        "skeleton",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "settings-page",
+      "title": "Settings page",
+      "kind": "page",
+      "group": "App pages",
+      "summary": "Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.",
+      "useWhen": [
+        "Account, workspace or device settings with two to six topics"
+      ],
+      "avoidWhen": [
+        "Three switches or fewer: use a Popover or Sheet with Settings rows",
+        "First set-up: use Onboarding steps"
+      ],
+      "rules": [
+        "Edits survive a change of topic",
+        "Say on every setting what it changes"
+      ],
+      "keywords": [
+        "preferences",
+        "account",
+        "tabs",
+        "save",
+        "billing",
+        "team"
+      ],
+      "source": "registry/components/pages/settings-page.tsx",
+      "demo": "registry/demos/settings-page.tsx",
+      "demos": [
+        "BoatSettings",
+        "SavingFails",
+        "CrewList",
+        "Loading",
+        "DidNotLoad"
+      ],
+      "exports": [
+        "settingsContent",
+        "SettingsPage"
+      ],
+      "needs": [
+        "alert",
+        "app-shell",
+        "avatar",
+        "billing",
+        "button",
+        "danger-zone",
+        "field",
+        "input",
+        "members",
+        "number-field",
+        "page-header",
+        "select",
+        "settings-section",
+        "skeleton",
+        "switch",
+        "tabs",
+        "toast",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "game-page",
       "title": "Game page",
       "kind": "page",

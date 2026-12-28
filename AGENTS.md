@@ -292,6 +292,14 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Pages (whole screens)
 
+**App pages**
+- `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
+- `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
+- `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
+- `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
+- `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
+- `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
+
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
 - `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.

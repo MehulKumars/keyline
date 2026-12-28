@@ -1,0 +1,14 @@
+{
+  "name": "settings-page",
+  "title": "Settings page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.",
+  "useWhen": ["Account, workspace or device settings with two to six topics"],
+  "avoidWhen": [
+    "Three switches or fewer: use a Popover or Sheet with Settings rows",
+    "First set-up: use Onboarding steps"
+  ],
+  "rules": ["Edits survive a change of topic", "Say on every setting what it changes"],
+  "keywords": ["preferences", "account", "tabs", "save", "billing", "team"]
+}

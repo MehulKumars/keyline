@@ -16,13 +16,16 @@ export function DrawerContent({
   className,
   children,
   full = false,
+  container,
   ...props
 }: Styled<DrawerPrimitive.Popup.Props> & {
+  /** Opens inside this element instead of the window. It needs a transform, so that `fixed` stays in it. */
+  container?: DrawerPrimitive.Portal.Props['container']
   /** Takes the full height. Use it together with `snapPoints`. */
   full?: boolean
 }) {
   return (
-    <DrawerPrimitive.Portal>
+    <DrawerPrimitive.Portal container={container}>
       <DrawerPrimitive.Backdrop
         className={cn(
           'fixed inset-0 bg-overlay transition-opacity duration-drawer ease-drawer data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0',

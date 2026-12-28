@@ -1,0 +1,18 @@
+{
+  "name": "monitor-page",
+  "title": "Monitor page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.",
+  "useWhen": [
+    "A screen that hangs on a wall or stays open all day",
+    "Ten to sixty things of one kind, each with one value that matters"
+  ],
+  "avoidWhen": ["A list people edit: use Dashboard page", "A few figures with their history: use Overview"],
+  "rules": [
+    "Best in Chalkline, dark",
+    "When readings stop, say so and show how old the values are",
+    "Fill with colour only what needs a person"
+  ],
+  "keywords": ["status wall", "live", "noc", "kiosk", "alarms", "sensors", "dark"]
+}
