@@ -12,6 +12,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface Lesson {
@@ -76,7 +77,7 @@ function Outline({ outline, complete }: Pick<LessonLayoutProps, 'outline' | 'com
                   {lesson.state === 'locked' ? (
                     <span className={cn(line, 'text-muted-foreground')}>{inner}</span>
                   ) : (
-                    <a
+                    <AppLink
                       href={lesson.href}
                       aria-current={lesson.state === 'current' ? 'page' : undefined}
                       className={cn(
@@ -86,7 +87,7 @@ function Outline({ outline, complete }: Pick<LessonLayoutProps, 'outline' | 'com
                       )}
                     >
                       {inner}
-                    </a>
+                    </AppLink>
                   )}
                 </li>
               )
@@ -139,9 +140,9 @@ export function LessonLayout({
               </SheetBody>
             </SheetContent>
           </Sheet>
-          <a href={course.href} className="min-w-0 truncate rounded-sm font-semibold hover:underline">
+          <AppLink href={course.href} className="min-w-0 truncate rounded-sm font-semibold hover:underline">
             {course.title}
-          </a>
+          </AppLink>
           <div className="ml-auto flex shrink-0 items-center gap-3 text-sm">
             <span className="text-muted-foreground tabular-nums max-sm:hidden">{count}</span>
             <span className="text-muted-foreground tabular-nums sm:hidden" aria-hidden>
@@ -182,19 +183,19 @@ export function LessonLayout({
                 className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6"
               >
                 {previous ? (
-                  <a
+                  <AppLink
                     href={previous.href}
                     className="flex items-center gap-2 rounded-sm text-muted-foreground text-sm transition-colors duration-quick hover:text-foreground"
                   >
                     <ArrowLeftIcon aria-hidden />
                     <span className="sr-only">Previous lesson: </span>
                     {previous.title}
-                  </a>
+                  </AppLink>
                 ) : (
                   <span />
                 )}
                 {next && (
-                  <Button size="lg" nativeButton={false} render={<a href={next.href} />}>
+                  <Button size="lg" nativeButton={false} render={<AppLink href={next.href} />}>
                     Next: {next.title}
                   </Button>
                 )}

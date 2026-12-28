@@ -16,6 +16,7 @@ import {
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 interface SidebarState {
@@ -226,8 +227,7 @@ export function SidebarItem({
 }: SidebarItemProps) {
   const { collapsed, setOpenOnPhone } = useSidebar()
   const link = useRender({
-    defaultTagName: 'a',
-    render,
+    render: render ?? <AppLink />,
     props: {
       ...props,
       'data-slot': 'sidebar-item',

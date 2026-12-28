@@ -305,7 +305,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
   - BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?
 - `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
-  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?
+  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?
 - `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
   - WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?
 
@@ -526,6 +526,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+  - LinkProvider: component?, navigate?
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.

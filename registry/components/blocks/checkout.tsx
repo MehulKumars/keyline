@@ -200,7 +200,7 @@ export function Checkout({
 
           <div className="grid gap-3">
             {problem && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" role="alert">
                 <AlertTitle>The order did not go through</AlertTitle>
                 <AlertDescription>{problem}</AlertDescription>
               </Alert>

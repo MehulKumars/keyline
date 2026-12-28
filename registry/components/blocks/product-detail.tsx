@@ -215,7 +215,8 @@ export function ProductDetail({
               min={1}
               max={99}
               value={quantity}
-              onValueChange={(n) => setQuantity(n ?? 1)}
+              // Null is an emptied box, on the way to another number.
+              onValueChange={(n) => n !== null && setQuantity(n)}
               disabled={!!missing}
               className="w-32 [&>div]:h-control-lg"
             />

@@ -2,9 +2,10 @@
 
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
-import { type ComponentProps, useId, useState } from 'react'
+import { type ComponentProps, useEffect, useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/cn'
 import { money } from '@/lib/money'
 
@@ -28,6 +29,8 @@ export interface SlotPickerProps extends Omit<ComponentProps<'section'>, 'title'
   place: string
   /** How long one slot is: "2 hours each". */
   length?: string
+  /** The free times are still on their way. */
+  loading?: boolean
   currency?: string
   locale?: string
 }
@@ -58,6 +61,7 @@ export function SlotPicker({
   timeZone,
   place,
   length,
+  loading,
   currency,
   locale = 'en-IN',
   className,
@@ -71,11 +75,15 @@ export function SlotPicker({
   }
   const days = [...byDay.keys()]
   const [picked, setPicked] = useState(() => (value ? dayKey(new Date(value), timeZone) : days[0]))
-  const day = picked ?? days[0]
+  // The chosen day can fill up while someone is looking.
+  const day = picked && byDay.has(picked) ? picked : days[0]
+  const [month, setMonth] = useState<Date>()
   const free = (day && byDay.get(day)) || []
   const nextDay = days.find((d) => day && d > day)
 
-  const here = Intl.DateTimeFormat().resolvedOptions().timeZone
+  // Known only in the browser, so the server and the first paint leave it out.
+  const [here, setHere] = useState<string>()
+  useEffect(() => setHere(Intl.DateTimeFormat().resolvedOptions().timeZone), [])
   const time = (start: string, zone = timeZone) =>
     new Intl.DateTimeFormat(locale, { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(
       new Date(start),
@@ -88,7 +96,7 @@ export function SlotPicker({
     new Intl.DateTimeFormat('en-GB', { timeZone, timeZoneName: 'shortOffset' })
       .formatToParts(new Date(sample))
       .find((p) => p.type === 'timeZoneName')?.value
-  const elsewhere = sample !== undefined && time(sample, here) !== time(sample)
+  const elsewhere = here && sample && time(sample, here) !== time(sample)
 
   return (
     <section
@@ -107,6 +115,8 @@ export function SlotPicker({
         <Calendar
           locale={locale}
           value={day ? asDate(day) : null}
+          month={month ?? (day ? asDate(day) : new Date())}
+          onMonthChange={setMonth}
           onValueChange={(date) => {
             if (!date) return
             setPicked(dayKey(date))
@@ -117,14 +127,22 @@ export function SlotPicker({
         />
         <div className="grid min-w-0 gap-5 @xl:border-l @xl:pl-10">
           <div>
-            <h3 className="font-semibold text-lg">{day ? dayName(day) : 'Nothing free'}</h3>
+            <h3 className="font-semibold text-lg">
+              {day ? dayName(day) : loading ? 'Looking for free times' : 'Nothing free'}
+            </h3>
             <p className="text-muted-foreground text-sm">
               Times in {place}
               {offset && ` (${offset})`}
               {length && `, ${length}`}
             </p>
           </div>
-          {free.length === 0 ? (
+          {loading && !free.length ? (
+            <div aria-hidden className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
+              {[1, 2, 3, 4].map((n) => (
+                <Skeleton key={n} className="h-11 rounded-md" />
+              ))}
+            </div>
+          ) : free.length === 0 ? (
             <p className="text-sm">
               Everything is taken for now. Try again tomorrow, cancelled times come back here.
             </p>
@@ -179,6 +197,7 @@ export function SlotPicker({
               className="w-fit"
               onClick={() => {
                 setPicked(nextDay)
+                setMonth(asDate(nextDay))
                 onValueChange(null)
               }}
             >
