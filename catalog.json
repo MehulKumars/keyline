@@ -4046,6 +4046,332 @@
       ]
     },
     {
+      "name": "annotation",
+      "title": "Annotation",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.",
+      "useWhen": [
+        "Explaining a contract, poem, law or piece of code in words",
+        "Remarks of an editor on a text"
+      ],
+      "avoidWhen": [
+        "People should answer each other: use Comment thread",
+        "A short meaning of one word: use Tooltip or Preview card"
+      ],
+      "rules": [
+        "Mark the few words that matter, not whole paragraphs",
+        "Keep a note under about 40 words"
+      ],
+      "keywords": [
+        "margin note",
+        "sidenote",
+        "footnote",
+        "highlight",
+        "comment",
+        "explain"
+      ],
+      "source": "registry/components/ui/annotation.tsx",
+      "demo": "registry/demos/annotation.tsx",
+      "demos": [
+        "LeaseInPlainWords",
+        "FromAnEditor"
+      ],
+      "exports": [
+        "Annotated",
+        "AnnotationMark"
+      ],
+      "props": "Annotated: notes: {id, author?, body}[], label?\nAnnotationMark: note",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "markdown",
+      "title": "Markdown",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.",
+      "useWhen": [
+        "Comments, notes, release notes and answers from a model",
+        "Text that is stored as Markdown"
+      ],
+      "avoidWhen": [
+        "MDX or HTML you already turned into elements: use Prose",
+        "Someone has to write it: use Markdown editor"
+      ],
+      "rules": [
+        "Turn images off for text from strangers",
+        "Pass onSourceChange to let people tick tasks",
+        "Footnotes, reference links and HTML tags are not supported"
+      ],
+      "keywords": [
+        "md",
+        "gfm",
+        "rich text",
+        "render",
+        "safe",
+        "sanitize",
+        "callout",
+        "task list"
+      ],
+      "source": "registry/components/ui/markdown.tsx",
+      "demo": "registry/demos/markdown.tsx",
+      "demos": [
+        "StudioHandover",
+        "FromAStranger"
+      ],
+      "exports": [
+        "safeUrl",
+        "parseMarkdown",
+        "Markdown"
+      ],
+      "props": "Markdown: size?, face?: 'sans'|'display', source, topHeading?, idPrefix?, onSourceChange?, renderCode?, images?",
+      "needs": [
+        "alert",
+        "cn",
+        "code-block",
+        "prose"
+      ],
+      "packages": []
+    },
+    {
+      "name": "markdown-editor",
+      "title": "Markdown editor",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.",
+      "useWhen": [
+        "Release notes, issue text, docs and lesson text",
+        "People who know some Markdown, next to people who do not"
+      ],
+      "avoidWhen": [
+        "One or two lines: use Textarea",
+        "Only showing the text: use Markdown"
+      ],
+      "rules": [
+        "Pass a label or put it inside a Field",
+        "Put SaveStatus or the send button in the footer"
+      ],
+      "keywords": [
+        "rich text",
+        "wysiwyg",
+        "write",
+        "preview",
+        "toolbar",
+        "md",
+        "text editor"
+      ],
+      "source": "registry/components/ui/markdown-editor.tsx",
+      "demo": "registry/demos/markdown-editor.tsx",
+      "demos": [
+        "ReleaseNotes",
+        "Empty"
+      ],
+      "exports": [
+        "MarkdownEditor"
+      ],
+      "props": "MarkdownEditor: value, onValueChange, label?, placeholder?, disabled?, emptyPreview?, footer?, preview?",
+      "needs": [
+        "cn",
+        "markdown",
+        "textarea",
+        "toggle-group",
+        "toolbar"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "title": "Mention input",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.",
+      "useWhen": [
+        "Comments, chat and task text where someone should be told",
+        "Linking to an issue, order or file while typing"
+      ],
+      "avoidWhen": [
+        "Choosing from a list is the whole job: use Combobox",
+        "Nobody is named: use Textarea"
+      ],
+      "rules": [
+        "Give it an aria-label or a Label",
+        "Send the ids from the second argument of onValueChange, not names read from the text"
+      ],
+      "keywords": [
+        "mention",
+        "tag people",
+        "at",
+        "hash",
+        "autocomplete",
+        "suggest",
+        "typeahead"
+      ],
+      "source": "registry/components/ui/mention-input.tsx",
+      "demo": "registry/demos/mention-input.tsx",
+      "demos": [
+        "OrderNote"
+      ],
+      "exports": [
+        "findMentions",
+        "MentionInput"
+      ],
+      "props": "MentionInput: ref?, value, onValueChange, sources: {trigger: '@'|'#'|'/'|':', name, items: {id, label, detail?, icon?, keywords?}[]}[], most?",
+      "needs": [
+        "cn",
+        "input",
+        "menu-styles"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "reactions",
+      "title": "Reactions",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.",
+      "useWhen": [
+        "Comments and posts where a short yes is enough",
+        "Asking a small group without a poll"
+      ],
+      "avoidWhen": [
+        "The answer has to be explained: use Comment thread",
+        "Rating with a scale: use Radio group"
+      ],
+      "rules": [
+        "Offer four to six kinds, each with a word",
+        "Icons, not emoji, so they fit every theme"
+      ],
+      "keywords": [
+        "like",
+        "emoji",
+        "vote",
+        "thumbs up",
+        "feedback"
+      ],
+      "source": "registry/components/ui/reactions.tsx",
+      "demo": "registry/demos/reactions.tsx",
+      "demos": [
+        "UnderAPost",
+        "NoneYet"
+      ],
+      "exports": [
+        "Reactions"
+      ],
+      "props": "Reactions: kinds: {id, label, icon}[], reactions: {kind, people: string[], mine?}[], onToggle, disabled?",
+      "needs": [
+        "button",
+        "cn",
+        "popover",
+        "toggle",
+        "tooltip"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "save-status",
+      "title": "Save status",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.",
+      "useWhen": [
+        "Documents, notes and settings that save by themselves"
+      ],
+      "avoidWhen": [
+        "There is a Save button: say it with Toast",
+        "The whole app is offline: use Offline notice"
+      ],
+      "rules": [
+        "Keep it in one fixed place near the title or below the text",
+        "Conflict and error always come with an action"
+      ],
+      "keywords": [
+        "autosave",
+        "sync",
+        "saving",
+        "saved",
+        "offline",
+        "conflict",
+        "draft"
+      ],
+      "source": "registry/components/ui/save-status.tsx",
+      "demo": "registry/demos/save-status.tsx",
+      "demos": [
+        "WhileTyping",
+        "WhenItGoesWrong"
+      ],
+      "exports": [
+        "SaveStatus"
+      ],
+      "props": "SaveStatus: state: 'saved'|'saving'|'offline'|'conflict'|'error', action?: {label, onClick}",
+      "needs": [
+        "button",
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "version-history",
+      "title": "Version history",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.",
+      "useWhen": [
+        "Documents, pages, prompts and settings files that more than one person changes"
+      ],
+      "avoidWhen": [
+        "A log of events without text: use Activity feed",
+        "One comparison without a list: use Diff view",
+        "Releases for the public: use Release timeline"
+      ],
+      "rules": [
+        "Restoring saves the old text as a new version, so it never needs a warning",
+        "Let people name the versions that matter"
+      ],
+      "keywords": [
+        "revisions",
+        "history",
+        "restore",
+        "compare",
+        "diff",
+        "undo",
+        "backup"
+      ],
+      "source": "registry/components/ui/version-history.tsx",
+      "demo": "registry/demos/version-history.tsx",
+      "demos": [
+        "Recipe",
+        "OnlyOne"
+      ],
+      "exports": [
+        "diffText",
+        "VersionHistory"
+      ],
+      "props": "VersionHistory: versions: {id, at, author, text, name?}[], onRestore?, now?, loading?, empty?",
+      "needs": [
+        "button",
+        "cn",
+        "diff-view",
+        "select",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "expand-card",
       "title": "Expand card",
       "kind": "motion",
@@ -6685,6 +7011,56 @@
         "table"
       ],
       "packages": []
+    },
+    {
+      "name": "comment-thread",
+      "title": "Comment thread",
+      "kind": "block",
+      "group": "Discussion",
+      "summary": "One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.",
+      "useWhen": [
+        "Reviewing a design, a text or a record together",
+        "Questions beside a task"
+      ],
+      "avoidWhen": [
+        "Live talk between people: use Chat",
+        "A log of what happened: use Activity feed"
+      ],
+      "rules": [
+        "onDelete runs after the time to undo, so delete for real there",
+        "Let onReply reject when sending fails; the text stays in the field"
+      ],
+      "keywords": [
+        "comments",
+        "replies",
+        "review",
+        "discussion",
+        "resolve",
+        "feedback"
+      ],
+      "source": "registry/components/blocks/comment-thread.tsx",
+      "demo": "registry/demos/comment-thread.tsx",
+      "demos": [
+        "DrawingReview",
+        "Settled",
+        "FirstComment"
+      ],
+      "exports": [
+        "CommentThread"
+      ],
+      "props": "CommentThread: comments: {id, author: {name, src?}, body, at, edited?, mine?, after?}[], about?, resolved?, onResolvedChange?, onReply?, onEdit?, onDelete?, undoFor?, now?, loading?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "dropdown-menu",
+        "markdown",
+        "skeleton",
+        "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "dialogue-box",

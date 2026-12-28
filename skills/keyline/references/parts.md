@@ -208,6 +208,23 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - TabBar: value?, onValueChange?, onReselect?, scroller?
   - TabBarItem: render?, value, icon, label, badge?, badgeLabel?
 
+**Writing**
+- `annotation`: Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
+  - Annotated: notes: {id, author?, body}[], label?
+  - AnnotationMark: note
+- `markdown`: Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
+  - Markdown: size?, face?: 'sans'|'display', source, topHeading?, idPrefix?, onSourceChange?, renderCode?, images?
+- `markdown-editor`: A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
+  - MarkdownEditor: value, onValueChange, label?, placeholder?, disabled?, emptyPreview?, footer?, preview?
+- `mention-input`: A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
+  - MentionInput: ref?, value, onValueChange, sources: {trigger: '@'|'#'|'/'|':', name, items: {id, label, detail?, icon?, keywords?}[]}[], most?
+- `reactions`: A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
+  - Reactions: kinds: {id, label, icon}[], reactions: {kind, people: string[], mine?}[], onToggle, disabled?
+- `save-status`: One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
+  - SaveStatus: state: 'saved'|'saving'|'offline'|'conflict'|'error', action?: {label, onClick}
+- `version-history`: The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
+  - VersionHistory: versions: {id, at, author, text, name?}[], onRestore?, now?, loading?, empty?
+
 ### Motion
 
 **Lists**
@@ -365,6 +382,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
   - Invoice: number, from: {name, address: string[], taxId?}, to: {name, address: string[], taxId?}, issued, due, paid?, lines: {what, detail?, quantity, price, tax}[], currency?, locale?, taxName?, payTo?: {label, value}[], actions?, overdue?, note?
+
+**Discussion**
+- `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
+  - CommentThread: comments: {id, author: {name, src?}, body, at, edited?, mine?, after?}[], about?, resolved?, onResolvedChange?, onReply?, onEdit?, onDelete?, undoFor?, now?, loading?
 
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
