@@ -1,0 +1,17 @@
+{
+  "name": "feature-pair",
+  "title": "Feature pair",
+  "kind": "block",
+  "group": "Site",
+  "summary": "One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers \"what is the main thing, and what else comes with it?\"",
+  "useWhen": ["One feature matters most and two support it", "You were about to make three equal cards"],
+  "avoidWhen": [
+    "The features are equally important and many: use Feature index",
+    "One feature needs several moments to explain: use Feature story"
+  ],
+  "rules": [
+    "Only the main feature gets a large picture",
+    "Give one or both of the others something small and real, such as a number or a message, never an icon"
+  ],
+  "keywords": ["features", "bento", "two columns", "highlight"]
+}
