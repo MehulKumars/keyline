@@ -96,6 +96,315 @@
       ]
     },
     {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "A tiny line of a series with a hover readout, drawn without a chart library.",
+      "useWhen": [
+        "Beside a figure or in a table row to show its shape"
+      ],
+      "avoidWhen": [
+        "The person needs to read values or dates: use Line chart"
+      ],
+      "keywords": [
+        "trend",
+        "mini chart"
+      ],
+      "source": "registry/components/ui/sparkline.tsx",
+      "demo": "registry/demos/sparkline.tsx",
+      "demos": [
+        "InRows"
+      ],
+      "exports": [
+        "Sparkline"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+      "useWhen": [
+        "An admin list the person searches and acts on",
+        "Up to a few thousand rows already in the browser"
+      ],
+      "avoidWhen": [
+        "A small fixed table: use Table",
+        "Server side paging or virtual rows: build on Table",
+        "Browsing on a phone first: use Item"
+      ],
+      "rules": [
+        "The first column names the row and stays pinned on phones"
+      ],
+      "keywords": [
+        "datagrid",
+        "sort",
+        "filter",
+        "pagination",
+        "admin"
+      ],
+      "source": "registry/components/ui/data-table.tsx",
+      "demo": "registry/demos/data-table.tsx",
+      "demos": [
+        "Invoices",
+        "Loading",
+        "NoRows"
+      ],
+      "exports": [
+        "DataTable"
+      ],
+      "needs": [
+        "button",
+        "checkbox",
+        "cn",
+        "empty",
+        "input",
+        "skeleton",
+        "table"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A list row with media, title, description, meta and actions.",
+      "useWhen": [
+        "Members, files, notifications, settings and search results"
+      ],
+      "avoidWhen": [
+        "Comparing fields across records: use Table",
+        "One thing that stands alone: use Card"
+      ],
+      "rules": [
+        "Prefer a group of Items to a grid of cards",
+        "Make the row a link only when it has no actions"
+      ],
+      "keywords": [
+        "list",
+        "row",
+        "list item"
+      ],
+      "source": "registry/components/ui/item.tsx",
+      "demo": "registry/demos/item.tsx",
+      "demos": [
+        "Members",
+        "Links"
+      ],
+      "exports": [
+        "ItemGroup",
+        "Item",
+        "ItemMedia",
+        "ItemContent",
+        "ItemTitle",
+        "ItemDescription",
+        "ItemMeta",
+        "ItemActions"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "stat",
+      "title": "Stat",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "One figure with its label, what changed and an optional sparkline.",
+      "useWhen": [
+        "The one or two figures a screen exists to show"
+      ],
+      "avoidWhen": [
+        "A row of many round numbers: use a Table",
+        "A limit being used up: use Meter",
+        "A full trend: use Line chart"
+      ],
+      "rules": [
+        "Use sparingly",
+        "Set tone from whether it is good news, not from the direction"
+      ],
+      "keywords": [
+        "metric",
+        "kpi",
+        "number",
+        "figure"
+      ],
+      "source": "registry/components/ui/stat.tsx",
+      "demo": "registry/demos/stat.tsx",
+      "demos": [
+        "Revenue",
+        "BadNewsAndBigNumbers"
+      ],
+      "exports": [
+        "Stat"
+      ],
+      "needs": [
+        "cn",
+        "sparkline"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Where the person is in a short series of steps, across or down.",
+      "useWhen": [
+        "Checkout, setup or any flow of 3 to 6 steps"
+      ],
+      "avoidWhen": [
+        "How much of a task is done: use Progress",
+        "Past events: use Timeline",
+        "Switching views: use Tabs"
+      ],
+      "keywords": [
+        "steps",
+        "wizard",
+        "progress",
+        "checkout"
+      ],
+      "source": "registry/components/ui/stepper.tsx",
+      "demo": "registry/demos/stepper.tsx",
+      "demos": [
+        "Checkout",
+        "Vertical"
+      ],
+      "exports": [
+        "Stepper"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Semantic table parts with a sticky header and right aligned numbers.",
+      "useWhen": [
+        "Comparing a few records across the same fields",
+        "Quotes, invoices, price or spec tables"
+      ],
+      "avoidWhen": [
+        "Sorting, filtering or selecting rows: use Data table",
+        "One record: use Description list",
+        "A list of people or files: use Item"
+      ],
+      "rules": [
+        "Mark number columns with numeric on both head and cell"
+      ],
+      "keywords": [
+        "grid",
+        "rows",
+        "columns"
+      ],
+      "source": "registry/components/ui/table.tsx",
+      "demo": "registry/demos/table.tsx",
+      "demos": [
+        "Quote"
+      ],
+      "exports": [
+        "Table",
+        "TableCaption",
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableRow",
+        "TableHead",
+        "TableCell"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Events in order, with time, icon and detail.",
+      "useWhen": [
+        "Activity, history, audit or deploy logs"
+      ],
+      "avoidWhen": [
+        "Steps still to be done: use Stepper"
+      ],
+      "keywords": [
+        "activity",
+        "history",
+        "log",
+        "feed"
+      ],
+      "source": "registry/components/ui/timeline.tsx",
+      "demo": "registry/demos/timeline.tsx",
+      "demos": [
+        "Deploys"
+      ],
+      "exports": [
+        "Timeline",
+        "TimelineItem"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "tree",
+      "title": "Tree",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A file tree with full keyboard support.",
+      "useWhen": [
+        "Files, folders or nested categories"
+      ],
+      "avoidWhen": [
+        "Site navigation: use a sidebar",
+        "One level: use Item"
+      ],
+      "keywords": [
+        "file tree",
+        "folders",
+        "explorer",
+        "nested"
+      ],
+      "source": "registry/components/ui/tree.tsx",
+      "demo": "registry/demos/tree.tsx",
+      "demos": [
+        "ProjectFiles"
+      ],
+      "exports": [
+        "Tree"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "avatar",
       "title": "Avatar",
       "kind": "ui",

@@ -1,0 +1,10 @@
+{
+  "name": "tree",
+  "title": "Tree",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "A file tree with full keyboard support.",
+  "useWhen": ["Files, folders or nested categories"],
+  "avoidWhen": ["Site navigation: use a sidebar", "One level: use Item"],
+  "keywords": ["file tree", "folders", "explorer", "nested"]
+}

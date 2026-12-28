@@ -1,0 +1,10 @@
+{
+  "name": "timeline",
+  "title": "Timeline",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "Events in order, with time, icon and detail.",
+  "useWhen": ["Activity, history, audit or deploy logs"],
+  "avoidWhen": ["Steps still to be done: use Stepper"],
+  "keywords": ["activity", "history", "log", "feed"]
+}

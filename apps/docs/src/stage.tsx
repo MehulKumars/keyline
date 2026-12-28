@@ -1,0 +1,257 @@
+import { ArrowsOutSimpleIcon, CodeIcon } from '@phosphor-icons/react'
+import { themes } from '@tokens/themes'
+import { Component, type ReactNode, use, useCallback, useEffect, useRef, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/cn'
+import { Code } from './code'
+import type { Part } from './lib/catalog'
+import { cutDemo, loadDemos, loadSource } from './lib/sources'
+import { dress, type Look, useLook } from './lib/theme'
+
+export type View = 'full' | 'phone' | 'themes'
+
+/** One broken demo must not take the page with it. */
+class Guard extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null }
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+  render() {
+    if (!this.state.error) return this.props.children
+    return <p className="p-8 text-destructive-text text-sm">This demo stopped: {this.state.error.message}</p>
+  }
+}
+
+const frameUrl = (part: string, demo: string, look: Look) =>
+  `${import.meta.env.BASE_URL}bench/${part}?${new URLSearchParams({ theme: look.theme, mode: look.mode, demo, full: '' })}`
+
+/**
+ * A demo in its own window, so screen-size rules see the real width.
+ * The frame follows the theme without reloading, and grows to its content up to `max`.
+ */
+export function Frame({
+  part,
+  demo,
+  look,
+  width,
+  height,
+  max = 1600,
+  pad,
+  title,
+}: {
+  part: string
+  demo: string
+  look: Look
+  /** Width the demo thinks it has. The frame is scaled down when there is less room. */
+  width?: number
+  height?: number
+  max?: number
+  /** Room around small parts, which have none of their own. */
+  pad?: boolean
+  title: string
+}) {
+  const [first] = useState(() => frameUrl(part, demo, look))
+  const box = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [tall, setTall] = useState(height ?? 320)
+  const [scale, setScale] = useState(1)
+
+  const sync = useCallback(() => {
+    const doc = frame.current?.contentDocument
+    if (doc) dress(doc.documentElement, look)
+  }, [look])
+  useEffect(sync, [sync])
+
+  useEffect(() => {
+    if (!width || !box.current) return
+    const watch = new ResizeObserver(([e]) => e && setScale(Math.min(1, e.contentRect.width / width)))
+    watch.observe(box.current)
+    return () => watch.disconnect()
+  }, [width])
+
+  const watcher = useRef<ResizeObserver>(null)
+  useEffect(() => () => watcher.current?.disconnect(), [])
+  const onLoad = () => {
+    sync()
+    const doc = frame.current?.contentDocument
+    if (!doc || height) return
+    if (pad) doc.body.style.padding = '1.5rem'
+    const root = doc.getElementById('root')
+    if (!root) return
+    const measure = () => {
+      const content = Math.ceil(root.getBoundingClientRect().height)
+      // Small parts get spare room, so their menus and popovers can open inside the frame.
+      setTall(pad ? Math.max(360, content + 48) : Math.min(max, content))
+    }
+    watcher.current?.disconnect()
+    // Must be the frame's own observer: one from this window never reports on another document.
+    const Observer = (doc.defaultView as typeof window).ResizeObserver
+    watcher.current = new Observer(measure)
+    watcher.current.observe(root)
+    measure()
+  }
+
+  return (
+    <div ref={box} className="overflow-hidden" style={{ height: tall * scale }}>
+      <iframe
+        ref={frame}
+        src={first}
+        title={title}
+        loading="lazy"
+        onLoad={onLoad}
+        className="block origin-top-left border-0"
+        style={{ width: width ?? '100%', height: tall, scale: scale === 1 ? undefined : String(scale) }}
+      />
+    </div>
+  )
+}
+
+/**
+ * Popups render at the end of <body>, outside the tile that opened them. This hands the
+ * tile's theme to each new popup, so a menu opened in the Lino tile is a Lino menu.
+ */
+function useThemedPopups(on: boolean) {
+  const from = useRef<string>(null)
+  useEffect(() => {
+    if (!on) return
+    const note = (e: Event) => {
+      const tile = (e.target as Element).closest?.<HTMLElement>('[data-tile]')
+      if (tile) from.current = tile.dataset.theme ?? null
+    }
+    const watch = new MutationObserver((changes) => {
+      for (const { addedNodes } of changes)
+        for (const n of addedNodes)
+          if (from.current && n instanceof HTMLElement && !n.closest('#root')) {
+            n.dataset.theme = from.current
+            n.classList.add('font-sans', 'text-base', 'text-foreground')
+          }
+    })
+    watch.observe(document.body, { childList: true })
+    const events = ['pointerover', 'focusin'] as const
+    for (const e of events) document.addEventListener(e, note, true)
+    return () => {
+      watch.disconnect()
+      for (const e of events) document.removeEventListener(e, note, true)
+    }
+  }, [on])
+}
+
+/** `PricingTable` reads as "Pricing table". */
+export const demoTitle = (name: string) =>
+  name.replace(/([a-z\d])([A-Z])/g, '$1 $2').replace(/\s\S+/g, (w) => w.toLowerCase())
+
+export function Stage({ part, demo, view }: { part: Part; demo: string; view: View }) {
+  const look = useLook()
+  const mod = use(loadDemos(part.name))
+  const { note, code } = cutDemo(use(loadSource(part.demo ?? '')), demo)
+  const [showCode, setShowCode] = useState(false)
+  useThemedPopups(view === 'themes')
+  const Demo = mod[demo]
+  if (!Demo) return null
+  const section = part.kind === 'block' || part.kind === 'page'
+  const title = `${part.title}: ${demoTitle(demo)}`
+  const tall = part.kind === 'page' ? 860 : undefined
+
+  return (
+    <figure className="min-w-0">
+      <figcaption className={cn('flex min-h-control-md items-center gap-1 pb-2', section && 'px-4 sm:px-6')}>
+        <h2 className="shrink-0 font-semibold">{demoTitle(demo)}</h2>
+        <p
+          className="ml-3 min-w-0 flex-1 truncate text-muted-foreground text-sm max-sm:invisible"
+          title={note}
+        >
+          {note}
+        </p>
+        {section && (
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            render={<a href={frameUrl(part.name, demo, look)} target="_blank" rel="noreferrer" />}
+          >
+            <ArrowsOutSimpleIcon weight="bold" /> Open alone
+          </Button>
+        )}
+        <Button
+          variant={showCode ? 'secondary' : 'ghost'}
+          size="sm"
+          aria-expanded={showCode}
+          onClick={() => setShowCode(!showCode)}
+        >
+          <CodeIcon weight="bold" /> Code
+        </Button>
+      </figcaption>
+
+      <Guard key={view}>
+        {view === 'full' &&
+          (section ? (
+            <div className="border-y">
+              <Frame part={part.name} demo={demo} look={look} height={tall} title={title} />
+            </div>
+          ) : (
+            <div className="flex min-h-40 items-center overflow-hidden rounded-xl border p-5 sm:p-10">
+              <div className="w-full min-w-0">
+                <Demo />
+              </div>
+            </div>
+          ))}
+
+        {view === 'phone' && (
+          <div className={cn('flex justify-center bg-sunken py-6 sm:py-10', !section && 'rounded-xl')}>
+            <div className="w-[390px] max-w-full overflow-hidden rounded-xl bg-background shadow-[0_0_0_1px_var(--border-strong)]">
+              <Frame
+                part={part.name}
+                demo={demo}
+                look={look}
+                height={part.kind === 'page' ? 780 : undefined}
+                pad={!section}
+                title={`${title} at phone width`}
+              />
+            </div>
+          </div>
+        )}
+
+        {view === 'themes' && (
+          <div
+            className={cn(
+              'grid gap-px overflow-hidden border bg-border xl:grid-cols-2',
+              !section && 'rounded-xl',
+            )}
+          >
+            {themes.map((t) => (
+              <div
+                key={t.id}
+                data-tile
+                data-theme={t.id}
+                className="flex min-w-0 flex-col bg-background font-sans text-base text-foreground"
+              >
+                <p className="px-5 pt-4 text-muted-foreground text-sm">{t.title}</p>
+                {section ? (
+                  <div className="pt-4">
+                    <Frame
+                      part={part.name}
+                      demo={demo}
+                      look={{ theme: t.id, mode: look.mode }}
+                      width={1280}
+                      height={part.kind === 'page' ? 820 : undefined}
+                      max={1100}
+                      title={`${title} in ${t.title}`}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex flex-1 items-center overflow-hidden p-5 sm:p-8">
+                    <div className="w-full min-w-0">
+                      <Demo />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </Guard>
+
+      {showCode && <Code code={code} className={cn('mt-3', section && 'mx-4 sm:mx-6')} />}
+    </figure>
+  )
+}
