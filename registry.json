@@ -5567,6 +5567,73 @@
       ]
     },
     {
+      "name": "booking-summary",
+      "type": "registry:block",
+      "title": "Booking summary",
+      "description": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/booking-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/booking-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-picker",
+      "type": "registry:block",
+      "title": "Slot picker",
+      "description": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/calendar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/slot-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/slot-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "week-view",
+      "type": "registry:block",
+      "title": "Week view",
+      "description": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/week-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/week-view.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialogue-box",
       "type": "registry:block",
       "title": "Dialogue box",
@@ -6983,6 +7050,36 @@
           "path": "registry/components/pages/settings-page.tsx",
           "type": "registry:component",
           "target": "@components/pages/settings-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "booking-page",
+      "type": "registry:block",
+      "title": "Booking page",
+      "description": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/booking-summary",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/slot-picker",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/booking-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/booking-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-pictures.tsx"
         }
       ]
     },

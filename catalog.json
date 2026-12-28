@@ -4953,6 +4953,137 @@
       ]
     },
     {
+      "name": "booking-summary",
+      "title": "Booking summary",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+      "useWhen": [
+        "Beside a Slot picker, before confirming",
+        "The confirmation page or the details of a coming visit"
+      ],
+      "avoidWhen": [
+        "Goods in a shop: use Basket or Order status",
+        "A record in a tool: use Record detail"
+      ],
+      "rules": [
+        "Say until when it can be moved or cancelled",
+        "Write how to get in, not only the address"
+      ],
+      "keywords": [
+        "reservation",
+        "appointment",
+        "confirmation",
+        "ticket",
+        "receipt"
+      ],
+      "source": "registry/components/blocks/booking-summary.tsx",
+      "demo": "registry/demos/booking-summary.tsx",
+      "demos": [
+        "DarkroomEvening",
+        "NoTimeYet"
+      ],
+      "exports": [
+        "BookingSummary"
+      ],
+      "props": "BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?",
+      "needs": [
+        "cn",
+        "money"
+      ],
+      "packages": []
+    },
+    {
+      "name": "slot-picker",
+      "title": "Slot picker",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+      "useWhen": [
+        "Booking a fixed length of time: a room, a lesson, a visit",
+        "People in another time zone may book"
+      ],
+      "avoidWhen": [
+        "Any date without fixed times: use Date picker",
+        "Seeing what is planned: use Week view",
+        "A stay of several days: use Calendar in range mode"
+      ],
+      "rules": [
+        "Pass free times only, with their offset",
+        "Name the place in the time zone line, not the zone's code"
+      ],
+      "keywords": [
+        "appointment",
+        "time slots",
+        "schedule",
+        "reservation",
+        "availability",
+        "time zone"
+      ],
+      "source": "registry/components/blocks/slot-picker.tsx",
+      "demo": "registry/demos/slot-picker.tsx",
+      "demos": [
+        "DarkroomTimes",
+        "LessonFarAway"
+      ],
+      "exports": [
+        "SlotPicker"
+      ],
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "needs": [
+        "calendar",
+        "cn",
+        "money"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "week-view",
+      "title": "Week view",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+      "useWhen": [
+        "Rooms, shifts or lessons that people look at every day",
+        "Events with a start and an end within one day"
+      ],
+      "avoidWhen": [
+        "Choosing one free time: use Slot picker",
+        "Choosing a date: use Calendar",
+        "Work without fixed hours: use Board"
+      ],
+      "rules": [
+        "Use the strong tone only for the person's own events",
+        "Set the hours to when the place is open"
+      ],
+      "keywords": [
+        "calendar",
+        "agenda",
+        "schedule",
+        "timetable",
+        "planner",
+        "events"
+      ],
+      "source": "registry/components/blocks/week-view.tsx",
+      "demo": "registry/demos/week-view.tsx",
+      "demos": [
+        "DarkroomWeek"
+      ],
+      "exports": [
+        "WeekView"
+      ],
+      "props": "WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "dialogue-box",
       "title": "Dialogue box",
       "kind": "block",
@@ -7763,6 +7894,58 @@
       ]
     },
     {
+      "name": "booking-page",
+      "title": "Booking page",
+      "kind": "page",
+      "group": "Booking",
+      "summary": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "useWhen": [
+        "Studios, courts, workshops, rooms and equipment by the hour",
+        "One place with one kind of booking"
+      ],
+      "avoidWhen": [
+        "Selling goods: use Shop page",
+        "The staff side with all bookings: use Week view in an App shell"
+      ],
+      "rules": [
+        "Show the place before the calendar",
+        "Replace the example times with your own list of free ones"
+      ],
+      "keywords": [
+        "reservation",
+        "rental",
+        "studio",
+        "appointments",
+        "venue",
+        "hourly"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "files": [
+        "components/pages/booking-pictures.tsx"
+      ],
+      "source": "registry/components/pages/booking-page.tsx",
+      "demo": "registry/demos/booking-page.tsx",
+      "demos": [
+        "WholePage"
+      ],
+      "exports": [
+        "BookingPage"
+      ],
+      "props": "",
+      "needs": [
+        "booking-summary",
+        "button",
+        "cn",
+        "site-footer",
+        "site-header",
+        "slot-picker",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
       "name": "game-page",
       "title": "Game page",
       "kind": "page",
@@ -8262,7 +8445,7 @@
       "exports": [
         "ShopPage"
       ],
-      "props": "CoatHook: finish?: 'black'|'yellow'|'steel', ground?\nCoatHookSide: height?",
+      "props": "CoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
       "needs": [
         "basket",
         "button",

@@ -272,6 +272,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
   - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
 
+**Booking**
+- `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
+  - BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?
+- `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
+  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?
+- `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
+  - WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?
+
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
   - DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?
@@ -419,6 +427,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
   - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
 
+**Booking**
+- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
 - `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
@@ -437,7 +448,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 
 **Shop**
 - `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
-  - CoatHook: finish?: 'black'|'yellow'|'steel', ground?
+  - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
   - CoatHookSide: height?
 
 **Showcase**
