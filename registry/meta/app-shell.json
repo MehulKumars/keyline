@@ -1,0 +1,21 @@
+{
+  "name": "app-shell",
+  "title": "App shell",
+  "kind": "block",
+  "group": "App",
+  "summary": "The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers \"where am I and where else can I go?\"",
+  "useWhen": [
+    "A tool with several areas that people use every day",
+    "You need navigation, a command palette and the phone version in one step"
+  ],
+  "avoidWhen": [
+    "A website people read: use a site header",
+    "A single screen with no areas: use Page header alone",
+    "Only the sidebar: use Sidebar"
+  ],
+  "rules": [
+    "Use scroll=\"panes\" for inboxes, boards and chats, so their parts scroll by themselves",
+    "Put the same pages in the sidebar and in the search"
+  ],
+  "keywords": ["layout", "sidebar", "navigation", "top bar", "dashboard shell", "admin"]
+}

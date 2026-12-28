@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/** Where the picture has nothing important, so words can sit there. */
+/** Where the picture has nothing important, so words can sit there. On phones they sit on the plain page colour. */
 const CALM = {
   bottom: {
     text: 'items-end',
-    scrim: 'inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background via-background/75 to-transparent',
+    scrim: 'max-md:from-60% inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background to-transparent',
   },
   left: {
-    text: 'items-end md:items-center',
+    text: 'items-end md:items-center md:*:max-w-[min(32rem,45%)]',
     scrim:
-      'inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background via-background/75 to-transparent md:inset-y-0 md:right-auto md:h-full md:w-3/5 md:bg-linear-to-r',
+      'max-md:from-60% inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background to-transparent md:inset-y-0 md:right-auto md:h-full md:w-3/5 md:via-background/75 md:bg-linear-to-r',
   },
   top: {
     text: 'items-start',

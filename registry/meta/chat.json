@@ -1,0 +1,18 @@
+{
+  "name": "chat",
+  "title": "Chat",
+  "kind": "block",
+  "group": "App",
+  "summary": "A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers \"what does it say, and where is that from?\"",
+  "useWhen": ["Assistants and support bots", "Answers that arrive word by word"],
+  "avoidWhen": [
+    "Messages between people: use Split inbox or Activity feed",
+    "One question with one answer: use Input group and text"
+  ],
+  "rules": [
+    "Give it a height, it scrolls by itself",
+    "Say while waiting what it is doing",
+    "Always offer Stop"
+  ],
+  "keywords": ["ai", "assistant", "llm", "conversation", "streaming", "composer", "prompt"]
+}

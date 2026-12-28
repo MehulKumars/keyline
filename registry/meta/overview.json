@@ -1,0 +1,18 @@
+{
+  "name": "overview",
+  "title": "Overview",
+  "kind": "block",
+  "group": "App",
+  "summary": "What needs a person first, then one leading figure with its history, then the other figures as lines. Answers \"do I have to do something today?\"",
+  "useWhen": ["The first screen of a tool people open in the morning"],
+  "avoidWhen": [
+    "One figure on its own: use Stat",
+    "A wall of live states: use Monitor page as a start",
+    "A report to read: use a page with charts and text"
+  ],
+  "rules": [
+    "Every line under Needs attention has a button that starts the fix",
+    "When nothing is wrong, say what was checked"
+  ],
+  "keywords": ["dashboard", "home", "summary", "kpi", "alerts", "metrics"]
+}
