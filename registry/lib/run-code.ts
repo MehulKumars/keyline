@@ -20,6 +20,35 @@ export interface RunCodeResult {
 
 type Answer = { same: boolean; shown: string | null; thrown?: string }
 
+/** The messages beginners meet most, in words that say where to look. Others stay as they are. */
+const PLAIN: [RegExp, string][] = [
+  [
+    /^Unexpected token '?(.+?)'?$/,
+    'There is a $1 where it does not fit. Often the line before it is not finished.',
+  ],
+  [
+    /^Unexpected end of input$/,
+    'The code ends too early. Is there a bracket that was opened and never closed?',
+  ],
+  [/^Invalid or unexpected token$/, 'There is a character that does not fit. Is a quote mark missing?'],
+  [/^(\S+) is not defined$/, 'Nothing is called $1 yet. Is it written the same way everywhere?'],
+  [/^(\S+) is not a function$/, '$1 is not something you can call with round brackets.'],
+  [
+    /^Cannot read properties of (undefined|null) \(reading '(.+)'\)$/,
+    'The code asked for $2, but there was nothing to ask. The value was $1.',
+  ],
+  [/^Assignment to constant variable$/, 'A name made with const cannot get a new value. Use let instead.'],
+]
+
+function plain(message: string) {
+  const say = message
+    .replace(/^Uncaught /, '')
+    .replace(/^\w*Error: /, '')
+    .replace(/\.$/, '')
+  for (const [found, words] of PLAIN) if (found.test(say)) return say.replace(found, words)
+  return /[?!]$/.test(say) ? say : `${say}.`
+}
+
 // Runs inside the worker, after the person's own code, so their line 1 stays line 1.
 const probe = (name: string) => `
 ;self.onmessage = (event) => {
@@ -61,10 +90,9 @@ export function runCode(code: string, { name, cases, limit = 2000 }: RunCodeOpti
     )
     worker.onerror = (e) => {
       e.preventDefault()
-      const say = (e.message || 'The code could not be read.').replace(/^Uncaught (\w*Error: )?/, '')
       // A line after the end of the code is ours, not theirs.
       const line = e.lineno > 0 && e.lineno <= code.split('\n').length ? e.lineno : undefined
-      finish({ checks: [], error: { say: /[.?!]$/.test(say) ? say : `${say}.`, line } })
+      finish({ checks: [], error: { say: plain(e.message || 'The code could not be read'), line } })
     }
     worker.onmessage = (e: MessageEvent<Answer[] | 'missing'>) => {
       const answers = e.data
@@ -79,7 +107,7 @@ export function runCode(code: string, { name, cases, limit = 2000 }: RunCodeOpti
         checks: cases.map(({ say }, i) => {
           const a = answers[i]
           const got = a?.thrown
-            ? `Your function stopped: ${a.thrown}.`
+            ? `Your function stopped. ${plain(a.thrown)}`
             : a?.shown
               ? `Your function gave ${a.shown}.`
               : 'Nothing came back. Does your function return something?'

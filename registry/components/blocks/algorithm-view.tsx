@@ -148,7 +148,8 @@ export function AlgorithmView({
                     animate={{ x: `${(at ?? 0) * 100}%`, opacity: at === undefined ? 0 : 1 }}
                     transition={move}
                     className="absolute top-0 left-0 flex flex-col items-center"
-                    style={slot}
+                    // The line of a lower name passes behind the names above it.
+                    style={{ ...slot, zIndex: 9 - (rows[name] ?? 0) }}
                   >
                     <span className="w-0.5 bg-foreground" style={{ height: `${depth + 0.5}rem` }} />
                     <span className="relative rounded-sm bg-foreground px-1.5 py-0.5 font-medium font-mono text-background text-xs">

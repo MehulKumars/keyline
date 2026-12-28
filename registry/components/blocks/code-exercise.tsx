@@ -110,7 +110,7 @@ export function CodeEditor({
       data-slot="code-editor"
       className={cn(
         'max-h-[28rem] overflow-auto rounded-md border border-input bg-sunken font-mono text-sm',
-        // Below 16px a phone zooms in when the box is tapped.
+        // Small code is hard to hit with a thumb.
         'max-sm:text-base',
         'has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:-outline-offset-1',
         className,
@@ -317,7 +317,7 @@ export function CodeExercise({
           <div className={cn('transition-opacity duration-quick', stale && 'opacity-60')}>
             <p className="font-semibold">
               {result.error
-                ? 'The code stopped before it was done.'
+                ? 'The code did not get to the end.'
                 : solved
                   ? fails === 0
                     ? 'All of it works, on the first run.'

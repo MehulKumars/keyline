@@ -21,8 +21,8 @@ export interface CourseMapProps extends Omit<ComponentProps<'nav'>, 'children'> 
   label?: string
 }
 
-const ROW = 116
-const CARD = 64
+const ROW = 124
+const CARD = 72
 
 /** Topics in rows: each one stands below everything it needs. */
 function place(topics: CourseTopic[]) {
