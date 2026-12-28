@@ -3,19 +3,19 @@
   "title": "Hero statement",
   "kind": "block",
   "group": "Site",
-  "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+  "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
   "useWhen": [
     "The thing cannot be tried or pictured: a service, a studio, a repair shop, an app that is not built yet",
-    "There is no good picture yet"
+    "There is nothing to show yet, not even a small example"
   ],
   "avoidWhen": [
-    "People can try it on the page: use Hero demo",
+    "It can be shown at all, even as one filled-in example: use Hero demo",
     "A picture says more than a sentence: use Hero media"
   ],
   "rules": [
     "A full sentence with a verb, 12 to 25 words, about this product only",
     "Do not colour single words",
-    "Put price, platforms and limits in the second column"
+    "Put price, platforms and limits under the line, in one or two short paragraphs"
   ],
   "keywords": ["hero", "landing", "opening", "headline", "text", "typography"]
 }

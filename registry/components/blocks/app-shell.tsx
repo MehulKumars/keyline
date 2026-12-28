@@ -17,6 +17,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { useLinks } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface AppNavItem {
@@ -38,7 +39,7 @@ export interface AppShellProps {
   footerNav?: AppNavItem[]
   /** Id of the page that is open. */
   current: string
-  /** Called on click. Without it the links work as normal links. */
+  /** Called on click. Without it the links work as links, through the router when there is a LinkProvider. */
   onNavigate?: (id: string) => void
   crumbs: Crumb[]
   /** What the search finds. Ctrl K opens it. The pages in `nav` are added by themselves. */
@@ -97,7 +98,8 @@ export function AppShell({
   className,
 }: AppShellProps) {
   const shortcut = useShortcut('K')
-  const open = (item: AppNavItem) => (onNavigate ? onNavigate(item.id) : location.assign(item.href))
+  const { navigate } = useLinks()
+  const open = (item: AppNavItem) => (onNavigate ? onNavigate(item.id) : navigate(item.href))
   const link = (item: AppNavItem) => (
     <SidebarItem
       key={item.id}
@@ -141,7 +143,7 @@ export function AppShell({
       </Sidebar>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-5">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-6">
           <SidebarTrigger className="md:hidden" aria-label="Open navigation" />
           <Breadcrumb items={crumbs} className="hidden min-w-0 md:block" />
           <span className="min-w-0 flex-1 truncate font-medium text-sm md:hidden">

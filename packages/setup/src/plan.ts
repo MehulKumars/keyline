@@ -3,6 +3,7 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 import { files, type Project } from './detect.ts'
 import type { Kit } from './kit.ts'
+import { next } from './next.ts'
 
 const SOURCE = 'MehulKumars/keyline'
 const REGISTRY = 'https://mehulkumars.github.io/keyline/r/{name}.json'
@@ -327,6 +328,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
           ? 'The parts are React components. This project has no React, so build from the tokens.'
           : `The parts need ${p.react ? '' : 'React and '}Tailwind 4, so only the plain theme was added. Run setup again after adding ${p.react ? 'it' : 'them'}.`,
     )
+
+  if (p.kind === 'next') next(p, kit, home, { has, read, write, notes, todo })
 
   // 5. What an agent reads and runs.
   write('.keyline/check.mjs', kit.check)

@@ -193,6 +193,27 @@ describe('other projects', () => {
     expect(r.out).toContain('pnpm install')
     expect(r.out).toContain('Make @/ point at the project')
   })
+  it('Next gets the theme script, the router links and popups above the page, once', () => {
+    const p = project({
+      'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0', tailwindcss: '4.1.0' } }),
+      'tsconfig.json': '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }',
+      'src/app/globals.css': '@import "tailwindcss";\n:root {\n  --background: white;\n}\n',
+      'src/app/layout.tsx':
+        'import "./globals.css";\n\nexport default function Layout({ children }) {\n  return (\n    <html lang="en" className={`${a.b} x`}>\n      <body className={cn("p", { m: 1 > 0 })}>{children}</body>\n    </html>\n  );\n}\n',
+    })
+    const first = p.setup('--theme', 'primer')
+    const layout = p.read('src/app/layout.tsx')
+    expect(layout).toContain('className={`${a.b} x`} suppressHydrationWarning>')
+    expect(layout).toContain('<script dangerouslySetInnerHTML={{ __html: themeScript }} />')
+    expect(layout).toContain('<body className={`isolate ${cn("p", { m: 1 > 0 })}`}>')
+    expect(layout).toContain('<KeylineProvider>{children}</KeylineProvider>')
+    expect(p.read('src/app/keyline-provider.tsx')).toContain("from '../lib/app-link'")
+    expect(p.has('src/lib/app-link.tsx')).toBe(true)
+    expect(p.read('src/app/keyline/theme-script.ts')).toContain('keyline-theme')
+    expect(first.out).toContain('sets --background after Keyline')
+    p.setup('--theme', 'primer')
+    expect(p.read('src/app/layout.tsx')).toBe(layout)
+  })
   it('Next without Tailwind gets the plain theme in its layout', () => {
     const p = project({
       'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0' } }),

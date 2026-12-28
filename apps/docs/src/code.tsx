@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -15,8 +15,14 @@ export function Command({ children, className }: { children: string; className?:
         className,
       )}
     >
-      <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm">
-        {children}
+      {/* On a phone it breaks onto a second line, so the end is never out of sight. */}
+      <code className="no-scrollbar wrap-anywhere min-w-0 flex-1 font-mono text-sm sm:overflow-x-auto sm:whitespace-nowrap">
+        {children.split(/(?<=\/)/).map((bit, i) => (
+          <Fragment key={i}>
+            {i > 0 && <wbr />}
+            {bit}
+          </Fragment>
+        ))}
       </code>
       <CopyButton value={children} label="Copy the command" />
     </div>

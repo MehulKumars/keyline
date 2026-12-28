@@ -1,0 +1,20 @@
+{
+  "name": "phone-profile",
+  "title": "Phone profile",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.",
+  "useWhen": [
+    "Consumer products where people look at each other",
+    "A page for what one person did over time"
+  ],
+  "avoidWhen": ["A person on a website: use Person intro", "Account settings: use Settings page"],
+  "rules": [
+    "Lead with the one figure this community cares about, not with follower counts",
+    "Editing opens a drawer over the page, so the result is visible at once"
+  ],
+  "keywords": ["mobile", "account", "user", "follow", "edit profile", "member"],
+  "looks": {
+    "*": "lino"
+  }
+}

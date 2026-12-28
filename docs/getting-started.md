@@ -17,7 +17,7 @@ git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
-It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed.
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
 
 ## Set up by hand
 
@@ -113,6 +113,8 @@ Any other agent that speaks MCP can start the same server with `node keyline/pac
 Then say what you want, name Keyline, and name a theme:
 
 > Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
+
+For a whole project, take a [recipe](recipes.md): what to settle first, which parts in which order, and a prompt to paste. There are twelve, from a small shop to restyling a project you already have.
 
 Without the plugin, let it read little, in this order. [DESIGN.md](../DESIGN.md) once: the rules, about 2,000 tokens. [llms.txt](../llms.txt) to find the name of a part. Then two small files for each part: `registry/meta/<name>.json` says when to use it and when not, and `registry/demos/<name>.tsx` shows it working. [catalog.json](../catalog.json) holds the same for all parts at once. It is for programs, and far too long to read.
 
