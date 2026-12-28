@@ -23,6 +23,7 @@ class FontFile {
   readonly axes: Axis[]
   private readonly chars: Map<number, number>
   private readonly pairs: ((left: number, right: number) => number)[]
+  private readonly drawn = new Map<string, Outline>()
 
   constructor(path: string) {
     this.tables = readWoff2(readFileSync(path))
@@ -47,9 +48,9 @@ class FontFile {
   }
 
   /** Axis settings on the -1 to 1 scale the font's own tables use. */
-  private place(settings: Settings) {
-    const place = this.axes.map((a) => {
-      const v = Math.min(a.max, Math.max(a.min, settings[a.tag] ?? a.normal))
+  private place(wanted: number[]) {
+    const place = this.axes.map((a, i) => {
+      const v = wanted[i] as number
       if (v === a.normal) return 0
       return v < a.normal ? (v - a.normal) / (a.normal - a.min) : (v - a.normal) / (a.max - a.normal)
     })
@@ -67,7 +68,13 @@ class FontFile {
   }
 
   outline(id: number, settings: Settings): Outline {
-    return this.shape(id, this.place(settings))
+    const wanted = this.axes.map((a) => Math.min(a.max, Math.max(a.min, settings[a.tag] ?? a.normal)))
+    const key = `${id} ${wanted.join(' ')}`
+    const known = this.drawn.get(key)
+    if (known) return known
+    const outline = this.shape(id, this.place(wanted))
+    this.drawn.set(key, outline)
+    return outline
   }
 
   private shape(id: number, place: number[]): Outline {
@@ -266,7 +273,8 @@ function readDeltas(r: Reader, count: number) {
   const out: number[] = []
   while (out.length < count) {
     const control = r.u8()
-    for (let i = 0; i <= (control & 0x3f); i++) out.push(control & 0x80 ? 0 : control & 0x40 ? r.i16() : r.i8())
+    for (let i = 0; i <= (control & 0x3f); i++)
+      out.push(control & 0x80 ? 0 : control & 0x40 ? r.i16() : r.i8())
   }
   return out
 }
@@ -478,7 +486,13 @@ export class Font {
     return { cap: capHeight / unitsPerEm, x: xHeight / unitsPerEm }
   }
 
-  private walk(text: string, size: number, tracking: number, visit?: (o: Outline, x: number, k: number) => void, settings: Settings = {}) {
+  private walk(
+    text: string,
+    size: number,
+    tracking: number,
+    visit?: (o: Outline, x: number, k: number) => void,
+    settings: Settings = {},
+  ) {
     let x = 0
     let before: { file: FontFile; glyph: number } | null = null
     for (const char of text) {
@@ -486,7 +500,7 @@ export class Font {
       if (!hit) continue
       const k = size / hit.file.unitsPerEm
       if (before?.file === hit.file) x += hit.file.kern(before.glyph, hit.glyph) * k
-      const outline = hit.file.outline(hit.glyph, { opsz: size, ...settings })
+      const outline = hit.file.outline(hit.glyph, { opsz: Math.round(size / 4) * 4, ...settings })
       visit?.(outline, x, k)
       x += outline.advance * k + tracking * size
       before = hit
@@ -530,7 +544,8 @@ function contourPath(contour: Point[], dx: number, k: number) {
   const p = contour.map((q) => ({ x: dx + q.x * k, y: -q.y * k, on: q.on }))
   const half = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, on: true })
   const first = p.findIndex((q) => q.on)
-  const ring = first < 0 ? [half(p.at(-1) as Point, p[0] as Point), ...p] : [...p.slice(first), ...p.slice(0, first)]
+  const ring =
+    first < 0 ? [half(p.at(-1) as Point, p[0] as Point), ...p] : [...p.slice(first), ...p.slice(0, first)]
   const start = ring[0] as Point
   let d = `M${num(start.x)} ${num(start.y)}`
   let handle: Point | null = null

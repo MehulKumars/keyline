@@ -10,12 +10,24 @@ export interface Face {
 
 const familyOf = (stack: string) => stack.match(/^"([^"]+)"/)?.[1] ?? stack.split(',')[0]?.trim() ?? stack
 
+const fonts = new Map<string, Font>()
+/** Opening a font takes a moment, so each one is opened once. */
+function openFont(family: string) {
+  const font = fonts.get(family) ?? new Font(family)
+  fonts.set(family, font)
+  return font
+}
+
 export function faces(spec: ThemeSpec): { display: Face; sans: Face } {
   const { shape } = buildTheme(spec)
   const wght = Number(shape['font-weight-display'])
   return {
-    display: { font: new Font(familyOf(spec.type.display)), settings: { wght }, tracking: spec.type.displayTracking },
-    sans: { font: new Font(familyOf(spec.type.sans)), settings: { wght: 500 }, tracking: -0.006 },
+    display: {
+      font: openFont(familyOf(spec.type.display)),
+      settings: { wght },
+      tracking: spec.type.displayTracking,
+    },
+    sans: { font: openFont(familyOf(spec.type.sans)), settings: { wght: 500 }, tracking: -0.006 },
   }
 }
 
@@ -61,7 +73,7 @@ export function breakLines(text: string, max: number, fits: (line: string) => nu
     let out = { cost: Infinity, lines: [] as string[] }
     if (lines === 1) {
       const w = width(i, n)
-      const lonely = n - i === 1 && n > 2 ? 0.6 : 0
+      const lonely = n - i === 1 && n > 2 && w < 0.4 ? 0.6 : 0
       if (w <= 1) out = { cost: (1 - w) ** 2 * 0.6 + lonely, lines: [words.slice(i).join(' ')] }
     } else {
       for (let j = i + 1; j <= n - lines + 1; j++) {
@@ -69,8 +81,11 @@ export function breakLines(text: string, max: number, fits: (line: string) => nu
         if (w > 1) break
         const rest = solve(j, lines - 1)
         // A line should not end on a small word such as "a" or "the".
-        const weak = /^(a|an|the|of|to|in|on|and|or|for|is|as|at|by)$/i.test(words[j - 1] as string) ? 0.03 : 0
-        const cost = (1 - w) ** 2 + weak + rest.cost
+        const weak = /^(a|an|the|of|to|in|on|and|or|for|is|as|at|by)$/i.test(words[j - 1] as string)
+          ? 0.03
+          : 0
+        const alone = j - i === 1 && w < 0.3 ? 0.3 : 0
+        const cost = (1 - w) ** 2 + weak + alone + rest.cost
         if (cost < out.cost) out = { cost, lines: [words.slice(i, j).join(' '), ...rest.lines] }
       }
     }
@@ -108,21 +123,42 @@ export function fitText(face: Face, text: string, room: Room): Block {
     if (!lines) return null
     const height = cap * size + (lines.length - 1) * leading
     if (height > room.height) return null
-    return { lines, size, leading, height, width: Math.max(...lines.map((l) => measureText(face, l, size))), cut: false }
+    return {
+      lines,
+      size,
+      leading,
+      height,
+      width: Math.max(...lines.map((l) => measureText(face, l, size))),
+      cut: false,
+    }
   }
-  for (let size = room.max; size >= room.min; size -= 2) {
-    const block = at(text, size)
-    if (block) return block
+  // Halving the range each time finds the largest size in a few tries.
+  const largest = (low: number, high: number, attempt: (n: number) => Block | null) => {
+    let best: Block | null = null
+    while (low <= high) {
+      const middle = Math.floor((low + high) / 2)
+      const block = attempt(middle)
+      if (block) {
+        best = block
+        low = middle + 1
+      } else high = middle - 1
+    }
+    return best
   }
+  const block = largest(0, Math.floor((room.max - room.min) / 2), (n) => at(text, room.min + n * 2))
+  if (block) return block
   const words = text.split(' ')
-  for (let keep = words.length - 1; keep > 0; keep--) {
-    const block = at(`${words.slice(0, keep).join(' ').replace(/[,.;:–-]+$/, '')}…`, room.min)
-    if (block) return { ...block, cut: true }
-  }
-  for (let keep = text.length - 1; keep > 0; keep--) {
-    const block = at(`${text.slice(0, keep).trimEnd().replaceAll(' ', '')}…`, room.min)
-    if (block) return { ...block, cut: true }
-  }
+  const cut =
+    largest(1, words.length - 1, (n) =>
+      at(
+        `${words
+          .slice(0, n)
+          .join(' ')
+          .replace(/[,.;:–-]+$/, '')}…`,
+        room.min,
+      ),
+    ) ?? largest(1, words[0]?.length ?? 1, (n) => at(`${words[0]?.slice(0, n)}…`, room.min))
+  if (cut) return { ...cut, cut: true }
   throw new Error('There is no room for this text.')
 }
 

@@ -19,8 +19,10 @@ export interface Mark {
   oneColor: boolean
 }
 
-const ROOT_ONLY = /^(xmlns(:\w+)?|width|height|viewBox|version|id|class|role|aria-[\w-]+|focusable|x|y|preserveAspectRatio)$/
+const ROOT_ONLY =
+  /^(xmlns(:\w+)?|width|height|viewBox|version|id|class|role|aria-[\w-]+|focusable|x|y|preserveAspectRatio)$/
 const PAINT = /((?:fill|stroke|stop-color|color)\s*[=:]\s*["']?\s*)(#[0-9a-f]{3,8}|[a-z]+\([^)]*\)|[a-z]+)/gi
+const MASKS = /<mask\b[\s\S]*?<\/mask>/gi
 const NOT_COLOR = /^(none|transparent|inherit|currentcolor|context-fill|context-stroke|url\()/i
 
 export const wrap = (box: Box, body: string, attributes = '') =>
@@ -35,33 +37,46 @@ export function readMark(svg: string): Mark {
     .trim()
   const root = clean.match(/^<svg\b([^>]*)>([\s\S]*)<\/svg>\s*$/i)
   if (!root) throw new Error('The mark is not an SVG file.')
-  if (/<(script|foreignObject)\b/i.test(clean)) throw new Error('The mark has a script or HTML inside. Export it as plain shapes.')
-  if (/<text\b/i.test(clean)) throw new Error('The mark has live text inside. Turn the text into outlines first.')
+  if (/<(script|foreignObject)\b/i.test(clean))
+    throw new Error('The mark has a script or HTML inside. Export it as plain shapes.')
+  if (/<text\b/i.test(clean))
+    throw new Error('The mark has live text inside. Turn the text into outlines first.')
   const attributes = [...(root[1] as string).matchAll(/([\w:-]+)\s*=\s*("[^"]*"|'[^']*')/g)]
   const view = attributes.find((a) => a[1] === 'viewBox')?.[2]?.slice(1, -1)
-  const size = (name: string) => Number.parseFloat(attributes.find((a) => a[1] === name)?.[2]?.slice(1, -1) ?? '')
-  const [x, y, width, height] = view?.trim().split(/[\s,]+/).map(Number) ?? [0, 0, size('width'), size('height')]
+  const size = (name: string) =>
+    Number.parseFloat(attributes.find((a) => a[1] === name)?.[2]?.slice(1, -1) ?? '')
+  const [x, y, width, height] = view
+    ?.trim()
+    .split(/[\s,]+/)
+    .map(Number) ?? [0, 0, size('width'), size('height')]
   if (![x, y, width, height].every((n) => Number.isFinite(n)) || !width || !height)
     throw new Error('The mark needs a viewBox.')
 
   const kept = attributes.filter((a) => !ROOT_ONLY.test(a[1] as string)).map((a) => a[0])
   let body = (root[2] as string).trim()
   if (kept.length) body = `<g ${kept.join(' ')}>${body}</g>`
+  // Black and white inside a mask mean hide and show, so masks are left alone.
+  const [masks, rest] = [body.match(MASKS) ?? [], body.replace(MASKS, '<mask/>')]
   const colors = new Set(
-    [...body.matchAll(PAINT)].map((m) => (m[2] as string).toLowerCase()).filter((c) => !NOT_COLOR.test(c)),
+    [...rest.matchAll(PAINT)].map((m) => (m[2] as string).toLowerCase()).filter((c) => !NOT_COLOR.test(c)),
   )
-  const oneColor = colors.size <= 1 && !/<(linearGradient|radialGradient|image|pattern)\b/i.test(body)
+  const oneColor = colors.size <= 1 && !/<(linearGradient|radialGradient|image|pattern)\b/i.test(rest)
   if (oneColor) {
-    body = body.replace(PAINT, (all, before, value) => (NOT_COLOR.test(value) ? all : `${before}currentColor`))
-    body = `<g fill="currentColor">${body}</g>`
+    let next = 0
+    const painted = rest
+      .replace(PAINT, (all, before, value) => (NOT_COLOR.test(value) ? all : `${before}currentColor`))
+      .replace(/<mask\/>/g, () => masks[next++] as string)
+    body = `<g fill="currentColor">${painted}</g>`
   }
   return measure(body, { x, y, width, height } as Box, oneColor)
 }
 
 /** Finds the drawn edges by drawing the mark and looking at the pixels, which works for any artwork. */
 export function measure(body: string, view: Box, oneColor: boolean): Mark {
-  const scale = 1024 / Math.max(view.width, view.height)
-  const image = new Resvg(wrap(view, body, ' color="#000"'), { fitTo: { mode: 'zoom', value: scale } }).render()
+  const scale = 768 / Math.max(view.width, view.height)
+  const image = new Resvg(wrap(view, body, ' color="#000"'), {
+    fitTo: { mode: 'zoom', value: scale },
+  }).render()
   const { pixels, width: w, height: h } = image
   const solid = (px: number, py: number) => (pixels[(py * w + px) * 4 + 3] as number) > 24
   let [left, top, right, bottom] = [w, h, -1, -1]
@@ -79,7 +94,8 @@ export function measure(body: string, view: Box, oneColor: boolean): Mark {
   let reach = 0
   for (let py = top; py <= bottom; py++)
     for (let px = left; px <= right; px++)
-      if (solid(px, py)) reach = Math.max(reach, Math.hypot(Math.abs(px + 0.5 - cx) + 0.5, Math.abs(py + 0.5 - cy) + 0.5))
+      if (solid(px, py))
+        reach = Math.max(reach, Math.hypot(Math.abs(px + 0.5 - cx) + 0.5, Math.abs(py + 0.5 - cy) + 0.5))
   return {
     body,
     oneColor,

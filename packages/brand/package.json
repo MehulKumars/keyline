@@ -1,9 +1,11 @@
 {
-  "name": "@millwork/brand",
+  "name": "@keyline/brand",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "bin": { "millwork-brand": "./bin/brand.ts" },
+  "bin": {
+    "keyline-brand": "./bin/brand.ts"
+  },
   "exports": {
     ".": "./src/index.ts"
   }

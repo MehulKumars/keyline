@@ -1,4 +1,12 @@
-import { buildTheme, contrast, fromHex, type Oklch, solveLightness, type ThemeSpec, toHex } from '../../tokens/src/index.ts'
+import {
+  buildTheme,
+  contrast,
+  fromHex,
+  type Oklch,
+  solveLightness,
+  type ThemeSpec,
+  toHex,
+} from '../../tokens/src/index.ts'
 
 export interface Palette {
   paper: string
@@ -41,4 +49,5 @@ export function palettes(spec: ThemeSpec): { light: Palette; dark: Palette } {
 export const ratio = (a: string, b: string) => contrast(fromHex(a), fromHex(b))
 
 /** One colour that can be seen on both white and near-black browser tabs, for files that cannot change. */
-export const bothWays = (hex: string) => toHex(solveLightness(fromHex(hex), { l: 1, c: 0, h: 0 }, 4, 'darker'))
+export const bothWays = (hex: string) =>
+  toHex(solveLightness(fromHex(hex), { l: 1, c: 0, h: 0 }, 4, 'darker'))
