@@ -11,7 +11,10 @@ import {
 export function OnAFile() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="grid h-32 max-w-sm select-none place-items-center rounded-xl border border-border-strong border-dashed text-muted-foreground text-sm">
+      <ContextMenuTrigger
+        tabIndex={0}
+        className="grid h-32 max-w-sm select-none place-items-center rounded-xl border border-border-strong border-dashed text-muted-foreground text-sm"
+      >
         Right click or long press on site-plan.pdf
       </ContextMenuTrigger>
       <ContextMenuContent>

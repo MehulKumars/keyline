@@ -6,5 +6,8 @@
   "summary": "The right-click or long-press menu of an object.",
   "useWhen": ["A shortcut to actions on files, rows or canvas objects"],
   "avoidWhen": ["The only way to reach an action: also give a Dropdown menu button"],
-  "keywords": ["right click", "long press", "menu"]
+  "keywords": ["right click", "long press", "menu"],
+  "rules": [
+    "Give the trigger tabIndex={0} when nothing inside it can be focused, so Shift+F10 opens the menu from the keyboard"
+  ]
 }
