@@ -87,14 +87,14 @@ export function Walks() {
       <ul>
         {walks.map((w) => (
           <li key={w.id} className="border-border border-t">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
               data-page-focus={w.id === last ? '' : undefined}
               onClick={() => {
                 setLast(w.id)
                 movePage(() => setOpen(w.id), 'in')
               }}
-              className="flex w-full items-center gap-4 rounded-md py-3 text-left hover:bg-muted/60"
+              className="-mx-2 h-auto w-[calc(100%+1rem)] justify-start gap-4 whitespace-normal px-2 py-3 text-left font-normal text-base [&_svg]:size-full"
             >
               <PageShared
                 name={`${w.id}-view`}
@@ -108,7 +108,7 @@ export function Walks() {
                 </PageShared>
                 <span className="text-muted-foreground text-sm tabular-nums">{w.length}</span>
               </span>
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

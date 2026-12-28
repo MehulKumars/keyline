@@ -1,6 +1,7 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { ProductTour, useTourOnce } from '@/components/motion/product-tour'
 import { Button } from '@/components/ui/button'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
 
 const stops = [
@@ -40,17 +41,12 @@ export function FirstVisit() {
         </Button>
         <Button data-tour="offer">Offer plot 9</Button>
       </div>
-      <label
-        data-tour="search"
-        className="flex h-control-md items-center gap-2 rounded-md border border-input px-3 text-sm focus-within:ring-2 focus-within:ring-ring"
-      >
-        <MagnifyingGlassIcon className="shrink-0 text-muted-foreground" />
-        <input
-          aria-label="Find a plot"
-          placeholder="Plot, name or crop"
-          className="w-full bg-transparent outline-none placeholder:text-muted-foreground"
-        />
-      </label>
+      <InputGroup data-tour="search">
+        <InputGroupAddon>
+          <MagnifyingGlassIcon />
+        </InputGroupAddon>
+        <InputGroupInput aria-label="Find a plot" placeholder="Plot, name or crop" />
+      </InputGroup>
       <ul className="grid text-sm">
         {plots.map((p) => (
           <li key={p.plot} className="grid grid-cols-[2rem_1fr_auto] gap-3 border-border border-t py-3">

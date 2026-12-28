@@ -28,7 +28,7 @@ function Chart() {
       <path d={lines(12)} className="stroke-foreground" strokeWidth="1" />
       {Array.from({ length: HIGH }, (_, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: rows never move
-        <text key={i} x="485" y={(HIGH - i) * CELL - 2.5} className="fill-muted-foreground text-[7px]">
+        <text key={i} x="485" y={(HIGH - i) * CELL - 2.5} fontSize="7" className="fill-muted-foreground">
           {i + 1}
         </text>
       ))}
@@ -39,7 +39,8 @@ function Chart() {
           x={(WIDE - (i + 1) * 4) * CELL + 5}
           y={HIGH * CELL + 10}
           textAnchor="middle"
-          className="fill-muted-foreground text-[7px]"
+          fontSize="7"
+          className="fill-muted-foreground"
         >
           {(i + 1) * 4}
         </text>
