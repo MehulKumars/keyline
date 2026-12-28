@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/blocks/page-header'
 import { BarChart } from '@/components/ui/bar-chart'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
+import { AppLink } from '@/lib/app-link'
 import { day } from '../app/loan-state'
 import { dashboard, type Loan, site } from '../content'
 
@@ -42,7 +43,7 @@ export function Dashboard({ loans, takeBack }: { loans: Loan[] | null; takeBack:
                   size="sm"
                   variant="outline"
                   nativeButton={false}
-                  render={<a href={`/loans/${l.id}`} />}
+                  render={<AppLink href={`/loans/${l.id}`} />}
                 >
                   Open
                 </Button>

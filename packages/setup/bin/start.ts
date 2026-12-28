@@ -13,19 +13,13 @@ import { detect, files } from '../src/detect.ts'
 import { load } from '../src/load.ts'
 import { plan } from '../src/plan.ts'
 
-interface Part {
-  name: string
-  source: string
-  needs: string[]
-  packages: string[]
-}
-
 const root = join(import.meta.dirname, '../../..')
 const read = (path: string) => readFileSync(path, 'utf8')
 const json = (path: string) => JSON.parse(read(path))
 
-/** registry/components/ui/button.tsx is imported as @/components/ui/button. */
-const address = (part: Part) => part.source.replace(/^registry\//, '@/').replace(/\.tsx?$/, '')
+/** Where `@/components/ui/button` lives in the registry. */
+const source = (from: string) =>
+  ['.tsx', '.ts'].map((end) => from.replace('@/', 'registry/') + end).find((f) => existsSync(join(root, f)))
 
 async function main() {
   const starters = join(root, 'starters')
@@ -62,31 +56,27 @@ async function main() {
     filter: (from) => !/^(node_modules|dist)$/.test(basename(from)),
   })
 
-  // 2. The parts those pages import, and the parts these need.
-  const catalog = json(join(root, 'catalog.json')).parts as Part[]
-  const wanted = new Map<string, Part>()
-  const take = (part: Part | undefined, why: string) => {
-    if (!part) throw new Error(`${why} is not in catalog.json`)
-    if (wanted.has(part.name)) return
-    wanted.set(part.name, part)
-    for (const name of part.needs)
-      take(
-        catalog.find((p) => p.name === name),
-        name,
-      )
+  // 2. The parts those pages import, and everything these import.
+  const parts = new Set<string>()
+  const packages = new Set<string>()
+  const follow = (file: string) => {
+    for (const [, from] of read(file).matchAll(/\bfrom '([^'.][^']*)'/g) as Iterable<[string, string]>) {
+      if (!from.startsWith('@/')) {
+        packages.add(from.split('/', from.startsWith('@') ? 2 : 1).join('/'))
+        continue
+      }
+      const part = source(from)
+      if (!part) throw new Error(`${relative(root, file)} needs ${from}, which is not in registry/`)
+      if (parts.has(part)) continue
+      parts.add(part)
+      follow(join(root, part))
+    }
   }
-  for (const file of files(join(dir, 'src'), /\.tsx?$/))
-    for (const [, from] of read(join(dir, 'src', file)).matchAll(
-      /from '(@\/(?:components|lib|hooks)\/[^']+)'/g,
-    ))
-      take(
-        catalog.find((p) => address(p) === from),
-        from as string,
-      )
-  for (const part of wanted.values()) {
-    const to = join(dir, part.source.replace(/^registry\//, 'src/'))
+  for (const file of files(join(dir, 'src'), /\.tsx?$/)) follow(join(dir, 'src', file))
+  for (const part of parts) {
+    const to = join(dir, part.replace(/^registry\//, 'src/'))
     mkdirSync(dirname(to), { recursive: true })
-    cpSync(join(root, part.source), to)
+    cpSync(join(root, part), to)
   }
 
   // 3. Their packages, in the versions Keyline is tested with.
@@ -96,8 +86,7 @@ async function main() {
   pkg.name = basename(dir)
     .toLowerCase()
     .replace(/[^a-z0-9._-]+/g, '-')
-  for (const name of [...wanted.values()].flatMap((p) => p.packages))
-    pkg.dependencies[name] ??= versions[name]
+  for (const name of packages) if (versions[name]) pkg.dependencies[name] ??= versions[name]
   pkg.dependencies = Object.fromEntries(Object.entries(pkg.dependencies).sort(([a], [b]) => (a < b ? -1 : 1)))
   writeFileSync(join(dir, 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`)
 
@@ -105,12 +94,28 @@ async function main() {
   const { site } = await import(pathToFileURL(join(dir, 'src/content.ts')).href)
   const drawn = join(dir, 'src/mark.svg')
   const mark = existsSync(drawn) ? read(drawn) : undefined
-  const brand = makeKit({ name: site.name, mark, description: site.description, url: site.url, theme })
+  const page = join(dir, 'index.html')
+  const html = read(page)
+  // A site that is always dark says so on <html>. Its browser bar and share picture are dark too.
+  const dark = /<html[^>]*class="dark"/.test(html)
+  const brand = makeKit({
+    name: site.name,
+    mark,
+    description: site.description,
+    url: site.url,
+    theme,
+    og: { mode: dark ? 'dark' : undefined },
+  })
+  const tags = String(brand.files.get('head.html')).trim().split('\n')
+  const head = dark
+    ? tags
+        .filter((tag) => !tag.includes('(prefers-color-scheme: light)'))
+        .map((tag) => tag.replace(' media="(prefers-color-scheme: dark)"', ''))
+    : tags
   mkdirSync(join(dir, 'public'), { recursive: true })
   for (const [name, body] of brand.files)
     if (name !== 'head.html') writeFileSync(join(dir, 'public', name), body)
-  const page = join(dir, 'index.html')
-  writeFileSync(page, read(page).replace('<!-- icons -->', String(brand.files.get('head.html')).trim()))
+  writeFileSync(page, html.replace('<!-- icons -->', head.join('\n    ')))
 
   // 5. Theme, fonts, the script against a flash, and the rules for agents: the same as setup does.
   const project = detect(dir)
@@ -123,7 +128,7 @@ async function main() {
 
   const todo = read(join(dir, 'src/content.ts')).match(/TODO/g)?.length ?? 0
   console.log(
-    `Made ${relative('.', dir) || '.'} from "${kind}" with the theme ${theme} and ${wanted.size} parts.\n` +
+    `Made ${relative('.', dir) || '.'} from "${kind}" with the theme ${theme} and ${parts.size} files from Keyline.\n` +
       `The words are an example. ${todo} places in src/content.ts are marked TODO.\n\n` +
       `  cd ${relative('.', dir) || '.'} && npm install\n  npm run dev`,
   )

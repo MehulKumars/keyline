@@ -4,6 +4,7 @@ import { DocsLayout } from '@/components/blocks/docs-layout'
 import { ThemeToggle } from '@/components/motion/theme-toggle'
 import { CodeBlock } from '@/components/ui/code-block'
 import { CommandDialog } from '@/components/ui/command'
+import { AppLink } from '@/lib/app-link'
 import { type Doc, docs, site } from '../content'
 import { Brand } from '../site/brand'
 
@@ -18,13 +19,13 @@ export function Docs({ page }: { page: Doc }) {
       <title>{`${page.title} | ${site.name}`}</title>
       <DocsLayout
         brand={
-          <a
+          <AppLink
             href="/"
             aria-label={`${site.name}, front page`}
             className="flex min-h-11 items-center rounded-sm"
           >
             <Brand />
-          </a>
+          </AppLink>
         }
         nav={docs}
         current={page.href}

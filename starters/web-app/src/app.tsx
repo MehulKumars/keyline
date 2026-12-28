@@ -1,5 +1,5 @@
-import { type MouseEvent, useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router'
 import { Toaster } from '@/components/ui/toast'
 import { Shell } from './app/shell'
 import type { Loan } from './content'
@@ -12,7 +12,6 @@ import { SignInPage } from './pages/sign-in'
 import { leave, loadLoans, signedIn } from './server'
 
 export function App() {
-  const navigate = useNavigate()
   const [inside, setInside] = useState(signedIn)
   const [loans, setLoans] = useState<Loan[] | null>(null)
 
@@ -24,19 +23,8 @@ export function App() {
   const takeBack = (id: string) =>
     setLoans((now) => now?.map((l) => (l.id === id ? { ...l, state: 'back' as const } : l)) ?? null)
 
-  /** The parts use plain links. Those that stay in the app change the page without loading it again. */
-  const follow = (e: MouseEvent) => {
-    const link = (e.target as Element).closest('a')
-    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-      return
-    if (link.origin !== location.origin || link.target || link.hasAttribute('download')) return
-    e.preventDefault()
-    navigate(link.pathname + link.search + link.hash)
-  }
-
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: Enter on a link is a click too
-    <div onClick={follow}>
+    <>
       {inside ? (
         <Routes>
           <Route
@@ -62,6 +50,6 @@ export function App() {
         <SignInPage onEnter={() => setInside(true)} />
       )}
       <Toaster />
-    </div>
+    </>
   )
 }

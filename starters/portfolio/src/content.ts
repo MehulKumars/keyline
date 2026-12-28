@@ -29,22 +29,30 @@ export const intro = {
   links: [{ label: 'GitHub', href: 'https://github.com/you' }],
 }
 
+export interface Picture {
+  /** Put the file in public/pictures and write '/pictures/name.png' here. Until then a drawing holds the place. */
+  src?: string
+  /** What is to be seen, for people who cannot see it. */
+  alt: string
+  /** What the drawing asks for, and in which size. */
+  wanted: string
+  size: string
+  /** Another number draws another place. */
+  seed: number
+}
 export interface Decision {
   title: string
   problem: string
   decision: string
   result: string
-  picture?: string
-  alt?: string
+  picture?: Picture
 }
 export interface Project {
   slug: string
   name: string
   line: string
   year: string
-  /** In the folder public, 1600 by 1000. The edges are cut off in places, so keep what matters in the middle. */
-  picture: string
-  alt: string
+  picture: Picture
   summary: string
   facts: { name: string; value: string }[]
   link?: { label: string; href: string }
@@ -58,8 +66,7 @@ export const projects: Project[] = [
     name: 'Rehearsal room',
     line: 'One room, nine bands, one calendar',
     year: '2026',
-    picture: '/pictures/project-1.svg',
-    alt: 'Placeholder for a picture of the calendar',
+    picture: { alt: '', wanted: 'Your first project goes here', size: '1600 by 1000', seed: 1 },
     summary: 'Nine bands share one room. This calendar shows who has it next, and who would swap.',
     facts: [
       { name: 'My part', value: 'Design and code' },
@@ -74,8 +81,7 @@ export const projects: Project[] = [
           'The first version sold the room by the hour. Bands booked too little and ran into each other.',
         decision: 'An evening has two halves, and you take one or both. Odd hours are no longer possible.',
         result: 'The week fits on one screen, and nobody has to work out an end time.',
-        picture: '/pictures/detail-1.svg',
-        alt: 'Placeholder for a picture of one week',
+        picture: { alt: '', wanted: 'The part this decision changed', size: '1600 by 1000', seed: 4 },
       },
       {
         title: 'Ask for a swap in the calendar',
@@ -90,8 +96,7 @@ export const projects: Project[] = [
     name: 'Shared costs',
     line: 'A ledger for people who live together',
     year: '2025',
-    picture: '/pictures/project-2.svg',
-    alt: 'Placeholder for a picture of the ledger',
+    picture: { alt: '', wanted: 'Your second project goes here', size: '1600 by 1000', seed: 2 },
     summary: 'Who paid for what in a shared flat, settled once a month with as few payments as possible.',
     facts: [
       { name: 'My part', value: 'Everything' },
@@ -113,8 +118,7 @@ export const projects: Project[] = [
     name: 'Trail planner',
     line: 'Runs planned by climb, not by distance',
     year: '2024',
-    picture: '/pictures/project-3.svg',
-    alt: 'Placeholder for a picture of a route',
+    picture: { alt: '', wanted: 'Your third project goes here', size: '1600 by 1000', seed: 3 },
     summary: 'Pick how much you want to climb today, and see the loops near you that do it.',
     facts: [
       { name: 'My part', value: 'Design and code' },

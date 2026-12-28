@@ -3,6 +3,7 @@ import { ProjectHero } from '@/components/blocks/project-hero'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
 import { type Project, projects } from '../content'
+import { Art } from '../site/art'
 import { Frame } from '../site/frame'
 
 export function ProjectPage({ project }: { project: Project }) {
@@ -14,7 +15,7 @@ export function ProjectPage({ project }: { project: Project }) {
           title={project.name}
           summary={project.summary}
           facts={project.facts}
-          media={<img src={project.picture} alt={project.alt} className="size-full object-cover" />}
+          media={<Art of={project.picture} />}
           actions={
             project.link && (
               <Button nativeButton={false} render={<a href={project.link.href} />}>
@@ -31,7 +32,13 @@ export function ProjectPage({ project }: { project: Project }) {
               problem={d.problem}
               decision={d.decision}
               result={d.result}
-              media={d.picture && <img src={d.picture} alt={d.alt} className="size-full object-cover" />}
+              media={
+                d.picture && (
+                  <div className="aspect-[16/10]">
+                    <Art of={d.picture} />
+                  </div>
+                )
+              }
             />
           ))}
         </div>

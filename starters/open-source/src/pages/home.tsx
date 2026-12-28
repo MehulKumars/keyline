@@ -23,18 +23,8 @@ export function Home() {
 
       <section aria-label="Before and after" className="bg-brand">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-14">
-          <CodeBlock
-            filename={home.before.title}
-            code={home.before.code}
-            defaultWrap
-            className="[&_code]:grid-cols-1"
-          />
-          <CodeBlock
-            filename={home.after.title}
-            code={home.after.code}
-            defaultWrap
-            className="[&_code]:grid-cols-1"
-          />
+          <CodeBlock filename={home.before.title} code={home.before.code} defaultWrap />
+          <CodeBlock filename={home.after.title} code={home.after.code} defaultWrap />
         </div>
       </section>
 

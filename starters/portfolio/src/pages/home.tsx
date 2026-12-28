@@ -1,6 +1,7 @@
 import { PersonIntro } from '@/components/blocks/person-intro'
 import { ProjectIndex } from '@/components/blocks/project-index'
 import { intro, projects, site } from '../content'
+import { Art } from '../site/art'
 import { Frame } from '../site/frame'
 
 export function Home() {
@@ -23,7 +24,7 @@ export function Home() {
             href: `/work/${p.slug}`,
             line: p.line,
             note: p.year,
-            media: <img src={p.picture} alt={p.alt} className="size-full object-cover" />,
+            media: <Art of={p.picture} />,
           }))}
         />
       </div>
