@@ -100,7 +100,7 @@ export function OnboardingSteps({
                 key={step.id}
                 className={cn(
                   'h-1 flex-1 rounded-full transition-colors duration-panel',
-                  i <= at ? 'bg-brand' : 'bg-secondary-hover',
+                  i <= at ? 'bg-active' : 'bg-secondary-hover',
                 )}
               />
             ))}

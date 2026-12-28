@@ -259,7 +259,7 @@ export function DataTable<T>({
                         <TableCell
                           key={c.id}
                           numeric={c.numeric}
-                          className={cn(i === 0 && pinFirst, i === 0 && 'font-medium')}
+                          className={cn('whitespace-nowrap', i === 0 && pinFirst, i === 0 && 'font-medium')}
                         >
                           {c.cell ? c.cell(row) : c.value(row)}
                         </TableCell>

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import postcss, { type ChildNode, type Container } from 'postcss'
 import { buildTheme, type Tokens } from '../packages/tokens/src/build-theme.ts'
+import { needsPoints, pointsFont } from '../packages/tokens/src/points.ts'
 import { themes } from '../packages/tokens/src/themes.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -78,6 +79,7 @@ const items = themes.map((spec) => {
     },
     css: {
       ...Object.fromEntries(fonts.map((f) => [`@import "${f}"`, {}])),
+      ...(needsPoints(spec) && { '@font-face': pointsFont }),
       ...base,
     },
     docs: `Fonts are imported from ${fonts.join(', ')}. Put class="dark" on <html> for dark mode.`,

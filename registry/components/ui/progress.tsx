@@ -49,7 +49,7 @@ export function Progress({
         </style>
         <span
           className={cn(
-            'absolute inset-y-0 left-0 rounded-full bg-brand',
+            'absolute inset-y-0 left-0 rounded-full bg-active',
             done === null
               ? 'w-2/5 animate-[mw-indeterminate_1.4s_var(--ease-in-out)_infinite] motion-reduce:w-full motion-reduce:animate-pulse'
               : 'w-full transition-transform duration-panel ease-out',

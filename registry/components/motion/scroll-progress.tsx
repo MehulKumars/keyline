@@ -19,7 +19,7 @@ export function ScrollProgress({ target, container, className, style, ...props }
     <motion.div
       data-slot="scroll-progress"
       aria-hidden="true"
-      className={cn('pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-brand', className)}
+      className={cn('pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-active', className)}
       style={{ scaleX: scrollYProgress, ...style }}
       {...props}
     />

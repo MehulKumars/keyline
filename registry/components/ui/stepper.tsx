@@ -41,8 +41,8 @@ export function Stepper({ steps, current, orientation = 'horizontal', className,
                 <span
                   className={cn(
                     'grid size-7 shrink-0 place-items-center rounded-full font-medium text-xs tabular-nums',
-                    state === 'done' && 'bg-brand text-brand-foreground',
-                    state === 'current' && 'border-2 border-brand text-brand-text',
+                    state === 'done' && 'bg-active text-active-foreground',
+                    state === 'current' && 'border-2 border-active text-brand-text',
                     state === 'upcoming' && 'border border-input text-muted-foreground',
                   )}
                 >
@@ -52,7 +52,7 @@ export function Stepper({ steps, current, orientation = 'horizontal', className,
                   <span
                     className={cn(
                       'mb-1 min-h-4 w-px flex-1',
-                      state === 'done' ? 'bg-brand' : 'bg-border',
+                      state === 'done' ? 'bg-active' : 'bg-border',
                       row && '@lg:mr-2 @lg:mb-0 @lg:h-px @lg:min-h-0 @lg:w-auto',
                     )}
                   />

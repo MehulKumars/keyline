@@ -37,7 +37,7 @@ export function TabsList({
           className={cn(
             'absolute left-0 -z-10 w-(--active-tab-width) translate-x-(--active-tab-left) transition-[translate,width] duration-base ease-out motion-reduce:transition-none',
             variant === 'underline'
-              ? 'bottom-0 h-0.5 rounded-full bg-brand'
+              ? 'bottom-0 h-0.5 rounded-full bg-active'
               : 'top-1 h-(--active-tab-height) rounded-inner-1 bg-background shadow-md dark:bg-accent',
           )}
         />
