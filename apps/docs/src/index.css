@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../../../packages/tokens/dist/css/themes.css";
+@import "../../../packages/tokens/dist/css/tailwind.css";
+@import "../../../registry/styles/base.css";
+@source "../../../registry";

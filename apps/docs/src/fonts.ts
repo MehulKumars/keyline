@@ -1,0 +1,8 @@
+import '@fontsource-variable/schibsted-grotesk'
+import '@fontsource-variable/hanken-grotesk'
+import '@fontsource-variable/onest'
+import '@fontsource-variable/literata'
+import '@fontsource-variable/big-shoulders'
+import '@fontsource-variable/bricolage-grotesque/standard.css'
+import '@fontsource-variable/martian-mono'
+import '@fontsource-variable/spline-sans-mono'
