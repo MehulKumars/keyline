@@ -1,0 +1,10 @@
+{
+  "name": "unwired",
+  "title": "unwired",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+  "useWhen": ["A page or block with an optional onSend, onSave or similar, before it is connected"],
+  "avoidWhen": ["A real failure: say what happened and what to do next"],
+  "keywords": ["handler", "missing", "development", "callback", "warning"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "basket",
+  "title": "Basket",
+  "kind": "block",
+  "group": "Shop",
+  "summary": "What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers \"what am I paying, and for what?\"",
+  "useWhen": ["Before checkout, as a page or in a Sheet from the header"],
+  "avoidWhen": [
+    "The order is already placed: use Order status",
+    "A booking of one time: use Booking summary"
+  ],
+  "rules": [
+    "Put one Toaster near the root, or Undo has nowhere to appear",
+    "Show delivery costs here, not first at checkout"
+  ],
+  "keywords": ["cart", "bag", "shopping cart", "lines", "total", "undo"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "color-picker",
+  "title": "Color picker",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.",
+  "useWhen": [
+    "Editors and settings where any colour is allowed",
+    "People bring a colour code from somewhere else"
+  ],
+  "avoidWhen": [
+    "A few fixed colours: use Radio group with a swatch in each choice",
+    "Choosing light or dark: use Theme toggle"
+  ],
+  "rules": [
+    "Put it in a Popover when it belongs to one field of a form",
+    "Offer the colours in use as saved"
+  ],
+  "keywords": ["colour", "hex", "hue", "swatch", "palette", "alpha", "opacity"]
+}

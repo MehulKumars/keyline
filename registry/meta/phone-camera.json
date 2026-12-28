@@ -1,0 +1,21 @@
+{
+  "name": "phone-camera",
+  "title": "Phone camera",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.",
+  "useWhen": [
+    "A form needs a photo: damage, a meter, a receipt, a document",
+    "The person has to check the picture before it is sent"
+  ],
+  "avoidWhen": ["Files that exist already: use File drop", "Reading codes without taking a picture"],
+  "rules": [
+    "Ask for the camera only after the press on Open the camera",
+    "Choosing a picture instead is always possible",
+    "Pass scene for demos and tests, then nothing is asked"
+  ],
+  "keywords": ["mobile", "photo", "capture", "permission", "retake", "getusermedia", "viewfinder"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "audio-player",
+  "title": "Audio player",
+  "kind": "ui",
+  "group": "Media",
+  "summary": "Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.",
+  "useWhen": [
+    "Recordings, voice notes, episodes and game music",
+    "People look for a place in the sound and not only the start"
+  ],
+  "avoidWhen": [
+    "Anything with a picture: use Video player",
+    "A sound that belongs to a click: play it without a player"
+  ],
+  "rules": [
+    "Make the peaks once with peaksFrom and store them, not in every visitor's browser",
+    "Put a transcript next to speech",
+    "It never starts by itself"
+  ],
+  "keywords": ["audio", "sound", "music", "podcast", "waveform", "voice", "player", "media"]
+}

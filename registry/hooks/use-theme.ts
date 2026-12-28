@@ -1,4 +1,7 @@
+'use client'
+
 import { useSyncExternalStore } from 'react'
+import { DARK, KEY } from '@/lib/theme-script'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -8,9 +11,7 @@ interface Choice {
   theme: string | null
 }
 
-const KEY = 'keyline-theme'
 const DEFAULT: Choice = { mode: 'system', theme: null }
-const DARK = '(prefers-color-scheme: dark)'
 const listeners = new Set<() => void>()
 let choice: Choice | null = null
 
@@ -96,6 +97,3 @@ export function useTheme() {
     setTheme: (next: string | null) => update({ theme: next }),
   }
 }
-
-/** Put this in a plain script tag in <head>, before any styles, so a dark page never flashes white. */
-export const themeScript = `try{var t=JSON.parse(localStorage.getItem('${KEY}')||'{}'),h=document.documentElement;h.classList.toggle('dark',t.mode==='dark'||(t.mode!=='light'&&matchMedia('${DARK}').matches));if(t.theme)h.dataset.theme=t.theme}catch(e){}`

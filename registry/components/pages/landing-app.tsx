@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: a parent on the sofa with a phone, who threw out three boxes of something on Sunday.
  * What they came to do: see if this is less work than a marker pen on the lid.
@@ -14,8 +16,8 @@ import { SiteFooter } from '@/components/blocks/site-footer'
 import { SiteHeader } from '@/components/blocks/site-header'
 import { Avatar } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { buttonVariants } from '@/components/ui/button'
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@/components/ui/item'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 /** Replace all of this with your own. */

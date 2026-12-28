@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'

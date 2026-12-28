@@ -1,3 +1,5 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import { CopyButton } from '@/components/ui/copy-button'
 import { cn } from '@/lib/cn'
@@ -33,7 +35,7 @@ function Clock({ timeZone, place }: { timeZone: string; place?: string }) {
   const time = now?.toLocaleTimeString('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' })
   return (
     <p className="text-muted-foreground">
-      {time ? `It is ${time} now in ${place ?? timeZone.split('/').pop()?.replace('_', ' ')}.` : ' '}
+      {time ? `It is ${time} now in ${place ?? timeZone.split('/').pop()?.replaceAll('_', ' ')}.` : '\u00a0'}
     </p>
   )
 }
@@ -60,7 +62,7 @@ export function ContactPanel({
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3">
         <a
           href={`mailto:${email}`}
-          className="type-display min-w-0 rounded-sm text-5xl underline decoration-2 decoration-brand-line underline-offset-[0.14em] transition-colors duration-quick hover:decoration-brand"
+          className="type-display wrap-anywhere min-w-0 rounded-sm text-5xl underline decoration-2 decoration-brand-line underline-offset-[0.14em] transition-colors duration-quick hover:decoration-brand"
         >
           {user}
           <wbr />@{host}
@@ -78,10 +80,12 @@ export function ContactPanel({
               <li key={c.href}>
                 <a
                   href={c.href}
-                  className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 rounded-sm py-3 transition-colors duration-quick hover:bg-muted sm:grid-cols-[9rem_minmax(0,1fr)_auto]"
+                  className="group grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 rounded-sm py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto]"
                 >
                   <span className="text-muted-foreground">{c.label}</span>
-                  <span className="truncate font-medium">{c.handle}</span>
+                  <span className="truncate font-medium decoration-brand-line underline-offset-4 group-hover:underline">
+                    {c.handle}
+                  </span>
                   {c.use && (
                     <span className="text-muted-foreground max-sm:col-start-2 max-sm:text-sm">{c.use}</span>
                   )}

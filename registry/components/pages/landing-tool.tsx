@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: a developer about to run a database migration on a busy table, a little nervous.
  * What they came to do: find out if this change will lock the table, and for how long.
@@ -13,9 +15,9 @@ import { LogoRow } from '@/components/blocks/logo-row'
 import { SiteFooter } from '@/components/blocks/site-footer'
 import { SiteHeader } from '@/components/blocks/site-header'
 import { Badge } from '@/components/ui/badge'
-import { buttonVariants } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { buttonVariants } from '@/lib/button-variants'
 
 /** Replace all of this with your own. Every sentence on the page comes from here. */
 const content = {

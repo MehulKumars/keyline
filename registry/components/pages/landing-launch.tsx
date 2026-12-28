@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: someone who got this link in a group chat and gives it ten seconds.
  * What they came to do: decide if it is worth a weekend, then save the date.
@@ -12,8 +14,8 @@ import { SiteFooter } from '@/components/blocks/site-footer'
 import { SiteHeader } from '@/components/blocks/site-header'
 import { Specs } from '@/components/blocks/specs'
 import { RevealText } from '@/components/motion/reveal'
-import { buttonVariants } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 /** Replace all of this with your own. The posters are drawn at the bottom of the file. */

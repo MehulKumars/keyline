@@ -106,7 +106,8 @@ function Climb() {
           />
         ))}
       </div>
-      <div className="mt-6 flex items-center gap-5 text-sm">
+      {/* A picture of the control, so it takes no part in the page. */}
+      <div inert className="mt-6 flex items-center gap-5 text-sm">
         <span className="whitespace-nowrap font-medium tabular-nums">60 to 96</span>
         <Slider defaultValue={[60, 96]} min={40} max={200} thumbLabels={['Start tempo', 'End tempo']} />
       </div>

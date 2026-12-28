@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { HeroStatement } from '@/components/blocks/hero-statement'
-import { buttonVariants } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
+import { buttonVariants } from '@/lib/button-variants'
 
 /* The drawings follow the illustration set: lines 2.5 wide, one brand shape that slipped by 4. */
 const lines = {

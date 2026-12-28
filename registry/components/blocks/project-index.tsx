@@ -1,4 +1,7 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useState } from 'react'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface IndexedProject {
@@ -36,13 +39,13 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
               onPointerEnter={() => setAt(i)}
             >
               <h3 className="wrap-break-word type-display text-5xl transition-colors duration-quick lg:text-muted-foreground lg:group-data-active/project:text-foreground">
-                <a
+                <AppLink
                   href={p.href}
                   onFocus={() => setAt(i)}
                   className="rounded-sm after:absolute after:inset-0 max-lg:underline max-lg:decoration-2 max-lg:decoration-border-strong max-lg:underline-offset-[0.12em]"
                 >
                   {p.name}
-                </a>
+                </AppLink>
               </h3>
               {/* The note keeps its own column, so it stands in the same place however long the line is. */}
               <p className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6">

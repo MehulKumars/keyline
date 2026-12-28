@@ -1,0 +1,22 @@
+{
+  "name": "trash-emptied",
+  "title": "Trash emptied",
+  "kind": "illustration",
+  "group": "Good moments",
+  "summary": "A bin turned over, and the last ball of paper that fell out.",
+  "useWhen": [
+    "The trash or an archive has just been emptied for good",
+    "The trash was opened and there is nothing in it"
+  ],
+  "avoidWhen": [
+    "Before it happens: ask in an Alert dialog, without a drawing",
+    "One thing was deleted: use Toast with Undo"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Say how much was removed, and that it cannot be brought back"
+  ],
+  "keywords": ["bin", "delete", "clean up", "recycle", "empty state"]
+}

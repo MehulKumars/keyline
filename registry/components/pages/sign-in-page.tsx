@@ -1,7 +1,10 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import { SignIn, type SignInProps } from '@/components/blocks/sign-in'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 /** Everything the page says. Replace this object, the layout stays. */
 export const signInContent = {
@@ -65,6 +68,7 @@ export interface SignInPageProps
       | 'onSendCode'
       | 'onCode'
       | 'providers'
+      | 'onProvider'
       | 'defaultStep'
       | 'defaultEmail'
       | 'defaultProblem'
@@ -78,8 +82,6 @@ export interface SignInPageProps
   logo?: ReactNode
 }
 
-const wait = (ms = 700) => new Promise((done) => setTimeout(done, ms))
-
 /**
  * The form sits beside one plain sentence, and what people come back to check, tonight's free
  * hours, is under it for everyone to read without signing in.
@@ -89,24 +91,12 @@ export function SignInPage({
   board = 'ready',
   now = 18.25,
   logo,
-  // Stand-ins so the page works as it is. Replace them with calls to your own server.
-  onEmail = async (email) => {
-    await wait()
-    return email.endsWith('.test')
-      ? { field: 'email', message: 'No account uses this address. Check the spelling, or create one below.' }
-      : 'password'
-  },
-  onPassword = async (_email, password) => {
-    await wait()
-    return password.length < 8
-      ? { field: 'password', message: 'This password does not match. Try again, or ask for a code by email.' }
-      : undefined
-  },
-  onSendCode = () => wait(),
-  onCode = async (_email, code) => {
-    await wait()
-    return code === '000000' ? { reason: 'wrong' } : undefined
-  },
+  // Without these the form says what is missing. It never pretends that someone is in.
+  onEmail = async () => ({ message: unwired('SignInPage', 'onEmail') }),
+  onPassword = async () => ({ message: unwired('SignInPage', 'onPassword') }),
+  onSendCode,
+  onProvider,
+  onCode,
   ...signIn
 }: SignInPageProps) {
   const [signedIn, setSignedIn] = useState(false)
@@ -152,11 +142,21 @@ export function SignInPage({
                 return problem
               }}
               onSendCode={onSendCode}
-              onCode={async (email, code) => {
-                const problem = await onCode(email, code)
-                if (!problem) setSignedIn(true)
-                return problem
-              }}
+              onProvider={
+                onProvider &&
+                (async (id) => {
+                  // True means the person is in without leaving the page.
+                  if ((await onProvider(id)) === true) setSignedIn(true)
+                })
+              }
+              onCode={
+                onCode &&
+                (async (email, code) => {
+                  const problem = await onCode(email, code)
+                  if (!problem) setSignedIn(true)
+                  return problem
+                })
+              }
               forgotHref="#reset"
               title={`Sign in to ${content.product}`}
               footer={

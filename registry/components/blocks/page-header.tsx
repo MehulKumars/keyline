@@ -1,3 +1,5 @@
+'use client'
+
 import { DotsThreeIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'

@@ -1,0 +1,21 @@
+{
+  "name": "phone-stage",
+  "title": "Phone stage",
+  "kind": "block",
+  "group": "App",
+  "summary": "Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.",
+  "useWhen": ["Showing several states or steps of a phone app at once"],
+  "avoidWhen": [
+    "A picture of an app on a website: use an image",
+    "The product itself: render the screen alone"
+  ],
+  "rules": [
+    "Two or three screens, each a different moment",
+    "The label says what is happening, not the name of the screen",
+    "Pass the frame to DrawerContent as container, so that drawers open inside it"
+  ],
+  "keywords": ["mobile", "frame", "device", "mockup", "preview"],
+  "looks": {
+    "*": "lino"
+  }
+}
