@@ -1,0 +1,10 @@
+{
+  "name": "separator",
+  "title": "Separator",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "A hairline between groups, across or down.",
+  "useWhen": ["Space alone does not show where one group ends"],
+  "avoidWhen": ["Between every row of a list: use Item group or Table", "Around panels: use Card"],
+  "keywords": ["divider", "rule", "hr", "line"]
+}

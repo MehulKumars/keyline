@@ -1,0 +1,10 @@
+{
+  "name": "label",
+  "title": "Label",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "The words that name a control outside a Field.",
+  "useWhen": ["A checkbox, radio or switch with words beside it"],
+  "avoidWhen": ["A control with help or an error: use Field and FieldLabel"],
+  "keywords": ["caption", "form"]
+}
