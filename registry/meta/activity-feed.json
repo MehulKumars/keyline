@@ -1,0 +1,14 @@
+{
+  "name": "activity-feed",
+  "title": "Activity feed",
+  "kind": "block",
+  "group": "App",
+  "summary": "Who did what to one thing, by day, with comments and a box to write one. Answers \"what happened here while I was away?\"",
+  "useWhen": ["History and discussion of one record"],
+  "avoidWhen": [
+    "Steps of a process without people: use Timeline",
+    "Messages for the person who is signed in: use Notifications"
+  ],
+  "rules": ["Start each line with a verb", "Newest last, the box to write follows it"],
+  "keywords": ["history", "audit log", "comments", "changes", "events"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "offline-notice",
+  "title": "Offline notice",
+  "kind": "block",
+  "group": "System",
+  "summary": "A small bar while there is no connection, that says what is safe and leaves by itself when it is back.",
+  "useWhen": ["Apps that keep changes on the device and send them later"],
+  "avoidWhen": [
+    "The server failed but the connection is fine: use Error page",
+    "Other short messages: use Toast"
+  ],
+  "rules": ["Only say changes are kept if they are", "Place it once, near the root"],
+  "keywords": ["network", "connection", "pwa", "sync"]
+}

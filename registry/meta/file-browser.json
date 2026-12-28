@@ -1,0 +1,15 @@
+{
+  "name": "file-browser",
+  "title": "File browser",
+  "kind": "block",
+  "group": "App",
+  "summary": "Files in a folder as a list or a grid, with path, order and choosing several. Answers \"where is that file?\"",
+  "useWhen": ["People keep files or folders in the product"],
+  "avoidWhen": [
+    "Attaching files to one form: use File drop",
+    "A tree of settings or code: use Tree",
+    "Records with many columns: use Data table"
+  ],
+  "rules": ["Folders stay on top", "Give real previews for pictures when you have them"],
+  "keywords": ["files", "folders", "documents", "grid view", "selection", "drive"]
+}
