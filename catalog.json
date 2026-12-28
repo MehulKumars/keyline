@@ -4956,6 +4956,138 @@
       ]
     },
     {
+      "name": "booking-summary",
+      "title": "Booking summary",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+      "useWhen": [
+        "Beside a Slot picker, before confirming",
+        "The confirmation page or the details of a coming visit"
+      ],
+      "avoidWhen": [
+        "Goods in a shop: use Basket or Order status",
+        "A record in a tool: use Record detail"
+      ],
+      "rules": [
+        "Say until when it can be moved or cancelled",
+        "Write how to get in, not only the address"
+      ],
+      "keywords": [
+        "reservation",
+        "appointment",
+        "confirmation",
+        "ticket",
+        "receipt"
+      ],
+      "source": "registry/components/blocks/booking-summary.tsx",
+      "demo": "registry/demos/booking-summary.tsx",
+      "demos": [
+        "DarkroomEvening",
+        "NoTimeYet"
+      ],
+      "exports": [
+        "BookingSummary"
+      ],
+      "props": "BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?",
+      "needs": [
+        "cn",
+        "money"
+      ],
+      "packages": []
+    },
+    {
+      "name": "slot-picker",
+      "title": "Slot picker",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+      "useWhen": [
+        "Booking a fixed length of time: a room, a lesson, a visit",
+        "People in another time zone may book"
+      ],
+      "avoidWhen": [
+        "Any date without fixed times: use Date picker",
+        "Seeing what is planned: use Week view",
+        "A stay of several days: use Calendar in range mode"
+      ],
+      "rules": [
+        "Pass free times only, with their offset",
+        "Name the place in the time zone line, not the zone's code"
+      ],
+      "keywords": [
+        "appointment",
+        "time slots",
+        "schedule",
+        "reservation",
+        "availability",
+        "time zone"
+      ],
+      "source": "registry/components/blocks/slot-picker.tsx",
+      "demo": "registry/demos/slot-picker.tsx",
+      "demos": [
+        "DarkroomTimes",
+        "LessonFarAway"
+      ],
+      "exports": [
+        "SlotPicker"
+      ],
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "needs": [
+        "button",
+        "calendar",
+        "cn",
+        "money"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "week-view",
+      "title": "Week view",
+      "kind": "block",
+      "group": "Booking",
+      "summary": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+      "useWhen": [
+        "Rooms, shifts or lessons that people look at every day",
+        "Events with a start and an end within one day"
+      ],
+      "avoidWhen": [
+        "Choosing one free time: use Slot picker",
+        "Choosing a date: use Calendar",
+        "Work without fixed hours: use Board"
+      ],
+      "rules": [
+        "Use the strong tone only for the person's own events",
+        "Set the hours to when the place is open"
+      ],
+      "keywords": [
+        "calendar",
+        "agenda",
+        "schedule",
+        "timetable",
+        "planner",
+        "events"
+      ],
+      "source": "registry/components/blocks/week-view.tsx",
+      "demo": "registry/demos/week-view.tsx",
+      "demos": [
+        "DarkroomWeek"
+      ],
+      "exports": [
+        "WeekView"
+      ],
+      "props": "WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "invoice",
       "title": "Invoice",
       "kind": "block",
@@ -5640,6 +5772,247 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "basket",
+      "title": "Basket",
+      "kind": "block",
+      "group": "Shop",
+      "summary": "What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers \"what am I paying, and for what?\"",
+      "useWhen": [
+        "Before checkout, as a page or in a Sheet from the header"
+      ],
+      "avoidWhen": [
+        "The order is already placed: use Order status",
+        "A booking of one time: use Booking summary"
+      ],
+      "rules": [
+        "Put one Toaster near the root, or Undo has nowhere to appear",
+        "Show delivery costs here, not first at checkout"
+      ],
+      "keywords": [
+        "cart",
+        "bag",
+        "shopping cart",
+        "lines",
+        "total",
+        "undo"
+      ],
+      "source": "registry/components/blocks/basket.tsx",
+      "demo": "registry/demos/basket.tsx",
+      "demos": [
+        "OnAPage",
+        "InASheet",
+        "NothingInIt"
+      ],
+      "exports": [
+        "basketTotal",
+        "Basket"
+      ],
+      "props": "Basket: lines: {id, name, detail?, price, quantity, max?, media?, href?}[], onLinesChange, title?, delivery?, note?, action, emptyAction?, currency?, locale?",
+      "needs": [
+        "button",
+        "cn",
+        "empty",
+        "money",
+        "number-field",
+        "toast"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "checkout",
+      "title": "Checkout",
+      "kind": "block",
+      "group": "Shop",
+      "summary": "Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers \"what do you need from me, and what will it cost in the end?\"",
+      "useWhen": [
+        "Paying for a basket of physical things without an account"
+      ],
+      "avoidWhen": [
+        "Changing a plan inside an app: use Billing",
+        "Confirming a rented time: use Booking summary"
+      ],
+      "rules": [
+        "Never build card inputs. Put the provider's own fields in the payment slot",
+        "Throw errors that say whether money was taken and what to do next",
+        "Ask for a phone number only if you say why"
+      ],
+      "keywords": [
+        "payment",
+        "order",
+        "address",
+        "delivery",
+        "stripe",
+        "razorpay",
+        "form"
+      ],
+      "source": "registry/components/blocks/checkout.tsx",
+      "demo": "registry/demos/checkout.tsx",
+      "demos": [
+        "HookOrder"
+      ],
+      "exports": [
+        "Checkout"
+      ],
+      "props": "Checkout: title?, lines: {id, name, detail?, price, quantity, max?, media?, href?}[], deliveries: {value, label, when, price, noAddress?}[], payment, onOrder, postcode?: {label, pattern, example}, note?, currency?, locale?",
+      "needs": [
+        "alert",
+        "basket",
+        "button",
+        "cn",
+        "collapsible",
+        "field",
+        "form",
+        "input",
+        "money",
+        "radio-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "order-status",
+      "title": "Order status",
+      "kind": "block",
+      "group": "Shop",
+      "summary": "An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers \"where is it, and do I have to do something?\"",
+      "useWhen": [
+        "The page a receipt or tracking link opens",
+        "Right after paying, in place of a bare thank you"
+      ],
+      "avoidWhen": [
+        "Only the steps, inside another page: use Timeline or Stepper",
+        "A booked time: use Booking summary"
+      ],
+      "rules": [
+        "The title is the answer, with a day in it, not the word \"Processing\"",
+        "When something is wrong, say what the person can do and until when"
+      ],
+      "keywords": [
+        "tracking",
+        "parcel",
+        "order",
+        "confirmation",
+        "shipping",
+        "receipt"
+      ],
+      "source": "registry/components/blocks/order-status.tsx",
+      "demo": "registry/demos/order-status.tsx",
+      "demos": [
+        "OnItsWay",
+        "NeedsAnAnswer"
+      ],
+      "exports": [
+        "OrderStatus"
+      ],
+      "props": "OrderStatus: title, now, steps: {title, time?, dateTime?, detail?}[], current, trouble?, facts?: {label, value}[], action?",
+      "needs": [
+        "cn",
+        "timeline"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "product-detail",
+      "title": "Product detail",
+      "kind": "block",
+      "group": "Shop",
+      "summary": "One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers \"is this the right one, and when do I have it?\"",
+      "useWhen": [
+        "The page of one physical product with a few options",
+        "The one product a small shop wants to lead with"
+      ],
+      "avoidWhen": [
+        "Software plans: use Pricing",
+        "Renting something by the hour: use Slot picker",
+        "Many products at once: use Product list"
+      ],
+      "rules": [
+        "Keep sold out options visible and say when they are back",
+        "Give the delivery as a fact with a day or a price",
+        "Say what the price includes"
+      ],
+      "keywords": [
+        "product page",
+        "pdp",
+        "shop",
+        "buy",
+        "variants",
+        "add to basket",
+        "ecommerce"
+      ],
+      "source": "registry/components/blocks/product-detail.tsx",
+      "demo": "registry/demos/product-detail.tsx",
+      "demos": [
+        "CoatHookForSale",
+        "NothingToChoose"
+      ],
+      "exports": [
+        "ProductDetail"
+      ],
+      "props": "ProductDetail: name, line, price, priceNote?, pictures: {id, label, media}[], options?: {id, label, values}[], delivery, onAdd, basketAction?, headingLevel?: 'h1'|'h2', currency?, locale?",
+      "needs": [
+        "button",
+        "cn",
+        "money",
+        "number-field"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "product-list",
+      "title": "Product list",
+      "kind": "block",
+      "group": "Shop",
+      "summary": "Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers \"what do you have, and what would you pick?\"",
+      "useWhen": [
+        "A shop with about six to sixty products",
+        "Things people recognise by their picture"
+      ],
+      "avoidWhen": [
+        "Finished work to look at: use Project grid",
+        "Records in a tool: use Data table with Filter bar",
+        "Two or three plans: use Pricing"
+      ],
+      "rules": [
+        "Mark one or two products as featured, not half of them",
+        "The line under a name says what it is for, not how nice it is"
+      ],
+      "keywords": [
+        "products",
+        "catalogue",
+        "shop",
+        "grid",
+        "filter",
+        "sort",
+        "ecommerce"
+      ],
+      "source": "registry/components/blocks/product-list.tsx",
+      "demo": "registry/demos/product-list.tsx",
+      "demos": [
+        "HooksAndRails"
+      ],
+      "exports": [
+        "ProductList"
+      ],
+      "props": "ProductList: title?, products: {id, name, href, price, line?, media, featured?, note?, is?}[], filters?: {id, label, options: {value, label}[]}[], nouns?, currency?, locale?",
+      "needs": [
+        "button",
+        "cn",
+        "empty",
+        "filter-bar",
+        "money"
+      ],
+      "packages": []
     },
     {
       "name": "case-section",
@@ -7574,6 +7947,58 @@
       ]
     },
     {
+      "name": "booking-page",
+      "title": "Booking page",
+      "kind": "page",
+      "group": "Booking",
+      "summary": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "useWhen": [
+        "Studios, courts, workshops, rooms and equipment by the hour",
+        "One place with one kind of booking"
+      ],
+      "avoidWhen": [
+        "Selling goods: use Shop page",
+        "The staff side with all bookings: use Week view in an App shell"
+      ],
+      "rules": [
+        "Show the place before the calendar",
+        "Replace the example times with your own list of free ones"
+      ],
+      "keywords": [
+        "reservation",
+        "rental",
+        "studio",
+        "appointments",
+        "venue",
+        "hourly"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "files": [
+        "components/pages/booking-pictures.tsx"
+      ],
+      "source": "registry/components/pages/booking-page.tsx",
+      "demo": "registry/demos/booking-page.tsx",
+      "demos": [
+        "WholePage"
+      ],
+      "exports": [
+        "BookingPage"
+      ],
+      "props": "",
+      "needs": [
+        "booking-summary",
+        "button",
+        "cn",
+        "site-footer",
+        "site-header",
+        "slot-picker",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
       "name": "about-page",
       "title": "About page",
       "kind": "page",
@@ -8374,6 +8799,62 @@
       "packages": []
     },
     {
+      "name": "shop-page",
+      "title": "Shop page",
+      "kind": "page",
+      "group": "Shop",
+      "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+      "useWhen": [
+        "A small shop with a point of view and up to a few dozen products",
+        "One maker who sells a handful of things"
+      ],
+      "avoidWhen": [
+        "Selling software: use Landing page: tool or Landing page: app",
+        "Renting by the hour: use Booking page"
+      ],
+      "rules": [
+        "Lead with one real product, not with a slogan",
+        "Replace the drawings with your own pictures on plain grounds"
+      ],
+      "keywords": [
+        "store",
+        "ecommerce",
+        "storefront",
+        "homepage",
+        "products"
+      ],
+      "looks": {
+        "*": "enamel"
+      },
+      "files": [
+        "components/pages/shop-pictures.tsx"
+      ],
+      "source": "registry/components/pages/shop-page.tsx",
+      "demo": "registry/demos/shop-page.tsx",
+      "demos": [
+        "WholePage"
+      ],
+      "exports": [
+        "ShopPage"
+      ],
+      "props": "CoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
+      "needs": [
+        "basket",
+        "button",
+        "cn",
+        "description-list",
+        "product-detail",
+        "product-list",
+        "sheet",
+        "site-footer",
+        "site-header",
+        "toast"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "case-study-page",
       "title": "Case study page",
       "kind": "page",
@@ -8810,6 +9291,34 @@
       "needs": [
         "cn"
       ],
+      "packages": []
+    },
+    {
+      "name": "money",
+      "title": "money",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Writes a price the way its country does, without empty decimals.",
+      "useWhen": [
+        "Any price, total or fee on a screen"
+      ],
+      "avoidWhen": [
+        "Bookkeeping, where every amount needs its decimals to line up"
+      ],
+      "keywords": [
+        "currency",
+        "price",
+        "format",
+        "intl"
+      ],
+      "source": "registry/lib/money.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "money"
+      ],
+      "props": "",
+      "needs": [],
       "packages": []
     },
     {

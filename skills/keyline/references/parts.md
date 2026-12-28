@@ -272,6 +272,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
   - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
 
+**Booking**
+- `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
+  - BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?
+- `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
+  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?
+- `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
+  - WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?
+
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
   - Invoice: number, from: {name, address: string[], taxId?}, to: {name, address: string[], taxId?}, issued, due, paid?, lines: {what, detail?, quantity, price, tax}[], currency?, locale?, taxName?, payTo?: {label, value}[], actions?, overdue?, note?
@@ -310,6 +318,18 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
   - TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'
+
+**Shop**
+- `basket`: What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers "what am I paying, and for what?"
+  - Basket: lines: {id, name, detail?, price, quantity, max?, media?, href?}[], onLinesChange, title?, delivery?, note?, action, emptyAction?, currency?, locale?
+- `checkout`: Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers "what do you need from me, and what will it cost in the end?"
+  - Checkout: title?, lines: {id, name, detail?, price, quantity, max?, media?, href?}[], deliveries: {value, label, when, price, noAddress?}[], payment, onOrder, postcode?: {label, pattern, example}, note?, currency?, locale?
+- `order-status`: An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers "where is it, and do I have to do something?"
+  - OrderStatus: title, now, steps: {title, time?, dateTime?, detail?}[], current, trouble?, facts?: {label, value}[], action?
+- `product-detail`: One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers "is this the right one, and when do I have it?"
+  - ProductDetail: name, line, price, priceNote?, pictures: {id, label, media}[], options?: {id, label, values}[], delivery, onAdd, basketAction?, headingLevel?: 'h1'|'h2', currency?, locale?
+- `product-list`: Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers "what do you have, and what would you pick?"
+  - ProductList: title?, products: {id, name, href, price, line?, media, featured?, note?, is?}[], filters?: {id, label, options: {value, label}[]}[], nouns?, currency?, locale?
 
 **Showcase**
 - `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
@@ -411,6 +431,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
   - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
 
+**Booking**
+- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+
 **Company pages**
 - `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
 - `contact-page`: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
@@ -439,6 +462,11 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Shop**
+- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+  - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
+  - CoatHookSide: height?
 
 **Showcase**
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
@@ -471,6 +499,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
+- `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 

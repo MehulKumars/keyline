@@ -5567,6 +5567,74 @@
       ]
     },
     {
+      "name": "booking-summary",
+      "type": "registry:block",
+      "title": "Booking summary",
+      "description": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/booking-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/booking-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-picker",
+      "type": "registry:block",
+      "title": "Slot picker",
+      "description": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/calendar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/slot-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/slot-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "week-view",
+      "type": "registry:block",
+      "title": "Week view",
+      "description": "Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers \"what is on this week, and where is a gap?\"",
+      "categories": [
+        "booking"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/week-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/week-view.tsx"
+        }
+      ]
+    },
+    {
       "name": "invoice",
       "type": "registry:block",
       "title": "Invoice",
@@ -5899,6 +5967,136 @@
           "path": "registry/components/blocks/table-of-contents.tsx",
           "type": "registry:component",
           "target": "@components/blocks/table-of-contents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basket",
+      "type": "registry:block",
+      "title": "Basket",
+      "description": "What is about to be bought: amounts, taking out with undo, and the total. Works on a page and in a sheet. Answers \"what am I paying, and for what?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/number-field",
+        "MehulKumars/keyline/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/basket.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/basket.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Contact, delivery and payment on one page, with the order always in view. Card fields are a slot for the payment provider. Answers \"what do you need from me, and what will it cost in the end?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/basket",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/collapsible",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/checkout.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/checkout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-status",
+      "type": "registry:block",
+      "title": "Order status",
+      "description": "An order after it was placed: when it arrives as a large sentence, what happens now, and how far it has come. Answers \"where is it, and do I have to do something?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/timeline"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/order-status.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/order-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:block",
+      "title": "Product detail",
+      "description": "One thing for sale: large pictures, which one, what it costs, when it comes, and adding it to the basket. Answers \"is this the right one, and when do I have it?\"",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money",
+        "MehulKumars/keyline/number-field"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/product-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/product-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-list",
+      "type": "registry:block",
+      "title": "Product list",
+      "description": "Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers \"what do you have, and what would you pick?\"",
+      "categories": [
+        "shop"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/filter-bar",
+        "MehulKumars/keyline/money"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/product-list.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/product-list.tsx"
         }
       ]
     },
@@ -6878,6 +7076,36 @@
       ]
     },
     {
+      "name": "booking-page",
+      "type": "registry:block",
+      "title": "Booking page",
+      "description": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "categories": [
+        "booking"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/booking-summary",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/slot-picker",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/booking-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/booking-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/booking-pictures.tsx"
+        }
+      ]
+    },
+    {
       "name": "about-page",
       "type": "registry:block",
       "title": "About page",
@@ -7294,6 +7522,42 @@
       ]
     },
     {
+      "name": "shop-page",
+      "type": "registry:block",
+      "title": "Shop page",
+      "description": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+      "categories": [
+        "shop"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/basket",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/product-detail",
+        "MehulKumars/keyline/product-list",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/site-footer",
+        "MehulKumars/keyline/site-header",
+        "MehulKumars/keyline/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/shop-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/shop-page.tsx"
+        },
+        {
+          "path": "registry/components/pages/shop-pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/shop-pictures.tsx"
+        }
+      ]
+    },
+    {
       "name": "case-study-page",
       "type": "registry:block",
       "title": "Case study page",
@@ -7529,6 +7793,22 @@
           "path": "registry/lib/illustration.tsx",
           "type": "registry:lib",
           "target": "@lib/illustration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "money",
+      "type": "registry:lib",
+      "title": "money",
+      "description": "Writes a price the way its country does, without empty decimals.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/money.ts",
+          "type": "registry:lib",
+          "target": "@lib/money.ts"
         }
       ]
     },

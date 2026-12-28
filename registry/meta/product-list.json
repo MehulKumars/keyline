@@ -1,0 +1,18 @@
+{
+  "name": "product-list",
+  "title": "Product list",
+  "kind": "block",
+  "group": "Shop",
+  "summary": "Everything for sale, with the shop's favourites larger until someone filters or sorts. Answers \"what do you have, and what would you pick?\"",
+  "useWhen": ["A shop with about six to sixty products", "Things people recognise by their picture"],
+  "avoidWhen": [
+    "Finished work to look at: use Project grid",
+    "Records in a tool: use Data table with Filter bar",
+    "Two or three plans: use Pricing"
+  ],
+  "rules": [
+    "Mark one or two products as featured, not half of them",
+    "The line under a name says what it is for, not how nice it is"
+  ],
+  "keywords": ["products", "catalogue", "shop", "grid", "filter", "sort", "ecommerce"]
+}

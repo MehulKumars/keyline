@@ -1,0 +1,21 @@
+{
+  "name": "slot-picker",
+  "title": "Slot picker",
+  "kind": "block",
+  "group": "Booking",
+  "summary": "A day, then a time from what is still free, always with whose clock it is. Answers \"when can I come?\"",
+  "useWhen": [
+    "Booking a fixed length of time: a room, a lesson, a visit",
+    "People in another time zone may book"
+  ],
+  "avoidWhen": [
+    "Any date without fixed times: use Date picker",
+    "Seeing what is planned: use Week view",
+    "A stay of several days: use Calendar in range mode"
+  ],
+  "rules": [
+    "Pass free times only, with their offset",
+    "Name the place in the time zone line, not the zone's code"
+  ],
+  "keywords": ["appointment", "time slots", "schedule", "reservation", "availability", "time zone"]
+}
