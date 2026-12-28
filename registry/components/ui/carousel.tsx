@@ -34,8 +34,9 @@ export function Carousel({
     const el = view.current
     if (!el) return
     const items = [...el.children] as HTMLElement[]
-    const start = el.scrollLeft <= 2
-    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
+    // Right to left counts down from zero.
+    const start = Math.abs(el.scrollLeft) <= 2
+    const end = Math.abs(el.scrollLeft) + el.clientWidth >= el.scrollWidth - 2
     setEnds((old) => (old.start === start && old.end === end ? old : { start, end }))
     // Several slides can be in view at the end, so the last dot belongs to the end itself.
     if (end && !start) return setNow(items.length - 1)
@@ -63,6 +64,16 @@ export function Carousel({
     el.scrollTo?.({ left: item.offsetLeft - first.offsetLeft, behavior: calm ? 'instant' : 'smooth' })
   }
 
+  // At the end several slides can be in view, so "before" is measured from the scroll position.
+  const back = () => {
+    const el = view.current
+    const items = [...(el?.children ?? [])] as HTMLElement[]
+    const first = items[0]
+    if (!el || !first) return
+    const from = Math.abs(el.scrollLeft) - first.offsetWidth / 2
+    go(items.findLastIndex((item) => Math.abs(item.offsetLeft - first.offsetLeft) < from))
+  }
+
   return (
     <section
       data-slot="carousel"
@@ -78,10 +89,16 @@ export function Carousel({
         onScroll={look}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return
-          const to = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: slides.length - 1 }[event.key]
-          if (to === undefined) return
+          const flip = getComputedStyle(event.currentTarget).direction === 'rtl'
+          const move = {
+            [flip ? 'ArrowRight' : 'ArrowLeft']: back,
+            [flip ? 'ArrowLeft' : 'ArrowRight']: () => go(now + 1),
+            Home: () => go(0),
+            End: () => go(slides.length - 1),
+          }[event.key]
+          if (!move) return
           event.preventDefault()
-          go(to)
+          move()
         }}
         className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain rounded-xl"
       >
@@ -106,7 +123,7 @@ export function Carousel({
                 aria-label={`Show ${slideLabels?.[i] ?? `slide ${i + 1}`}`}
                 aria-current={i === now || undefined}
                 onClick={() => go(i)}
-                className="group/dot grid size-6 place-items-center rounded-sm"
+                className="group/dot grid size-6 place-items-center rounded-sm pointer-coarse:size-11"
               >
                 <span className="size-2 rounded-full bg-input transition-[background-color,scale] duration-quick group-hover/dot:bg-foreground group-aria-current/dot:scale-125 group-aria-current/dot:bg-active" />
               </button>
@@ -119,7 +136,7 @@ export function Carousel({
               aria-label="Previous"
               disabled={ends.start}
               focusableWhenDisabled
-              onClick={() => go(now - 1)}
+              onClick={back}
             >
               <ArrowLeftIcon />
             </Button>

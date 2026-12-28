@@ -18,7 +18,7 @@ export function AreaChart({ stacked, ...props }: XyChartProps & { stacked?: bool
   const { series, legend, table } = xyParts(props)
   return (
     <ChartContainer label={label} table={table} legend={legend} height={height} className={className}>
-      <Plot data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+      <Plot aria-label={label} data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
         <CartesianGrid {...gridProps} />
         <XAxis dataKey={x} {...xAxisProps} />
         <YAxis {...yAxisProps} />

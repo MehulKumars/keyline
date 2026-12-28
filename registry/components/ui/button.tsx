@@ -30,7 +30,8 @@ export function Button({ className, variant, size, loading, disabled, children, 
     >
       {loading ? (
         <>
-          <span className="invisible contents [&>*]:invisible">{children}</span>
+          {/* Hidden by colour: `invisible` would take the name away from screen readers. */}
+          <span className="contents text-transparent [&>*]:opacity-0">{children}</span>
           <span className="absolute inset-0 grid place-items-center">
             <Spinner />
           </span>

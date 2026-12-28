@@ -1,6 +1,7 @@
 'use client'
 
 import { CheckIcon, XIcon } from '@phosphor-icons/react'
+import type { MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
@@ -25,7 +26,7 @@ export function parsePatch(patch: string): DiffHunk[] {
   const hunks: DiffHunk[] = []
   let left = 0
   let right = 0
-  for (const raw of patch.split('\n')) {
+  for (const raw of patch.split(/\r?\n/)) {
     const head = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?(.*)$/.exec(raw)
     if (head) {
       left = Number(head[2] ?? 1)
@@ -126,6 +127,12 @@ function Lines({ hunk, wrap }: { hunk: DiffHunk; wrap: boolean }) {
   )
 }
 
+/** The pressed button goes away, so focus moves to the change it belongs to. */
+function decide(event: MouseEvent<HTMLElement>, run: (id: string) => void, id: string) {
+  event.currentTarget.closest('section')?.focus()
+  run(id)
+}
+
 /** What changed in a text, line by line, with a choice for each change when someone has to agree to it. */
 export function DiffView({
   hunks,
@@ -164,6 +171,8 @@ export function DiffView({
         {hunks.map((hunk, i) => (
           <section
             key={hunk.id}
+            tabIndex={-1}
+            className="-outline-offset-2"
             data-decision={hunk.decision}
             aria-label={`Change ${i + 1} of ${hunks.length}`}
           >
@@ -172,10 +181,10 @@ export function DiffView({
                 <span className="min-w-0 flex-1 truncate text-muted-foreground text-xs" title={hunk.title}>
                   {hunk.title ?? `Line ${hunk.newStart}`}
                 </span>
-                {hunk.decision ? (
-                  <>
+                {/* Always there, because words that arrive together with a status are often not read. */}
+                <span role="status">
+                  {hunk.decision && (
                     <span
-                      role="status"
                       className={cn(
                         'inline-flex h-control-sm items-center gap-1.5 px-1',
                         hunk.decision === 'accepted' ? 'text-success-text' : 'text-muted-foreground',
@@ -188,23 +197,22 @@ export function DiffView({
                       )}
                       {hunk.decision === 'accepted' ? 'Accepted' : 'Rejected'}
                     </span>
-                    {onUndo && (
-                      <Button size="sm" variant="ghost" onClick={() => onUndo(hunk.id)}>
-                        Undo
-                      </Button>
-                    )}
+                  )}
+                </span>
+                {hunk.decision && onUndo && (
+                  <Button size="sm" variant="ghost" onClick={(event) => decide(event, onUndo, hunk.id)}>
+                    Undo
+                  </Button>
+                )}
+                {!hunk.decision && onAccept && onReject && (
+                  <>
+                    <Button size="sm" variant="ghost" onClick={(event) => decide(event, onReject, hunk.id)}>
+                      Reject
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={(event) => decide(event, onAccept, hunk.id)}>
+                      Accept
+                    </Button>
                   </>
-                ) : (
-                  decides && (
-                    <>
-                      <Button size="sm" variant="ghost" onClick={() => onReject?.(hunk.id)}>
-                        Reject
-                      </Button>
-                      <Button size="sm" variant="outline" onClick={() => onAccept?.(hunk.id)}>
-                        Accept
-                      </Button>
-                    </>
-                  )
                 )}
               </div>
             )}

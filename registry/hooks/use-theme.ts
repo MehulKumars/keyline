@@ -43,6 +43,7 @@ function apply(c: Choice) {
 
 function update(next: Partial<Choice>) {
   choice = { ...current(), ...next }
+  if (next.theme === null) delete document.documentElement.dataset.theme
   try {
     localStorage.setItem(KEY, JSON.stringify(choice))
   } catch {

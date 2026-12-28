@@ -27,6 +27,15 @@ export interface ToolCallProps {
 
 const words = { running: 'Running', done: 'Done', failed: 'Failed' }
 
+/** JSON where it can be: a BigInt or a loop in the data would throw. */
+function written(value: unknown) {
+  try {
+    return JSON.stringify(value, (_, v) => (typeof v === 'bigint' ? String(v) : v), 2) ?? String(value)
+  } catch {
+    return String(value)
+  }
+}
+
 function Payload({ name, value }: { name: string; value: unknown }) {
   if (value === undefined || value === null) return null
   return (
@@ -40,7 +49,7 @@ function Payload({ name, value }: { name: string; value: unknown }) {
           tabIndex={0}
           className="wrap-break-word max-h-56 overflow-y-auto whitespace-pre-wrap rounded-md bg-sunken px-3 py-2 font-mono text-xs"
         >
-          {typeof value === 'string' ? value : JSON.stringify(value, null, 2)}
+          {typeof value === 'string' ? value : written(value)}
         </pre>
       )}
     </div>
@@ -74,7 +83,7 @@ export function ToolCall({
         )}
       </span>
       <span className="sr-only">{words[status]}:</span>
-      <span className="shrink-0 font-medium">{title}</span>
+      <span className="min-w-0 truncate font-medium">{title}</span>
       <span className="min-w-0 flex-1 truncate text-muted-foreground">{detail}</span>
       {time && <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{time}</span>}
     </>
