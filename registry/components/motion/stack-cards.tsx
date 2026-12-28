@@ -97,7 +97,7 @@ export function StackCards({
                 onDragEnd={letGo}
                 style={{ zIndex: cards.length - i }}
                 className={cn(
-                  'panel grid origin-bottom select-none [grid-area:1/1]',
+                  'panel grid origin-bottom select-none outline-2 outline-background outline-offset-1 [grid-area:1/1]',
                   top && cards.length > 1 && 'cursor-grab active:cursor-grabbing',
                 )}
               >

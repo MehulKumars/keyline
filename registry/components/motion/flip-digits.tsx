@@ -58,14 +58,19 @@ export function FlipDigits({ to, children, onZero, className, ...props }: FlipDi
         [total % 60, total % 60 === 1 ? 'second' : 'seconds'],
       ]
 
+  // How wide the flaps are, in their own size. Where there is less room than that, they get smaller together.
+  const digits = parts.reduce((sum, [n]) => sum + String(n).padStart(2, '0').length, 0)
+  const wide = digits * 0.86 + (digits - parts.length) * 0.06 + (parts.length - 1) * 0.4
+
   return (
-    <div data-slot="flip-digits" className={cn('text-5xl', className)} {...props}>
+    <div data-slot="flip-digits" className={cn('@container w-full text-5xl', className)} {...props}>
       <div role="status">{left === 0 && children}</div>
       {left !== 0 && (
         <div
           role="timer"
           aria-label={left === null ? undefined : parts.map(([n, unit]) => `${n} ${unit}`).join(', ')}
-          className="flex flex-wrap gap-x-[0.4em] gap-y-4"
+          className="flex gap-x-[0.4em]"
+          style={{ fontSize: `min(1em, ${(98 / wide).toFixed(2)}cqi)` }}
         >
           {parts.map(([n, unit], i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: three fixed places

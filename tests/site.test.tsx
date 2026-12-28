@@ -1,8 +1,11 @@
-import { act, render, screen } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { themes } from '@tokens/themes'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { type Part, promptFor } from '../apps/docs/src/lib/catalog'
+import Home from '../apps/docs/src/pages/home'
 import PartsPage from '../apps/docs/src/pages/parts'
 import catalog from '../catalog.json'
 
@@ -67,5 +70,34 @@ describe('the prompt for an AI agent', () => {
       expect(text).toContain(`npx shadcn@latest add MehulKumars/keyline/${part.name}`)
       expect(text).not.toMatch(/undefined|\.\./)
     }
+  })
+})
+
+describe('the front page', () => {
+  it('opens with parts that work, each with a way to its page', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+    history.replaceState(null, '', '/')
+    render(
+      <BrowserRouter>
+        <Home />
+      </BrowserRouter>,
+    )
+    const wall = screen.getAllByRole('list').find((l) => within(l).queryByRole('link', { name: 'Calendar' }))
+    if (!wall) throw new Error('no parts on the front page')
+    expect(within(wall).getByRole('button', { name: 'Save changes' })).toBeTruthy()
+    expect(within(wall).getAllByRole('switch').length).toBeGreaterThan(1)
+    expect(within(wall).getAllByRole('slider').length).toBeGreaterThan(1)
+    expect(within(wall).getByRole('link', { name: 'Calendar' }).getAttribute('href')).toBe('/parts/calendar')
+    // Before anything else: what Keyline is comes first, not how to install it.
+    const code = document.querySelector('#project')
+    expect(code && wall.compareDocumentPosition(code) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+})
+
+describe('a theme that was picked', () => {
+  it('is there again after a reload, whichever it is', () => {
+    const first = readFileSync('apps/docs/index.html', 'utf8')
+    const known = /\/\^\(([a-z|]+)\)\$\/\.test\(theme\)/.exec(first)?.[1]?.split('|')
+    expect(known).toEqual(themes.map((t) => t.id))
   })
 })

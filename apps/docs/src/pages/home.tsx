@@ -1,5 +1,5 @@
 import { themes } from '@tokens/themes'
-import { type ReactNode, useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -8,42 +8,29 @@ import { cn } from '@/lib/cn'
 import { Command } from '../code'
 import { Footer } from '../footer'
 import { Kiln } from '../home/kiln'
-import { showForAMoment, toggleKeylines } from '../keylines'
+import { Wall } from '../home/wall'
+import { toggleKeylines } from '../keylines'
 import { addCommand, partByName, parts, shelves } from '../lib/catalog'
-import { useNear, useTitle } from '../lib/hooks'
-import { setLook, useLook, useThemeSpec } from '../lib/theme'
+import { useTitle } from '../lib/hooks'
+import { useThemeSpec } from '../lib/theme'
 import { ThemeRow } from '../theme-row'
 
 const count = parts.filter((p) => p.kind !== 'lib' && p.kind !== 'hook').length
 const setupCommand = (id: string) =>
   `node keyline/packages/setup/dist/setup.mjs --theme ${id} --dir my-project`
 
-/** Six pages that look nothing like each other, each in the theme it was drawn for. */
-const SHOWN = ['dashboard-page', 'landing-app', 'game-page', 'portfolio-page', 'inbox-page', 'phone-app']
-
-/** The guides show once when the page opens, and again when a theme moves every edge. */
-function useOpeningMoment() {
-  const { theme } = useLook()
-  const opened = useRef(false)
-  // The theme is listed because a new one is the reason to run.
-  useEffect(() => {
-    let stop = () => {}
-    let live = true
-    const wait = opened.current ? 60 : 500
-    const stay = opened.current ? 1600 : 2800
-    const timer = window.setTimeout(() => {
-      document.fonts.ready.then(() => {
-        if (live) stop = showForAMoment(stay)
-        opened.current = true
-      })
-    }, wait)
-    return () => {
-      live = false
-      clearTimeout(timer)
-      stop()
-    }
-  }, [theme])
-}
+/** Pages that look nothing like each other, each in the theme it was drawn for. */
+const SHOWN = [
+  'shop-page',
+  'phone-screenshots',
+  'game-page',
+  'course-page',
+  'landing-launch',
+  'dashboard-page',
+  'booking-page',
+  'phone-onboarding',
+  'landing-app',
+]
 
 function Section({
   title,
@@ -67,42 +54,6 @@ function Section({
       <h2 className="type-display max-w-[26ch] text-4xl">{title}</h2>
       {children}
     </section>
-  )
-}
-
-function ThemeList() {
-  const { theme } = useLook()
-  const box = useRef<HTMLUListElement>(null)
-  // Each name is set in its own typeface. All of them are only worth loading when they are seen.
-  const near = useNear(box)
-  return (
-    <ul ref={box} className="mt-10 divide-y border-y">
-      {themes.map((t) => (
-        <li
-          key={t.id}
-          className="grid items-center gap-x-8 gap-y-1 py-5 sm:grid-cols-[1fr_auto] md:grid-cols-[13rem_1fr_auto]"
-        >
-          <h3
-            data-theme={near ? t.id : undefined}
-            className="type-display text-foreground! text-2xl md:row-span-2 md:self-start [[data-theme=nightshift]&]:text-3xl"
-          >
-            {t.title}
-          </h3>
-          <p className="max-w-[60ch] sm:col-start-1 md:col-start-2">{t.goodFor}</p>
-          <p className="max-w-[60ch] text-muted-foreground text-sm sm:col-start-1 md:col-start-2">
-            Not for: {t.notFor.charAt(0).toLowerCase() + t.notFor.slice(1)}
-          </p>
-          <Button
-            variant={theme === t.id ? 'soft' : 'outline'}
-            aria-pressed={theme === t.id}
-            onClick={() => setLook({ theme: t.id })}
-            className="justify-self-start max-sm:mt-3 sm:col-start-2 sm:row-span-2 sm:row-start-1 md:col-start-3"
-          >
-            {theme === t.id ? 'On this page' : `Use ${t.title}`}
-          </Button>
-        </li>
-      ))}
-    </ul>
   )
 }
 
@@ -146,7 +97,7 @@ function Step({ title, note, children }: { title: string; note: ReactNode; child
 
 function Index() {
   return (
-    <div className="mt-14 grid md:gap-10">
+    <div className="mt-10 grid md:gap-10">
       {shelves.map((s) => (
         <div key={s.kind} className="grid gap-x-8 border-t py-3 md:grid-cols-[13rem_1fr] md:pt-4 md:pb-0">
           <h3 className="font-semibold">
@@ -158,7 +109,7 @@ function Index() {
               <span className="font-normal text-muted-foreground tabular-nums">{s.count}</span>
             </Link>
           </h3>
-          {/* 190 names are worth a look on a desk. On a phone they are three screens of scrolling. */}
+          {/* 320 names are worth a look on a desk. On a phone they are five screens of scrolling. */}
           <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-lg max-md:hidden">
             {s.groups.flatMap((g) =>
               g.parts.map((p) => (
@@ -183,30 +134,47 @@ const ASK = 'Make a booking page for my pottery studio with Keyline. Use the Fol
 
 export default function Home() {
   useTitle('Keyline')
-  useOpeningMoment()
   const spec = useThemeSpec()
   return (
     <>
       <main id="main" className="pb-32">
-        <div className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
+        <div className="px-4 pt-10 sm:px-6 sm:pt-12">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <h1 className="type-display max-w-[22ch] text-3xl">
-              {count} finished React parts in {themes.length} themes, for you or Claude to build with
-            </h1>
+            <div>
+              <h1 className="type-display text-balance text-3xl sm:text-4xl">
+                {count} finished React parts. Try them here
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Pick one of {themes.length} themes, and everything below changes with it.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-2">
-              <a href="#project" className={buttonVariants()}>
-                Put it in a project
-              </a>
-              <Link to="/parts" className={buttonVariants({ variant: 'outline' })}>
+              <Link to="/parts" className={buttonVariants()}>
                 See every part
               </Link>
+              <a href="#project" className={buttonVariants({ variant: 'outline' })}>
+                Put it in a project
+              </a>
             </div>
           </div>
-          <div className="mt-10">
+          <div className="mt-8">
             <ThemeRow />
           </div>
-          <p className="mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 text-muted-foreground text-sm">
-            <span>{spec.look}</span>
+        </div>
+        <div className="mt-8">
+          <Wall />
+        </div>
+        <p className="mt-8 text-center">
+          <Link to="/parts" className={buttonVariants({ size: 'lg' })}>
+            See all {count}
+          </Link>
+        </p>
+
+        <Section title="Put together, they are an app" className="mt-32">
+          <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-muted-foreground">
+            <span className="max-w-[60ch]">
+              A kiln, planned with fourteen of these parts. Move the temperature, or add a piece.
+            </span>
             <Button
               variant="ghost"
               size="sm"
@@ -219,16 +187,17 @@ export default function Home() {
               <span className="hidden pointer-coarse:inline">See what lines up</span>
             </Button>
           </p>
-          <div className="mt-14">
+          <div className="mt-12">
             <Kiln />
           </div>
-        </div>
+        </Section>
 
-        <Section title="Pick a theme by where it will be used" className="mt-32">
-          <ThemeList />
-          <p className="mt-6 text-muted-foreground">
-            See each one as a <Go to="/themes">whole screen</Go>, or <Go to="/editor">make your own</Go>.
-          </p>
+        <Section title="Whole pages, ready to fill" className="mt-32">
+          <Pages />
+        </Section>
+
+        <Section title="Everything there is" className="mt-32">
+          <Index />
         </Section>
 
         <Section title="Say what you want built" className="mt-32">
@@ -282,11 +251,6 @@ export default function Home() {
             By hand, or with a project that already has a theme:{' '}
             <Go to="/guides/getting-started">Getting started</Go>.
           </p>
-        </Section>
-
-        <Section title="What is inside" className="mt-32">
-          <Pages />
-          <Index />
         </Section>
       </main>
       <Footer />
