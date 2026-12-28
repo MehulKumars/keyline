@@ -1,0 +1,22 @@
+{
+  "name": "announcement-bar",
+  "title": "Announcement bar",
+  "kind": "block",
+  "group": "Site",
+  "summary": "One sentence of news above the header, with a link and a way to close it that is remembered. Answers \"did something change that matters to me?\"",
+  "useWhen": [
+    "News that changes what a visitor does today: new hours, an end date, a release",
+    "You were about to put a badge above the headline"
+  ],
+  "avoidWhen": [
+    "Something is wrong right now: use Alert",
+    "Feedback after a click: use Toast",
+    "News nobody needs to act on: put it in the changelog"
+  ],
+  "rules": [
+    "One sentence and one link",
+    "Give remember a new name for every new message",
+    "Take it down when it is old"
+  ],
+  "keywords": ["banner", "news", "notice", "top bar", "promo"]
+}

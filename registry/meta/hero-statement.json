@@ -1,0 +1,21 @@
+{
+  "name": "hero-statement",
+  "title": "Hero statement",
+  "kind": "block",
+  "group": "Site",
+  "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+  "useWhen": [
+    "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
+    "There is no good picture yet"
+  ],
+  "avoidWhen": [
+    "People can try it on the page: use Hero demo",
+    "A picture says more than a sentence: use Hero media"
+  ],
+  "rules": [
+    "A full sentence with a verb, 12 to 25 words, about this product only",
+    "Do not colour single words",
+    "Put price, platforms and limits in the second column"
+  ],
+  "keywords": ["hero", "landing", "opening", "headline", "text", "typography"]
+}

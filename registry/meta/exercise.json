@@ -1,0 +1,15 @@
+{
+  "name": "exercise",
+  "title": "Exercise",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.",
+  "useWhen": ["Checking understanding inside a lesson or an article", "A short quiz at the end of a chapter"],
+  "avoidWhen": ["Collecting opinions or data: use Form", "Graded tests: the answers are in the page source"],
+  "rules": [
+    "Give every wrong option a why that points at the mistake",
+    "The explanation says why it is right, even when it was solved",
+    "Use Quiz for two to six questions"
+  ],
+  "keywords": ["quiz", "question", "test", "learning", "multiple choice", "practice"]
+}

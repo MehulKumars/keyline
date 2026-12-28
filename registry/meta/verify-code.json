@@ -1,0 +1,17 @@
+{
+  "name": "verify-code",
+  "title": "Verify code",
+  "kind": "block",
+  "group": "Sign in",
+  "summary": "Boxes for a one-time code that send themselves, with a countdown for a new one. Answers \"where is my code and what if it does not work?\"",
+  "useWhen": ["Confirming an email or phone number", "A second step after the password"],
+  "avoidWhen": [
+    "Only the boxes, inside your own form: use OTP field",
+    "Sending a link instead of a code: see Reset password"
+  ],
+  "rules": [
+    "Say where the code was sent and offer to correct it",
+    "A wrong code clears the boxes, an expired one changes the button"
+  ],
+  "keywords": ["otp", "2fa", "two-factor", "one-time code", "sms", "confirm"]
+}
