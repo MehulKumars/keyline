@@ -922,6 +922,318 @@
       ]
     },
     {
+      "name": "build-steps",
+      "title": "Build steps",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "The steps of one run with their times and folded output. The step that failed is open and can be retried.",
+      "useWhen": [
+        "A build, deploy, import or any job that runs in a known order",
+        "Finding out which step failed and what it printed"
+      ],
+      "avoidWhen": [
+        "Steps a person fills in: use Stepper",
+        "One long output: use Log viewer",
+        "One task with a share done: use Progress"
+      ],
+      "rules": [
+        "Say in note what failed in one sentence, the output is the proof",
+        "Offer retry only where running it again is safe"
+      ],
+      "keywords": [
+        "ci",
+        "pipeline",
+        "deploy",
+        "job",
+        "workflow",
+        "run",
+        "retry",
+        "actions"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "StillRunning": "chalkline"
+      },
+      "source": "registry/components/ui/build-steps.tsx",
+      "demo": "registry/demos/build-steps.tsx",
+      "demos": [
+        "OneFailed",
+        "StillRunning"
+      ],
+      "exports": [
+        "duration",
+        "BuildSteps"
+      ],
+      "props": "BuildSteps: steps: {id, name, state: 'waiting'|'running'|'done'|'failed'|'skipped', seconds?, output?, note?}[], onRetry?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "json-view",
+      "title": "JSON view",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.",
+      "useWhen": [
+        "Looking into an API answer, a webhook or a saved state",
+        "Data whose shape is not known before"
+      ],
+      "avoidWhen": [
+        "Data the person should edit: use a real editor",
+        "A few known facts: use Description list",
+        "A short example in docs: use Code block"
+      ],
+      "rules": [
+        "Give name what a developer would call the variable, copied paths start with it",
+        "Leave out secrets before you pass the value"
+      ],
+      "keywords": [
+        "json",
+        "object",
+        "inspector",
+        "payload",
+        "webhook",
+        "tree",
+        "response"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "LargeAnswer": "chalkline"
+      },
+      "source": "registry/components/ui/json-view.tsx",
+      "demo": "registry/demos/json-view.tsx",
+      "demos": [
+        "Webhook",
+        "LargeAnswer",
+        "Small"
+      ],
+      "exports": [
+        "JsonView"
+      ],
+      "props": "JsonView: value, name?, defaultDepth?, searchable?",
+      "needs": [
+        "cn",
+        "copy-button",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "key-values",
+      "title": "Key values",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.",
+      "useWhen": [
+        "Environment variables and secrets of a service",
+        "Headers or query parameters of a request"
+      ],
+      "avoidWhen": [
+        "Showing facts nobody edits: use Description list",
+        "Known settings: give each its own Field"
+      ],
+      "rules": [
+        "Run checkKeyValues before saving and keep the save button near the list",
+        "Secrets that were saved before should come back as an empty value with a word about it, not in full"
+      ],
+      "keywords": [
+        "env",
+        "environment variables",
+        "secrets",
+        "headers",
+        "dotenv",
+        "pairs",
+        "config"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "Problems": "chalkline"
+      },
+      "source": "registry/components/ui/key-values.tsx",
+      "demo": "registry/demos/key-values.tsx",
+      "demos": [
+        "Production",
+        "Problems",
+        "NothingYet"
+      ],
+      "exports": [
+        "parseEnv",
+        "checkKeyValues",
+        "KeyValues"
+      ],
+      "props": "KeyValues: label, value: {id, name, value}[], onValueChange, disabled?",
+      "needs": [
+        "button",
+        "cn",
+        "input",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "title": "Log viewer",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.",
+      "useWhen": [
+        "The output of a server, a job or a device, still running or finished",
+        "Finding the one error in a long file"
+      ],
+      "avoidWhen": [
+        "A few lines from one command: use Terminal",
+        "Records to sort and compare by column: use Data table",
+        "What people did: use Activity feed"
+      ],
+      "rules": [
+        "Give the time as text in the time zone the reader works in",
+        "Append to the array, never cut it from the start while someone reads"
+      ],
+      "keywords": [
+        "logs",
+        "console",
+        "output",
+        "tail",
+        "stream",
+        "virtual list",
+        "windowing"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "Finished": "chalkline"
+      },
+      "source": "registry/components/ui/log-viewer.tsx",
+      "demo": "registry/demos/log-viewer.tsx",
+      "demos": [
+        "Live",
+        "Finished",
+        "NothingYet"
+      ],
+      "exports": [
+        "LogViewer"
+      ],
+      "props": "LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, empty?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "input-group",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "title": "Resizable panels",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.",
+      "useWhen": [
+        "Tools people keep open for hours: an editor beside a preview, a list beside its detail",
+        "Output below code, as a vertical split"
+      ],
+      "avoidWhen": [
+        "A page to read or a form: give it one good width",
+        "Phones: show one panel at a time",
+        "The navigation of an app: use Sidebar"
+      ],
+      "rules": [
+        "The parent needs a height",
+        "Name what the handle changes in label",
+        "Give storageKey, or people set the size again every day"
+      ],
+      "keywords": [
+        "split",
+        "splitter",
+        "resize",
+        "pane",
+        "divider",
+        "gutter",
+        "layout"
+      ],
+      "looks": {
+        "*": "primer dark"
+      },
+      "source": "registry/components/ui/resizable-panels.tsx",
+      "demo": "registry/demos/resizable-panels.tsx",
+      "demos": [
+        "QueryTool"
+      ],
+      "exports": [
+        "ResizablePanels"
+      ],
+      "props": "ResizablePanels: label, orientation?: 'horizontal'|'vertical', defaultSize?, min?, max?, collapsible?, storageKey?, onSizeChange?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "A recorded session as text: prompt, command and output, where copy takes only the commands.",
+      "useWhen": [
+        "Showing what a command line tool prints, in docs or on its site",
+        "A short walk through several commands with their results"
+      ],
+      "avoidWhen": [
+        "One install command: use Install command",
+        "Source code: use Code block",
+        "Live output that keeps growing: use Log viewer"
+      ],
+      "rules": [
+        "Paste real output. Do not invent numbers the tool never printed",
+        "Replay only once per page, where the session is the loud thing"
+      ],
+      "keywords": [
+        "shell",
+        "console",
+        "bash",
+        "cli",
+        "session",
+        "command line",
+        "asciinema"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "WhatWentWrong": "primer dark"
+      },
+      "source": "registry/components/ui/terminal.tsx",
+      "demo": "registry/demos/terminal.tsx",
+      "demos": [
+        "Replay",
+        "WhatWentWrong",
+        "OneLine"
+      ],
+      "exports": [
+        "Terminal"
+      ],
+      "props": "Terminal: steps: {command?, output?, tone?: 'default'|'success'|'warning'|'error', prompt?}[], title?, prompt?, replay?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "avatar",
       "title": "Avatar",
       "kind": "ui",

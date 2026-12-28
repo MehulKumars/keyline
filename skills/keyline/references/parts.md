@@ -62,6 +62,20 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `tree`: A file tree with full keyboard support.
   - Tree: items: {id, name}[], label, defaultExpanded?: string[], selected?, defaultSelected?, onSelect?
 
+**Developer**
+- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
+  - BuildSteps: steps: {id, name, state: 'waiting'|'running'|'done'|'failed'|'skipped', seconds?, output?, note?}[], onRetry?
+- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+  - JsonView: value, name?, defaultDepth?, searchable?
+- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+  - KeyValues: label, value: {id, name, value}[], onValueChange, disabled?
+- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+  - LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, empty?
+- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+  - ResizablePanels: label, orientation?: 'horizontal'|'vertical', defaultSize?, min?, max?, collapsible?, storageKey?, onSizeChange?
+- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
+  - Terminal: steps: {command?, output?, tone?: 'default'|'success'|'warning'|'error', prompt?}[], title?, prompt?, replay?
+
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
   - Avatar: name, src?, size?

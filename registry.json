@@ -3406,6 +3406,149 @@
       ]
     },
     {
+      "name": "build-steps",
+      "type": "registry:ui",
+      "title": "Build steps",
+      "description": "The steps of one run with their times and folded output. The step that failed is open and can be retried.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/build-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/build-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-view",
+      "type": "registry:ui",
+      "title": "JSON view",
+      "description": "Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/json-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/json-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-values",
+      "type": "registry:ui",
+      "title": "Key values",
+      "description": "Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/key-values.tsx",
+          "type": "registry:ui",
+          "target": "@ui/key-values.tsx"
+        }
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:ui",
+      "title": "Log viewer",
+      "description": "Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/log-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/log-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.",
+      "categories": [
+        "developer"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/resizable-panels.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A recorded session as text: prompt, command and output, where copy takes only the commands.",
+      "categories": [
+        "developer"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/terminal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/terminal.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

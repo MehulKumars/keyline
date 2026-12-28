@@ -96,6 +96,14 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `timeline`: Events in order, with time, icon and detail.
 - `tree`: A file tree with full keyboard support.
 
+**Developer**
+- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
+
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
 - `badge`: A short label for a state or a count, quiet by default, in six tones.

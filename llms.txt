@@ -25,6 +25,12 @@
 - [Table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
 - [Timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
 - [Tree](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
+- [Build steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/build-steps.tsx): The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- [JSON view](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/json-view.tsx): Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- [Key values](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/key-values.tsx): Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- [Log viewer](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/log-viewer.tsx): Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- [Resizable panels](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/resizable-panels.tsx): Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- [Terminal](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/terminal.tsx): A recorded session as text: prompt, command and output, where copy takes only the commands.
 - [Avatar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
 - [Badge](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
 - [Card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
