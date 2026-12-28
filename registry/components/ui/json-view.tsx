@@ -34,7 +34,8 @@ const PAGE = 100
 const LONG = 160
 const isBranch = (value: Json): value is Json[] | { [key: string]: Json } =>
   value !== null && typeof value === 'object'
-const pathOf = (parent: string, key: string, inList: boolean) =>
+/** `order.items[0]`, or `order["x-id"]` when the key could not be written after a point. */
+export const jsonPath = (parent: string, key: string, inList: boolean) =>
   inList
     ? `${parent}[${key}]`
     : /^[A-Za-z_$][\w$]*$/.test(key)
@@ -64,7 +65,7 @@ function branches(value: Json, path: string, depth: number, limit: number, into:
   if (!isBranch(value) || depth >= limit) return into
   into.add(path)
   for (const [key, child] of Object.entries(value)) {
-    branches(child, pathOf(path, key, Array.isArray(value)), depth + 1, limit, into)
+    branches(child, jsonPath(path, key, Array.isArray(value)), depth + 1, limit, into)
   }
   return into
 }
@@ -84,7 +85,7 @@ function matches(
   let inside = false
   if (isBranch(value)) {
     for (const [key, child] of Object.entries(value)) {
-      if (matches(child, pathOf(path, key, Array.isArray(value)), key, find, hits, open)) inside = true
+      if (matches(child, jsonPath(path, key, Array.isArray(value)), key, find, hits, open)) inside = true
     }
     if (inside) open.add(path)
   }
@@ -152,7 +153,7 @@ export function JsonView({
       if (!entries || !(open.has(path) || found?.above.has(path))) return
       const limit = (pages[path] ?? 1) * PAGE
       for (const [key, child] of entries.slice(0, limit)) {
-        const next = pathOf(path, key, Array.isArray(item))
+        const next = jsonPath(path, key, Array.isArray(item))
         if (found && !found.hits.has(next) && !found.above.has(next) && !found.hits.has(path)) continue
         add(child, next, path, key, depth + 1)
       }

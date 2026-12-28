@@ -92,8 +92,9 @@ export function ResizablePanels({
 
   function press(event: KeyboardEvent) {
     const step = event.shiftKey ? 10 : 2
-    const less = across ? 'ArrowLeft' : 'ArrowUp'
-    const more = across ? 'ArrowRight' : 'ArrowDown'
+    const rtl = across && getComputedStyle(event.currentTarget).direction === 'rtl'
+    const less = across ? (rtl ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp'
+    const more = across ? (rtl ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown'
     if (event.key === less) change(size - step <= min && size > min ? min : size - step)
     else if (event.key === more) change(size === 0 ? min : size + step)
     else if (event.key === 'Home') change(min)

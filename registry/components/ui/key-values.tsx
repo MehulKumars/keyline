@@ -21,22 +21,19 @@ export interface KeyValuesProps extends Omit<ComponentProps<'fieldset'>, 'onChan
   disabled?: boolean
 }
 
-/** Reads the text of a .env file: comments, `export`, quotes and `\n` inside double quotes. */
+/** Reads the text of a .env file: comments, `export`, quotes over several lines and `\n` inside double quotes. */
 export function parseEnv(text: string): { name: string; value: string }[] {
-  const line = /^[ \t]*(?:export[ \t]+)?([\w.-]+)[ \t]*=[ \t]*("(?:\\.|[^"\\])*"|'[^']*'|[^\r\n]*)/gm
-  return [...text.matchAll(line)].map(([, name = '', raw = '']) => {
-    if (raw.startsWith('"') && raw.endsWith('"') && raw.length > 1) {
-      return {
-        name,
-        value: raw
-          .slice(1, -1)
-          .replace(/\\n/g, '\n')
-          .replace(/\\(["\\])/g, '$1'),
-      }
-    }
-    if (raw.startsWith("'") && raw.endsWith("'") && raw.length > 1) return { name, value: raw.slice(1, -1) }
-    return { name, value: raw.replace(/\s+#.*$/, '').trim() }
-  })
+  const line =
+    /^[ \t]*(?:export[ \t]+)?([\w.-]+)[ \t]*=(?:[ \t]*(?:"((?:\\[^]|[^"\\])*)"|'([^']*)')|([^\r\n]*))/gm
+  const signs: Record<string, string> = { n: '\n', r: '\r', t: '\t', '"': '"', '\\': '\\' }
+  return [...text.matchAll(line)].map(([, name = '', double, single, plain = '']) => ({
+    name,
+    value:
+      double?.replace(/\\(.)/g, (all, sign: string) => signs[sign] ?? all) ??
+      single ??
+      // Only a # after a space starts a comment, so CHANNEL=#berths keeps its value.
+      plain.replace(/\s+#.*$/, '').trim(),
+  }))
 }
 
 /** What is wrong with each row, by id. Use it before saving too. An untouched last row is fine. */

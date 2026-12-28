@@ -14,6 +14,7 @@ import {
   type ReactNode,
   useDeferredValue,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -77,7 +78,39 @@ function Marked({ text, find }: { text: string; find: string }) {
   return [...parts, text.slice(from)]
 }
 
-/** Reads thousands of lines without slowing down: only the lines on screen are in the page. */
+/** The row at this height, or the number of rows when it is below the last one. */
+function rowAt(count: number, y: number, starts: ArrayLike<number> | null) {
+  if (!starts) return Math.min(count, Math.max(0, Math.floor(y / ROW)))
+  let low = 0
+  let high = count
+  while (low < high) {
+    const middle = (low + high) >> 1
+    if ((starts[middle + 1] ?? 0) <= y) low = middle + 1
+    else high = middle
+  }
+  return low
+}
+
+/**
+ * The first row to draw and the one after the last, with some spare on both sides.
+ * `starts` says where each row begins, and the end of the last one, when heights differ.
+ */
+export function visibleRows(
+  count: number,
+  top: number,
+  height: number,
+  starts: ArrayLike<number> | null = null,
+): [first: number, end: number] {
+  return [
+    Math.max(0, rowAt(count, top, starts) - SPARE),
+    Math.min(count, rowAt(count, top + height, starts) + 1 + SPARE),
+  ]
+}
+
+/**
+ * Reads thousands of lines without slowing down: only the lines on screen are in the page.
+ * Arrow keys choose a line, Shift chooses more, Ctrl or Command with C copies them.
+ */
 export function LogViewer({
   lines,
   label,
@@ -87,15 +120,19 @@ export function LogViewer({
   className,
   ...props
 }: LogViewerProps) {
+  const id = useId()
   const box = useRef<HTMLDivElement>(null)
+  /** The keyboard moved last, so the line it is on has to stay in view. */
+  const byKey = useRef(false)
   const [shown, setShown] = useState<LogLevel[]>([])
   const [search, setSearch] = useState('')
   const [hit, setHit] = useState(0)
   const [wrap, setWrap] = useState(defaultWrap)
   const [follow, setFollow] = useState(live)
   const [view, setView] = useState({ top: 0, height: 480 })
-  /** Numbers of the first and last chosen line, in the whole log. */
+  /** Where choosing began and the line it has reached, as numbers in the whole log. */
   const [chosen, setChosen] = useState<[number, number] | null>(null)
+  const [copied, setCopied] = useState<'yes' | 'failed' | null>(null)
   /** Real heights of wrapped lines, by line number. Lines not seen yet count as one row. */
   const [tall, setTall] = useState<Record<number, number>>({})
   const find = useDeferredValue(search.trim().toLowerCase())
@@ -129,19 +166,7 @@ export function LogViewer({
   const startOf = (i: number) => (starts ? (starts[i] ?? 0) : i * ROW)
   const total = startOf(rows.length)
 
-  function rowAt(y: number) {
-    if (!starts) return Math.floor(y / ROW)
-    let low = 0
-    let high = rows.length
-    while (low < high) {
-      const middle = (low + high) >> 1
-      if ((starts[middle + 1] ?? 0) <= y) low = middle + 1
-      else high = middle
-    }
-    return low
-  }
-  const first = Math.max(0, Math.min(rowAt(view.top), rows.length) - SPARE)
-  const last = Math.min(rows.length, rowAt(view.top + view.height) + SPARE)
+  const [first, last] = visibleRows(rows.length, view.top, view.height, starts)
 
   useEffect(() => {
     const element = box.current
@@ -170,10 +195,23 @@ export function LogViewer({
     if (follow && box.current) box.current.scrollTop = box.current.scrollHeight
   }, [follow, total])
 
+  // Runs again when heights change, because wrapped lines are only known once they were drawn.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follows the line and the heights
+  useLayoutEffect(() => {
+    const element = box.current
+    if (!byKey.current || !chosen || !element) return
+    const row = rows.findIndex((each) => each.index === chosen[1])
+    if (row === -1) return
+    const end = startOf(row + 1)
+    if (startOf(row) < element.scrollTop) element.scrollTop = startOf(row)
+    else if (end > element.scrollTop + element.clientHeight) element.scrollTop = end - element.clientHeight
+  }, [chosen, starts])
+
   function goTo(row: number) {
     const element = box.current
     if (!element) return
     setFollow(false)
+    byKey.current = false
     element.scrollTop = Math.max(0, startOf(row) - element.clientHeight / 2 + ROW)
   }
   function step(by: number) {
@@ -183,16 +221,70 @@ export function LogViewer({
     goTo(hits[next] ?? 0)
   }
 
-  function choose(event: MouseEvent, index: number) {
-    setChosen((old) => {
-      if (event.shiftKey && old) return [old[0], index]
-      return old && old[0] === index && old[1] === index ? null : [index, index]
-    })
+  function choose(next: [number, number] | null) {
+    setChosen(next)
+    setCopied(null)
+  }
+  function click(event: MouseEvent) {
+    const number = (event.target as Element).closest('[data-number]')
+    if (!number) return
+    const index = Number(number.closest<HTMLElement>('[data-line]')?.dataset.line)
+    byKey.current = false
+    setFollow(false)
+    if (event.shiftKey && chosen) choose([chosen[0], index])
+    else choose(chosen?.[0] === index && chosen[1] === index ? null : [index, index])
+  }
+  function move(by: number, extend: boolean) {
+    let row = by
+    if (chosen) {
+      // The line may be hidden by a level now. Then it goes on from the next one that is shown.
+      const at = rows.findIndex((each) => each.index >= chosen[1])
+      row += at === -1 ? rows.length : at
+    } else if (Number.isFinite(by)) {
+      row = rowAt(rows.length, by > 0 ? view.top + ROW - 1 : view.top + view.height - ROW, starts)
+    }
+    row = Math.max(0, Math.min(rows.length - 1, row))
+    const index = rows[row]?.index
+    if (index === undefined) return
+    byKey.current = true
+    setFollow(live && row === rows.length - 1)
+    choose([extend && chosen ? chosen[0] : index, index])
+  }
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(picked.map((row) => asText(row.line)).join('\n'))
+      setCopied('yes')
+    } catch {
+      setCopied('failed')
+    }
+  }
+  function press(event: KeyboardEvent) {
+    const command = event.ctrlKey || event.metaKey
+    const page = Math.max(1, Math.floor(view.height / ROW) - 1)
+    if (command && event.key.toLowerCase() === 'c') {
+      // Words marked with the mouse are what the person means to copy.
+      if (!chosen || getSelection()?.toString()) return
+      copy()
+    } else if (command && event.key.toLowerCase() === 'a') {
+      const ends = [rows[0]?.index, rows.at(-1)?.index]
+      byKey.current = false
+      if (ends[0] !== undefined && ends[1] !== undefined) choose([ends[0], ends[1]])
+    } else if (event.altKey || command) return
+    else if (event.key === 'ArrowDown') move(1, event.shiftKey)
+    else if (event.key === 'ArrowUp') move(-1, event.shiftKey)
+    else if (event.key === 'PageDown') move(page, event.shiftKey)
+    else if (event.key === 'PageUp') move(-page, event.shiftKey)
+    else if (event.key === 'Home') move(Number.NEGATIVE_INFINITY, event.shiftKey)
+    else if (event.key === 'End') move(Number.POSITIVE_INFINITY, event.shiftKey)
+    else return
+    event.preventDefault()
   }
   const from = chosen ? Math.min(...chosen) : -1
   const to = chosen ? Math.max(...chosen) : -1
   const picked = chosen ? rows.filter((row) => row.index >= from && row.index <= to) : rows
   const width = String(lines.length).length
+  const amount = `${picked.length.toLocaleString('en')} ${picked.length === 1 ? 'line' : 'lines'}`
+  const drawn = chosen !== null && rows.slice(first, last).some((row) => row.index === chosen[1])
 
   return (
     <section
@@ -200,12 +292,12 @@ export function LogViewer({
       aria-label={label}
       className={cn('panel flex h-112 w-full min-w-0 flex-col overflow-hidden', className)}
       onKeyDown={(event: KeyboardEvent) => {
-        if (event.key === 'Escape') setChosen(null)
+        if (event.key === 'Escape') choose(null)
       }}
       {...props}
     >
       <div className="flex flex-wrap items-center gap-2 border-border border-b p-2">
-        <InputGroup className="h-control-sm min-w-52 flex-1">
+        <InputGroup className="h-control-sm min-w-52 flex-1 max-sm:basis-full">
           <InputGroupAddon>
             <MagnifyingGlassIcon />
           </InputGroupAddon>
@@ -253,7 +345,10 @@ export function LogViewer({
           aria-label="Levels to show"
           className="no-scrollbar min-w-0 flex-nowrap overflow-x-auto max-sm:flex-1"
           value={shown}
-          onValueChange={(value) => setShown(value as LogLevel[])}
+          onValueChange={(value) => {
+            setShown(value as LogLevel[])
+            setHit(0)
+          }}
         >
           {levels
             .filter((level) => counts[level] > 0)
@@ -280,7 +375,7 @@ export function LogViewer({
           <CopyButton
             disabled={rows.length === 0}
             value={picked.map((row) => asText(row.line)).join('\n')}
-            label={chosen ? `Copy ${picked.length} chosen lines` : 'Copy all lines shown'}
+            label={chosen ? `Copy ${amount}` : 'Copy all lines shown'}
           />
         </div>
       </div>
@@ -288,13 +383,25 @@ export function LogViewer({
       <div className="relative min-h-0 flex-1 bg-sunken">
         <div
           ref={box}
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard
+          // A list to choose from, so that screen readers pass the arrow keys on and read the line reached.
+          role={rows.length > 0 ? 'listbox' : 'group'}
           tabIndex={0}
-          role="log"
-          aria-label={label}
-          // Thousands of lines read aloud help nobody.
-          aria-live="off"
-          className="h-full overflow-auto overscroll-contain font-mono text-xs -outline-offset-2"
+          aria-label={`Lines of ${label}`}
+          aria-multiselectable={rows.length > 0 || undefined}
+          aria-activedescendant={drawn ? `${id}-${chosen[1]}` : undefined}
+          className={cn(
+            'group/log h-full overflow-auto overscroll-contain font-mono text-xs -outline-offset-2',
+            // The line it is on carries the focus ring then.
+            drawn && 'focus-visible:outline-none',
+          )}
+          onKeyDown={press}
+          onClick={click}
+          onWheel={() => {
+            byKey.current = false
+          }}
+          onPointerDown={() => {
+            byKey.current = false
+          }}
           onScroll={(event) => {
             const { scrollTop, clientHeight, scrollHeight } = event.currentTarget
             setView({ top: scrollTop, height: clientHeight })
@@ -313,7 +420,13 @@ export function LogViewer({
                   return (
                     <div
                       key={index}
+                      id={`${id}-${index}`}
+                      role="option"
+                      aria-selected={index >= from && index <= to}
+                      aria-posinset={first + i + 1}
+                      aria-setsize={rows.length}
                       data-line={index}
+                      data-cursor={chosen?.[1] === index || undefined}
                       data-chosen={(index >= from && index <= to) || undefined}
                       style={{ minHeight: ROW, lineHeight: `${ROW}px` }}
                       className={cn(
@@ -321,18 +434,17 @@ export function LogViewer({
                         line.level === 'error' && 'bg-destructive-soft hover:bg-destructive-soft',
                         isHit && 'shadow-[inset_2px_0_0_var(--warning)]',
                         'data-chosen:bg-brand-soft data-chosen:hover:bg-brand-soft',
+                        'group-focus-visible/log:data-cursor:outline-1 group-focus-visible/log:data-cursor:outline-ring group-focus-visible/log:data-cursor:-outline-offset-1',
                       )}
                     >
-                      <button
-                        type="button"
-                        tabIndex={-1}
-                        aria-label={`Line ${index + 1}`}
-                        className="shrink-0 select-none pl-3 text-right text-muted-foreground tabular-nums hover:text-foreground"
+                      <span
+                        data-number
+                        title="Choose this line. Shift chooses up to here"
+                        className="shrink-0 cursor-pointer select-none pl-3 text-right text-muted-foreground tabular-nums hover:text-foreground"
                         style={{ minWidth: `calc(${width}ch + 0.75rem)` }}
-                        onClick={(event) => choose(event, index)}
                       >
                         {index + 1}
-                      </button>
+                      </span>
                       {line.time && (
                         <span className="shrink-0 text-muted-foreground max-sm:hidden">{line.time}</span>
                       )}
@@ -362,15 +474,30 @@ export function LogViewer({
         )}
       </div>
 
-      <p className="flex justify-between gap-4 border-border border-t px-3 py-1.5 text-muted-foreground text-xs tabular-nums">
-        <span>
-          {chosen
-            ? `${picked.length} ${picked.length === 1 ? 'line' : 'lines'} chosen, Shift and click for a range`
-            : lines.length === 0
+      <p className="relative flex justify-between gap-4 border-border border-t px-3 py-1.5 text-muted-foreground text-xs tabular-nums">
+        <span className="min-w-0 truncate">
+          {copied === 'yes' && `${amount} copied`}
+          {copied === 'failed' && 'The browser did not allow copying. Use the copy button.'}
+          {!copied && chosen && (
+            <>
+              {amount} chosen
+              <span className="pointer-coarse:hidden max-sm:hidden">. Shift chooses more, Ctrl C copies</span>
+            </>
+          )}
+          {!chosen &&
+            (lines.length === 0
               ? 'No lines'
-              : `${rows.length.toLocaleString('en')} of ${lines.length.toLocaleString('en')} lines`}
+              : `${rows.length.toLocaleString('en')} of ${lines.length.toLocaleString('en')} lines`)}
         </span>
-        {live && lines.length > 0 && <span>{follow ? 'Following the end' : 'Paused where you are'}</span>}
+        {live && lines.length > 0 && (
+          <span className="shrink-0">{follow ? 'Following the end' : 'Paused where you are'}</span>
+        )}
+        {/* One line is read out by the list itself. */}
+        <span role="status" className="sr-only">
+          {chosen && copied === 'yes' && `${amount} copied`}
+          {chosen && copied === 'failed' && 'Could not copy'}
+          {chosen && !copied && picked.length !== 1 && `${amount} chosen`}
+        </span>
       </p>
     </section>
   )

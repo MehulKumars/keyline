@@ -1115,6 +1115,7 @@
         "Small"
       ],
       "exports": [
+        "jsonPath",
         "JsonView"
       ],
       "props": "JsonView: value, name?, defaultDepth?, searchable?",
@@ -1221,6 +1222,7 @@
         "NothingYet"
       ],
       "exports": [
+        "visibleRows",
         "LogViewer"
       ],
       "props": "LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, defaultWrap?, empty?",
