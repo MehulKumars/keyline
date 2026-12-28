@@ -326,10 +326,10 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
           <span
             className={cn(
               'flex items-center gap-1.5',
-              alarms.length && 'font-semibold text-destructive-text',
+              alarms.length ? 'font-semibold text-destructive-text' : 'text-muted-foreground',
             )}
           >
-            <WarningCircleIcon aria-hidden weight="fill" className="size-4" />
+            {alarms.length > 0 && <WarningCircleIcon aria-hidden weight="fill" className="size-4" />}
             {alarms.length} {alarms.length === 1 ? 'alarm' : 'alarms'}
           </span>
           <span className={cn('text-muted-foreground', watch.length && 'text-warning-text')}>
@@ -377,10 +377,13 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <main className="min-h-0 overflow-y-auto p-px">
           {state === 'loading' ? (
-            <div aria-busy="true" className="grid grid-cols-2 gap-px sm:grid-cols-3 xl:grid-cols-4">
+            <div
+              aria-busy="true"
+              className="grid min-h-full auto-rows-[minmax(8.5rem,1fr)] grid-cols-2 gap-px sm:grid-cols-3 xl:grid-cols-5"
+            >
               <span className="sr-only">Loading tanks</span>
-              {Array.from({ length: 16 }, (_, i) => (
-                <div key={i} className="grid h-36 content-between p-3 outline outline-border">
+              {Array.from({ length: 15 }, (_, i) => (
+                <div key={i} className="grid content-between p-3 outline outline-border">
                   <Skeleton shape="text" className="w-20" />
                   <Skeleton className="h-9 w-24" />
                 </div>
@@ -485,6 +488,11 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
           aria-label="What happened"
           className="min-h-0 overflow-y-auto border-t p-4 lg:border-t-0 lg:border-l"
         >
+          {loud.length > 0 && state !== 'loading' && (
+            <Button className="mb-5 w-full" onClick={() => loud[0] && acknowledge(loud[0].id)}>
+              Take the {loud[0]?.id} alarm
+            </Button>
+          )}
           <h2 className="pb-2 font-semibold text-sm">Today</h2>
           {state === 'loading' ? (
             <Skeleton shape="text" lines={6} />
@@ -499,16 +507,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
                 </li>
               ))}
             </ol>
-          )}
-          {loud.length > 0 && state !== 'loading' && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="mt-5 w-full"
-              onClick={() => loud[0] && acknowledge(loud[0].id)}
-            >
-              Take the {loud[0]?.id} alarm
-            </Button>
           )}
         </aside>
       </div>
@@ -544,7 +542,7 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
             {tank.mode === 'alarm' && (
               <SheetFooter>
                 <Button disabled={tank.acknowledged} onClick={() => acknowledge(tank.id)}>
-                  {tank.acknowledged ? 'You have it' : 'I am on it'}
+                  {tank.acknowledged ? 'Alarm taken' : 'Take the alarm'}
                 </Button>
               </SheetFooter>
             )}
