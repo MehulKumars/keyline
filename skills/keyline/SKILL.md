@@ -36,6 +36,8 @@ For each thing on the page, `find_parts` with what it should do, then `get_part`
 
 ## 4. Compose with real content
 
+On a landing page the first screen shows the product doing its job: `hero-demo` with a small working or honest example. `hero-statement` is for things that cannot be shown.
+
 Write the real words first, then arrange them. Order by what matters to the reader, not by what the last page had. One loud thing, everything else quiet.
 
 - Use the project's own names, pictures and data. If something is missing, leave the section out or write an obvious placeholder. Never invent customers, numbers or reviews.
