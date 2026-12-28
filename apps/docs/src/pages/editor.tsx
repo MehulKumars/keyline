@@ -101,6 +101,7 @@ export default function EditorPage() {
 
   return (
     <main id="main" className="lg:grid lg:grid-cols-[21rem_minmax(0,1fr)]">
+      <h1 className="sr-only">Theme editor</h1>
       <div className="sticky top-14 z-10 flex border-b bg-background p-2 lg:hidden">
         <ToggleGroup
           aria-label="Show"
@@ -120,7 +121,6 @@ export default function EditorPage() {
         )}
       >
         <div className="flex items-center gap-1 border-b p-3">
-          <h1 className="sr-only">Theme editor</h1>
           <Input
             aria-label="Name of the theme"
             value={spec.title}

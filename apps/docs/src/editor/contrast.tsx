@@ -1,6 +1,6 @@
 import type { Tokens } from '@tokens/build-theme'
 import { type Measured, measurePairs } from '@tokens/pairs'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 const NAMES: Record<string, string> = {
@@ -39,8 +39,20 @@ function Cell({ pair, tokens }: { pair: Measured; tokens: Tokens }) {
 }
 
 /** Measured on the finished colours, not on what was asked for. */
-export function Contrast({ light, dark }: { light: Tokens; dark: Tokens }) {
+export function Contrast(now: { light: Tokens; dark: Tokens }) {
   const [all, setAll] = useState(false)
+  const box = useRef<HTMLElement>(null)
+  const [seen, setSeen] = useState(false)
+  const [{ light, dark }, setShown] = useState(now)
+  // Measuring every pair takes a moment, so while a slider moves it only happens in view.
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => setSeen(e?.isIntersecting ?? false))
+    if (box.current) watch.observe(box.current)
+    return () => watch.disconnect()
+  }, [])
+  useEffect(() => {
+    if (seen) setShown({ light: now.light, dark: now.dark })
+  }, [seen, now.light, now.dark])
   const [l, d] = useMemo(() => [measurePairs(light), measurePairs(dark)], [light, dark])
   const pairs = [...l, ...d]
   const failed = pairs.filter((p) => p.ratio < p.needs)
@@ -49,7 +61,7 @@ export function Contrast({ light, dark }: { light: Tokens; dark: Tokens }) {
     .map((pair, i) => ({ pair, other: d[i] as Measured, name: NAMES[`${pair.text}/${pair.surface}`] }))
     .filter((r) => all || r.name)
   return (
-    <section aria-labelledby="contrast" className="mx-auto w-full max-w-3xl px-5 py-14">
+    <section ref={box} aria-labelledby="contrast" className="mx-auto w-full max-w-3xl px-5 py-14">
       <h2 id="contrast" className="type-display text-2xl">
         {failed.length ? `${failed.length} pairs are hard to read` : 'Everything can be read'}
       </h2>
