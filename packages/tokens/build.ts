@@ -35,7 +35,9 @@ themes.forEach((spec, i) => {
   const own = `[data-theme="${spec.id}"]`
   const light =
     i === 0 ? `:root, ${own}, .light${own}, .dark .light${own}` : `${own}, .light${own}, .dark .light${own}`
-  const dark = i === 0 ? `.dark, .dark ${own}, .dark${own}` : `.dark ${own}, .dark${own}`
+  // The last one lets a single section go dark on a light page: <section class="dark">.
+  const dark =
+    i === 0 ? `.dark, .dark ${own}, .dark${own}` : `.dark ${own}, .dark${own}, ${own} .dark:not([data-theme])`
   all.push(
     `/* ${spec.title}: ${spec.look} */\n${light} {\n  color-scheme: light;\n${lines(t.shape)}\n${lines(t.light)}\n}\n${dark} {\n  color-scheme: dark;\n${lines(t.dark)}\n}`,
   )

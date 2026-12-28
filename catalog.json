@@ -96,6 +96,53 @@
       ]
     },
     {
+      "name": "logo",
+      "title": "Logo",
+      "kind": "ui",
+      "group": "Brand",
+      "summary": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "useWhen": [
+        "The product's own name in a header, sidebar, footer or on a sign-in page",
+        "Only the mark fits, such as a collapsed sidebar: pass markOnly, the name stays for screen readers"
+      ],
+      "avoidWhen": [
+        "Outside a web page, such as a README, email or PDF: use lockup-light.svg from the brand kit",
+        "A person or a workspace picture: use Avatar",
+        "Icons beside labels in menus and buttons: use a Phosphor icon"
+      ],
+      "rules": [
+        "The mark is an inline SVG that draws with currentColor and has no empty space in its viewBox",
+        "On a coloured surface use tone=\"plain\"",
+        "In a header, wrap it in the link to the home page",
+        "Once per screen, twice if the footer repeats it"
+      ],
+      "keywords": [
+        "brand",
+        "mark",
+        "wordmark",
+        "lockup",
+        "header",
+        "name"
+      ],
+      "source": "registry/components/ui/logo.tsx",
+      "demo": "registry/demos/logo.tsx",
+      "demos": [
+        "Names",
+        "InHeader",
+        "Sizes",
+        "OnColor"
+      ],
+      "exports": [
+        "Logo"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
       "name": "area-chart",
       "title": "Area chart",
       "kind": "ui",
@@ -858,6 +905,50 @@
       "exports": [
         "DescriptionList",
         "DescriptionItem"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "prose",
+      "title": "Prose",
+      "kind": "ui",
+      "group": "Display",
+      "summary": "Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.",
+      "useWhen": [
+        "Showing Markdown, MDX or text from an editor or CMS",
+        "Articles, lessons, docs, release notes, legal pages"
+      ],
+      "avoidWhen": [
+        "Interface text such as labels and settings: use the text sizes directly",
+        "Comparing records in an app: use Table",
+        "Code people copy: put a Code block inside the prose"
+      ],
+      "rules": [
+        "Put the text straight inside, without wrapper elements: the styles reach direct children",
+        "size lg for one long article, base for docs and lessons",
+        "face display only in Folio, where the headline face is a book face",
+        "A quote inside a figure is a pull quote; a bare blockquote quotes a source"
+      ],
+      "keywords": [
+        "typography",
+        "article",
+        "markdown",
+        "mdx",
+        "rich text",
+        "blog",
+        "content"
+      ],
+      "source": "registry/components/ui/prose.tsx",
+      "demo": "registry/demos/prose.tsx",
+      "demos": [
+        "Article",
+        "Guide"
+      ],
+      "exports": [
+        "Prose"
       ],
       "needs": [
         "cn"
@@ -3333,6 +3424,1334 @@
       ]
     },
     {
+      "name": "contours",
+      "title": "Contours",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+      "useWhen": [
+        "Travel, outdoors, maps, weather, land",
+        "Telling several places apart when there is no photo: one seed for each"
+      ],
+      "avoidWhen": [
+        "A real map or a real photo exists: show that",
+        "Data with real heights: draw a chart",
+        "Behind body text without calm"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Use the same seed for the same thing every time",
+        "Brand tone only on small areas"
+      ],
+      "keywords": [
+        "topographic",
+        "map",
+        "lines",
+        "terrain",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/contours.tsx",
+      "demo": "registry/demos/contours.tsx",
+      "demos": [
+        "RouteHeader",
+        "Places"
+      ],
+      "exports": [
+        "Contours"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "crop-marks",
+      "title": "Crop marks",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+      "useWhen": [
+        "Previews of something that will be printed: posters, cards, labels, books",
+        "Framing one picture on a page about design or print"
+      ],
+      "avoidWhen": [
+        "Around ordinary cards or sections",
+        "More than one per screen"
+      ],
+      "rules": [
+        "The parent needs relative and isolate and padding of at least the bleed"
+      ],
+      "keywords": [
+        "print",
+        "registration",
+        "proof",
+        "frame",
+        "bleed"
+      ],
+      "source": "registry/components/backgrounds/crop-marks.tsx",
+      "demo": "registry/demos/crop-marks.tsx",
+      "demos": [
+        "PrintProof"
+      ],
+      "exports": [
+        "CropMarks"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "dimensions",
+      "title": "Dimensions",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+      "useWhen": [
+        "Planners and configurators: shelves, prints, windows, rooms",
+        "Documentation that shows how large a part is"
+      ],
+      "avoidWhen": [
+        "Sizes that are known but not drawn to scale: write them in a table",
+        "Decoration around things nobody measures"
+      ],
+      "rules": [
+        "Say the size in text as well when it matters, the lines are hidden from screen readers",
+        "Use format to turn pixels into the unit of the reader"
+      ],
+      "keywords": [
+        "blueprint",
+        "measure",
+        "size",
+        "ruler",
+        "width",
+        "height"
+      ],
+      "source": "registry/components/backgrounds/dimensions.tsx",
+      "demo": "registry/demos/dimensions.tsx",
+      "demos": [
+        "ShelfPlanner"
+      ],
+      "exports": [
+        "Dimensions"
+      ],
+      "needs": [
+        "cn",
+        "use-box"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hatching",
+      "title": "Hatching",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+      "useWhen": [
+        "Marking what is not available: sold, closed, no data, blocked days",
+        "A narrow strip or margin that should read as empty on purpose",
+        "Real section drawings and material keys"
+      ],
+      "avoidWhen": [
+        "Whole pages or anything larger than a panel",
+        "Meaning that is only in the pattern: add a word",
+        "A loading state: use Skeleton"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Give text on top a plain background of its own",
+        "Use plain unless the material is meant"
+      ],
+      "keywords": [
+        "pattern",
+        "stripes",
+        "unavailable",
+        "diagonal lines",
+        "section"
+      ],
+      "source": "registry/components/backgrounds/hatching.tsx",
+      "demo": "registry/demos/hatching.tsx",
+      "demos": [
+        "Plots",
+        "WallSection"
+      ],
+      "exports": [
+        "Hatching"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "keylines",
+      "title": "Keylines",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+      "useWhen": [
+        "The top of a site about design, tools, type or building things",
+        "Showing how a logo or icon is made: put it inside as the child",
+        "An empty panel that should look prepared, not forgotten"
+      ],
+      "avoidWhen": [
+        "Subjects that have nothing to do with drawing or making: use Contours for places, or nothing",
+        "Apps people work in all day: use no background",
+        "Behind text without calm set to that side"
+      ],
+      "rules": [
+        "The parent needs relative and isolate, except when it has a child",
+        "One per page",
+        "Set draw to false when the page already has a Reveal"
+      ],
+      "keywords": [
+        "grid",
+        "guides",
+        "construction",
+        "logo",
+        "blueprint",
+        "geometry",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/keylines.tsx",
+      "demo": "registry/demos/keylines.tsx",
+      "demos": [
+        "OpeningScreen",
+        "AroundAMark",
+        "AroundAButton"
+      ],
+      "exports": [
+        "Keylines"
+      ],
+      "needs": [
+        "cn",
+        "surface",
+        "use-box"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "relief",
+      "title": "Relief",
+      "kind": "background",
+      "group": "Surfaces",
+      "summary": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+      "useWhen": [
+        "One closing band or one cover that should feel like an object",
+        "Paper, print, packaging, jewellery, music"
+      ],
+      "avoidWhen": [
+        "More than two on a page: each one is a running canvas",
+        "Behind long text: use a plain bg-sunken",
+        "Screens people work in"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Move the centre away from the text with at, and keep depth under 0.4 there"
+      ],
+      "keywords": [
+        "shader",
+        "webgl",
+        "emboss",
+        "paper",
+        "texture",
+        "3d"
+      ],
+      "source": "registry/components/backgrounds/relief.tsx",
+      "demo": "registry/demos/relief.tsx",
+      "demos": [
+        "ClosingBand",
+        "Papers"
+      ],
+      "exports": [
+        "Relief"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "article-header",
+      "title": "Article header",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?",
+      "useWhen": [
+        "The top of a blog post, essay or case study",
+        "A page where date, author and reading time help someone decide"
+      ],
+      "avoidWhen": [
+        "The top of a product page: use a hero block",
+        "Docs and lessons, which bring their own title: use Docs layout or Lesson layout"
+      ],
+      "rules": [
+        "Put it in a max-w-5xl container, so the facts line up with Table of contents beside the text below",
+        "The summary says what the reader gets, it does not repeat the title"
+      ],
+      "keywords": [
+        "blog",
+        "post",
+        "byline",
+        "title",
+        "author",
+        "essay"
+      ],
+      "source": "registry/components/blocks/article-header.tsx",
+      "demo": "registry/demos/article-header.tsx",
+      "demos": [
+        "WithPicture",
+        "PlainText"
+      ],
+      "exports": [
+        "ArticleHeader"
+      ],
+      "needs": [
+        "avatar",
+        "cn",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "article-list",
+      "title": "Article list",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?",
+      "useWhen": [
+        "A blog or notes index",
+        "The latest writing on a home page or portfolio"
+      ],
+      "avoidWhen": [
+        "Projects with pictures: use Project index or Project grid",
+        "Release notes: use Changelog entry"
+      ],
+      "rules": [
+        "Feature one post or none",
+        "Leave summaries out when the titles already say enough"
+      ],
+      "keywords": [
+        "blog",
+        "posts",
+        "writing",
+        "index",
+        "news",
+        "notes"
+      ],
+      "source": "registry/components/blocks/article-list.tsx",
+      "demo": "registry/demos/article-list.tsx",
+      "demos": [
+        "Workshop",
+        "OnlyTheList"
+      ],
+      "exports": [
+        "ArticleList"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "changelog-entry",
+      "title": "Changelog entry",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?",
+      "useWhen": [
+        "A changelog or release notes page",
+        "A What is new panel, with one entry"
+      ],
+      "avoidWhen": [
+        "Activity in an app: use Timeline",
+        "Announcing one thing on every page: use Announcement bar"
+      ],
+      "rules": [
+        "The title says what people can do now, not the version number",
+        "List only the kinds that have something in them"
+      ],
+      "keywords": [
+        "release notes",
+        "version",
+        "updates",
+        "whats new",
+        "history"
+      ],
+      "source": "registry/components/blocks/changelog-entry.tsx",
+      "demo": "registry/demos/changelog-entry.tsx",
+      "demos": [
+        "MapEditor"
+      ],
+      "exports": [
+        "ChangelogEntry"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "docs-layout",
+      "title": "Docs layout",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "Docs screen with all pages on the left, one page of text, its sections on the right and search on top.",
+      "useWhen": [
+        "Documentation, help centres, handbooks",
+        "Reference people enter from a search and leave again"
+      ],
+      "avoidWhen": [
+        "Something taken in order with progress: use Lesson layout",
+        "An app with its own tools in the sidebar: use Sidebar"
+      ],
+      "rules": [
+        "Put a Prose part inside",
+        "onSearch should open a Command palette with all pages",
+        "Group pages by when people need them, not by how the code is split"
+      ],
+      "keywords": [
+        "documentation",
+        "help",
+        "manual",
+        "sidebar",
+        "search",
+        "guide"
+      ],
+      "source": "registry/components/blocks/docs-layout.tsx",
+      "demo": "registry/demos/docs-layout.tsx",
+      "demos": [
+        "HelpPages"
+      ],
+      "exports": [
+        "DocsLayout"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "kbd",
+        "link",
+        "sheet",
+        "table-of-contents"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "exercise",
+      "title": "Exercise",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.",
+      "useWhen": [
+        "Checking understanding inside a lesson or an article",
+        "A short quiz at the end of a chapter"
+      ],
+      "avoidWhen": [
+        "Collecting opinions or data: use Form",
+        "Graded tests: the answers are in the page source"
+      ],
+      "rules": [
+        "Give every wrong option a why that points at the mistake",
+        "The explanation says why it is right, even when it was solved",
+        "Use Quiz for two to six questions"
+      ],
+      "keywords": [
+        "quiz",
+        "question",
+        "test",
+        "learning",
+        "multiple choice",
+        "practice"
+      ],
+      "source": "registry/components/blocks/exercise.tsx",
+      "demo": "registry/demos/exercise.tsx",
+      "demos": [
+        "OneQuestion",
+        "WriteCode",
+        "ShortQuiz"
+      ],
+      "exports": [
+        "Exercise",
+        "Quiz"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "radio-group",
+        "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "lesson-layout",
+      "title": "Lesson layout",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.",
+      "useWhen": [
+        "Courses and tutorials that are taken in order",
+        "When the reader should try something while reading"
+      ],
+      "avoidWhen": [
+        "Reference people search in: use Docs layout",
+        "A single article: use Article header with Prose"
+      ],
+      "rules": [
+        "One lesson, one goal. Say it in the goal line",
+        "Put an Exercise in aside, not a second text"
+      ],
+      "keywords": [
+        "course",
+        "learning",
+        "tutorial",
+        "education",
+        "progress",
+        "curriculum"
+      ],
+      "source": "registry/components/blocks/lesson-layout.tsx",
+      "demo": "registry/demos/lesson-layout.tsx",
+      "demos": [
+        "MusicCourse"
+      ],
+      "exports": [
+        "LessonLayout"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "progress",
+        "sheet"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "title": "Table of contents",
+      "kind": "block",
+      "group": "Reading",
+      "summary": "The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.",
+      "useWhen": [
+        "A page with four or more headings that people come back to",
+        "Articles, guides, legal texts"
+      ],
+      "avoidWhen": [
+        "Moving between pages: use Docs layout or Sidebar",
+        "Views of the same thing: use Tabs"
+      ],
+      "rules": [
+        "Every item needs a heading with the same id on the page",
+        "Give it lg:sticky lg:top-14 lg:self-start in a side column",
+        "Do not put it in a parent with overflow hidden, or it will not stick"
+      ],
+      "keywords": [
+        "toc",
+        "on this page",
+        "scrollspy",
+        "anchors",
+        "sections"
+      ],
+      "source": "registry/components/blocks/table-of-contents.tsx",
+      "demo": "registry/demos/table-of-contents.tsx",
+      "demos": [
+        "BesideText"
+      ],
+      "exports": [
+        "TableOfContents"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "dropdown-menu"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "onboarding-steps",
+      "title": "Onboarding steps",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.",
+      "useWhen": [
+        "Two to four things the product cannot work without",
+        "The first minutes after signing up"
+      ],
+      "avoidWhen": [
+        "Tasks people do over days: use Setup checklist",
+        "One short form: use Form",
+        "Showing progress of a process they do not fill in: use Stepper"
+      ],
+      "rules": [
+        "Mark every step that can wait as optional",
+        "Nothing typed is lost when going back"
+      ],
+      "keywords": [
+        "wizard",
+        "setup",
+        "multi-step form",
+        "welcome",
+        "first run"
+      ],
+      "source": "registry/components/blocks/onboarding-steps.tsx",
+      "demo": "registry/demos/onboarding-steps.tsx",
+      "demos": [
+        "BakeryOrders"
+      ],
+      "exports": [
+        "OnboardingSteps"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "form"
+      ],
+      "packages": []
+    },
+    {
+      "name": "reset-password",
+      "title": "Reset password",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Two halves: asking for a link by email, and choosing the new password the link opens. Answers \"I cannot get in, what now?\"",
+      "useWhen": [
+        "Someone forgot their password",
+        "The page a reset link leads to, also when the link is too old"
+      ],
+      "avoidWhen": [
+        "Changing a known password inside settings: use Settings section with Password field"
+      ],
+      "rules": [
+        "Give the same answer for known and unknown addresses"
+      ],
+      "keywords": [
+        "forgot password",
+        "new password",
+        "recovery",
+        "link expired",
+        "auth"
+      ],
+      "source": "registry/components/blocks/reset-password.tsx",
+      "demo": "registry/demos/reset-password.tsx",
+      "demos": [
+        "AskForLink",
+        "LinkSent",
+        "ChooseNewOne",
+        "OldLink"
+      ],
+      "exports": [
+        "ResetPassword",
+        "NewPassword"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "label",
+        "password-field"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign in",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Asks for the email first, then only for the password or the code that account needs. Answers \"how did I sign in here again?\"",
+      "useWhen": [
+        "People come back with different ways in: password, code or a provider",
+        "You can look up an address before asking for a password"
+      ],
+      "avoidWhen": [
+        "Creating an account: use Sign up",
+        "Confirming an address or a payment with a code: use Verify code",
+        "The whole page around it: use Sign-in page"
+      ],
+      "rules": [
+        "Every problem says what to do next",
+        "Do not say whether an address has an account if that is private in your product: always answer password"
+      ],
+      "keywords": [
+        "login",
+        "log in",
+        "password",
+        "oauth",
+        "sso",
+        "passkey",
+        "auth"
+      ],
+      "source": "registry/components/blocks/sign-in.tsx",
+      "demo": "registry/demos/sign-in.tsx",
+      "demos": [
+        "EmailFirst",
+        "PasswordStep",
+        "TooManyTries"
+      ],
+      "exports": [
+        "SignIn"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "password-field",
+        "verify-code"
+      ],
+      "packages": []
+    },
+    {
+      "name": "sign-up",
+      "title": "Sign up",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "An email and a password with its rule shown while typing. Answers \"how much do you want from me before I can start?\"",
+      "useWhen": [
+        "Creating an account in a product people can try at once"
+      ],
+      "avoidWhen": [
+        "Coming back: use Sign in",
+        "Asking about the team, role or preferences: do it after, with Onboarding steps"
+      ],
+      "rules": [
+        "Ask only what is needed in the first minute",
+        "When the address is taken, link to signing in"
+      ],
+      "keywords": [
+        "register",
+        "create account",
+        "join",
+        "password strength",
+        "auth"
+      ],
+      "source": "registry/components/blocks/sign-up.tsx",
+      "demo": "registry/demos/sign-up.tsx",
+      "demos": [
+        "BirdingLog",
+        "AlreadyRegistered"
+      ],
+      "exports": [
+        "SignUp"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "password-field",
+        "sign-in"
+      ],
+      "packages": []
+    },
+    {
+      "name": "verify-code",
+      "title": "Verify code",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Boxes for a one-time code that send themselves, with a countdown for a new one. Answers \"where is my code and what if it does not work?\"",
+      "useWhen": [
+        "Confirming an email or phone number",
+        "A second step after the password"
+      ],
+      "avoidWhen": [
+        "Only the boxes, inside your own form: use OTP field",
+        "Sending a link instead of a code: see Reset password"
+      ],
+      "rules": [
+        "Say where the code was sent and offer to correct it",
+        "A wrong code clears the boxes, an expired one changes the button"
+      ],
+      "keywords": [
+        "otp",
+        "2fa",
+        "two-factor",
+        "one-time code",
+        "sms",
+        "confirm"
+      ],
+      "source": "registry/components/blocks/verify-code.tsx",
+      "demo": "registry/demos/verify-code.tsx",
+      "demos": [
+        "ByEmail",
+        "WrongCode",
+        "ExpiredCode"
+      ],
+      "exports": [
+        "VerifyCode"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "otp-field"
+      ],
+      "packages": []
+    },
+    {
+      "name": "announcement-bar",
+      "title": "Announcement bar",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One sentence of news above the header, with a link and a way to close it that is remembered. Answers \"did something change that matters to me?\"",
+      "useWhen": [
+        "News that changes what a visitor does today: new hours, an end date, a release",
+        "You were about to put a badge above the headline"
+      ],
+      "avoidWhen": [
+        "Something is wrong right now: use Alert",
+        "Feedback after a click: use Toast",
+        "News nobody needs to act on: put it in the changelog"
+      ],
+      "rules": [
+        "One sentence and one link",
+        "Give remember a new name for every new message",
+        "Take it down when it is old"
+      ],
+      "keywords": [
+        "banner",
+        "news",
+        "notice",
+        "top bar",
+        "promo"
+      ],
+      "source": "registry/components/blocks/announcement-bar.tsx",
+      "demo": "registry/demos/announcement-bar.tsx",
+      "demos": [
+        "CanBeClosed",
+        "AlwaysThere"
+      ],
+      "exports": [
+        "AnnouncementBar"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "closing-action",
+      "title": "Closing action",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+      "useWhen": [
+        "The end of a landing page",
+        "People like the thing but do not click: the reasons are written down here"
+      ],
+      "avoidWhen": [
+        "Many detailed questions: use Questions",
+        "Opening a page: use a hero"
+      ],
+      "rules": [
+        "The button has the same words as at the top",
+        "Say what the next screen is and how long it takes",
+        "Worries in the words people really use, answers in one line"
+      ],
+      "keywords": [
+        "cta",
+        "call to action",
+        "final section",
+        "objections",
+        "sign up"
+      ],
+      "source": "registry/components/blocks/closing-action.tsx",
+      "demo": "registry/demos/closing-action.tsx",
+      "demos": [
+        "CronWatcher",
+        "Short"
+      ],
+      "exports": [
+        "ClosingAction"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-demo",
+      "title": "Hero demo",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
+      "useWhen": [
+        "The core of the product can run in the page: a calculator, an editor, a planner, a converter",
+        "People understand it faster by trying than by reading"
+      ],
+      "avoidWhen": [
+        "The product needs an account or real data before it makes sense: use Hero statement",
+        "The thing is a game, a film or a place: use Hero media"
+      ],
+      "rules": [
+        "The slot takes a real, working piece, never a screenshot or a fake window",
+        "Start it half done, so there is something to change",
+        "The title says what it is in one line. No slogan",
+        "Keep the primary button of the page out of the demo"
+      ],
+      "keywords": [
+        "hero",
+        "landing",
+        "opening",
+        "live demo",
+        "interactive",
+        "product"
+      ],
+      "source": "registry/components/blocks/hero-demo.tsx",
+      "demo": "registry/demos/hero-demo.tsx",
+      "demos": [
+        "RoomBooker"
+      ],
+      "exports": [
+        "HeroDemo"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-media",
+      "title": "Hero media",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers \"what does it feel like?\"",
+      "useWhen": [
+        "Games, films, music, places, food: things chosen by how they feel",
+        "You have a strong still or a silent loop with room for words on one side"
+      ],
+      "avoidWhen": [
+        "The picture is a screenshot of software: use Hero demo",
+        "You have no real picture: use Hero statement"
+      ],
+      "rules": [
+        "Set calm to the side of the picture where nothing important is",
+        "Use tone=\"page\" for bright pictures and tone=\"dark\" for dark ones",
+        "Videos: autoPlay, muted, loop, playsInline and a poster, and show the poster only when reduced motion is on",
+        "Keep the title to the name or up to five words"
+      ],
+      "keywords": [
+        "hero",
+        "image",
+        "video",
+        "full bleed",
+        "game",
+        "film",
+        "cover"
+      ],
+      "source": "registry/components/blocks/hero-media.tsx",
+      "demo": "registry/demos/hero-media.tsx",
+      "demos": [
+        "GamePage"
+      ],
+      "exports": [
+        "HeroMedia"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hero-statement",
+      "title": "Hero statement",
+      "kind": "block",
+      "group": "Site",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "useWhen": [
+        "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
+        "There is no good picture yet"
+      ],
+      "avoidWhen": [
+        "People can try it on the page: use Hero demo",
+        "A picture says more than a sentence: use Hero media"
+      ],
+      "rules": [
+        "A full sentence with a verb, 12 to 25 words, about this product only",
+        "Do not colour single words",
+        "Put price, platforms and limits in the second column"
+      ],
+      "keywords": [
+        "hero",
+        "landing",
+        "opening",
+        "headline",
+        "text",
+        "typography"
+      ],
+      "source": "registry/components/blocks/hero-statement.tsx",
+      "demo": "registry/demos/hero-statement.tsx",
+      "demos": [
+        "BirdingLog",
+        "OnlyTheSentence"
+      ],
+      "exports": [
+        "HeroStatement"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "site-footer",
+      "title": "Site footer",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers \"is there anything else, and who is behind this?\"",
+      "useWhen": [
+        "The bottom of any public website",
+        "You want the page to end on a sentence people remember"
+      ],
+      "avoidWhen": [
+        "Inside an app: leave the footer out",
+        "The last push to act: use Closing action, and put this after it"
+      ],
+      "rules": [
+        "Link only to pages that exist",
+        "Write a closing line that could belong to no other product, or pass your mark",
+        "Keep the note to one line: who made it, the licence or the address"
+      ],
+      "keywords": [
+        "footer",
+        "links",
+        "copyright",
+        "bottom"
+      ],
+      "source": "registry/components/blocks/site-footer.tsx",
+      "demo": "registry/demos/site-footer.tsx",
+      "demos": [
+        "ClosingLine",
+        "WithMark"
+      ],
+      "exports": [
+        "SiteFooter"
+      ],
+      "needs": [
+        "cn",
+        "link"
+      ],
+      "packages": []
+    },
+    {
+      "name": "site-header",
+      "title": "Site header",
+      "kind": "block",
+      "group": "Site",
+      "summary": "The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers \"where am I and where can I go?\"",
+      "useWhen": [
+        "The top of any public website, with up to about five links",
+        "Pages where one action must stay in reach on phones as well"
+      ],
+      "avoidWhen": [
+        "An app with many sections: use Sidebar",
+        "Links that open panels of more links: put a Navigation menu in the bar",
+        "A single landing page with nothing to go to: only place the logo"
+      ],
+      "rules": [
+        "One action, with the same words as the hero and the closing section",
+        "Set current on the page the visitor is on",
+        "Turn sticky on for long pages only"
+      ],
+      "keywords": [
+        "navbar",
+        "navigation",
+        "header",
+        "menu",
+        "top bar"
+      ],
+      "source": "registry/components/blocks/site-header.tsx",
+      "demo": "registry/demos/site-header.tsx",
+      "demos": [
+        "WhileScrolling",
+        "OnThePage"
+      ],
+      "exports": [
+        "SiteHeader"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "sheet"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "article-page",
+      "title": "Article page",
+      "kind": "page",
+      "group": "Reading",
+      "theme": "folio",
+      "summary": "A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.",
+      "useWhen": [
+        "A blog post, essay or technical write-up",
+        "A studio or project blog"
+      ],
+      "avoidWhen": [
+        "Reference people look things up in: use Docs page",
+        "Showing finished work: use Case study page"
+      ],
+      "rules": [
+        "Drawn for the Folio theme. In other themes set face to sans on Prose",
+        "Replace the content object and ArticleBody, keep the order"
+      ],
+      "keywords": [
+        "blog",
+        "post",
+        "essay",
+        "writing"
+      ],
+      "source": "registry/components/pages/article-page.tsx",
+      "demo": "registry/demos/article-page.tsx",
+      "demos": [
+        "GameStudioBlog"
+      ],
+      "exports": [
+        "ArticlePage"
+      ],
+      "needs": [
+        "article-header",
+        "article-list",
+        "code-block",
+        "link",
+        "prose",
+        "table-of-contents"
+      ],
+      "packages": []
+    },
+    {
+      "name": "changelog-page",
+      "title": "Changelog page",
+      "kind": "page",
+      "group": "Reading",
+      "theme": "primer",
+      "summary": "All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.",
+      "useWhen": [
+        "The changelog or What is new page of a product"
+      ],
+      "avoidWhen": [
+        "Activity of people inside an app: use Timeline",
+        "One announcement: use Announcement bar"
+      ],
+      "rules": [
+        "Say what people can do now, not what was merged",
+        "Give a picture only to a release that changes how the product looks or works"
+      ],
+      "keywords": [
+        "releases",
+        "release notes",
+        "updates",
+        "history"
+      ],
+      "source": "registry/components/pages/changelog-page.tsx",
+      "demo": "registry/demos/changelog-page.tsx",
+      "demos": [
+        "AppReleases"
+      ],
+      "exports": [
+        "ChangelogPage"
+      ],
+      "needs": [
+        "button",
+        "changelog-entry",
+        "kbd",
+        "link",
+        "slider"
+      ],
+      "packages": []
+    },
+    {
+      "name": "docs-page",
+      "title": "Docs page",
+      "kind": "page",
+      "group": "Reading",
+      "theme": "primer",
+      "summary": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
+      "useWhen": [
+        "Documentation of a library, API or command line tool",
+        "A help centre"
+      ],
+      "avoidWhen": [
+        "A course with an order and progress: use Lesson page",
+        "The front page of a project: use Open source page"
+      ],
+      "rules": [
+        "Drawn for the Primer theme",
+        "Feed nav from your files, so the list and the search never disagree"
+      ],
+      "keywords": [
+        "documentation",
+        "api",
+        "reference",
+        "manual"
+      ],
+      "source": "registry/components/pages/docs-page.tsx",
+      "demo": "registry/demos/docs-page.tsx",
+      "demos": [
+        "LibraryDocs"
+      ],
+      "exports": [
+        "forecast",
+        "DocsPage"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "code-block",
+        "command",
+        "docs-layout",
+        "prose",
+        "tabs"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "larder"
+      ]
+    },
+    {
+      "name": "lesson-page",
+      "title": "Lesson page",
+      "kind": "page",
+      "group": "Reading",
+      "theme": "folio",
+      "summary": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
+      "useWhen": [
+        "A learning platform or an online course",
+        "A tutorial that asks the reader to answer something"
+      ],
+      "avoidWhen": [
+        "Docs people search in: use Docs page",
+        "A single article: use Article page"
+      ],
+      "rules": [
+        "Drawn for the Folio theme",
+        "Let people try the thing inside the text before you ask about it"
+      ],
+      "keywords": [
+        "course",
+        "learning platform",
+        "tutorial",
+        "quiz",
+        "education"
+      ],
+      "source": "registry/components/pages/lesson-page.tsx",
+      "demo": "registry/demos/lesson-page.tsx",
+      "demos": [
+        "ProgrammingCourse"
+      ],
+      "exports": [
+        "LessonPage"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "code-block",
+        "exercise",
+        "field",
+        "input",
+        "lesson-layout",
+        "prose"
+      ],
+      "packages": []
+    },
+    {
+      "name": "sign-in-page",
+      "title": "Sign-in page",
+      "kind": "page",
+      "group": "Sign in",
+      "summary": "The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.",
+      "useWhen": [
+        "A product with public information people check before signing in, such as opening hours or free slots"
+      ],
+      "avoidWhen": [
+        "Signing in inside a dialog: use Sign in alone",
+        "Nothing public to show: centre Sign in on an empty page"
+      ],
+      "rules": [
+        "The board must be true and live, or leave it out",
+        "The form never waits for the board"
+      ],
+      "keywords": [
+        "login page",
+        "auth page",
+        "landing"
+      ],
+      "source": "registry/components/pages/sign-in-page.tsx",
+      "demo": "registry/demos/sign-in-page.tsx",
+      "demos": [
+        "RehearsalRooms",
+        "BoardLoading",
+        "WrongPassword"
+      ],
+      "exports": [
+        "signInContent",
+        "SignInPage"
+      ],
+      "needs": [
+        "cn",
+        "sign-in",
+        "skeleton"
+      ],
+      "packages": []
+    },
+    {
+      "name": "use-box",
+      "title": "useBox",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "The width, height and corner radius of an element, kept up to date.",
+      "useWhen": [
+        "Drawing something that must fit the real size of an element"
+      ],
+      "avoidWhen": [
+        "Changing layout by size: use container queries in CSS"
+      ],
+      "keywords": [
+        "resize",
+        "measure",
+        "size",
+        "resizeobserver"
+      ],
+      "source": "registry/hooks/use-box.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useBox"
+      ],
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "use-theme",
       "title": "useTheme",
       "kind": "hook",
@@ -3424,6 +4843,37 @@
       "needs": [],
       "packages": [
         "motion"
+      ]
+    },
+    {
+      "name": "surface",
+      "title": "Surface",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+      "useWhen": [
+        "Writing your own background so it behaves like the others"
+      ],
+      "avoidWhen": [
+        "Using a background: they already include it"
+      ],
+      "keywords": [
+        "background",
+        "tone",
+        "mask",
+        "seed",
+        "random"
+      ],
+      "source": "registry/lib/surface.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "surface",
+        "random"
+      ],
+      "needs": [],
+      "packages": [
+        "class-variance-authority"
       ]
     },
     {

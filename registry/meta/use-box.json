@@ -1,0 +1,10 @@
+{
+  "name": "use-box",
+  "title": "useBox",
+  "kind": "hook",
+  "group": "Hooks",
+  "summary": "The width, height and corner radius of an element, kept up to date.",
+  "useWhen": ["Drawing something that must fit the real size of an element"],
+  "avoidWhen": ["Changing layout by size: use container queries in CSS"],
+  "keywords": ["resize", "measure", "size", "resizeobserver"]
+}

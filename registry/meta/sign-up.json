@@ -1,0 +1,14 @@
+{
+  "name": "sign-up",
+  "title": "Sign up",
+  "kind": "block",
+  "group": "Sign in",
+  "summary": "An email and a password with its rule shown while typing. Answers \"how much do you want from me before I can start?\"",
+  "useWhen": ["Creating an account in a product people can try at once"],
+  "avoidWhen": [
+    "Coming back: use Sign in",
+    "Asking about the team, role or preferences: do it after, with Onboarding steps"
+  ],
+  "rules": ["Ask only what is needed in the first minute", "When the address is taken, link to signing in"],
+  "keywords": ["register", "create account", "join", "password strength", "auth"]
+}
