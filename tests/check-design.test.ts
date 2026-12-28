@@ -187,11 +187,17 @@ const cases: Record<string, { bad: string[]; good: string[]; file?: string }> = 
     good: [page('<p>12 teams share this board</p>')],
   },
   'two-primaries': {
-    bad: [page('<Button>Save</Button><Button variant="primary">Publish</Button>')],
+    bad: [
+      page('<Button>Save</Button><Button variant="primary">Publish</Button>'),
+      page('<Button>Save</Button>{ready && <p><Button>Publish</Button></p>}'),
+      page('{a ? <p>One</p> : <p>Two</p>}<Button>Save</Button>{b ? <Button>Go</Button> : null}'),
+    ],
     good: [
       page('<Button>Save</Button><Button variant="outline">Publish</Button>'),
       page('<Button>Buy</Button><p>Two weeks to return it</p><Button>Buy</Button>'),
       page('<Button>Edit</Button><DialogContent><Button>Save</Button></DialogContent>'),
+      page('{old ? (<Button>Send a new code</Button>) : (<p><Button>Continue</Button></p>)}'),
+      'export function A() {\n  if (sent) return <p><Button>Open mail</Button></p>\n  return <p><Button>Send</Button></p>\n}\n',
     ],
   },
 }
