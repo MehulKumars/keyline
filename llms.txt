@@ -46,6 +46,16 @@
 - [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
 - [Toggle](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
 - [Toggle group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
+- [Accordion](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
+- [Breadcrumb](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
+- [Collapsible](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
+- [Kbd](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
+- [Link](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
+- [Navigation menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
+- [Pagination](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
+- [Scroll area](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
+- [Tabs](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/tabs.tsx): Switches between a few views of the same thing, with an indicator that slides.
+- [Toolbar](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toolbar.tsx): A row of controls for the thing you are working on, one stop for Tab.
 - [Alert dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
 - [Context menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
 - [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.

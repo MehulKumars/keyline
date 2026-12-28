@@ -1665,6 +1665,378 @@
       ]
     },
     {
+      "name": "accordion",
+      "title": "Accordion",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Headings that open to show their answer.",
+      "useWhen": [
+        "Questions and answers",
+        "Long settings that most people skip"
+      ],
+      "avoidWhen": [
+        "Content everyone needs: just show it",
+        "A single section: use Collapsible"
+      ],
+      "keywords": [
+        "faq",
+        "expand",
+        "disclosure"
+      ],
+      "source": "registry/components/ui/accordion.tsx",
+      "demo": "registry/demos/accordion.tsx",
+      "demos": [
+        "Questions",
+        "WithPlus"
+      ],
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "The path to this page, with the middle folded into a menu when it is long.",
+      "useWhen": [
+        "Nested folders, categories or settings three or more deep"
+      ],
+      "avoidWhen": [
+        "A flat site with one level: leave it out",
+        "Steps in a process: use a numbered flow"
+      ],
+      "keywords": [
+        "path",
+        "trail",
+        "hierarchy"
+      ],
+      "source": "registry/components/ui/breadcrumb.tsx",
+      "demo": "registry/demos/breadcrumb.tsx",
+      "demos": [
+        "DeepFolder",
+        "ShortPath"
+      ],
+      "exports": [
+        "Breadcrumb"
+      ],
+      "needs": [
+        "cn",
+        "dropdown-menu"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "One block that can be shown or hidden.",
+      "useWhen": [
+        "Advanced options",
+        "A long detail under a summary"
+      ],
+      "avoidWhen": [
+        "Several headings: use Accordion"
+      ],
+      "keywords": [
+        "expand",
+        "show more",
+        "disclosure"
+      ],
+      "source": "registry/components/ui/collapsible.tsx",
+      "demo": "registry/demos/collapsible.tsx",
+      "demos": [
+        "MoreSettings"
+      ],
+      "exports": [
+        "Collapsible",
+        "CollapsibleTrigger",
+        "CollapsibleContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A keyboard key, drawn as a key.",
+      "useWhen": [
+        "Shortcut help and hints beside actions"
+      ],
+      "avoidWhen": [
+        "Code or commands: use a code element",
+        "Inside a menu item: use DropdownMenuShortcut"
+      ],
+      "keywords": [
+        "keyboard",
+        "shortcut",
+        "key"
+      ],
+      "source": "registry/components/ui/kbd.tsx",
+      "demo": "registry/demos/kbd.tsx",
+      "demos": [
+        "Shortcuts"
+      ],
+      "exports": [
+        "Kbd",
+        "KbdGroup"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "link",
+      "title": "Link",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A text link, inline or quiet, with an optional mark for leaving the site.",
+      "useWhen": [
+        "Links in sentences, lists and footers"
+      ],
+      "avoidWhen": [
+        "The main action of a screen: use Button",
+        "A button that only looks like a link: use Button variant link"
+      ],
+      "keywords": [
+        "anchor",
+        "href",
+        "external"
+      ],
+      "source": "registry/components/ui/link.tsx",
+      "demo": "registry/demos/link.tsx",
+      "demos": [
+        "InText",
+        "Quiet"
+      ],
+      "exports": [
+        "Link"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation menu",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A site header menu whose panel changes size as you move between items.",
+      "useWhen": [
+        "Site headers with groups of pages"
+      ],
+      "avoidWhen": [
+        "Actions on an object: use Dropdown menu",
+        "App navigation: use Sidebar",
+        "Three plain links: write links"
+      ],
+      "rules": [
+        "Collapse into a Sheet or Drawer on phones"
+      ],
+      "keywords": [
+        "header",
+        "navbar",
+        "mega menu"
+      ],
+      "source": "registry/components/ui/navigation-menu.tsx",
+      "demo": "registry/demos/navigation-menu.tsx",
+      "demos": [
+        "SiteHeader"
+      ],
+      "exports": [
+        "NavigationMenu",
+        "NavigationMenuList",
+        "NavigationMenuItem",
+        "NavigationMenuTrigger",
+        "NavigationMenuContent",
+        "NavigationMenuLink",
+        "NavigationMenuTopLink"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Page numbers with previous and next, shortened on phones.",
+      "useWhen": [
+        "Long tables or search results where people return to a place"
+      ],
+      "avoidWhen": [
+        "Feeds read top to bottom: use a Load more button",
+        "Under about thirty rows: show them all"
+      ],
+      "rules": [
+        "Give hrefFor on public pages"
+      ],
+      "keywords": [
+        "pages",
+        "next",
+        "previous"
+      ],
+      "source": "registry/components/ui/pagination.tsx",
+      "demo": "registry/demos/pagination.tsx",
+      "demos": [
+        "Orders",
+        "FewPages"
+      ],
+      "exports": [
+        "Pagination"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll area",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A scrolling box with a thin bar that appears when needed.",
+      "useWhen": [
+        "A list in a card, menu or side panel"
+      ],
+      "avoidWhen": [
+        "The page itself: let the browser scroll it"
+      ],
+      "rules": [
+        "Give it a height"
+      ],
+      "keywords": [
+        "scrollbar",
+        "overflow",
+        "fade"
+      ],
+      "source": "registry/components/ui/scroll-area.tsx",
+      "demo": "registry/demos/scroll-area.tsx",
+      "demos": [
+        "ReleaseNotes",
+        "Sideways"
+      ],
+      "exports": [
+        "ScrollArea"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Switches between a few views of the same thing, with an indicator that slides.",
+      "useWhen": [
+        "Two to six views at one level",
+        "A pill switch for day, week, month"
+      ],
+      "avoidWhen": [
+        "Steps that must be done in order: use a numbered flow",
+        "Moving between pages of a site: use Navigation menu or Sidebar",
+        "Picking a value in a form: use Radio group"
+      ],
+      "keywords": [
+        "tab",
+        "segmented",
+        "views"
+      ],
+      "source": "registry/components/ui/tabs.tsx",
+      "demo": "registry/demos/tabs.tsx",
+      "demos": [
+        "ProjectSections",
+        "ViewSwitch"
+      ],
+      "exports": [
+        "Tabs",
+        "TabsList",
+        "TabsTab",
+        "TabsPanel"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "title": "Toolbar",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A row of controls for the thing you are working on, one stop for Tab.",
+      "useWhen": [
+        "Editors, canvases and table actions"
+      ],
+      "avoidWhen": [
+        "One or two buttons: use Button",
+        "Switching views: use Tabs"
+      ],
+      "rules": [
+        "Icon buttons need aria-label"
+      ],
+      "keywords": [
+        "actions",
+        "editor",
+        "formatting"
+      ],
+      "source": "registry/components/ui/toolbar.tsx",
+      "demo": "registry/demos/toolbar.tsx",
+      "demos": [
+        "TextEditor"
+      ],
+      "exports": [
+        "Toolbar",
+        "ToolbarButton",
+        "ToolbarGroup",
+        "ToolbarSeparator"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "alert-dialog",
       "title": "Alert dialog",
       "kind": "ui",
