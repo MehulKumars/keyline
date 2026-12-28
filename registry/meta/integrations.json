@@ -1,0 +1,18 @@
+{
+  "name": "integrations",
+  "title": "Integrations",
+  "kind": "block",
+  "group": "App",
+  "summary": "Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.",
+  "useWhen": ["The page in settings where other services are connected"],
+  "avoidWhen": [
+    "Keys for developers: use a table with Copy button",
+    "Showing off partners on a site: use Logo row"
+  ],
+  "rules": [
+    "Say what a service does for the person, not what it is",
+    "List what stops and what stays before someone disconnects",
+    "Say since when something is broken and what was missed"
+  ],
+  "keywords": ["connections", "apps", "oauth", "connect", "services", "plugins"]
+}

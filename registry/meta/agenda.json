@@ -1,0 +1,21 @@
+{
+  "name": "agenda",
+  "title": "Agenda",
+  "kind": "block",
+  "group": "App",
+  "summary": "Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.",
+  "useWhen": [
+    "The first screen of someone whose day is made of appointments",
+    "A side panel next to other work"
+  ],
+  "avoidWhen": [
+    "Finding a free time in a week: use Week view",
+    "The shape of a whole month: use Month view",
+    "Steps that already happened: use Timeline"
+  ],
+  "rules": [
+    "Give the event that is on now one action, not three",
+    "Write the place the way people say it, with the door to use"
+  ],
+  "keywords": ["calendar", "today", "schedule", "day", "upcoming", "events"]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "edit-grid",
+  "title": "Edit grid",
+  "kind": "block",
+  "group": "App",
+  "summary": "A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.",
+  "useWhen": [
+    "People enter or correct many short values at once",
+    "Values come from a spreadsheet and go back to one"
+  ],
+  "avoidWhen": [
+    "Rows to read, sort and act on: use Data table",
+    "One record at a time: use Form",
+    "More than about 500 rows: load them in parts"
+  ],
+  "rules": [
+    "Give every column that can be wrong a check that says how to fix it",
+    "Lock columns that come from elsewhere",
+    "Enter moves down and Tab moves right while typing. When not typing, Tab leaves the grid",
+    "Save on its own or with one button, never per cell"
+  ],
+  "keywords": ["spreadsheet", "excel", "cells", "bulk edit", "inline edit", "paste", "sheet"],
+  "looks": {
+    "*": "chalkline"
+  }
+}

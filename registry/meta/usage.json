@@ -1,0 +1,18 @@
+{
+  "name": "usage",
+  "title": "Usage",
+  "kind": "block",
+  "group": "App",
+  "summary": "What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.",
+  "useWhen": ["A plan has limits that people can reach", "Costs or pauses that come with use"],
+  "avoidWhen": [
+    "Invoices and payment: use Billing",
+    "One amount without a period: use Meter",
+    "Use over months: use Area chart"
+  ],
+  "rules": [
+    "Always say what happens at the limit, as a full sentence",
+    "Storage and seats do not start again, so set stays"
+  ],
+  "keywords": ["quota", "limits", "metering", "plan", "consumption", "allowance"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "action-bar",
+  "title": "Action bar",
+  "kind": "ui",
+  "group": "Actions",
+  "summary": "Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.",
+  "useWhen": [
+    "A list, grid or board where several things can be selected",
+    "The same few actions for one or many"
+  ],
+  "avoidWhen": [
+    "Tools that are always there: use Toolbar",
+    "Saving a form: put the button in the form",
+    "Inside Data table: it has its own place for bulk actions"
+  ],
+  "rules": [
+    "Four actions at most",
+    "Offer Undo in a toast and ask first only for what cannot be undone",
+    "Leave room under the list so the bar never covers the last row"
+  ],
+  "keywords": ["bulk actions", "selection", "multi select", "floating bar", "batch"]
+}
