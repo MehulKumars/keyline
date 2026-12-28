@@ -1,0 +1,9 @@
+node_modules
+dist-site
+apps/docs/dist
+.vite
+*.log
+.DS_Store
+shots
+coverage
+.env*
