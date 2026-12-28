@@ -86,7 +86,10 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
     solid = solveLightness(solid, onSolid, 4.6, preferInk ? 'lighter' : 'darker')
   }
   // Hover always moves away from the label, so contrast can only improve.
-  const solidHover = fitGamut({ ...solid, l: solid.l + (preferInk ? 0.035 : -0.045) })
+  const solidHover = fitGamut({
+    ...solid,
+    l: Math.min(1, Math.max(0, solid.l + (preferInk ? 0.035 : -0.045))),
+  })
 
   const soft =
     mode === 'light'
@@ -109,7 +112,7 @@ export function role(seed: Oklch, neutral: Ramp, mode: Mode): Role {
  */
 const SERIES = {
   turn: [0, 253.5, 79.3, 207.3, 64.3],
-  light: [0.562, 0.552, 0.646, 0.461, 0.501],
+  light: [0.562, 0.534, 0.622, 0.461, 0.501],
   dark: [0.657, 0.67, 0.561, 0.585, 0.683],
 }
 
@@ -246,7 +249,7 @@ export function typeScale(spec: ThemeSpec) {
     // Small sizes shrink slowly so labels stay readable whatever the ratio.
     const size =
       power < 0
-        ? Math.max(base + power * 1.5, 12)
+        ? Math.max(base + power * 1.5, 12 + (power + 2) * 0.5)
         : power === 0
           ? base
           : base * (1.125 * ratio ** (power - 1))
@@ -270,8 +273,8 @@ export function shapeTokens(spec: ThemeSpec): Tokens {
   const r = spec.radius
   t.radius = px(r)
   // Capped, or a round theme turns checkboxes into radio buttons.
-  t['radius-xs'] = px(Math.min(5, Math.max(2, r * 0.5)))
-  t['radius-sm'] = px(Math.max(2, r * 0.75))
+  t['radius-xs'] = px(Math.min(5, r, Math.max(2, r * 0.5)))
+  t['radius-sm'] = px(Math.min(r, Math.max(2, r * 0.75)))
   t['radius-md'] = px(r)
   t['radius-lg'] = px(r * 1.25)
   t['radius-xl'] = px(r * 1.625)

@@ -57,7 +57,7 @@ The agent gets an index of every part, the design rules, a way to look parts up,
 
 ## Read more
 
-[Getting started](docs/getting-started.md), [without React](docs/without-react.md), [theming](docs/theming.md), [design rules](DESIGN.md), [building parts](docs/building-parts.md), [the plan](docs/plan.md).
+[Getting started](docs/getting-started.md), [recipes for twelve kinds of project](docs/recipes.md), [without React](docs/without-react.md), [theming](docs/theming.md), [design rules](DESIGN.md), [building parts](docs/building-parts.md), [the plan](docs/plan.md).
 
 ## Work on it
 

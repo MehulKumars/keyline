@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { themes } from '../../tokens/src/themes.ts'
-import type { Data, Part, Recipe } from './data.ts'
+import type { Data, Part, Project, Recipe } from './data.ts'
 
 const list = (s: string | undefined) =>
   (s ?? '')
@@ -24,6 +24,40 @@ export function readRecipes(md: string): Recipe[] {
         body: body.replace(/^(?:Words|Look for): .*\n+/gm, ''),
       }
     })
+}
+
+const DOCS = 'https://raw.githubusercontent.com/MehulKumars/keyline/main/docs'
+
+/**
+ * Reads the table in docs/recipes.md and the file behind each row. The prompt at the end of a recipe
+ * is for the owner to paste, so an agent does not get it.
+ */
+export function readProjects(
+  index: string,
+  read: (file: string) => string,
+  themes: string[],
+  parts: string[],
+): Project[] {
+  const rows = index.matchAll(/^\| \[(.+?)\]\(recipes\/(.+?\.md)\) \| (.+?) \| (.+?) \| (.+?) \|$/gm)
+  return [...rows].map(([, title = '', file = '', asked, theme = '', start = '']) => {
+    const body = read(file)
+      .replace(/^# .*\n+/, '')
+      .replace(/^## Prompt\n[\s\S]*/m, '')
+      .trim()
+    // What stands under "Leave out" is named so that nobody uses it.
+    const used = body.replace(/^## Leave out\n[\s\S]*?(?=^## )/m, '').replace(/```[\s\S]*?```/g, '')
+    const named = [start, ...used.matchAll(/`[a-z][a-z0-9-]*`/g)].map((m) => String(m).replaceAll('`', ''))
+    return {
+      title,
+      words: list(asked),
+      theme: themes.find((t) => t === theme.toLowerCase()) ?? '',
+      start: parts.find((p) => `\`${p}\`` === start) ?? '',
+      parts: [...new Set(named)].filter((n) => parts.includes(n)),
+      body: body
+        .replaceAll('](../', `](${DOCS}/`)
+        .replace(/\]\((?!https?:)([\w-]+\.md)/g, `](${DOCS}/recipes/$1`),
+    }
+  })
 }
 
 export function load(root: string): Data {
@@ -53,6 +87,12 @@ export function load(root: string): Data {
         css: read(`${dist}/css/${t.id}.css`),
       }
     }),
+    projects: readProjects(
+      read('docs/recipes.md'),
+      (file) => read(`docs/recipes/${file}`),
+      themes.map((t) => t.id),
+      parts.map((p) => p.name),
+    ),
     recipes: readRecipes(read('skills/keyline/references/pages.md')),
     design: read('DESIGN.md').replace(/^---\n[\s\S]*?\n---\n+/, ''),
     parts,

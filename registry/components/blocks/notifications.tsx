@@ -126,7 +126,7 @@ export function Notifications({
                             </span>
                           )}
                           <span className="grid min-w-0 gap-0.5">
-                            <span className={cn('wrap-break-word', !item.read && 'font-medium')}>
+                            <span className={cn('wrap-anywhere', !item.read && 'font-medium')}>
                               {item.title}
                             </span>
                             {item.detail && (

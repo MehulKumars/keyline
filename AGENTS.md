@@ -143,6 +143,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
@@ -171,6 +172,16 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
 - `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
 - `tooltip`: A short label that appears on hover or keyboard focus.
+
+**Phone**
+- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
+- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
+- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
+- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
 
 ### Motion
 
@@ -214,16 +225,31 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
 - `first-project`: A sheet of paper with the first line on it and a pencil.
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+- `message-sent`: A letter with a stamp and a fresh postmark.
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 
 **System**
 - `locked`: A closed padlock.
 - `not-found`: A signpost whose two signs are blank.
 - `offline`: A plug and a socket that are not connected.
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - `something-broke`: A pencil snapped in two.
 - `under-repair`: A striped barrier with two lamps.
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ### Blocks (page sections)
 
@@ -240,6 +266,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
+- `phone-stage`: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
@@ -354,6 +381,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 
+**Phone pages**
+- `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
+- `phone-detail`: One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
+- `phone-onboarding`: Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
+- `phone-paywall`: What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
+- `phone-profile`: One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
+- `phone-screenshots`: A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
+- `phone-search`: Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
+
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
@@ -389,10 +425,12 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.
