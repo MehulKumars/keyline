@@ -1,3 +1,5 @@
+'use client'
+
 import { MoonIcon, SunIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
 import { flushSync } from 'react-dom'

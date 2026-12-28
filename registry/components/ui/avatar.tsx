@@ -1,3 +1,5 @@
+'use client'
+
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
 import { Children, type ComponentProps, createContext, use } from 'react'
 import { cn } from '@/lib/cn'

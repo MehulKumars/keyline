@@ -1,3 +1,5 @@
+'use client'
+
 import { Field as FieldPrimitive } from '@base-ui/react/field'
 import type { ComponentProps } from 'react'
 import { controlClass } from '@/components/ui/input'

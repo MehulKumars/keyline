@@ -1,3 +1,5 @@
+'use client'
+
 import { CartesianGrid, Line, LineChart as Plot, XAxis, YAxis } from 'recharts'
 import {
   ChartContainer,

@@ -1,3 +1,5 @@
+'use client'
+
 import { Meter as MeterPrimitive } from '@base-ui/react/meter'
 import { WarningCircleIcon, WarningIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/cn'
