@@ -5469,6 +5469,7 @@
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/textarea"
       ],
       "files": [
@@ -5575,7 +5576,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/code-block",
-        "MehulKumars/keyline/copy-button"
+        "MehulKumars/keyline/copy-button",
+        "MehulKumars/keyline/kbd"
       ],
       "files": [
         {
@@ -5652,6 +5654,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
         "MehulKumars/keyline/popover"
       ],
       "files": [

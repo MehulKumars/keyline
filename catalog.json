@@ -4826,6 +4826,7 @@
         "avatar",
         "button",
         "cn",
+        "kbd",
         "textarea"
       ],
       "packages": []
@@ -5019,12 +5020,13 @@
       "exports": [
         "Chat"
       ],
-      "props": "Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?",
+      "props": "Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?",
       "needs": [
         "button",
         "cn",
         "code-block",
-        "copy-button"
+        "copy-button",
+        "kbd"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -5164,6 +5166,7 @@
         "form",
         "input",
         "input-group",
+        "kbd",
         "popover"
       ],
       "packages": [

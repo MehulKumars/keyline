@@ -7,7 +7,7 @@ import {
   MagnifyingGlassIcon,
   XIcon,
 } from '@phosphor-icons/react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -24,6 +24,7 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { Kbd } from '@/components/ui/kbd'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/cn'
 
@@ -103,6 +104,22 @@ export function FilterBar({
   className,
 }: FilterBarProps) {
   const [naming, setNaming] = useState(false)
+  const search = useRef<HTMLInputElement>(null)
+
+  // The / key goes to the search from anywhere on the page, except while typing.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey)
+        return
+      const at = event.target as HTMLElement
+      if (at.isContentEditable || at.closest?.('input, textarea, select, [role=dialog]')) return
+      event.preventDefault()
+      search.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const set = (part: Partial<FilterValue>) => onValueChange({ ...value, ...part })
   const pick = (id: string, on: string[]) => {
     const { [id]: _old, ...rest } = value.filters
@@ -180,11 +197,19 @@ export function FilterBar({
           </InputGroupAddon>
           <InputGroupInput
             type="search"
+            ref={search}
             aria-label={searchLabel}
+            aria-keyshortcuts="/"
             placeholder={searchLabel}
             value={value.query}
             onValueChange={(query) => set({ query })}
+            onKeyDown={(event) => event.key === 'Escape' && !value.query && event.currentTarget.blur()}
           />
+          {!value.query && (
+            <InputGroupAddon className="last:pr-1.5 max-sm:hidden pointer-coarse:hidden">
+              <Kbd>/</Kbd>
+            </InputGroupAddon>
+          )}
         </InputGroup>
 
         <DropdownMenu>
