@@ -1,0 +1,22 @@
+{
+  "name": "site-header",
+  "title": "Site header",
+  "kind": "block",
+  "group": "Site",
+  "summary": "The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers \"where am I and where can I go?\"",
+  "useWhen": [
+    "The top of any public website, with up to about five links",
+    "Pages where one action must stay in reach on phones as well"
+  ],
+  "avoidWhen": [
+    "An app with many sections: use Sidebar",
+    "Links that open panels of more links: put a Navigation menu in the bar",
+    "A single landing page with nothing to go to: only place the logo"
+  ],
+  "rules": [
+    "One action, with the same words as the hero and the closing section",
+    "Set current on the page the visitor is on",
+    "Turn sticky on for long pages only"
+  ],
+  "keywords": ["navbar", "navigation", "header", "menu", "top bar"]
+}

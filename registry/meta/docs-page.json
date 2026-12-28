@@ -1,0 +1,18 @@
+{
+  "name": "docs-page",
+  "title": "Docs page",
+  "kind": "page",
+  "group": "Reading",
+  "theme": "primer",
+  "summary": "One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.",
+  "useWhen": ["Documentation of a library, API or command line tool", "A help centre"],
+  "avoidWhen": [
+    "A course with an order and progress: use Lesson page",
+    "The front page of a project: use Open source page"
+  ],
+  "rules": [
+    "Drawn for the Primer theme",
+    "Feed nav from your files, so the list and the search never disagree"
+  ],
+  "keywords": ["documentation", "api", "reference", "manual"]
+}

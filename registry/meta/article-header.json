@@ -1,0 +1,20 @@
+{
+  "name": "article-header",
+  "title": "Article header",
+  "kind": "block",
+  "group": "Reading",
+  "summary": "Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?",
+  "useWhen": [
+    "The top of a blog post, essay or case study",
+    "A page where date, author and reading time help someone decide"
+  ],
+  "avoidWhen": [
+    "The top of a product page: use a hero block",
+    "Docs and lessons, which bring their own title: use Docs layout or Lesson layout"
+  ],
+  "rules": [
+    "Put it in a max-w-5xl container, so the facts line up with Table of contents beside the text below",
+    "The summary says what the reader gets, it does not repeat the title"
+  ],
+  "keywords": ["blog", "post", "byline", "title", "author", "essay"]
+}
