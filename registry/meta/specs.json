@@ -1,0 +1,18 @@
+{
+  "name": "specs",
+  "title": "Specs",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Facts as a two-column table of names and values, under a drawing if there is one. Answers \"will it fit, and what does it need?\"",
+  "useWhen": [
+    "Hardware, formats, limits, system requirements: facts with a value",
+    "People who already want it and check the details"
+  ],
+  "avoidWhen": [
+    "Features that need words: use Feature index",
+    "A record inside an app: use Description list",
+    "Comparing with others: use Comparison"
+  ],
+  "rules": ["Values with units, no adjectives", "The facts that stop people from buying come first"],
+  "keywords": ["specifications", "technical", "data sheet", "requirements", "dimensions"]
+}

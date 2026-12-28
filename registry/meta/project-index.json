@@ -1,0 +1,14 @@
+{
+  "name": "project-index",
+  "title": "Project index",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?",
+  "useWhen": [
+    "Three to eight projects with good names",
+    "A portfolio of a developer or designer whose work is hard to judge from thumbnails"
+  ],
+  "avoidWhen": ["Pictures say more than names: use Project grid", "One project in depth: use Case section"],
+  "rules": ["Names carry this, so keep them short", "Media fills a 4 by 3 frame"],
+  "keywords": ["portfolio", "work", "projects", "hover list"]
+}

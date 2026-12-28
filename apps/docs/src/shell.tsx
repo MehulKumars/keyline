@@ -13,6 +13,7 @@ import { ThemeMenu } from './theme-menu'
 const PLACES = [
   ['/parts', 'Parts'],
   ['/themes', 'Themes'],
+  ['/editor', 'Editor'],
   ['/guides', 'Guides'],
 ] as const
 

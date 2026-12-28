@@ -50,7 +50,7 @@ export function ArticleList({
     <section data-slot="article-list" className={cn('mx-auto w-full max-w-5xl', className)} {...props}>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
-          <Title className="type-display text-4xl">{title}</Title>
+          <Title className={cn('type-display', Title === 'h1' ? 'text-4xl' : 'text-3xl')}>{title}</Title>
           {description && <p className="mt-3 max-w-[52ch] text-muted-foreground">{description}</p>}
         </div>
         {action}
