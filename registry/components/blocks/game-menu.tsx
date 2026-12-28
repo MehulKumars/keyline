@@ -127,7 +127,6 @@ export function GameMenu({ title, label, items, onClose, autoFocus, className, .
             on && 'before:opacity-100',
           )
           const shared = {
-            tabIndex: on ? 0 : -1,
             onFocus: () => setAt(i),
             onPointerMove: () => at !== i && !item.disabled && go(i),
           }
@@ -173,6 +172,7 @@ export function GameMenu({ title, label, items, onClose, autoFocus, className, .
                   rows.current[i] = el
                 }}
                 variant="ghost"
+                tabIndex={on ? 0 : -1}
                 disabled={item.disabled}
                 aria-label={item.kind === 'choice' ? `${item.label}: ${item.value}` : undefined}
                 onClick={() => {
