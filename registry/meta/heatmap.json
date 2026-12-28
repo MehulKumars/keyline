@@ -1,0 +1,10 @@
+{
+  "name": "heatmap",
+  "title": "Heatmap",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Activity per day as a calendar of weeks.",
+  "useWhen": ["Commits, visits or habits over months"],
+  "avoidWhen": ["Exact values matter: use Bar chart", "Under a few weeks of data: use Bar chart"],
+  "keywords": ["calendar", "activity", "contributions", "streak"]
+}
