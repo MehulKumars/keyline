@@ -143,6 +143,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
@@ -319,7 +320,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -400,12 +401,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

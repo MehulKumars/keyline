@@ -1,3 +1,5 @@
+'use client'
+
 import { type HTMLMotionProps, motion, useReducedMotion, useSpring } from 'motion/react'
 import { cn } from '@/lib/cn'
 

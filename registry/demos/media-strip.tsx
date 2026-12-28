@@ -25,3 +25,26 @@ export function PicturesAndAClip() {
     </div>
   )
 }
+
+/** A trailer with its poster, and three pictures that are still to be made. */
+export function TrailerAndEmptyFrames() {
+  return (
+    <div className="py-12 [--edge:1rem] sm:[--edge:1.5rem]">
+      <MediaStrip
+        title="From the game"
+        items={[
+          {
+            label: 'Trailer',
+            kind: 'clip',
+            length: '0:12',
+            media: <BoatScene />,
+            large: <video src={clip} controls muted className="size-full" />,
+          },
+          { label: 'The marsh at low tide' },
+          { label: 'The map, before and after' },
+          { label: 'A lamp on the far bank', kind: 'clip' },
+        ]}
+      />
+    </div>
+  )
+}

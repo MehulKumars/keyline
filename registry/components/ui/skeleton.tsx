@@ -16,7 +16,7 @@ export function Skeleton({
   lines?: number
 }) {
   const bone = cn(
-    'relative block overflow-hidden bg-muted',
+    'relative block overflow-hidden bg-secondary-hover',
     'after:absolute after:inset-0 after:-translate-x-full after:animate-[mw-shimmer_1.6s_var(--ease-in-out)_infinite] after:bg-linear-to-r after:from-transparent after:via-foreground/6 after:to-transparent motion-reduce:after:hidden',
     shape === 'block' && 'h-4 w-full rounded-md',
     shape === 'text' && 'h-3 w-full rounded-xs',

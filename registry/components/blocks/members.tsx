@@ -1,3 +1,5 @@
+'use client'
+
 import { DotsThreeIcon, EnvelopeSimpleIcon, UserPlusIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Avatar } from '@/components/ui/avatar'
@@ -77,10 +79,15 @@ function Invite({ roles, onInvite }: Pick<MembersProps, 'roles' | 'onInvite'>) {
     if (!emails.length) return setProblem('Enter at least one address.')
     if (bad.length) return setProblem(`Check “${bad.join('”, “')}”. An address needs an @ and an ending.`)
     setBusy(true)
-    await onInvite(emails, role)
-    setBusy(false)
-    setText('')
-    setOpen(false)
+    try {
+      await onInvite(emails, role)
+      setText('')
+      setOpen(false)
+    } catch {
+      setProblem('The invitations were not sent. Check the connection and send them again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -180,7 +187,7 @@ export function Members({
             const pending = m.status === 'pending'
             const who = m.name ?? m.email
             return (
-              <TableRow key={m.id}>
+              <TableRow key={m.id} className="[tbody>&]:hover:*:bg-transparent">
                 <TableCell className="pl-0">
                   <div className="flex items-center gap-3">
                     {pending ? (

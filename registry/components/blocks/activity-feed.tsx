@@ -1,6 +1,9 @@
+'use client'
+
 import { type KeyboardEvent, type ReactNode, useState } from 'react'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/cn'
 
@@ -40,9 +43,13 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
   async function send() {
     if (!text.trim() || busy) return
     setBusy(true)
-    await onComment?.(text.trim())
-    setBusy(false)
-    setText('')
+    try {
+      await onComment?.(text.trim())
+      setText('')
+    } finally {
+      // Not saved: the words stay in the box.
+      setBusy(false)
+    }
   }
 
   return (
@@ -121,7 +128,10 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
                 <Button type="submit" size="sm" loading={busy}>
                   Comment
                 </Button>
-                <span className="text-muted-foreground text-xs">or press Ctrl Enter</span>
+                <KbdGroup className="max-sm:hidden pointer-coarse:hidden">
+                  <Kbd>Ctrl</Kbd>
+                  <Kbd>Enter</Kbd>
+                </KbdGroup>
               </div>
             )}
           </div>

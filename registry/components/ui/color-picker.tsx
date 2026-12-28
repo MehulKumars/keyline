@@ -1,3 +1,5 @@
+'use client'
+
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'

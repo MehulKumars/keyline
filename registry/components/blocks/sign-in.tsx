@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type CodeProblem, VerifyCode } from '@/components/blocks/verify-code'
 import { Alert } from '@/components/ui/alert'
@@ -6,6 +8,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordField } from '@/components/ui/password-field'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface SignInProvider {
@@ -84,11 +87,13 @@ export function SignIn({
     setStep(next)
   }
 
-  async function run<T>(name: string, work: () => Promise<T>) {
+  async function run<T>(name: string, work: () => Promise<T>): Promise<T | SignInProblem> {
     setBusy(name)
     setProblem(undefined)
     try {
       return await work()
+    } catch {
+      return { message: 'The server did not answer. Check the connection and try again.' }
     } finally {
       setBusy(null)
     }
@@ -222,12 +227,12 @@ export function SignIn({
             <FieldLabel
               hint={
                 forgotHref && (
-                  <a
+                  <AppLink
                     href={forgotHref}
                     className="rounded-xs text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current"
                   >
                     Forgot it?
-                  </a>
+                  </AppLink>
                 )
               }
             >
@@ -248,8 +253,11 @@ export function SignIn({
               variant="ghost"
               loading={busy === 'code'}
               onClick={async () => {
-                await run('code', () => onSendCode(email))
-                go('code')
+                const failed = await run('code', async () => {
+                  await onSendCode(email)
+                })
+                if (failed) setProblem(failed)
+                else go('code')
               }}
             >
               Email me a code instead
