@@ -1,0 +1,10 @@
+{
+  "name": "@millwork/brand",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "millwork-brand": "./bin/brand.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
