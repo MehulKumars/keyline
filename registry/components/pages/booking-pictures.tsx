@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 export function DarkroomBench({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 1200 640"
+      viewBox="0 40 1200 520"
       role="img"
       aria-label="A darkroom bench with an enlarger, three trays and prints drying on a line"
       preserveAspectRatio="xMidYMid slice"
@@ -20,11 +20,11 @@ export function DarkroomBench({ className }: { className?: string }) {
       <path d="M800 92c0-52 100-52 100 0Z" className="fill-foreground" />
       <path d="M814 92h72c0 34-72 34-72 0Z" className="fill-brand" />
 
-      <path d="M-10 118c170 44 380 44 640-6" fill="none" className="stroke-foreground" strokeWidth="4" />
+      <path d="M-10 118c170 44 480 44 730-6" fill="none" className="stroke-foreground" strokeWidth="4" />
       {[
-        [70, 138, 3],
-        [226, 154, -2],
-        [390, 148, 2],
+        [34, 138, 3],
+        [410, 150, -2],
+        [562, 138, 2],
       ].map(([x = 0, y = 0, turn = 0], i) => (
         <g key={x} transform={`rotate(${turn} ${x} ${y})`}>
           <rect

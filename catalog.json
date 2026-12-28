@@ -83,11 +83,11 @@
         "Loading"
       ],
       "exports": [
-        "buttonVariants",
         "Button"
       ],
       "props": "Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
       "needs": [
+        "button-variants",
         "cn",
         "spinner"
       ],
@@ -1126,7 +1126,7 @@
       "exports": [
         "CopyButton"
       ],
-      "props": "CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?",
+      "props": "",
       "needs": [
         "button",
         "cn"
@@ -1929,7 +1929,7 @@
         "InputGroupAddon",
         "InputGroupButton"
       ],
-      "props": "InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
+      "props": "",
       "needs": [
         "button",
         "cn",
@@ -2656,6 +2656,7 @@
       ],
       "props": "Breadcrumb: items: {label, href}[], max?",
       "needs": [
+        "app-link",
         "cn",
         "dropdown-menu"
       ],
@@ -2803,6 +2804,7 @@
       ],
       "props": "Link: render?, external?, variant?: 'inline'|'quiet'",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": [
@@ -2933,7 +2935,8 @@
       ],
       "props": "Pagination: page, count, onPageChange?, hrefFor?",
       "needs": [
-        "button",
+        "app-link",
+        "button-variants",
         "cn"
       ],
       "packages": [
@@ -3017,8 +3020,9 @@
         "SidebarGroup",
         "SidebarItem"
       ],
-      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
+      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet",
@@ -3990,7 +3994,7 @@
       ],
       "props": "HoldButton: onConfirm, duration?, size?, hint?, done?",
       "needs": [
-        "button",
+        "button-variants",
         "cn",
         "swap"
       ],
@@ -4097,7 +4101,7 @@
         "A page that only works in one mode: set the class on html and leave the button out"
       ],
       "rules": [
-        "Put themeScript from use-theme in the head so the page does not flash",
+        "Put themeScript from theme-script in the head so the page does not flash",
         "One per screen"
       ],
       "keywords": [
@@ -4865,6 +4869,7 @@
       ],
       "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
+        "app-link",
         "breadcrumb",
         "button",
         "cn",
@@ -5249,6 +5254,7 @@
       ],
       "props": "Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "popover",
@@ -5598,12 +5604,13 @@
       "exports": [
         "SlotPicker"
       ],
-      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?",
       "needs": [
         "button",
         "calendar",
         "cn",
-        "money"
+        "money",
+        "skeleton"
       ],
       "packages": [
         "@base-ui/react"
@@ -5970,7 +5977,7 @@
       ],
       "props": "PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'",
       "needs": [
-        "button",
+        "button-variants",
         "cn"
       ],
       "packages": [
@@ -6104,6 +6111,7 @@
       ],
       "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6184,6 +6192,7 @@
       ],
       "props": "DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "kbd",
@@ -6286,6 +6295,7 @@
       ],
       "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "progress",
@@ -6693,6 +6703,7 @@
       ],
       "props": "ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6773,6 +6784,7 @@
       ],
       "props": "ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6850,6 +6862,7 @@
       ],
       "props": "ProjectIndex: title, projects: {name, href, line, note?, media}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6934,6 +6947,7 @@
       "props": "ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?\nNewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "checkbox",
         "cn",
@@ -6988,6 +7002,7 @@
       "props": "SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "cn",
         "field",
@@ -7129,6 +7144,7 @@
       ],
       "props": "AnnouncementBar: link?: {label, href}, remember?",
       "needs": [
+        "app-link",
         "button",
         "cn"
       ],
@@ -7857,6 +7873,7 @@
       ],
       "props": "SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet"
@@ -9046,7 +9063,7 @@
       "needs": [
         "avatar",
         "badge",
-        "button",
+        "button-variants",
         "closing-action",
         "cn",
         "feature-pair",
@@ -9102,7 +9119,7 @@
       ],
       "props": "LandingLaunch: onSubscribe?",
       "needs": [
-        "button",
+        "button-variants",
         "cn",
         "gallery",
         "hero-statement",
@@ -9158,7 +9175,7 @@
       "props": "",
       "needs": [
         "badge",
-        "button",
+        "button-variants",
         "closing-action",
         "code-block",
         "comparison",
@@ -9778,7 +9795,7 @@
         "A framework that ships its own theme provider: use one or the other"
       ],
       "rules": [
-        "Put themeScript in the head, before the styles"
+        "Put themeScript from theme-script in the head, before the styles"
       ],
       "keywords": [
         "dark mode",
@@ -9790,12 +9807,81 @@
       "demo": null,
       "demos": [],
       "exports": [
-        "useTheme",
-        "themeScript"
+        "useTheme"
+      ],
+      "props": "",
+      "needs": [
+        "theme-script"
+      ],
+      "packages": []
+    },
+    {
+      "name": "app-link",
+      "title": "App link",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "useWhen": [
+        "Next, React Router or another router: put LinkProvider once around the app",
+        "Writing your own part that links to pages of the app: use AppLink in place of a"
+      ],
+      "avoidWhen": [
+        "A site of plain pages without a router",
+        "Styled links in text: use Link, which already includes it"
+      ],
+      "rules": [
+        "The router's link must take href. Wrap one that takes to",
+        "Pass navigate as well, for places that open a page without a link, such as the search in AppShell"
+      ],
+      "keywords": [
+        "router",
+        "next",
+        "navigation",
+        "href",
+        "provider",
+        "spa"
+      ],
+      "source": "registry/lib/app-link.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "LinkProvider",
+        "useLinks",
+        "AppLink"
+      ],
+      "props": "LinkProvider: component?, navigate?",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "button-variants",
+      "title": "Button variants",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The class names of Button, for links that look like buttons in server files and in Astro.",
+      "useWhen": [
+        "A link must look like a button and the file is not a client component"
+      ],
+      "avoidWhen": [
+        "Inside a client component: use Button with render"
+      ],
+      "keywords": [
+        "link button",
+        "server component",
+        "astro",
+        "class names"
+      ],
+      "source": "registry/lib/button-variants.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "buttonVariants"
       ],
       "props": "",
       "needs": [],
-      "packages": []
+      "packages": [
+        "class-variance-authority"
+      ]
     },
     {
       "name": "cn",
@@ -9953,6 +10039,41 @@
       "packages": [
         "class-variance-authority"
       ]
+    },
+    {
+      "name": "theme-script",
+      "title": "Theme script",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "One line of script for the head that sets light or dark before the first paint.",
+      "useWhen": [
+        "Any page where people can choose light or dark, together with useTheme or Theme toggle"
+      ],
+      "avoidWhen": [
+        "The site has one mode only: put class=\"dark\" on <html> or leave it out"
+      ],
+      "rules": [
+        "In Next.js: import it in app/layout.tsx, and set suppressHydrationWarning on <html>"
+      ],
+      "keywords": [
+        "flash",
+        "dark mode",
+        "next",
+        "layout",
+        "head",
+        "fouc"
+      ],
+      "source": "registry/lib/theme-script.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "KEY",
+        "DARK",
+        "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
     },
     {
       "name": "menu-styles",

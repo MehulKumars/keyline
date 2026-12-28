@@ -9,6 +9,6 @@
     "Three choices with System: build a radio group or menu on useTheme",
     "A page that only works in one mode: set the class on html and leave the button out"
   ],
-  "rules": ["Put themeScript from use-theme in the head so the page does not flash", "One per screen"],
+  "rules": ["Put themeScript from theme-script in the head so the page does not flash", "One per screen"],
   "keywords": ["dark mode", "light mode", "view transition", "sun moon"]
 }
