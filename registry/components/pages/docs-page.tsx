@@ -76,7 +76,7 @@ export const forecast = keep('forecast', async (town: string) => {
         Nothing changes where you use it. The arguments become part of the key, so each town has its own
         answer.
       </p>
-      <Tabs defaultValue="first">
+      <Tabs defaultValue="first" className="grid-cols-[minmax(0,1fr)]">
         <TabsList>
           <TabsTab value="first">First call</TabsTab>
           <TabsTab value="second">Second call</TabsTab>
