@@ -94,6 +94,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
 - `description-list`: Names and values of one record, as rows or a grid.
+- `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - `separator`: A hairline between groups, across or down.
 
 **Feedback**
@@ -175,9 +176,60 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
 - `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
 
+### Backgrounds
+
+**Drawn**
+- `contours`: Height lines of an invented landscape, like on a walking map. Every seed is another place.
+- `crop-marks`: What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
+- `dimensions`: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+- `hatching`: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
+- `keylines`: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
+
+**Surfaces**
+- `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+
+### Blocks (page sections)
+
+**Reading**
+- `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- `changelog-entry`: One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- `docs-layout`: Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
+**Sign in**
+- `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+- `reset-password`: Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+- `sign-in`: Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+- `sign-up`: An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+- `verify-code`: Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
+
+**Site**
+- `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
+- `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
+- `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
+- `site-header`: The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+
+### Pages (whole screens)
+
+**Reading**
+- `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Sign in**
+- `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
+
 ### Hooks
 
 **Hooks**
+- `use-box`: The width, height and corner radius of an element, kept up to date.
 - `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ### Helpers
@@ -185,6 +237,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Helpers**
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.
