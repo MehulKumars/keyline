@@ -1,0 +1,18 @@
+{
+  "name": "confetti",
+  "title": "Confetti",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "A short handful of paper trimmings in the colours of the theme, for one real success.",
+  "useWhen": ["Something people worked for and do once: first published site, course finished, goal reached"],
+  "avoidWhen": [
+    "Saving, sending, signing up, paying: use Toast or a success message",
+    "When the page opens",
+    "When the success is yours and not theirs, such as buying a plan"
+  ],
+  "rules": [
+    "The message must say what happened, the trimmings are extra",
+    "Fire it from the thing that succeeded"
+  ],
+  "keywords": ["celebrate", "success", "burst", "party"]
+}
