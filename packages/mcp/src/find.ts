@@ -90,7 +90,7 @@ export function findParts(parts: Part[], query: string, kind?: string): { matche
 
   // One shared word out of many is a coincidence, not a fit.
   const best = matches[0]
-  const fits = best !== undefined && best.covers >= (best.strong ? 0.33 : 0.6)
+  const fits = best !== undefined && best.covers >= (best.strong ? 0.4 : 0.6)
   return { matches, fits }
 }
 
