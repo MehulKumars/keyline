@@ -93,18 +93,28 @@
 ## Motion
 
 - [Expand card](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/expand-card.tsx): A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- [Layout switch](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/layout-switch.tsx): The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.
 - [Presence list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/presence-list.tsx): A list where items arrive, leave and close the gap, so a change is easy to follow.
 - [Reorder list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reorder-list.tsx): A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+- [Stack cards](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/stack-cards.tsx): A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
 - [Compare](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/compare.tsx): Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- [Cursor preview](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/cursor-preview.tsx): A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.
+- [Page transition](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/page-transition.tsx): Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
 - [Scroll progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-progress.tsx): A thin line at the top that shows how much of an article is read.
+- [Scroll steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-steps.tsx): A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
 - [Tilt frame](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/tilt-frame.tsx): A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- [Zoom image](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/zoom-image.tsx): A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
 - [Confetti](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/confetti.tsx): A short handful of paper trimmings in the colours of the theme, for one real success.
+- [Draw in](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/draw-in.tsx): The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
+- [Flip digits](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/flip-digits.tsx): A countdown to a real date on split flaps. It says what happens at zero and never starts again.
+- [Product tour](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/product-tour.tsx): Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
 - [Reveal](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reveal.tsx): One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
 - [Auto height](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/auto-height.tsx): A box that follows the height of its content smoothly when the content changes.
 - [Hold button](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/hold-button.tsx): Runs only after being held down for a second, with a fill that shows how far you are.
 - [Number roll](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/number-roll.tsx): Digits turn to a new value in the direction of the change, with fixed widths.
 - [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
 - [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+- [Timed undo](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/timed-undo.tsx): The action waits a few seconds in plain sight and can be stopped, then it really happens.
 
 ## Backgrounds
 

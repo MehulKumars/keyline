@@ -192,19 +192,38 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
   - ExpandCard: open?, onOpenChange?
   - ExpandCardPicture: ratio, radius?
+- `layout-switch`: The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.
+  - LayoutSwitch: view: 'list'|'grid'|'board', items, getKey, groups?: {id, name}[], getGroup?, renderItem
 - `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
 - `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
   - ReorderList: items, onReorder, onSettle?, getKey, getLabel, label, itemClassName?
+- `stack-cards`: A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
+  - StackCards: label, index?, defaultIndex?, onIndexChange?
 
 **Pictures and pages**
 - `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
   - Compare: before, after, beforeLabel?, afterLabel?, defaultValue?
+- `cursor-preview`: A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.
+  - CursorPreview: previewClassName?
+  - CursorPreviewItem: preview
+- `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
+  - PageShared: name, as?: 'picture'|'title'
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.
+- `scroll-steps`: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
+  - ScrollSteps: steps: {title, text}[], drawing
 - `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+- `zoom-image`: A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
+  - ZoomImage: name, full?, caption?, most?
 
 **Rare moments**
 - `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
   - Confetti: count?, colors?: string[], fire
+- `draw-in`: The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
+  - DrawIn: duration?, delay?
+- `flip-digits`: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
+  - FlipDigits: to, onZero?
+- `product-tour`: Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
+  - ProductTour: open, onClose, stops: {target, title, text}[], room?, doneLabel?
 - `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
   - RevealText: as?, step?, delay?
   - Reveal: delay?
@@ -219,6 +238,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Swap: value, states, align?: 'start'|'center'|'end'
 - `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
   - ThemeToggle: + Button props
+- `timed-undo`: The action waits a few seconds in plain sight and can be stopped, then it really happens.
+  - TimedUndo: onRun, onStop?, label, delay?, stopLabel?, nowLabel?
 
 ### Backgrounds
 

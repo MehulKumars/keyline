@@ -1,0 +1,22 @@
+{
+  "name": "flip-digits",
+  "title": "Flip digits",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
+  "useWhen": [
+    "A date people wait for: an opening, a launch, the end of an auction",
+    "The countdown is the main thing on the page"
+  ],
+  "avoidWhen": [
+    "Pushing people to buy with a deadline that is not real",
+    "Any other number that changes: use Number roll",
+    "How long a task still takes: use Progress"
+  ],
+  "rules": [
+    "Write the date and time in words next to it",
+    "Say what is true after zero, for people who come later",
+    "Give the time with its time zone"
+  ],
+  "keywords": ["countdown", "timer", "split flap", "clock", "launch date"]
+}

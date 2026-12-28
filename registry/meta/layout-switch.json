@@ -1,0 +1,22 @@
+{
+  "name": "layout-switch",
+  "title": "Layout switch",
+  "kind": "motion",
+  "group": "Lists",
+  "summary": "The same items as a list, a grid or a board. Each one moves to its new place, so nobody loses the one they were looking at.",
+  "useWhen": [
+    "People look at one collection in different ways: what is due, what it looks like, where it is stuck",
+    "Up to about forty items on the screen"
+  ],
+  "avoidWhen": [
+    "Hundreds of rows: switch at once, without movement",
+    "The views show different things: use Tabs",
+    "Cards are dragged between columns: this part only shows the board"
+  ],
+  "rules": [
+    "The title of an item looks the same in every view",
+    "Items in the board have one height",
+    "Remember the choice for the next visit"
+  ],
+  "keywords": ["view switcher", "list grid board", "kanban", "flip", "layout animation"]
+}

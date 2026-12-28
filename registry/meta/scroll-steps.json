@@ -1,0 +1,22 @@
+{
+  "name": "scroll-steps",
+  "title": "Scroll steps",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.",
+  "useWhen": [
+    "Something with parts that move or build up: a machine, a process, a method",
+    "Three to six steps that all happen in the same picture"
+  ],
+  "avoidWhen": [
+    "Every step has its own unrelated picture: use a list with pictures",
+    "The reader only wants to look one thing up: use a table or Accordion",
+    "Inside a dialog or a small panel, because it needs the height of the page"
+  ],
+  "rules": [
+    "Change one thing in the drawing per step",
+    "The text must be complete without the drawing",
+    "Leave content below it, so the last step can reach the reading line"
+  ],
+  "keywords": ["scrollytelling", "sticky", "steps", "explainer", "how it works"]
+}
