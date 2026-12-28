@@ -276,7 +276,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
   - DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
-  - GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
+  - GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
   - GameMenu: title, label, items: {label, hint?, disabled?}[], onClose?, autoFocus?
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
@@ -284,7 +284,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HudCount: label, value, max?, spare?, icon?
   - Hud: lower?, lowerRight?, upper?, upperRight?
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
-  - MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]
+  - MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]
+  - ArtToCome: label?, note?, seed?
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
   - PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?

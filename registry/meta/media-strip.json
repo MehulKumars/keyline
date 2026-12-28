@@ -16,6 +16,7 @@
     "A trailer is a clip with its poster as media, the film as large and a length"
   ],
   "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"],
+  "files": ["components/blocks/art-to-come.tsx"],
   "looks": {
     "*": "nightshift dark"
   }

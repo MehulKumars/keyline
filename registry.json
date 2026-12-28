@@ -5604,6 +5604,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/media-strip",
         "MehulKumars/keyline/platform-links"
       ],
       "files": [
@@ -5669,13 +5671,19 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/dialog"
+        "MehulKumars/keyline/dialog",
+        "MehulKumars/keyline/surface"
       ],
       "files": [
         {
           "path": "registry/components/blocks/media-strip.tsx",
           "type": "registry:component",
           "target": "@components/blocks/media-strip.tsx"
+        },
+        {
+          "path": "registry/components/blocks/art-to-come.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/art-to-come.tsx"
         }
       ]
     },
