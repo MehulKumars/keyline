@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface GridProject {
@@ -54,9 +55,9 @@ export function ProjectGrid({ title, projects, className, ...props }: ProjectGri
                 {p.media}
               </div>
               <Name className="mt-3.5 font-semibold text-lg decoration-brand-line underline-offset-4 group-hover:underline">
-                <a href={p.href} className="rounded-sm after:absolute after:inset-0">
+                <AppLink href={p.href} className="rounded-sm after:absolute after:inset-0">
                   {p.name}
-                </a>
+                </AppLink>
               </Name>
               {p.line && <p className="mt-0.5 max-w-[52ch] text-muted-foreground">{p.line}</p>}
             </li>

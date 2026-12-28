@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckIcon, XIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
@@ -87,6 +89,7 @@ function Lines({ hunk, wrap }: { hunk: DiffHunk; wrap: boolean }) {
           const { sign, word, row, mark } = look[line.type]
           const old = line.type === 'added' ? '' : before++
           const now = line.type === 'removed' ? '' : after++
+          const hang = Math.min(12, line.text.search(/\S|$/)) + 2
           return (
             <div key={i} className={cn('flex pr-3', row)}>
               <span
@@ -106,6 +109,8 @@ function Lines({ hunk, wrap }: { hunk: DiffHunk; wrap: boolean }) {
               </span>
               <span className="sr-only">{word}</span>
               <span
+                // A wrapped line goes on two columns further in than it starts.
+                style={wrap ? { paddingLeft: `${hang}ch`, textIndent: `-${hang}ch` } : undefined}
                 className={cn(
                   'min-w-0 flex-1',
                   wrap ? 'wrap-anywhere whitespace-pre-wrap' : 'whitespace-pre',

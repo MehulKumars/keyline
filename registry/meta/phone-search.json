@@ -1,0 +1,21 @@
+{
+  "name": "phone-search",
+  "title": "Phone search",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.",
+  "useWhen": ["Finding one thing among many on a phone", "Lists with two to four filters that matter"],
+  "avoidWhen": [
+    "Pictures found by the words in them: use Phone screenshots",
+    "Commands in a tool: use Command"
+  ],
+  "rules": [
+    "Mark the letters that match",
+    "Tell nothing found apart from hidden by filters",
+    "The button of the drawer says how many are left"
+  ],
+  "keywords": ["mobile", "filter", "recent", "live results", "nothing found", "no results"],
+  "looks": {
+    "*": "nightshift dark"
+  }
+}

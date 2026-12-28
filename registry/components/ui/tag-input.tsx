@@ -1,3 +1,5 @@
+'use client'
+
 import { Field as FieldPrimitive } from '@base-ui/react/field'
 import { XIcon } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
@@ -155,7 +157,9 @@ export function TagInput({
               remove(last)
             }
           }}
-          className="h-7 w-24 min-w-0 flex-1 basis-24 bg-transparent px-2 outline-none placeholder:text-muted-foreground"
+          // As wide as its words, so it stays beside the last tag until it really needs a row of its own.
+          style={{ flexBasis: `${Math.min(40, text.length + 3)}ch` }}
+          className="h-7 w-0 min-w-12 max-w-full flex-1 bg-transparent px-2 outline-none placeholder:text-muted-foreground"
         />
       </div>
       {name && tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} />)}

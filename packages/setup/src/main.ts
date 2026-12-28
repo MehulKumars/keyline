@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { detect } from './detect.ts'
@@ -20,7 +20,7 @@ Themes
 ${kit.themes.map((t) => `  ${t.id.padEnd(12)}${t.goodFor}`).join('\n')}`
 
 /** Returns the exit code. */
-export function main(kit: Kit, argv: string[]): number {
+export function main(kit: Kit, argv: string[], fonts?: string): number {
   let values: { theme?: string; dir?: string; 'dry-run'?: boolean; replace?: boolean; help?: boolean }
   try {
     values = parseArgs({
@@ -58,11 +58,15 @@ export function main(kit: Kit, argv: string[]): number {
   }
 
   const dry = values['dry-run'] === true
-  const { changes, notes, todo } = plan(project, kit, theme, values.replace)
+  const { changes, notes, todo } = plan(project, kit, theme, values.replace, fonts)
   if (!dry)
     for (const c of changes) {
       if (c.how === 'same') continue
       const path = join(dir, c.path)
+      if (c.how === 'removed') {
+        rmSync(path)
+        continue
+      }
       mkdirSync(dirname(path), { recursive: true })
       writeFileSync(path, c.content)
     }

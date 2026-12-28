@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretRightIcon, CheckIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { type ComponentProps, isValidElement, type ReactNode } from 'react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
