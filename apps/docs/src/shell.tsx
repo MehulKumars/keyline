@@ -1,7 +1,7 @@
 import { GithubLogoIcon, ListIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
@@ -91,16 +91,13 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
           <KeylinesSwitch />
           <ThemeMenu />
           <ModeButton />
-          <Button
-            variant="ghost"
-            size="icon"
-            nativeButton={false}
+          <a
+            href={repoUrl()}
             aria-label="Keyline on GitHub"
-            className="max-sm:hidden"
-            render={<a href={repoUrl()} />}
+            className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'max-sm:hidden')}
           >
             <GithubLogoIcon />
-          </Button>
+          </a>
         </div>
       </div>
     </header>
@@ -109,10 +106,11 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
 
 /** Goes to the top on a new page, and leaves the place alone on back and forward. */
 function useScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const how = useNavigationType()
   useEffect(() => {
-    if (how !== 'POP') window.scrollTo(0, 0)
+    // An address with a # says where to go, and the page goes there itself.
+    if (how !== 'POP' && !hash) window.scrollTo(0, 0)
   }, [pathname])
 }
 

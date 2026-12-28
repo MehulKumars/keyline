@@ -107,7 +107,8 @@ function CurvePlot({
             key={h}
             className={cn(
               'absolute top-full whitespace-nowrap pt-2 text-muted-foreground text-xs tabular-nums',
-              h > 0 && '-translate-x-1/2',
+              // The last one ends where the chart ends, so it stays inside the page on a phone.
+              h > 0 && (h > curve.total * 0.95 ? '-translate-x-full' : '-translate-x-1/2'),
             )}
             style={{ left: `${(h / curve.total) * 100}%` }}
           >

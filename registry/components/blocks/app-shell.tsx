@@ -143,7 +143,7 @@ export function AppShell({
       </Sidebar>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-5">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-6">
           <SidebarTrigger className="md:hidden" aria-label="Open navigation" />
           <Breadcrumb items={crumbs} className="hidden min-w-0 md:block" />
           <span className="min-w-0 flex-1 truncate font-medium text-sm md:hidden">

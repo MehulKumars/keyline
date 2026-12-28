@@ -1,0 +1,19 @@
+{
+  "name": "lecture-desk-scene",
+  "title": "Lecture desk scene",
+  "kind": "illustration",
+  "group": "Scenes",
+  "summary": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+  "useWhen": ["The head of a course, a study tool or a page of notes"],
+  "avoidWhen": [
+    "Inside a lesson: the lesson is the picture",
+    "There is a real photo or a real screen to show: that is always better"
+  ],
+  "rules": [
+    "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+    "One per page, at the head of it",
+    "Leave the space around it empty: no panel, no border",
+    "Name the course or the subject beside it"
+  ],
+  "keywords": ["study", "notes", "course", "lecture", "learning", "notebook", "hero"]
+}

@@ -112,7 +112,10 @@ export function Sidebar({ children, className, label = 'Main' }: ComponentProps<
         'flex min-h-0 flex-col bg-sidebar text-sidebar-foreground',
         isPhone
           ? 'h-full'
-          : ['sticky top-0 h-dvh shrink-0 border-sidebar-border border-r', collapsed ? 'w-14' : 'w-60'],
+          : [
+              'sticky top-0 h-dvh shrink-0 border-sidebar-border border-r',
+              collapsed ? 'w-[max(--spacing(14),calc(var(--control-md)+--spacing(4)+1px))]' : 'w-60',
+            ],
         className,
       )}
     >

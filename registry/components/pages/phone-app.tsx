@@ -201,15 +201,17 @@ function Table({ dinner, onPick }: { dinner: Dinner; onPick?: (dish: Dish) => vo
 
 function Screen({ title, back, children }: { title?: string; back?: () => void; children: ReactNode }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col transition-[opacity,translate] duration-base ease-out starting:opacity-0">
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-6">
-        {back && (
-          <Button variant="ghost" size="sm" className="-ml-2.5 mb-2" onClick={back}>
-            <CaretLeftIcon weight="bold" /> Dinners
-          </Button>
-        )}
-        {title && <h1 className="type-display pb-5 text-3xl">{title}</h1>}
-        {children}
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col transition-opacity duration-base ease-out starting:opacity-0">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-6 @3xl:pt-10 @3xl:pb-12">
+        <div className="mx-auto max-w-xl">
+          {back && (
+            <Button variant="ghost" size="sm" className="-ml-2.5 mb-2" onClick={back}>
+              <CaretLeftIcon weight="bold" /> Dinners
+            </Button>
+          )}
+          {title && <h1 className="type-display pb-5 text-3xl">{title}</h1>}
+          {children}
+        </div>
       </div>
     </div>
   )
@@ -235,12 +237,12 @@ function Dinners({ app, onOpen }: { app: App; onOpen: (id: string) => void }) {
       <button
         type="button"
         onClick={() => onOpen(next.id)}
-        className="pressable grid w-full gap-5 rounded-2xl bg-brand-soft p-5 pt-6 text-left"
+        className="pressable grid w-full gap-5 rounded-2xl bg-brand-soft p-5 pt-6 text-left @3xl:grid-cols-[14rem_minmax(0,1fr)] @3xl:items-center @3xl:gap-8 @3xl:p-6"
       >
         <Table dinner={next} />
         <span className="grid gap-1">
           <span className="font-semibold text-xl">{next.title}</span>
-          <span className="flex items-baseline justify-between gap-3 text-sm">
+          <span className="flex items-baseline justify-between gap-3 text-sm @3xl:grid @3xl:gap-1">
             {next.when}, {next.time}
             <span className="font-medium text-brand-text">{lacks(missing(next))}</span>
           </span>
@@ -532,80 +534,89 @@ function Phone({
   const dinner = app.dinners.find((d) => d.id === open)
   const left = app.shopping.filter((s) => !s.bought).length
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background text-base">
-      {state === 'loading' ? (
-        <div aria-busy="true" className="flex-1 px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
-          <span className="sr-only">Loading dinners</span>
-          <Skeleton className="mb-6 h-9 w-36" />
-          <Skeleton className="h-96 rounded-2xl" />
-          <Skeleton shape="text" lines={2} className="pt-8" />
-        </div>
-      ) : state === 'error' ? (
-        <Empty className="flex-1 justify-center">
-          <EmptyTitle as="h1">You are offline</EmptyTitle>
-          <EmptyDescription>
-            Your shopping list still works. Dinners come back with the connection.
-          </EmptyDescription>
-          <EmptyActions>
-            <Button size="lg" variant="secondary">
-              Try again
-            </Button>
-          </EmptyActions>
-        </Empty>
-      ) : tab === 'shopping' ? (
-        <Shopping key="shopping" app={app} />
-      ) : tab === 'you' ? (
-        <You key="you" app={app} />
-      ) : dinner ? (
-        <DinnerDetail
-          key={dinner.id}
-          app={app}
-          dinner={dinner}
-          frame={frame}
-          onBack={() => setOpen(undefined)}
-        />
-      ) : (
-        <Dinners key="dinners" app={app} onOpen={setOpen} />
-      )}
-      <nav
-        aria-label="Main"
-        className="shrink-0 border-t bg-background pb-[max(0.375rem,env(safe-area-inset-bottom))]"
-      >
-        <ul className="grid grid-cols-3">
-          {TABS.map(({ id, label, Icon }) => {
-            const on = tab === id
-            return (
-              <li key={id}>
-                {/* design-ok: a tab of the bottom bar */}
-                <button
-                  type="button"
-                  aria-current={on ? 'page' : undefined}
-                  onClick={() => {
-                    setTab(id)
-                    // A second tap on Dinners goes back to the list, as people expect on a phone.
-                    if (id === 'dinners') setOpen(on ? undefined : open)
-                  }}
-                  className={cn(
-                    'pressable relative flex min-h-13 w-full flex-col items-center justify-center gap-0.5 pt-1.5 text-muted-foreground text-xs -outline-offset-4',
-                    on && 'font-semibold text-brand-text',
-                  )}
-                >
-                  <span className="relative">
-                    <Icon aria-hidden weight={on ? 'fill' : 'regular'} className="size-6" />
-                    {id === 'shopping' && left > 0 && (
-                      <span className="absolute -top-1 left-3.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 font-semibold text-brand-foreground text-xs leading-none ring-2 ring-background">
-                        {left}
-                        <span className="sr-only"> left to buy</span>
-                      </span>
+    <div className="@container h-full">
+      <div className="flex h-full min-h-0 flex-col bg-background text-base @3xl:flex-row-reverse">
+        {state === 'loading' && tab === 'dinners' ? (
+          <div
+            aria-busy="true"
+            className="min-w-0 flex-1 px-5 pt-[max(1.25rem,env(safe-area-inset-top))] @3xl:pt-10"
+          >
+            <span className="sr-only">Loading dinners</span>
+            <div className="mx-auto max-w-xl">
+              <Skeleton className="mb-6 h-9 w-36" />
+              <Skeleton className="h-96 rounded-2xl @3xl:h-68" />
+              <Skeleton shape="text" lines={2} className="max-w-64 pt-8" />
+            </div>
+          </div>
+        ) : state === 'error' && tab === 'dinners' ? (
+          <Empty className="min-w-0 flex-1 justify-center">
+            <EmptyTitle as="h1">You are offline</EmptyTitle>
+            <EmptyDescription>
+              Your shopping list still works. Dinners come back with the connection.
+            </EmptyDescription>
+            <EmptyActions>
+              <Button size="lg" variant="secondary">
+                Try again
+              </Button>
+            </EmptyActions>
+          </Empty>
+        ) : tab === 'shopping' ? (
+          <Shopping key="shopping" app={app} />
+        ) : tab === 'you' ? (
+          <You key="you" app={app} />
+        ) : dinner ? (
+          <DinnerDetail
+            key={dinner.id}
+            app={app}
+            dinner={dinner}
+            frame={frame}
+            onBack={() => setOpen(undefined)}
+          />
+        ) : (
+          <Dinners key="dinners" app={app} onOpen={setOpen} />
+        )}
+        <nav
+          aria-label="Main"
+          className="shrink-0 border-t bg-background pb-[max(0.375rem,env(safe-area-inset-bottom))] @3xl:w-60 @3xl:border-t-0 @3xl:border-r @3xl:bg-sunken @3xl:p-3"
+        >
+          <p className="type-display hidden px-3 pt-3 pb-5 text-xl @3xl:block">{app.content.name}</p>
+          <ul className="grid grid-cols-3 @3xl:grid-cols-1 @3xl:gap-1">
+            {TABS.map(({ id, label, Icon }) => {
+              const on = tab === id
+              return (
+                <li key={id}>
+                  {/* design-ok: a tab of the bottom bar */}
+                  <button
+                    type="button"
+                    aria-current={on ? 'page' : undefined}
+                    onClick={() => {
+                      setTab(id)
+                      // A second tap on Dinners goes back to the list, as people expect on a phone.
+                      if (id === 'dinners') setOpen(on ? undefined : open)
+                    }}
+                    className={cn(
+                      'pressable relative flex min-h-13 w-full flex-col items-center justify-center gap-0.5 pt-2 text-muted-foreground text-xs -outline-offset-4',
+                      '@3xl:min-h-12 @3xl:flex-row @3xl:justify-start @3xl:gap-3 @3xl:rounded-lg @3xl:px-3 @3xl:pt-0 @3xl:text-base @3xl:hover:text-foreground',
+                      on && 'font-semibold text-brand-text @3xl:bg-brand-soft @3xl:hover:text-brand-text',
                     )}
-                  </span>
-                  {label}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+                  >
+                    <span className="relative">
+                      <Icon aria-hidden weight={on ? 'fill' : 'regular'} className="size-6" />
+                      {id === 'shopping' && left > 0 && (
+                        <span className="absolute -top-1 left-3.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 font-semibold text-brand-foreground text-xs leading-none ring-2 ring-background">
+                          {left}
+                          <span className="sr-only"> left to buy</span>
+                        </span>
+                      )}
+                    </span>
+                    {label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      </div>
     </div>
   )
 }
@@ -616,7 +627,7 @@ export interface PhoneAppProps {
   className?: string
 }
 
-/** The app, filling the screen of a phone. */
+/** The app. The bar is under the thumb on a phone and stands at the side on a wide window. */
 export function PhoneApp({ content = phoneContent, state = 'ready', className }: PhoneAppProps) {
   const app = useApp(state === 'empty' ? { ...content, dinners: [], shopping: [] } : content)
   return (

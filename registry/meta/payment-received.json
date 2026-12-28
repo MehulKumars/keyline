@@ -1,0 +1,22 @@
+{
+  "name": "payment-received",
+  "title": "Payment received",
+  "kind": "illustration",
+  "group": "Good moments",
+  "summary": "A card reader with a tick on it, and the receipt coming out.",
+  "useWhen": [
+    "A payment went through, on the last page of a checkout",
+    "An invoice was paid, for the person who sent it"
+  ],
+  "avoidWhen": [
+    "The payment is still being checked: use Waiting for approval",
+    "It failed: use an Alert beside the form, so the card can be changed"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Name the amount, what it was for, and where the receipt is"
+  ],
+  "keywords": ["checkout", "receipt", "paid", "success", "card reader", "invoice"]
+}

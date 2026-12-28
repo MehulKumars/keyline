@@ -62,7 +62,10 @@ export function PromptInput({
   const [over, setOver] = useState(false)
   const picker = useRef<HTMLInputElement>(null)
   const sending = useRef(false)
+  const conversation = useRef(draftKey)
   const text = value ?? own
+  const latest = useRef(text)
+  latest.current = text
   const ready = !disabled && Boolean(text.trim() || files.length)
 
   const write = (next: string) => {
@@ -77,10 +80,17 @@ export function PromptInput({
     }
   }
 
+  // Another conversation: its own draft comes in, and nothing written for the last one stays.
   // biome-ignore lint/correctness/useExhaustiveDependencies: only when the conversation changes
   useEffect(() => {
+    const switched = conversation.current !== draftKey
+    conversation.current = draftKey
     const draft = read(draftKey)
-    if (draft) write(draft)
+    if (draft || switched) write(draft ?? '')
+    if (switched) {
+      setFiles([])
+      setRejected([])
+    }
   }, [draftKey])
 
   const add = (list: FileList | null) => {
@@ -100,8 +110,11 @@ export function PromptInput({
     try {
       if ((await onSend(kept.text.trim(), kept.files)) === false) throw new Error('kept')
     } catch {
-      write(kept.text)
-      setFiles(kept.files)
+      // Not sent, so it comes back, before anything typed in the meantime.
+      if (conversation.current === draftKey) {
+        write([kept.text, latest.current].filter(Boolean).join('\n'))
+        setFiles((now) => [...kept.files, ...now])
+      }
     } finally {
       sending.current = false
     }
