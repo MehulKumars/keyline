@@ -71,7 +71,7 @@ function Sample({
   if (!now) return null
   return (
     <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-sunken">
-      <Tabs value={now.id} onValueChange={(next) => setOpen(String(next))} className="gap-0">
+      <Tabs value={now.id} onValueChange={(next) => setOpen(String(next))} className="grid-cols-1 gap-0">
         <div className="flex items-center border-border border-b pr-1.5">
           <TabsList aria-label={label} className="min-w-0 flex-1 pl-1 shadow-none">
             {tabs.map((each) => (

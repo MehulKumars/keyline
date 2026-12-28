@@ -97,7 +97,7 @@ export function InstallCommand({
       className={cn('w-full min-w-0 overflow-hidden rounded-lg border border-border bg-sunken', className)}
       {...props}
     >
-      <Tabs value={tab} onValueChange={(next) => pick(String(next))} className="gap-0">
+      <Tabs value={tab} onValueChange={(next) => pick(String(next))} className="grid-cols-1 gap-0">
         <div className="flex items-center border-border border-b pr-1.5">
           <TabsList aria-label="Install with" className="min-w-0 flex-1 pl-1 shadow-none">
             {names.map((each) => (

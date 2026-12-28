@@ -251,6 +251,7 @@ export function LogViewer({
           variant="plain"
           multiple
           aria-label="Levels to show"
+          className="no-scrollbar min-w-0 flex-nowrap overflow-x-auto max-sm:flex-1"
           value={shown}
           onValueChange={(value) => setShown(value as LogLevel[])}
         >

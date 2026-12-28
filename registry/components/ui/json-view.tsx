@@ -284,13 +284,13 @@ export function JsonView({
                 </span>
               ) : (
                 <>
-                  <span className="min-w-0 flex-1">
+                  <span className={cn('min-w-0 flex-1', branch && 'truncate')}>
                     <span className="font-medium text-foreground">{row.label}</span>
                     <span className="text-muted-foreground">: </span>
                     {isBranch(row.value) ? (
                       <span className="text-muted-foreground">
                         {isOpen ? left : row.size === 0 ? left + right : preview(row.value)}
-                        {row.size !== 0 && (
+                        {(isOpen || (row.size ?? 0) > 3) && (
                           <span className="ml-2 font-sans text-xs">{amount(row.value, row.size ?? 0)}</span>
                         )}
                       </span>
