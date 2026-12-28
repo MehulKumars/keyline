@@ -106,13 +106,20 @@ async function frame(tab: Page, loose: boolean) {
     await tab.addStyleTag({ content: 'body{display:grid;align-content:safe center;min-height:100vh}' })
     await tab.waitForTimeout(200)
     const part = await measure(tab, true)
-    if (part.right - part.left > 800) return undefined
+    if (part.right - part.left > 800) {
+      if (part.left < 40) await tab.addStyleTag({ content: '[data-demo] { padding-inline: 3rem }' })
+      return undefined
+    }
     // Something small on the left of an empty row, such as two buttons. It goes to the middle first.
     const move = (1040 - part.left - part.right) / 2
     await tab.addStyleTag({ content: `body{translate:${move}px}html{overflow-x:clip}` })
     return around({ ...part, left: part.left + move, right: part.right + move }, 1040)
   }
-  if (height >= 760) return undefined
+  if (height >= 760) {
+    // Too tall to stand in the middle: it keeps its width and gets the side space a page would give it.
+    await tab.addStyleTag({ content: '[data-demo] { padding: 3rem 3.5rem 0 }' })
+    return undefined
+  }
   // At most as wide as a column of an app. Narrower parts say so themselves with a max width.
   await tab.addStyleTag({
     content: `

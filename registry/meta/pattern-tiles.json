@@ -19,5 +19,8 @@
     "Keep one pattern per thing, so people learn it. Take it from the id, not from chance",
     "Quiet for many covers, soft for a few, brand for one"
   ],
-  "keywords": ["cover", "pattern", "repeat", "tile", "thumbnail", "texture", "placeholder"]
+  "keywords": ["cover", "pattern", "repeat", "tile", "thumbnail", "texture", "placeholder"],
+  "looks": {
+    "*": "lino"
+  }
 }

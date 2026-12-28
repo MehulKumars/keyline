@@ -18,5 +18,8 @@
     "One illustration per screen",
     "Name the amount, what it was for, and where the receipt is"
   ],
-  "keywords": ["checkout", "receipt", "paid", "success", "card reader", "invoice"]
+  "keywords": ["checkout", "receipt", "paid", "success", "card reader", "invoice"],
+  "looks": {
+    "*": "assay"
+  }
 }

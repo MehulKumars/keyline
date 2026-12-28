@@ -11,5 +11,8 @@
     "Always set you when the person is on the board",
     "Say when it was last counted"
   ],
-  "keywords": ["ranking", "scores", "top", "contest", "points", "high score"]
+  "keywords": ["ranking", "scores", "top", "contest", "points", "high score"],
+  "looks": {
+    "*": "decal"
+  }
 }

@@ -11,5 +11,8 @@
     "Draw the QR code on your own server, because it holds the secret",
     "Ask for a code or the password before turning it off"
   ],
-  "keywords": ["2fa", "mfa", "totp", "authenticator", "security", "recovery codes", "otp"]
+  "keywords": ["2fa", "mfa", "totp", "authenticator", "security", "recovery codes", "otp"],
+  "looks": {
+    "*": "assay"
+  }
 }

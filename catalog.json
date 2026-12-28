@@ -6728,6 +6728,9 @@
         "delivered",
         "postmark"
       ],
+      "looks": {
+        "*": "awning"
+      },
       "source": "registry/components/illustrations/message-sent.tsx",
       "demo": "registry/demos/message-sent.tsx",
       "demos": [
@@ -6770,6 +6773,9 @@
         "card reader",
         "invoice"
       ],
+      "looks": {
+        "*": "assay"
+      },
       "source": "registry/components/illustrations/payment-received.tsx",
       "demo": "registry/demos/payment-received.tsx",
       "demos": [
@@ -6855,6 +6861,9 @@
         "texture",
         "placeholder"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/illustrations/pattern-tiles.tsx",
       "demo": "registry/demos/pattern-tiles.tsx",
       "demos": [
@@ -6900,6 +6909,9 @@
         "retro",
         "hero"
       ],
+      "looks": {
+        "*": "decal"
+      },
       "source": "registry/components/illustrations/game-shelf-scene.tsx",
       "demo": "registry/demos/game-shelf-scene.tsx",
       "demos": [
@@ -6942,6 +6954,9 @@
         "notebook",
         "hero"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/illustrations/lecture-desk-scene.tsx",
       "demo": "registry/demos/lecture-desk-scene.tsx",
       "demos": [
@@ -6985,6 +7000,9 @@
         "bicycle",
         "hero"
       ],
+      "looks": {
+        "*": "awning"
+      },
       "source": "registry/components/illustrations/shop-front-scene.tsx",
       "demo": "registry/demos/shop-front-scene.tsx",
       "demos": [
@@ -7027,6 +7045,9 @@
         "hero",
         "banner"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/illustrations/workbench-scene.tsx",
       "demo": "registry/demos/workbench-scene.tsx",
       "demos": [
@@ -7394,6 +7415,9 @@
         "upcoming",
         "events"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/agenda.tsx",
       "demo": "registry/demos/agenda.tsx",
       "demos": [
@@ -7895,6 +7919,9 @@
         "points",
         "high score"
       ],
+      "looks": {
+        "*": "decal"
+      },
       "source": "registry/components/blocks/leaderboard.tsx",
       "demo": "registry/demos/leaderboard.tsx",
       "demos": [
@@ -7992,6 +8019,9 @@
         "planner",
         "month"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/month-view.tsx",
       "demo": "registry/demos/month-view.tsx",
       "demos": [
@@ -8389,6 +8419,9 @@
         "form",
         "typeform"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/survey.tsx",
       "demo": "registry/demos/survey.tsx",
       "demos": [
@@ -8437,6 +8470,9 @@
         "consumption",
         "allowance"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/usage.tsx",
       "demo": "registry/demos/usage.tsx",
       "demos": [
@@ -8540,6 +8576,9 @@
         "events",
         "who changed"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/audit-log.tsx",
       "demo": "registry/demos/audit-log.tsx",
       "demos": [
@@ -8795,6 +8834,9 @@
         "passwordless",
         "security key"
       ],
+      "looks": {
+        "*": "assay"
+      },
       "source": "registry/components/blocks/passkey-setup.tsx",
       "demo": "registry/demos/passkey-setup.tsx",
       "demos": [
@@ -8847,6 +8889,9 @@
         "switch plan",
         "billing"
       ],
+      "looks": {
+        "*": "assay"
+      },
       "source": "registry/components/blocks/plan-change.tsx",
       "demo": "registry/demos/plan-change.tsx",
       "demos": [
@@ -8896,6 +8941,9 @@
         "access",
         "collaborate"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/blocks/share-dialog.tsx",
       "demo": "registry/demos/share-dialog.tsx",
       "demos": [
@@ -8950,6 +8998,9 @@
         "recovery codes",
         "otp"
       ],
+      "looks": {
+        "*": "assay"
+      },
       "source": "registry/components/blocks/two-factor-setup.tsx",
       "demo": "registry/demos/two-factor-setup.tsx",
       "demos": [
@@ -9005,6 +9056,9 @@
         "developer",
         "events"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/webhooks.tsx",
       "demo": "registry/demos/webhooks.tsx",
       "demos": [
@@ -9058,6 +9112,9 @@
         "ticket",
         "receipt"
       ],
+      "looks": {
+        "*": "awning"
+      },
       "source": "registry/components/blocks/booking-summary.tsx",
       "demo": "registry/demos/booking-summary.tsx",
       "demos": [
@@ -9101,6 +9158,9 @@
         "availability",
         "time zone"
       ],
+      "looks": {
+        "*": "awning"
+      },
       "source": "registry/components/blocks/slot-picker.tsx",
       "demo": "registry/demos/slot-picker.tsx",
       "demos": [
@@ -9149,6 +9209,9 @@
         "planner",
         "events"
       ],
+      "looks": {
+        "*": "chalkline"
+      },
       "source": "registry/components/blocks/week-view.tsx",
       "demo": "registry/demos/week-view.tsx",
       "demos": [
@@ -9293,6 +9356,9 @@
         "resolve",
         "feedback"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/blocks/comment-thread.tsx",
       "demo": "registry/demos/comment-thread.tsx",
       "demos": [
@@ -10812,6 +10878,9 @@
         "total",
         "undo"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/blocks/basket.tsx",
       "demo": "registry/demos/basket.tsx",
       "demos": [
@@ -10863,6 +10932,9 @@
         "razorpay",
         "form"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/blocks/checkout.tsx",
       "demo": "registry/demos/checkout.tsx",
       "demos": [
@@ -10914,6 +10986,9 @@
         "shipping",
         "receipt"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/blocks/order-status.tsx",
       "demo": "registry/demos/order-status.tsx",
       "demos": [
@@ -10961,6 +11036,9 @@
         "add to basket",
         "ecommerce"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/blocks/product-detail.tsx",
       "demo": "registry/demos/product-detail.tsx",
       "demos": [
@@ -11010,6 +11088,9 @@
         "sort",
         "ecommerce"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/blocks/product-list.tsx",
       "demo": "registry/demos/product-list.tsx",
       "demos": [

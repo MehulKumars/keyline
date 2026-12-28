@@ -18,5 +18,8 @@
     "Leave the space around it empty: no panel, no border",
     "Say when it is open"
   ],
-  "keywords": ["store", "retail", "evening", "opening hours", "street", "bicycle", "hero"]
+  "keywords": ["store", "retail", "evening", "opening hours", "street", "bicycle", "hero"],
+  "looks": {
+    "*": "awning"
+  }
 }

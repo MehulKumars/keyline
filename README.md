@@ -22,6 +22,8 @@ git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
+Starting something new? A [starter](docs/starters.md) gives you a whole project: an open source site, a web app, a portfolio or a game site.
+
 Then add what you need. The files are copied into your project and are yours to change.
 
 ```bash
@@ -47,9 +49,9 @@ The agent gets an index of every part, the design rules, a way to look parts up,
 | | |
 |---|---|
 | **Themes** | Primer, Chalkline, Folio, Enamel, Lino, Nightshift, Assay, Awning, Decal and Plumb, in light and dark. Each comes from about 20 decisions. The rest is worked out, with readable contrast tested in every pair |
-| **Pages** | Landing pages, dashboard, inbox, chat, settings, sign-in, docs, lesson, article, portfolio, case study, résumé, game site, phone app |
-| **Sections** | Heroes, pricing, comparison, questions, app shell, board, filters, billing, onboarding, game menus and more |
-| **Components** | Built on Base UI, so keyboard and screen reader behaviour comes with them |
+| **Pages** | Landing pages, dashboard, inbox, chat, settings, sign-in, docs, courses, articles, portfolio, résumé, shop, booking, company pages, game site, press kit, and phone screens |
+| **Sections** | Heroes, pricing, app shell, board, billing, CSV import, two-factor login, checkout, code exercises, game menus and more |
+| **Components** | Built on Base UI, so keyboard and screen reader behaviour comes with them. Charts, markdown editor, terminal, players and AI chat parts included |
 | **Motion** | Small parts that explain a change, with a calm version for people who prefer less movement |
 | **Drawings** | Backgrounds and empty-state illustrations that take the colours of the theme |
 | **[Brand kit](docs/brand-kit.md)** | One mark in; favicons, app icons, share pictures and lockups out |

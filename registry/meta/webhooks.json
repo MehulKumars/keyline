@@ -11,5 +11,8 @@
     "Sign every message and let the secret be changed",
     "Show when the next try is"
   ],
-  "keywords": ["webhook", "endpoint", "delivery", "retry", "integration", "developer", "events"]
+  "keywords": ["webhook", "endpoint", "delivery", "retry", "integration", "developer", "events"],
+  "looks": {
+    "*": "chalkline"
+  }
 }

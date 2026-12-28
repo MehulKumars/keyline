@@ -15,5 +15,8 @@
     "Leave the space around it empty: no panel, no border",
     "Name the course or the subject beside it"
   ],
-  "keywords": ["study", "notes", "course", "lecture", "learning", "notebook", "hero"]
+  "keywords": ["study", "notes", "course", "lecture", "learning", "notebook", "hero"],
+  "looks": {
+    "*": "folio"
+  }
 }

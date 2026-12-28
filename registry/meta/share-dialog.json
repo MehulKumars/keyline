@@ -14,5 +14,8 @@
     "Changes apply at once, so there is no Save button",
     "Say in words who can open it now"
   ],
-  "keywords": ["share", "invite", "permissions", "link", "access", "collaborate"]
+  "keywords": ["share", "invite", "permissions", "link", "access", "collaborate"],
+  "looks": {
+    "*": "lino"
+  }
 }

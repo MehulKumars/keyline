@@ -18,5 +18,8 @@
     "Say in the thanks what happens with the answers and when",
     "Use the page layout for up to six short questions"
   ],
-  "keywords": ["questionnaire", "feedback", "poll", "nps", "form", "typeform"]
+  "keywords": ["questionnaire", "feedback", "poll", "nps", "form", "typeform"],
+  "looks": {
+    "*": "lino"
+  }
 }

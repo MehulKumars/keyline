@@ -18,5 +18,8 @@
     "Give the delivery as a fact with a day or a price",
     "Say what the price includes"
   ],
-  "keywords": ["product page", "pdp", "shop", "buy", "variants", "add to basket", "ecommerce"]
+  "keywords": ["product page", "pdp", "shop", "buy", "variants", "add to basket", "ecommerce"],
+  "looks": {
+    "*": "enamel"
+  }
 }

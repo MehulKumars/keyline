@@ -16,5 +16,8 @@
     "The title is the answer, with a day in it, not the word \"Processing\"",
     "When something is wrong, say what the person can do and until when"
   ],
-  "keywords": ["tracking", "parcel", "order", "confirmation", "shipping", "receipt"]
+  "keywords": ["tracking", "parcel", "order", "confirmation", "shipping", "receipt"],
+  "looks": {
+    "*": "enamel"
+  }
 }
