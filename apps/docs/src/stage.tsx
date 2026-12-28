@@ -149,12 +149,14 @@ export function Stage({ part, demo, view }: { part: Part; demo: string; view: Vi
   const Demo = mod[demo]
   if (!Demo) return null
   const section = part.kind === 'block' || part.kind === 'page'
+  // The stage of a section runs from edge to edge. Its title keeps to the column of the page.
+  const inset = 'mx-auto w-full max-w-6xl px-4 sm:px-6'
   const title = `${part.title}: ${demoTitle(demo)}`
   const tall = part.kind === 'page' ? 860 : undefined
 
   return (
     <figure className="min-w-0">
-      <figcaption className={cn('flex min-h-control-md items-center gap-1 pb-2', section && 'px-4 sm:px-6')}>
+      <figcaption className={cn('flex min-h-control-md items-center gap-1 pb-2', section && inset)}>
         <h2 className="shrink-0 font-semibold">{demoTitle(demo)}</h2>
         <p
           className="ml-3 min-w-0 flex-1 truncate text-muted-foreground text-sm max-sm:invisible"
@@ -251,7 +253,11 @@ export function Stage({ part, demo, view }: { part: Part; demo: string; view: Vi
         )}
       </Guard>
 
-      {showCode && <Code code={code} className={cn('mt-3', section && 'mx-4 sm:mx-6')} />}
+      {showCode && (
+        <div className={cn('mt-3', section && inset)}>
+          <Code code={code} />
+        </div>
+      )}
     </figure>
   )
 }
