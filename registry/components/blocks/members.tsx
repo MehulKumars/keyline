@@ -54,11 +54,14 @@ export interface Role {
 export interface MembersProps {
   members: Member[]
   roles: Role[]
+  /** Return a sentence to show it as a problem. */
   onInvite: (emails: string[], role: string) => Promise<unknown>
   onRole: (id: string, role: string) => void
   onRemove: (id: string) => void
   onResend: (id: string) => void
   title?: string
+  /** What the invited people get. Say how long the link works only if you know it. */
+  inviteNote?: string
   /** Such as "4 of 10 seats used". */
   note?: ReactNode
   className?: string
@@ -66,7 +69,7 @@ export interface MembersProps {
 
 const ADDRESS = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-function Invite({ roles, onInvite }: Pick<MembersProps, 'roles' | 'onInvite'>) {
+function Invite({ roles, onInvite, inviteNote }: Pick<MembersProps, 'roles' | 'onInvite' | 'inviteNote'>) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
   const [role, setRole] = useState(roles.at(-1)?.value ?? '')
@@ -80,7 +83,8 @@ function Invite({ roles, onInvite }: Pick<MembersProps, 'roles' | 'onInvite'>) {
     if (bad.length) return setProblem(`Check “${bad.join('”, “')}”. An address needs an @ and an ending.`)
     setBusy(true)
     try {
-      await onInvite(emails, role)
+      const answer = await onInvite(emails, role)
+      if (typeof answer === 'string') return setProblem(answer)
       setText('')
       setOpen(false)
     } catch {
@@ -98,7 +102,7 @@ function Invite({ roles, onInvite }: Pick<MembersProps, 'roles' | 'onInvite'>) {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Invite people</DialogTitle>
-          <DialogDescription>They get an email with a link that works for 7 days.</DialogDescription>
+          <DialogDescription>{inviteNote}</DialogDescription>
         </DialogHeader>
         <form
           className="contents"
@@ -159,6 +163,7 @@ export function Members({
   onRemove,
   onResend,
   title = 'People',
+  inviteNote = 'They get an email with a link to join.',
   note,
   className,
 }: MembersProps) {
@@ -168,7 +173,7 @@ export function Members({
         <h2 className="font-semibold text-base">{title}</h2>
         {note && <p className="text-muted-foreground text-sm">{note}</p>}
         <div className="ml-auto">
-          <Invite roles={roles} onInvite={onInvite} />
+          <Invite roles={roles} onInvite={onInvite} inviteNote={inviteNote} />
         </div>
       </div>
       <Table aria-label={title} className="table-fixed border-t">
@@ -233,6 +238,7 @@ export function Members({
                       ))}
                     </SelectContent>
                   </Select>
+                  {m.locked && <p className="text-muted-foreground text-xs">{m.locked}</p>}
                 </TableCell>
                 <TableCell className="hidden text-muted-foreground @2xl:table-cell">
                   {pending ? <Badge variant="warning">Invited</Badge> : m.seen}

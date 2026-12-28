@@ -178,7 +178,7 @@ export function PricingPage() {
           { label: 'Status', href: '/status' },
           { label: 'Contact', href: '/contact' },
         ]}
-        note="Kiln Queue is made by two people who share a kiln."
+        note="Kiln Queue is invented for this page, and so are its prices."
       />
     </div>
   )

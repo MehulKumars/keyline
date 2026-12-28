@@ -172,11 +172,6 @@ export function LessonLayout({
             <h1 className="type-display text-4xl">{title}</h1>
             {goal && <p className="mt-3 max-w-[54ch] text-lg text-muted-foreground">{goal}</p>}
             <div className="mt-10">{children}</div>
-            {aside != null && (
-              <section aria-label={asideLabel} className="mt-14 border-t pt-10 xl:hidden">
-                {aside}
-              </section>
-            )}
             {(previous || next) && (
               <nav
                 aria-label="Previous and next lesson"
@@ -207,7 +202,7 @@ export function LessonLayout({
         {aside != null && (
           <aside
             aria-label={asideLabel}
-            className="sticky top-14 h-[calc(100dvh-3.5rem)] self-start overflow-y-auto overscroll-contain border-l bg-sunken px-6 py-14 max-xl:hidden"
+            className="bg-sunken px-4 py-10 max-xl:border-t sm:px-8 lg:max-xl:col-start-2 xl:sticky xl:top-14 xl:h-[calc(100dvh-3.5rem)] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:border-l xl:px-6 xl:py-14"
           >
             {aside}
           </aside>

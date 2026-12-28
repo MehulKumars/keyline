@@ -157,7 +157,8 @@ export function GameMenu({ title, label, items, onClose, autoFocus, className, .
                       return (
                         <span
                           key={n}
-                          onPointerDown={() => item.onChange(value)}
+                          // Pressing the last lit block puts it out, or the lowest value could not be reached.
+                          onPointerDown={() => item.onChange(value === item.value ? value - step : value)}
                           className={cn('h-5 w-2', value <= item.value ? 'bg-brand' : 'bg-foreground/20')}
                         />
                       )

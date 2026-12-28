@@ -1,5 +1,6 @@
 'use client'
 
+import { mergeProps } from '@base-ui/react/merge-props'
 import { Slider as SliderPrimitive } from '@base-ui/react/slider'
 import {
   ArrowsInIcon,
@@ -60,6 +61,13 @@ export function Scrubber({
   return (
     <SliderPrimitive.Root
       data-slot="scrubber"
+      // The steps are a tenth of a second for the pointer, far too small for a key.
+      onKeyDownCapture={(event) => {
+        const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key]
+        if (!by || event.shiftKey) return
+        event.preventDefault()
+        onSeek(Math.min(length, Math.max(0, time + by)))
+      }}
       min={0}
       max={Math.max(length, 0.1)}
       step={0.1}
@@ -184,9 +192,18 @@ export function VideoPlayer({
     return () => document.removeEventListener('fullscreenchange', change)
   }, [])
 
-  // The file can be known before React listens, when the page came from the server.
+  /** A live film has no end, and says so with Infinity. */
+  const measured = (seconds: number) => setLength(Number.isFinite(seconds) ? seconds : 0)
+
+  // The file can be known, or broken, before React listens, when the page came from the server.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once, afterwards the events tell
   useEffect(() => {
-    if (video.current?.duration) setLength(video.current.duration)
+    const el = video.current
+    if (!el) return
+    measured(el.duration)
+    setMuted(el.muted)
+    setVolume(el.volume)
+    if (el.error) setFailed(true)
   }, [])
 
   useEffect(() => {
@@ -201,7 +218,7 @@ export function VideoPlayer({
     else el.pause()
   }
   const seek = (to: number) => {
-    if (!video.current) return
+    if (!video.current || !length) return
     video.current.currentTime = Math.min(Math.max(0, to), length)
     setTime(video.current.currentTime)
   }
@@ -211,7 +228,11 @@ export function VideoPlayer({
     video.current.muted = to <= 0
   }
   const mute = () => {
-    if (video.current) video.current.muted = !video.current.muted
+    const el = video.current
+    if (!el) return
+    el.muted = el.volume > 0 && !el.muted
+    // Dragged down to nothing there is no louder to go back to, so it starts at half.
+    if (el.volume === 0) el.volume = 0.5
   }
   const fill = () => {
     const el = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null
@@ -263,41 +284,39 @@ export function VideoPlayer({
         )}
       >
         <video
+          {...mergeProps<'video'>(
+            {
+              'aria-label': title,
+              playsInline: true,
+              preload: 'metadata',
+              tabIndex: 0,
+              onClick: (event) => {
+                if (!event.defaultPrevented) toggle()
+              },
+              onPlay: () => setPlaying(true),
+              onPause: () => setPlaying(false),
+              onTimeUpdate: (event) => setTime(event.currentTarget.currentTime),
+              onDurationChange: (event) => measured(event.currentTarget.duration),
+              onLoadedMetadata: (event) => {
+                event.currentTarget.playbackRate = speed
+                measured(event.currentTarget.duration)
+              },
+              // Another src stops the film without a pause event, and goes back to normal speed.
+              onEmptied: () => {
+                setPlaying(false)
+                setFailed(false)
+                setTime(0)
+                setLength(0)
+              },
+              onVolumeChange: (event) => {
+                setVolume(event.currentTarget.volume)
+                setMuted(event.currentTarget.muted)
+              },
+              onError: () => setFailed(true),
+            },
+            props,
+          )}
           ref={video}
-          aria-label={title}
-          playsInline
-          preload="metadata"
-          tabIndex={0}
-          {...props}
-          onClick={(event) => {
-            props.onClick?.(event)
-            if (!event.defaultPrevented) toggle()
-          }}
-          onPlay={(event) => {
-            props.onPlay?.(event)
-            setPlaying(true)
-          }}
-          onPause={(event) => {
-            props.onPause?.(event)
-            setPlaying(false)
-          }}
-          onTimeUpdate={(event) => {
-            props.onTimeUpdate?.(event)
-            setTime(event.currentTarget.currentTime)
-          }}
-          onDurationChange={(event) => {
-            props.onDurationChange?.(event)
-            setLength(event.currentTarget.duration)
-          }}
-          onVolumeChange={(event) => {
-            props.onVolumeChange?.(event)
-            setVolume(event.currentTarget.volume)
-            setMuted(event.currentTarget.muted)
-          }}
-          onError={(event) => {
-            props.onError?.(event)
-            setFailed(true)
-          }}
           className="absolute inset-0 size-full cursor-pointer object-contain -outline-offset-2"
         >
           {captions && (
@@ -319,7 +338,7 @@ export function VideoPlayer({
         </Button>
         <span className="shrink-0 px-1.5 text-muted-foreground text-xs tabular-nums">
           <span className="text-foreground">{clock(time)}</span>
-          <span className="max-sm:sr-only"> / {clock(length)}</span>
+          {length > 0 && <span className="max-sm:sr-only"> / {clock(length)}</span>}
         </span>
         <Scrubber time={time} length={length} onSeek={seek} className="mx-2" />
         <Button variant="ghost" size="icon" aria-label={silent ? 'Sound on' : 'Mute'} onClick={mute}>

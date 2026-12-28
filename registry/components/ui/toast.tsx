@@ -108,7 +108,7 @@ function ToastList() {
         <ToastPrimitive.Close
           aria-label="Dismiss"
           render={<Button variant="ghost" size="icon-sm" />}
-          className="absolute top-2.5 right-2.5 text-muted-foreground"
+          className="absolute top-[calc(--spacing(4)+(var(--text-sm)*var(--text-sm--line-height)-var(--control-sm))/2)] right-[calc(--spacing(4)-(var(--control-sm)-1rem)/2)] text-muted-foreground"
         >
           <XIcon />
         </ToastPrimitive.Close>

@@ -106,7 +106,8 @@ export function DataTable<T>({
   const pinBox = 'max-sm:sticky max-sm:left-0 max-sm:z-[11] bg-(--surface)'
   const pinFirst = cn(
     'max-sm:sticky max-sm:z-[11] max-sm:min-w-36 max-sm:max-w-44 max-sm:border-r bg-(--surface)',
-    selectable ? 'max-sm:left-11' : 'max-sm:left-0',
+    // One pixel less than the checkbox column, so no gap opens between the two.
+    selectable ? 'max-sm:left-[calc(--spacing(11)-1px)]' : 'max-sm:left-0',
   )
   const total = visible.length + (selectable ? 1 : 0)
 
@@ -180,7 +181,7 @@ export function DataTable<T>({
           <TableHeader>
             <TableRow>
               {selectable && (
-                <TableHead className={cn('w-11', pinBox, 'max-sm:z-20')}>
+                <TableHead className={cn('w-11 min-w-11', pinBox, 'max-sm:z-20')}>
                   <span className="flex">
                     <Checkbox
                       aria-label="Select all rows on this page"

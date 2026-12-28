@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/cn'
+import { addUp, fromMinor, percentOf, toMinor } from '@/lib/money'
 
 export interface InvoiceParty {
   name: string
@@ -51,17 +52,21 @@ export interface InvoiceProps {
 /** Paper has no soft fill behind the word, and the colours of dark mode are too light for it. */
 const onPaper = 'print:px-0 print:font-semibold print:text-foreground'
 
-const cents = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
-
-/** Sums per line first, then tax once per rate: the way tax offices expect it. */
-export function invoiceTotals(lines: Pick<InvoiceLine, 'quantity' | 'price' | 'tax'>[]) {
+/** Sums per line first, then tax once per rate: the way tax offices expect it. All in whole cents. */
+export function invoiceTotals(lines: Pick<InvoiceLine, 'quantity' | 'price' | 'tax'>[], currency = 'EUR') {
   const rates = new Map<number, number>()
-  for (const l of lines) rates.set(l.tax, cents((rates.get(l.tax) ?? 0) + cents(l.quantity * l.price)))
+  for (const l of lines) rates.set(l.tax, (rates.get(l.tax) ?? 0) + toMinor(l.quantity * l.price, currency))
   const taxes = [...rates]
     .sort(([a], [b]) => b - a)
-    .map(([rate, base]) => ({ rate, base, amount: cents((base * rate) / 100) }))
-  const net = cents(taxes.reduce((s, t) => s + t.base, 0))
-  return { net, taxes, total: cents(net + taxes.reduce((s, t) => s + t.amount, 0)) }
+    .map(([rate, base]) => ({ rate, base, amount: percentOf(base, rate) }))
+  const net = taxes.reduce((sum, t) => sum + t.base, 0)
+  const tax = taxes.reduce((sum, t) => sum + t.amount, 0)
+  const back = (minor: number) => fromMinor(minor, currency)
+  return {
+    net: back(net),
+    taxes: taxes.map((t) => ({ rate: t.rate, base: back(t.base), amount: back(t.amount) })),
+    total: back(net + tax),
+  }
 }
 
 function Party({ label, party, taxName }: { label: string; party: InvoiceParty; taxName: string }) {
@@ -106,7 +111,7 @@ export function Invoice({
   note,
   className,
 }: InvoiceProps) {
-  const { net, taxes, total } = invoiceTotals(lines)
+  const { net, taxes, total } = invoiceTotals(lines, currency)
   const money = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(n)
   // Noon, so no time zone can move an invoice to the day before.
   const day = (iso: string) =>
@@ -217,7 +222,7 @@ export function Invoice({
                 {l.tax}%
               </TableCell>
               <TableCell numeric className="py-3 pr-0 align-top">
-                {money(cents(l.quantity * l.price))}
+                {money(addUp([l.quantity * l.price], currency))}
               </TableCell>
             </TableRow>
           ))}

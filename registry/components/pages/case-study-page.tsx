@@ -146,10 +146,10 @@ export function CaseStudyPage() {
 
       <CaseSection
         className="mt-24 lg:mt-32"
-        title="Minutes, not a timetable"
+        title="How many minutes until the bus"
         problem="The old page was the printed sheet, made small. To find the next bus you had to know the time, the kind of day, and what the little ² meant."
         decision="The page answers one question, in minutes, from the stop you are at. The full timetable is one press away. We lost the overview on purpose."
-        result="People stopped looking up the road before they looked at the page. That was the only thing we set out to change."
+        result="The first line now answers the question, and the timetable is one press away. We did not measure more than that."
         compare={{ before: <TimetableBefore />, after: <StopAfter />, defaultValue: 32 }}
         caption="The same stop at the same minute."
       />
