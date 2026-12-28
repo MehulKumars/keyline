@@ -6114,14 +6114,16 @@
         "useLoading",
         "LoadingScreen"
       ],
-      "props": "LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, onRetry?, tips?: string[], media?",
+      "props": "LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, help?, onRetry?, tips?: string[], media?",
       "needs": [
         "button",
         "cn",
         "progress",
         "use-gamepad"
       ],
-      "packages": []
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "media-strip",

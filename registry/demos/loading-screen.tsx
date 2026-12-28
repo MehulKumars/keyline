@@ -10,9 +10,9 @@ const pieces = (count: number, each: number) => async (report: (share: number) =
   }
 }
 const JOBS: LoadJob[] = [
-  { label: 'Reading the second floor', weight: 48, run: pieces(12, 160) },
-  { label: 'Putting the rooms in order', weight: 9, run: pieces(3, 200) },
-  { label: 'Loading steps and doors', weight: 21, run: pieces(6, 160) },
+  { label: 'Reading the second floor', what: 'The second floor', weight: 48, run: pieces(12, 160) },
+  { label: 'Putting the rooms in order', what: 'The order of the rooms', weight: 9, run: pieces(3, 200) },
+  { label: 'Loading steps and doors', what: 'The sound of steps and doors', weight: 21, run: pieces(6, 160) },
 ]
 const TIPS = [
   'Turning the lamp down saves oil. It also makes the edges of the room harder to read.',
@@ -53,7 +53,7 @@ export function SomethingIsMissing() {
       media={<TracksScene />}
       value={null}
       step="Loading the yard"
-      failed={failed ? 'Loading the yard' : undefined}
+      failed={failed ? 'The yard' : undefined}
       onRetry={() => setFailed(false)}
     />
   )

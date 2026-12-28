@@ -6123,6 +6123,9 @@
       "categories": [
         "game"
       ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",

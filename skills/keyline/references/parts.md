@@ -337,7 +337,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - LevelStars: stars
   - LevelSelect: levels: {id, name, line?, done?, stars?, best?, needs?, picture?}[], onPlay, layout?: 'path'|'list', label?, autoFocus?
 - `loading-screen`: Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
-  - LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, onRetry?, tips?: string[], media?
+  - LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, help?, onRetry?, tips?: string[], media?
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
   - MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]
 - `objective-tracker`: What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.

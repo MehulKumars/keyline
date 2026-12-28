@@ -1,5 +1,6 @@
 'use client'
 
+import { WarningIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -9,6 +10,8 @@ import { cn } from '@/lib/cn'
 export interface LoadJob {
   /** Said while it runs: "Reading the map". */
   label: string
+  /** What it brings, as the start of a sentence: "The yard". Said when it fails. */
+  what: string
   /** How much of the wait it is, against the others. Megabytes are a good measure. */
   weight?: number
   /** Call `report` with 0 to 1 when the job knows how far it is. */
@@ -40,7 +43,7 @@ export function useLoading(jobs: LoadJob[]) {
         try {
           await job.run(at)
         } catch {
-          if (live) setState({ value: before / all, failed: job.label, ready: false })
+          if (live) setState({ value: before / all, failed: job.what, ready: false })
           return
         }
         if (!live) return
@@ -69,8 +72,10 @@ export interface LoadingScreenProps extends Omit<ComponentProps<'section'>, 'tit
   /** Everything is there. The screen waits for a press, so nobody misses the start. */
   ready?: boolean
   onStart?: () => void
-  /** The step that did not work. */
+  /** What did not arrive, as the start of a sentence: "The yard" becomes "The yard could not be loaded." */
   failed?: string
+  /** What to do when that happens. */
+  help?: ReactNode
   onRetry?: () => void
   /** Shown one at a time. They change by a press and never by themselves. */
   tips?: string[]
@@ -87,6 +92,7 @@ export function LoadingScreen({
   ready,
   onStart,
   failed,
+  help = 'Try again. If it happens twice, check your connection.',
   onRetry,
   tips = [],
   media,
@@ -147,9 +153,24 @@ export function LoadingScreen({
               Everything is loaded.
             </p>
           ) : failed ? (
-            <p role="alert" className="text-destructive-text">
-              This part could not be loaded: {failed}.
-            </p>
+            <div className="col-span-2 flex max-w-xl flex-wrap items-center justify-between gap-x-8 gap-y-4 bg-background/80 p-5">
+              <div role="alert" className="min-w-0 flex-1 basis-56">
+                <p className="flex gap-2.5 font-semibold text-lg">
+                  <WarningIcon
+                    aria-hidden
+                    weight="bold"
+                    className="mt-1 size-5 shrink-0 text-destructive-text"
+                  />
+                  {failed} could not be loaded.
+                </p>
+                <p className="mt-1 text-muted-foreground">{help}</p>
+              </div>
+              {onRetry && (
+                <Button ref={main} size="lg" onClick={onRetry}>
+                  Try again
+                </Button>
+              )}
+            </div>
           ) : (
             <Progress
               value={value === null ? null : Math.round(value * 100)}
@@ -161,11 +182,6 @@ export function LoadingScreen({
           {ready && onStart && (
             <Button ref={main} size="lg" onClick={onStart}>
               Start
-            </Button>
-          )}
-          {failed && onRetry && (
-            <Button ref={main} size="lg" onClick={onRetry}>
-              Try again
             </Button>
           )}
         </div>

@@ -183,7 +183,7 @@ export function LevelSelect({
       className={cn('mx-auto w-full max-w-sm text-foreground', className)}
       {...props}
     >
-      {/* The panel sticks to the lower edge, but its grid area begins under the first level, so it can never lie on it. */}
+      {/* The panel sticks to the lower edge, but its box begins under the first level, so it can never lie on it. */}
       <div
         className="grid grid-cols-1"
         style={{ gridTemplateRows: `${ROW}px ${(levels.length - 1) * ROW}px ${PANEL}px` }}
@@ -262,26 +262,30 @@ export function LevelSelect({
             ))}
           </ol>
         </div>
-        {level && (
-          <div
-            className="panel sticky bottom-3 z-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 self-end p-4"
-            style={{ gridArea: '2 / 1 / 4 / 2' }}
-          >
-            <div className="min-w-0" aria-live="polite">
-              <p className="truncate font-semibold text-lg">{level.name}</p>
-              <p className="line-clamp-3 text-muted-foreground text-sm">
-                {level.needs ?? (level.best ? `Your best: ${level.best}` : (level.line ?? 'Not played yet'))}
-              </p>
+        {/* A box of its own: sticky things may leave their grid area, but never their parent. */}
+        <div
+          className="pointer-events-none z-1 flex flex-col justify-end"
+          style={{ gridArea: '2 / 1 / 4 / 2' }}
+        >
+          {level && (
+            <div className="panel pointer-events-auto sticky bottom-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 p-4">
+              <div className="min-w-0" aria-live="polite">
+                <p className="truncate font-semibold text-lg">{level.name}</p>
+                <p className="line-clamp-3 text-muted-foreground text-sm">
+                  {level.needs ??
+                    (level.best ? `Your best: ${level.best}` : (level.line ?? 'Not played yet'))}
+                </p>
+              </div>
+              {level.needs ? (
+                <LockSimpleIcon aria-hidden weight="bold" className="mr-2 size-5 text-muted-foreground" />
+              ) : (
+                <Button size="lg" onClick={() => play(at)}>
+                  {level.done ? 'Play again' : 'Play'}
+                </Button>
+              )}
             </div>
-            {level.needs ? (
-              <LockSimpleIcon aria-hidden weight="bold" className="mr-2 size-5 text-muted-foreground" />
-            ) : (
-              <Button size="lg" onClick={() => play(at)}>
-                {level.done ? 'Play again' : 'Play'}
-              </Button>
-            )}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   )
