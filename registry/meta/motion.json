@@ -1,0 +1,10 @@
+{
+  "name": "motion",
+  "title": "Motion presets",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "Shared easings, springs, enter and exit timings, and a capped stagger for Motion.",
+  "useWhen": ["Any animation written with motion/react"],
+  "avoidWhen": ["Hover and press feedback: use the pressable and duration-* utilities"],
+  "keywords": ["spring", "easing", "transition", "variants"]
+}

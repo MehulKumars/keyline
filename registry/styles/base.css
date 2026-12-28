@@ -1,0 +1,190 @@
+/*
+ * Millwork base layer. Import after Tailwind and a theme:
+ *
+ *   @import "tailwindcss";
+ *   @import "./millwork/theme.css";
+ *   @import "./millwork/tailwind.css";
+ *   @import "./millwork/base.css";
+ */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+
+  /* Popups must sit above page content without z-index fights. */
+  #root,
+  [data-app-root] {
+    isolation: isolate;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+
+  /* iOS zooms into inputs under 16px. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: max(1rem, 16px);
+    }
+  }
+}
+
+/* Large headlines. Use with text-3xl and up. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+}
+
+/* Durations. Named by what moves, so pace can change per theme. */
+@utility duration-press {
+  --tw-duration: var(--duration-press);
+  transition-duration: var(--duration-press);
+}
+@utility duration-quick {
+  --tw-duration: var(--duration-quick);
+  transition-duration: var(--duration-quick);
+}
+@utility duration-base {
+  --tw-duration: var(--duration-base);
+  transition-duration: var(--duration-base);
+}
+@utility duration-panel {
+  --tw-duration: var(--duration-panel);
+  transition-duration: var(--duration-panel);
+}
+@utility duration-drawer {
+  --tw-duration: var(--duration-drawer);
+  transition-duration: var(--duration-drawer);
+}
+
+/* Anything clickable gives way slightly when pressed. */
+@utility pressable {
+  transition-property: scale, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
+  &:active:not(:disabled, [data-disabled], [aria-busy="true"]) {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none !important;
+    }
+  }
+}
+
+/* Grows the touch area to 44px without changing how the control looks. */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    translate: -50% -50%;
+  }
+  @media (pointer: coarse) {
+    &::after {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}
+
+/* A faint inner edge so pictures never melt into the page. */
+@utility image-edge {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+  &:where(.dark, .dark *) {
+    outline-color: oklch(1 0 0 / 0.1);
+  }
+}
+
+/* Inner corners that stay parallel to the outer ones: rounded-inner-2 inside p-2. */
+@utility rounded-inner-* {
+  border-radius: max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)));
+}
+
+/* A panel drawn the way the theme draws panels: line, lift or fill. */
+@utility panel {
+  background: var(--panel);
+  color: var(--card-foreground);
+  box-shadow: var(--elevation-panel);
+  border-radius: var(--radius-xl);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Content fades where it can still scroll. */
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+@utility fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+/* Theme switches should snap. Add this class to <html> for one frame while changing theme. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
