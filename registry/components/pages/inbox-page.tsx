@@ -364,7 +364,7 @@ export function InboxPage({ content = inboxContent, state = 'ready', onRetry, cl
                           <DescriptionItem
                             key={term}
                             term={term}
-                            className="max-@2xl:grid-cols-[8rem_minmax(0,1fr)] max-@2xl:gap-4"
+                            className="grid-cols-[6.5rem_minmax(0,1fr)] gap-3"
                           >
                             {text}
                           </DescriptionItem>
