@@ -1,0 +1,22 @@
+{
+  "name": "tab-bar",
+  "title": "Tab bar",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+  "useWhen": ["Moving between the main places of an app on a phone"],
+  "avoidWhen": [
+    "Views of the same thing: use Tabs",
+    "Tools on a wide screen: use Sidebar",
+    "A single action: use Fab"
+  ],
+  "rules": [
+    "Three to five places, each with one short word",
+    "Pressing the open place again goes back to its top",
+    "Give the content pb-24 when you pass scroller"
+  ],
+  "keywords": ["bottom navigation", "bottom bar", "mobile", "badge"],
+  "looks": {
+    "*": "lino"
+  }
+}

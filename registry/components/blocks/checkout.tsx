@@ -1,3 +1,5 @@
+'use client'
+
 import { CaretDownIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { type BasketLine, basketTotal } from '@/components/blocks/basket'
@@ -9,7 +11,7 @@ import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { RadioCard, RadioGroup } from '@/components/ui/radio-group'
 import { cn } from '@/lib/cn'
-import { money } from '@/lib/money'
+import { addUp, money } from '@/lib/money'
 
 export interface DeliveryWay {
   value: string
@@ -65,11 +67,18 @@ export function Checkout({
   ...props
 }: CheckoutProps) {
   const [way, setWay] = useState(deliveries[0]?.value ?? '')
+  // Kept here, because the fields leave the page while collecting is chosen.
+  const [address, setAddress] = useState({ street: '', city: '', postcode: '' })
+  const part = (name: keyof typeof address) => ({
+    value: address[name],
+    onValueChange: (value: string) => setAddress((now) => ({ ...now, [name]: value })),
+  })
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string>()
   const show = (amount: number) => (amount === 0 ? 'Free' : money(amount, currency, locale))
   const delivery = deliveries.find((d) => d.value === way)
-  const total = basketTotal(lines) + (delivery?.price ?? 0)
+  const goods = basketTotal(lines, currency)
+  const total = addUp([goods, delivery?.price ?? 0], currency)
   const count = lines.reduce((sum, l) => sum + l.quantity, 0)
 
   const summary = (
@@ -95,7 +104,7 @@ export function Checkout({
       </ul>
       <dl className="grid grid-cols-[1fr_auto] gap-y-1.5 border-t pt-4 text-sm tabular-nums">
         <dt className="text-muted-foreground">Goods</dt>
-        <dd className="text-right">{show(basketTotal(lines))}</dd>
+        <dd className="text-right">{show(goods)}</dd>
         <dt className="text-muted-foreground">{delivery?.label ?? 'Delivery'}</dt>
         <dd className="text-right">{show(delivery?.price ?? 0)}</dd>
         <dt className="pt-1 font-semibold text-lg">Total</dt>
@@ -117,7 +126,7 @@ export function Checkout({
           <span className="ml-auto font-semibold text-base tabular-nums">{show(total)}</span>
         </CollapsibleTrigger>
         <CollapsibleContent>
-          <div className="pt-2 pb-5">{summary}</div>
+          <div className="max-h-[60dvh] overflow-y-auto overscroll-contain pt-2 pb-5">{summary}</div>
         </CollapsibleContent>
       </Collapsible>
 
@@ -174,18 +183,23 @@ export function Checkout({
               <>
                 <Field name="street">
                   <FieldLabel>House and street</FieldLabel>
-                  <Input required autoComplete="street-address" />
+                  <Input required autoComplete="street-address" {...part('street')} />
                   <FieldError match="valueMissing">Enter the house number and the street.</FieldError>
                 </Field>
                 <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]">
                   <Field name="city">
                     <FieldLabel>City</FieldLabel>
-                    <Input required autoComplete="address-level2" />
+                    <Input required autoComplete="address-level2" {...part('city')} />
                     <FieldError match="valueMissing">Enter the city.</FieldError>
                   </Field>
                   <Field name="postcode">
                     <FieldLabel>{postcode.label}</FieldLabel>
-                    <Input required pattern={postcode.pattern} autoComplete="postal-code" />
+                    <Input
+                      required
+                      pattern={postcode.pattern}
+                      autoComplete="postal-code"
+                      {...part('postcode')}
+                    />
                     <FieldError match="valueMissing">Enter the {postcode.label}.</FieldError>
                     <FieldError match="patternMismatch">It looks like {postcode.example}.</FieldError>
                   </Field>
@@ -198,13 +212,13 @@ export function Checkout({
 
           <div className="grid gap-3">
             {problem && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" role="alert">
                 <AlertTitle>The order did not go through</AlertTitle>
                 <AlertDescription>{problem}</AlertDescription>
               </Alert>
             )}
             <Button type="submit" size="lg" loading={busy} className="w-full">
-              Pay {show(total)}
+              {total === 0 ? 'Place the order' : `Pay ${show(total)}`}
             </Button>
             {note && <p className="text-muted-foreground text-sm">{note}</p>}
           </div>

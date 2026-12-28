@@ -94,60 +94,62 @@ export function LegalPage() {
         </a>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-8 px-4 pt-8 pb-12 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div>
-          <h1 className="type-display text-5xl">{content.title}</h1>
-          <p className="mt-3">
-            Valid from <time dateTime={content.valid.date}>{content.valid.text}</time>
-          </p>
-          <p className="mt-5 max-w-[46ch] text-muted-foreground">{content.intro}</p>
+      <main>
+        <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-8 px-4 pt-8 pb-12 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <h1 className="type-display text-5xl">{content.title}</h1>
+            <p className="mt-3">
+              Valid from <time dateTime={content.valid.date}>{content.valid.text}</time>
+            </p>
+            <p className="mt-5 max-w-[46ch] text-muted-foreground">{content.intro}</p>
+          </div>
+          <section>
+            <h2 className="font-semibold">What changed, and when</h2>
+            <ol className="mt-3 border-t text-sm">
+              {content.changes.map((c) => (
+                <li key={c.date} className="grid gap-x-6 border-b py-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                  <span className="text-muted-foreground tabular-nums">{c.date}</span>
+                  <span>{c.clause ? <Link href={`#${c.clause}`}>{c.what}</Link> : c.what}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-        <section>
-          <h2 className="font-semibold">What changed, and when</h2>
-          <ol className="mt-3 border-t text-sm">
-            {content.changes.map((c) => (
-              <li key={c.date} className="grid gap-x-6 border-b py-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
-                <span className="text-muted-foreground tabular-nums">{c.date}</span>
-                <span>{c.clause ? <Link href={`#${c.clause}`}>{c.what}</Link> : c.what}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-x-12 px-4 pb-24 sm:px-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
-        <TableOfContents
-          items={content.clauses.map((c) => ({ id: c.id, label: c.title }))}
-          className="lg:sticky lg:top-10 lg:self-start lg:pt-10"
-        />
-        <main>
-          {content.clauses.map((c) => (
-            <section
-              key={c.id}
-              aria-labelledby={c.id}
-              className="grid gap-x-12 gap-y-4 border-t py-10 first:border-t-0 md:grid-cols-[minmax(0,1fr)_16rem]"
-            >
-              <h2 id={c.id} className="scroll-mt-16 font-semibold text-xl md:col-span-2 lg:scroll-mt-10">
-                {c.title}
-              </h2>
-              {/* First on a phone, beside the text on a wide screen. */}
-              <p className="font-medium md:order-last">
-                <span className="block font-normal text-muted-foreground text-sm">In short</span>
-                {c.short}
-              </p>
-              <div className="grid max-w-[65ch] content-start gap-4">
-                {c.text.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-          <p className="border-t pt-8 text-muted-foreground">
-            A question about any of this? Write to{' '}
-            <Link href={`mailto:${content.contact}`}>{content.contact}</Link>.
-          </p>
-        </main>
-      </div>
+        <div className="mx-auto grid w-full max-w-6xl gap-x-12 px-4 pb-24 sm:px-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
+          <TableOfContents
+            items={content.clauses.map((c) => ({ id: c.id, label: c.title }))}
+            className="lg:sticky lg:top-10 lg:self-start lg:pt-10"
+          />
+          <div>
+            {content.clauses.map((c) => (
+              <section
+                key={c.id}
+                aria-labelledby={c.id}
+                className="grid gap-x-12 gap-y-4 border-t py-10 first:border-t-0 md:grid-cols-[minmax(0,1fr)_16rem]"
+              >
+                <h2 id={c.id} className="scroll-mt-16 font-semibold text-xl md:col-span-2 lg:scroll-mt-10">
+                  {c.title}
+                </h2>
+                {/* First on a phone, beside the text on a wide screen. */}
+                <p className="font-medium md:order-last">
+                  <span className="block font-normal text-muted-foreground text-sm">In short</span>
+                  {c.short}
+                </p>
+                <div className="grid max-w-[65ch] content-start gap-4">
+                  {c.text.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              </section>
+            ))}
+            <p className="border-t pt-8 text-muted-foreground">
+              A question about any of this? Write to{' '}
+              <Link href={`mailto:${content.contact}`}>{content.contact}</Link>.
+            </p>
+          </div>
+        </div>
+      </main>
     </div>
   )
 }

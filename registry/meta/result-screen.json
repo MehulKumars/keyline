@@ -1,0 +1,16 @@
+{
+  "name": "result-screen",
+  "title": "Result screen",
+  "kind": "block",
+  "group": "Game",
+  "summary": "The end of a round, won or lost: what happened, one number to compare, and the next step one press away.",
+  "useWhen": ["The end of a level, a match or a run", "The end of a quiz played like a game"],
+  "avoidWhen": ["A saved form or a finished payment: use Toast or a page with Empty"],
+  "rules": [
+    "After a loss, say what did it and what to try. The first action is the retry",
+    "One number large, the rest as facts",
+    "Never put an advert or a price between a loss and the retry"
+  ],
+  "keywords": ["game over", "victory", "win", "lose", "score", "share"],
+  "looks": { "*": "nightshift dark", "PuzzleSolved": "enamel" }
+}

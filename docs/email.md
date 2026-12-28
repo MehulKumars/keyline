@@ -15,7 +15,7 @@ That writes to `dist/`:
 | `receipt.html`, `.txt` | A payment went through. Lines, tax and the sum |
 | `weekly-summary.html`, `.txt` | Once a week, with a link to stop it |
 
-Other options: `--only receipt,welcome` writes some of them, `--data my.json` fills in your own words and numbers. The file has the parts `sender`, `code`, `welcome`, `receipt` and `week`. Each one you give replaces the whole sample part. `EmailData` in `packages/email/src/templates.ts` lists the fields.
+Other options: `--only receipt,welcome` writes some of them, `--data my.json` fills in your own words and numbers. The file has the parts `sender`, `code`, `welcome`, `receipt` and `week`. Each one you give replaces the whole sample part, and the command names the parts that are still the sample. Files that are already there and differ stay as they are, unless you add `--replace`. `EmailData` in `packages/email/src/templates.ts` lists the fields.
 
 From code:
 

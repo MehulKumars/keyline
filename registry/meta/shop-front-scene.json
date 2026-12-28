@@ -1,0 +1,22 @@
+{
+  "name": "shop-front-scene",
+  "title": "Shop front scene",
+  "kind": "illustration",
+  "group": "Scenes",
+  "summary": "A small shop at evening. The window, the door and the street lamp are lit.",
+  "useWhen": [
+    "The head of a page for a small shop, a market or a tool for shopkeepers",
+    "Opening hours, or a shop that is closed right now"
+  ],
+  "avoidWhen": [
+    "The shop is real and has a front: use a photo of it",
+    "There is a real photo or a real screen to show: that is always better"
+  ],
+  "rules": [
+    "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+    "One per page, at the head of it",
+    "Leave the space around it empty: no panel, no border",
+    "Say when it is open"
+  ],
+  "keywords": ["store", "retail", "evening", "opening hours", "street", "bicycle", "hero"]
+}

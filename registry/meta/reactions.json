@@ -1,0 +1,11 @@
+{
+  "name": "reactions",
+  "title": "Reactions",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.",
+  "useWhen": ["Comments and posts where a short yes is enough", "Asking a small group without a poll"],
+  "avoidWhen": ["The answer has to be explained: use Comment thread", "Rating with a scale: use Radio group"],
+  "rules": ["Offer four to six kinds, each with a word", "Icons, not emoji, so they fit every theme"],
+  "keywords": ["like", "emoji", "vote", "thumbs up", "feedback"]
+}

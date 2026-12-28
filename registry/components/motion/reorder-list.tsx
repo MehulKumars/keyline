@@ -1,3 +1,5 @@
+'use client'
+
 import { DotsSixVerticalIcon } from '@phosphor-icons/react'
 import { MotionConfig, Reorder, useDragControls } from 'motion/react'
 import { type KeyboardEvent, type ReactNode, useId, useState } from 'react'

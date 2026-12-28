@@ -1,0 +1,21 @@
+{
+  "name": "screen-header",
+  "title": "Screen header",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+  "useWhen": ["The top of every screen of a phone app"],
+  "avoidWhen": [
+    "The title of a page in a desktop tool: use Page header",
+    "The top of a website: use Site header"
+  ],
+  "rules": [
+    "Put it first inside the box that scrolls",
+    "Back names the screen it goes to",
+    "One action at most"
+  ],
+  "keywords": ["large title", "navigation bar", "app bar", "back button"],
+  "looks": {
+    "*": "lino"
+  }
+}

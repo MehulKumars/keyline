@@ -1,0 +1,17 @@
+{
+  "name": "export-dialog",
+  "title": "Export dialog",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers \"what exactly will be in this file?\"",
+  "useWhen": ["A table or list whose rows people take into another program"],
+  "avoidWhen": [
+    "One fixed file, such as an invoice: use a plain download button",
+    "Everything a person has: use the copy in Delete account"
+  ],
+  "rules": [
+    "Show the count for each choice, so nobody exports the wrong one",
+    "Leave columns about people unticked and say why"
+  ],
+  "keywords": ["download", "csv", "json", "columns", "report", "spreadsheet"]
+}

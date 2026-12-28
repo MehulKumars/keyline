@@ -1,0 +1,22 @@
+{
+  "name": "tag-input",
+  "title": "Tag input",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.",
+  "useWhen": [
+    "Free tags, keywords or email addresses, any number of them",
+    "People paste lists from somewhere else"
+  ],
+  "avoidWhen": [
+    "The choices are known: use Combobox, it can take several",
+    "Two to five fixed choices: use Checkbox or Toggle group",
+    "One value: use Input"
+  ],
+  "rules": [
+    "Say in the description how to add one",
+    "Write reasons in check as a sentence that helps to correct it",
+    "Put name on Tag input, not on the Field, and read the tags from FormData or onValueChange: onFormSubmit does not see them"
+  ],
+  "keywords": ["tags", "chips", "keywords", "emails", "tokens", "multi"]
+}

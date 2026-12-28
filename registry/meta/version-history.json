@@ -1,0 +1,18 @@
+{
+  "name": "version-history",
+  "title": "Version history",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.",
+  "useWhen": ["Documents, pages, prompts and settings files that more than one person changes"],
+  "avoidWhen": [
+    "A log of events without text: use Activity feed",
+    "One comparison without a list: use Diff view",
+    "Releases for the public: use Release timeline"
+  ],
+  "rules": [
+    "Restoring saves the old text as a new version, so it never needs a warning",
+    "Let people name the versions that matter"
+  ],
+  "keywords": ["revisions", "history", "restore", "compare", "diff", "undo", "backup"]
+}

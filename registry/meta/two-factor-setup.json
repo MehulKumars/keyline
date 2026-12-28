@@ -1,0 +1,15 @@
+{
+  "name": "two-factor-setup",
+  "title": "Two-factor setup",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers \"how do I lock my account without locking myself out?\"",
+  "useWhen": ["The security page of an account"],
+  "avoidWhen": ["Asking for the code at sign-in: use Verify code"],
+  "rules": [
+    "Turn it on only after one code was right",
+    "Draw the QR code on your own server, because it holds the secret",
+    "Ask for a code or the password before turning it off"
+  ],
+  "keywords": ["2fa", "mfa", "totp", "authenticator", "security", "recovery codes", "otp"]
+}

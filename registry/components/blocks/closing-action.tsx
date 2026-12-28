@@ -28,7 +28,13 @@ export function ClosingAction({ title, action, after, doubts = [], className }: 
           doubts.length > 0 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]',
         )}
       >
-        <div className="grid content-start justify-items-start gap-8">
+        {/* Without doubts beside it, the action moves to the right end, so the band is used from edge to edge. */}
+        <div
+          className={cn(
+            'grid content-start justify-items-start gap-8',
+            doubts.length === 0 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-16',
+          )}
+        >
           <h2 className="type-display max-w-[16ch] text-5xl">{title}</h2>
           <div className="grid justify-items-start gap-4">
             {action}

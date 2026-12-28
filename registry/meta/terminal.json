@@ -1,0 +1,22 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "A recorded session as text: prompt, command and output, where copy takes only the commands.",
+  "useWhen": [
+    "Showing what a command line tool prints, in docs or on its site",
+    "A short walk through several commands with their results"
+  ],
+  "avoidWhen": [
+    "One install command: use Install command",
+    "Source code: use Code block",
+    "Live output that keeps growing: use Log viewer"
+  ],
+  "rules": [
+    "Paste real output. Do not invent numbers the tool never printed",
+    "Replay only once per page, where the session is the loud thing"
+  ],
+  "keywords": ["shell", "console", "bash", "cli", "session", "command line", "asciinema"],
+  "looks": { "*": "chalkline", "WhatWentWrong": "primer dark" }
+}

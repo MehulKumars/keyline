@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
@@ -6,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Link } from '@/components/ui/link'
 import { RadioCard, RadioGroup } from '@/components/ui/radio-group'
 import { Textarea } from '@/components/ui/textarea'
+import { unwired } from '@/lib/unwired'
 
 interface Need {
   id: string
@@ -95,7 +98,7 @@ const content = {
 export interface ContactPageProps {
   /** The need that is chosen when the page opens. Use it in links: /contact?about=bill. */
   about?: string
-  /** Send it. Throw to show that it did not arrive. */
+  /** Send it. Throw to show that it did not arrive. Without it the page says that nothing was sent. */
   onSend?: (about: string, values: Record<string, unknown>) => Promise<void>
 }
 
@@ -109,6 +112,7 @@ function ContactForm({
   onSend: ContactPageProps['onSend']
 }) {
   const [state, setState] = useState<'writing' | 'sending' | 'failed'>('writing')
+  const [gap, setGap] = useState('')
   const [sentTo, setSentTo] = useState('')
 
   if (sentTo)
@@ -128,9 +132,10 @@ function ContactForm({
     <Form
       className="gap-5 border-t pt-6"
       onFormSubmit={async (values) => {
+        if (!onSend) return setGap(unwired('ContactPage', 'onSend'))
         setState('sending')
         try {
-          await onSend?.(need.id, values)
+          await onSend(need.id, values)
           setSentTo(String(values.email))
           setState('writing')
         } catch {
@@ -164,6 +169,7 @@ function ContactForm({
         <p className="max-w-[40ch] text-muted-foreground text-sm">{need.reply}</p>
       </div>
       <p role="alert" className="text-destructive-text text-sm empty:hidden">
+        {gap}
         {state === 'failed' && 'This did not arrive. Your text is still here: try again in a minute.'}
       </p>
     </Form>
@@ -198,16 +204,23 @@ export function ContactPage({ about, onSend }: ContactPageProps) {
         </div>
         {/* Level with the first choice, so the eye moves straight across. */}
         <div aria-live="polite" className="lg:pt-20">
-          {need ? (
-            <section key={need.id} aria-label={need.title} className="grid gap-8">
-              <p className="max-w-[48ch] text-xl">{need.answer}</p>
-              {need.form ? (
-                <ContactForm need={need} form={need.form} onSend={onSend} />
+          {/* All stay in the page, only hidden, so changing the choice loses nothing that was typed. */}
+          {content.needs.map((n) => (
+            <section
+              key={n.id}
+              hidden={n.id !== chosen}
+              aria-label={n.title}
+              className="grid gap-8 [&[hidden]]:hidden"
+            >
+              <p className="max-w-[48ch] text-xl">{n.answer}</p>
+              {n.form ? (
+                <ContactForm need={n} form={n.form} onSend={onSend} />
               ) : (
-                <p className="border-t pt-6 text-muted-foreground">{need.reply}</p>
+                <p className="border-t pt-6 text-muted-foreground">{n.reply}</p>
               )}
             </section>
-          ) : (
+          ))}
+          {!need && (
             <p className="max-w-[40ch] text-muted-foreground text-xl">
               Choose one, and you get the quickest way to an answer. Often that is not a form.
             </p>

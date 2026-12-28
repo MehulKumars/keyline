@@ -53,7 +53,7 @@ const developer: {
     {
       name: 'Switchback',
       href: '#switchback',
-      line: 'Trail runs planned by climb, not by distance',
+      line: 'Trail runs planned by how much they climb',
       note: '2024',
       media: <TrailPicture />,
     },

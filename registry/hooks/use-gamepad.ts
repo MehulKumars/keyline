@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 export type PadButton = 'up' | 'down' | 'left' | 'right' | 'confirm' | 'back' | 'menu'

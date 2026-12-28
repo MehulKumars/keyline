@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useId, useState } from 'react'
 import {
   AlertDialog,
@@ -77,10 +79,15 @@ function Confirm({ action }: { action: DangerAction }) {
             event.preventDefault()
             if (!ready || busy) return
             setBusy(true)
-            const answer = await action.onConfirm()
-            setBusy(false)
-            setProblem(answer)
-            if (!answer) setOpen(false)
+            try {
+              const answer = await action.onConfirm()
+              setProblem(answer)
+              if (!answer) setOpen(false)
+            } catch {
+              setProblem('The server did not answer. Check the connection and try again.')
+            } finally {
+              setBusy(false)
+            }
           }}
         >
           {action.typeToConfirm && (

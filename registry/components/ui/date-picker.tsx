@@ -1,7 +1,9 @@
+'use client'
+
 import { Input } from '@base-ui/react/input'
 import { Popover } from '@base-ui/react/popover'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import { type ComponentProps, useId, useState } from 'react'
+import { type ComponentProps, useId, useRef, useState } from 'react'
 import { Calendar, type CalendarProps } from '@/components/ui/calendar'
 import { controlClass } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
@@ -83,6 +85,7 @@ export function DatePicker({
   const [problem, setProblem] = useState('')
   const [open, setOpen] = useState(false)
   const problemId = useId()
+  const box = useRef<HTMLDivElement>(null)
 
   const set = (next: Date | null) => {
     setOwn(next)
@@ -105,6 +108,7 @@ export function DatePicker({
       className={cn('grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5', className)}
     >
       <div
+        ref={box}
         className={cn(
           controlClass,
           'flex h-control-md items-center pr-[0.1875rem]',
@@ -139,16 +143,16 @@ export function DatePicker({
           <Popover.Trigger
             disabled={disabled}
             aria-label="Open calendar"
-            className="hit-area grid size-7 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent"
+            className="hit-area grid aspect-square h-[calc(100%-0.375rem)] shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent"
           >
             <CalendarBlankIcon className="size-4" />
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Positioner className="z-50" sideOffset={8} align="end">
+            <Popover.Positioner anchor={box} className="z-50" sideOffset={6} align="start">
               <Popover.Popup
                 aria-label="Choose a date"
                 initialFocus={false}
-                className="origin-(--transform-origin) rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press motion-reduce:scale-100!"
+                className="origin-(--transform-origin) rounded-lg bg-popover p-3 text-popover-foreground shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press motion-reduce:scale-100!"
               >
                 <Calendar
                   autoFocus

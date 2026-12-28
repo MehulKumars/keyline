@@ -1,0 +1,20 @@
+{
+  "name": "safe-area",
+  "title": "Safe area",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+  "useWhen": [
+    "A web app that fills the whole screen of a phone",
+    "Showing a phone screen on a desk, with PhoneFrame"
+  ],
+  "avoidWhen": ["Normal web pages inside browser bars: they need no extra padding"],
+  "rules": [
+    "Set viewport-fit=cover in the viewport meta tag, or the insets are always zero",
+    "Let colour reach the edge and pad only the content"
+  ],
+  "keywords": ["notch", "home indicator", "inset", "phone frame", "pwa"],
+  "looks": {
+    "*": "lino"
+  }
+}

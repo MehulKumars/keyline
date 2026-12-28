@@ -1,0 +1,19 @@
+{
+  "name": "course-page",
+  "title": "Course page",
+  "kind": "page",
+  "group": "Learning pages",
+  "summary": "The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.",
+  "useWhen": [
+    "A course people decide about before they begin",
+    "A free course with the first lesson readable without an account"
+  ],
+  "avoidWhen": ["The lesson itself: use Lesson page", "Selling software: use a site page"],
+  "rules": [
+    "Drawn for the Folio theme",
+    "Show the thing people will build, working if you can",
+    "Say what is needed beforehand, also when it is nothing"
+  ],
+  "keywords": ["course", "syllabus", "curriculum", "education", "learning platform", "outline"],
+  "looks": { "*": "folio" }
+}

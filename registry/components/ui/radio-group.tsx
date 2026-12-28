@@ -1,3 +1,5 @@
+'use client'
+
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'
 import type { ReactNode } from 'react'
@@ -69,7 +71,7 @@ export function RadioCard<Value>({
         className,
       )}
     >
-      <RadioGroupItem value={value} disabled={disabled} className="mt-0.5" />
+      <RadioGroupItem value={value} disabled={disabled} className="mt-[calc((1lh-(--spacing(4.5)))/2)]" />
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="font-medium">{title}</span>
