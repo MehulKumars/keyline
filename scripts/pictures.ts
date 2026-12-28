@@ -4,7 +4,7 @@
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { chromium } from '@playwright/test'
+import { chromium, type Page } from '@playwright/test'
 import { createServer } from 'vite'
 import type { Part } from './build-registry.ts'
 
@@ -28,9 +28,101 @@ await server.listen()
 const address = server.httpServer?.address()
 const port = address && typeof address === 'object' ? address.port : 5178
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome' })
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 0.75 })
-const small = await browser.newPage({ viewport: { width: 640, height: 400 }, deviceScaleFactor: 1.5 })
+// Everything is taken at twice the size and made smaller at the end, so small print stays sharp.
+const open = (width: number, height: number) =>
+  browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 })
+const page = await open(1280, 800)
+const small = await open(640, 400)
 const press = await browser.newPage()
+
+/** Where the words and controls of a demo are, with `surfaces` also everything that has a colour or a line. */
+const measure = (tab: Page, surfaces: boolean) =>
+  tab.evaluate((surfaces) => {
+    const demo = document.querySelector('[data-demo]') as HTMLElement
+    let [left, top, right, bottom] = [innerWidth, innerHeight * 4, 0, 0]
+    const add = (el: Element | null, r = el?.getBoundingClientRect()) => {
+      if (!r || !el?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return
+      let [l, t, w, b] = [r.left, r.top, r.right, r.bottom]
+      // Only what can be seen counts: a box that cuts off its content also cuts this rectangle. That
+      // takes care of words for screen readers and of bars that slide inside their track.
+      for (let up: Element | null = el; up && up !== document.body; up = up.parentElement) {
+        if (getComputedStyle(up).overflowX === 'visible') continue
+        const box = up.getBoundingClientRect()
+        ;[l, t, w, b] = [
+          Math.max(l, box.left),
+          Math.max(t, box.top),
+          Math.min(w, box.right),
+          Math.min(b, box.bottom),
+        ]
+      }
+      if (w - l < 2 || b - t < 2 || b < 0) return
+      left = Math.min(left, l)
+      top = Math.min(top, t)
+      right = Math.max(right, w)
+      bottom = Math.max(bottom, b)
+    }
+    const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    while (words.nextNode()) {
+      if (!words.currentNode.textContent?.trim()) continue
+      const range = document.createRange()
+      range.selectNodeContents(words.currentNode)
+      add(words.currentNode.parentElement, range.getBoundingClientRect())
+    }
+    for (const el of demo.querySelectorAll('button, input, textarea, svg, img, canvas')) add(el)
+    for (const el of surfaces ? demo.querySelectorAll('*') : []) {
+      const look = getComputedStyle(el)
+      const filled = !/^rgba\(0, 0, 0, 0\)$|transparent/.test(look.backgroundColor)
+      if (filled || look.boxShadow !== 'none' || Number.parseFloat(look.borderTopWidth) > 0) add(el)
+    }
+    return { left, top, right, bottom, height: demo.getBoundingClientRect().height }
+  }, surfaces)
+
+/** The 8 by 5 rectangle with the part in the middle and even space around it. */
+function around(part: { left: number; top: number; right: number; bottom: number }, most: number) {
+  const space = 44
+  const [wide, high] = [part.right - part.left, part.bottom - part.top]
+  const width = Math.min(most, Math.max(560, wide + space * 2, ((high + space * 2) * 8) / 5))
+  const height = (width * 5) / 8
+  return {
+    x: Math.max(0, Math.min(most - width, (part.left + part.right - width) / 2)),
+    // A part taller than the picture shows its top.
+    y: Math.max(0, high > height ? part.top - space : (part.top + part.bottom - height) / 2),
+    width,
+    height,
+  }
+}
+
+/**
+ * Sections with room of their own run from edge to edge, as they do on a site. Parts without it
+ * would sit in the corner, so they get even space on all sides and the picture moves in on them.
+ */
+async function frame(tab: Page, loose: boolean) {
+  const { left, right, height } = await measure(tab, false)
+  const bare = loose || left < 20 || right > 1264
+  if (!bare && height >= 560) return undefined
+  if (!bare) {
+    // A short section: a narrower window makes it larger, and it stands in the middle.
+    await tab.setViewportSize({ width: 1040, height: 650 })
+    await tab.addStyleTag({ content: 'body{display:grid;align-content:safe center;min-height:100vh}' })
+    await tab.waitForTimeout(200)
+    const part = await measure(tab, true)
+    if (part.right - part.left > 800) return undefined
+    // Something small on the left of an empty row, such as two buttons. It goes to the middle first.
+    const move = (1040 - part.left - part.right) / 2
+    await tab.addStyleTag({ content: `body{translate:${move}px}html{overflow-x:clip}` })
+    return around({ ...part, left: part.left + move, right: part.right + move }, 1040)
+  }
+  if (height >= 760) return undefined
+  // At most as wide as a column of an app. Narrower parts say so themselves with a max width.
+  await tab.addStyleTag({
+    content: `
+      body { display: grid; align-content: safe center; min-height: 100vh }
+      [data-demo] { width: 100%; max-width: 60rem; margin-inline: auto }
+      [data-demo] > * { margin-inline: auto }`,
+  })
+  await tab.waitForTimeout(200)
+  return around(await measure(tab, true), 1280)
+}
 
 let bytes = 0
 for (const part of list) {
@@ -39,22 +131,31 @@ for (const part of list) {
   const tab = part.kind === 'illustration' ? small : page
   const wide = part.kind === 'page' || part.kind === 'block'
   const query = new URLSearchParams({ theme, mode, demo, ...(wide && { full: '' }) })
-  await tab.goto(`http://localhost:${port}/bench/${part.name}?${query}`, { waitUntil: 'networkidle' })
-  await tab.locator('[data-demo] > *').first().waitFor({ state: 'attached', timeout: 30_000 })
+  if (tab === page) await page.setViewportSize({ width: 1280, height: 800 })
+  await tab.goto(`http://localhost:${port}/bench/${part.name}?${query}`, { timeout: 90_000 })
+  await tab.locator('[data-demo] > *').first().waitFor({ state: 'attached', timeout: 90_000 })
   await tab.evaluate(() => document.fonts.ready)
   await tab.waitForTimeout(900)
-  const png = (await tab.screenshot()).toString('base64')
+  const clip =
+    part.kind === 'block' || part.kind === 'background'
+      ? await frame(tab, part.kind === 'background')
+      : undefined
+  await tab.waitForTimeout(clip ? 100 : 300)
+  const png = (await tab.screenshot({ clip })).toString('base64')
   const webp = await press.evaluate(async (data) => {
     const img = new Image()
     img.src = `data:image/png;base64,${data}`
     await img.decode()
-    const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height })
-    canvas.getContext('2d')?.drawImage(img, 0, 0)
+    const canvas = Object.assign(document.createElement('canvas'), { width: 960, height: 600 })
+    const pen = canvas.getContext('2d') as CanvasRenderingContext2D
+    pen.imageSmoothingQuality = 'high'
+    pen.drawImage(img, 0, 0, 960, 600)
     return canvas.toDataURL('image/webp', 0.8).split(',')[1] as string
   }, png)
   const file = join(out, `${part.name}.webp`)
   writeFileSync(file, Buffer.from(webp, 'base64'))
   bytes += statSync(file).size
+  console.log(part.name)
 }
 await browser.close()
 await server.close()
