@@ -39,7 +39,7 @@ describe('skill', () => {
     for (const [, p] of body.matchAll(/`(references\/[\w-]+\.md)`/g))
       expect(existsSync(join(root, skill, p as string)), p).toBe(true)
     for (const [, p] of body.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g))
-      if (!p?.includes('/setup/')) expect(existsSync(join(root, p as string)), p).toBe(true)
+      expect(existsSync(join(root, p as string)), p).toBe(true)
     for (const f of readdirSync(join(root, skill, 'references'))) expect(body).toContain(`references/${f}`)
   })
   it('lists every part for agents without the MCP server', () => {
