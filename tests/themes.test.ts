@@ -1,45 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { buildTheme, contrast, type Oklch, themes, typeScale } from '../packages/tokens/src/index.ts'
+import { buildTheme, measurePairs, type ThemeSpec, themes, typeScale } from '../packages/tokens/src/index.ts'
 
-const read = (v: string | undefined): Oklch => {
-  const m = v?.match(/^oklch\(([\d.]+) ([\d.]+) ([\d.]+)/)
-  if (!m) throw new Error(`not a colour: ${v}`)
-  return { l: Number(m[1]), c: Number(m[2]), h: Number(m[3]) }
-}
+const unreadable = (spec: ThemeSpec) =>
+  (['light', 'dark'] as const).flatMap((mode) =>
+    measurePairs(buildTheme(spec)[mode])
+      .filter((p) => p.ratio < p.needs)
+      .map((p) => `${mode}: ${p.text} on ${p.surface} is ${p.ratio.toFixed(2)}`),
+  )
 
-/** Text and the surfaces it may sit on. WCAG AA asks for 4.5. */
-const TEXT: [string, string[]][] = [
-  ['foreground', ['background', 'sunken', 'card', 'popover', 'muted', 'accent', 'panel', 'selection']],
-  ['muted-foreground', ['background', 'sunken', 'card', 'popover', 'muted', 'panel', 'accent']],
-  ['primary-foreground', ['primary', 'primary-hover']],
-  ['secondary-foreground', ['secondary', 'secondary-hover']],
-  ['brand-foreground', ['brand', 'brand-hover']],
-  ['brand-text', ['background', 'sunken', 'card', 'panel', 'brand-soft', 'brand-soft-hover']],
-  ...['success', 'warning', 'destructive', 'info'].flatMap((s): [string, string[]][] => [
-    [`${s}-foreground`, [s, `${s}-hover`]],
-    [`${s}-text`, ['background', 'card', 'panel', `${s}-soft`]],
-  ]),
-]
+describe('contrast', () => {
+  it.each(themes.map((t) => [t.id, t] as const))(
+    '%s: text, outlines and focus rings can be read',
+    (_, spec) => {
+      expect(unreadable(spec)).toEqual([])
+    },
+  )
 
-describe.each(themes.flatMap((t) => [['light', t] as const, ['dark', t] as const]))('%s %#', (mode, spec) => {
-  const tokens = buildTheme(spec)[mode]
-
-  it(`${spec.id}: all text is readable`, () => {
-    const bad = TEXT.flatMap(([text, surfaces]) =>
-      surfaces.flatMap((s) => {
-        const ratio = contrast(read(tokens[text]), read(tokens[s]))
-        return ratio < 4.5 ? [`${text} on ${s}: ${ratio.toFixed(2)}`] : []
-      }),
-    )
-    expect(bad).toEqual([])
-  })
-
-  it(`${spec.id}: control outlines and focus rings can be seen`, () => {
-    const bad = ['input', 'ring'].flatMap((line) =>
-      ['background', 'card', 'panel'].flatMap((s) => {
-        const ratio = contrast(read(tokens[line]), read(tokens[s]))
-        return ratio < 3 ? [`${line} on ${s}: ${ratio.toFixed(2)}`] : []
-      }),
+  it('holds for any brand colour someone picks in the editor', () => {
+    const base = themes[0] as ThemeSpec
+    const bad = [0, 60, 120, 180, 240, 300].flatMap((h) =>
+      [0, 0.12, 0.3].flatMap((c) =>
+        [0.2, 0.55, 0.95].flatMap((l) =>
+          unreadable({ ...base, brand: { l, c, h }, neutral: { hue: h, chroma: 0.03 }, edge: 'lift' }),
+        ),
+      ),
     )
     expect(bad).toEqual([])
   })

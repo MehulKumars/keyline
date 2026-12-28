@@ -36,6 +36,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
 - `description-list`: Names and values of one record, as rows or a grid.
+- `loop-video`: A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
 - `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - `separator`: A hairline between groups, across or down.
 
@@ -130,6 +131,24 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 **Surfaces**
 - `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
 
+### Illustrations
+
+**Empty**
+- `empty-folder`: An open folder, and a moth flying out of it.
+- `empty-inbox`: A letter tray with nothing in it but a bird on top.
+- `first-project`: A sheet of paper with the first line on it and a pencil.
+- `no-results`: A magnifying glass next to a dashed outline of what is not there.
+
+**Good moments**
+- `all-done`: A finished list with a round stamp on it.
+
+**System**
+- `locked`: A closed padlock.
+- `not-found`: A signpost whose two signs are blank.
+- `offline`: A plug and a socket that are not connected.
+- `something-broke`: A pencil snapped in two.
+- `under-repair`: A striped barrier with two lamps.
+
 ### Blocks (page sections)
 
 **Reading**
@@ -140,6 +159,15 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
+**Showcase**
+- `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
+- `contact-panel`: One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
+- `experience-list`: Jobs or studies with the years in one column. Answers: where has this person learned their trade?
+- `person-intro`: Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
+- `project-grid`: Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
+- `project-hero`: The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
+- `project-index`: Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
 
 **Sign in**
 - `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
@@ -165,6 +193,12 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 - `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
 
+**Showcase**
+- `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
+- `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
+- `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
+
 **Sign in**
 - `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
@@ -178,6 +212,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Install
 
 **Helpers**
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
+- `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 

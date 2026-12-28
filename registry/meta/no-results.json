@@ -1,0 +1,20 @@
+{
+  "name": "no-results",
+  "title": "No results",
+  "kind": "illustration",
+  "group": "Empty",
+  "summary": "A magnifying glass next to a dashed outline of what is not there.",
+  "useWhen": ["A search or a filter that found nothing"],
+  "avoidWhen": [
+    "Nothing has been added yet: use First project or Empty folder",
+    "A page address that does not exist: use Not found",
+    "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen",
+    "Repeat what was searched for, and offer a wider search"
+  ],
+  "keywords": ["search", "filter", "empty state", "magnifier"]
+}
