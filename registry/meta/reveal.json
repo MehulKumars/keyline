@@ -15,5 +15,14 @@
     "Finished within a second, buttons included",
     "Do not add it to the picture that loads last, that only makes the page feel slower"
   ],
-  "keywords": ["hero animation", "text animation", "entrance", "split text", "fade in"]
+  "keywords": [
+    "hero animation",
+    "text animation",
+    "entrance",
+    "split text",
+    "fade in",
+    "fade in on scroll",
+    "scroll animation",
+    "animate on scroll"
+  ]
 }

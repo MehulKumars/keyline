@@ -6,7 +6,7 @@
   "summary": "Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?",
   "useWhen": ["The top of a personal site or portfolio"],
   "avoidWhen": [
-    "The top of a product site: use a hero block",
+    "The top of a product site: use Hero demo, Hero media or Hero statement",
     "A profile inside an app: use Avatar with Description list"
   ],
   "rules": [

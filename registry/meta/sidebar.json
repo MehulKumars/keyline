@@ -3,7 +3,7 @@
   "title": "Sidebar",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+  "summary": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
   "useWhen": ["Tools and dashboards with four or more sections used all day"],
   "avoidWhen": [
     "Marketing sites: use Navigation menu",

@@ -10,5 +10,5 @@
   ],
   "avoidWhen": ["Around ordinary cards or sections", "More than one per screen"],
   "rules": ["The parent needs relative and isolate and padding of at least the bleed"],
-  "keywords": ["print", "registration", "proof", "frame", "bleed"]
+  "keywords": ["print", "registration", "frame", "bleed"]
 }

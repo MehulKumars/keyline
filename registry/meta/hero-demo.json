@@ -18,5 +18,15 @@
     "The title says what it is in one line. No slogan",
     "Keep the primary button of the page out of the demo"
   ],
-  "keywords": ["hero", "landing", "opening", "live demo", "interactive", "product"]
+  "keywords": [
+    "hero",
+    "landing",
+    "opening",
+    "live demo",
+    "interactive",
+    "product",
+    "browser frame",
+    "device mockup",
+    "app screenshot"
+  ]
 }

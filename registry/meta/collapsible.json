@@ -3,7 +3,7 @@
   "title": "Collapsible",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "One block that can be shown or hidden.",
+  "summary": "One block that can be shown or hidden, such as advanced options.",
   "useWhen": ["Advanced options", "A long detail under a summary"],
   "avoidWhen": ["Several headings: use Accordion"],
   "keywords": ["expand", "show more", "disclosure"]

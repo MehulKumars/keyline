@@ -3,7 +3,7 @@
   "title": "Quote",
   "kind": "block",
   "group": "Site",
-  "summary": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+  "summary": "A testimonial: one real sentence from one real person, set large.",
   "useWhen": [
     "You have a real sentence from a real person who agreed to it",
     "One quote says something you cannot say yourself"
@@ -15,5 +15,5 @@
     "Under 40 words",
     "Link to where it was said when it was public"
   ],
-  "keywords": ["testimonial", "review", "customer", "blockquote"]
+  "keywords": ["testimonial", "review", "customer", "blockquote", "testimonials", "social proof", "reviews"]
 }

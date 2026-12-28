@@ -3,12 +3,12 @@
   "title": "Tabs",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "Switches between a few views of the same thing, with an indicator that slides.",
+  "summary": "Two to six panels of one thing at the same level, with an indicator that slides.",
   "useWhen": ["Two to six views at one level", "A pill switch for day, week, month"],
   "avoidWhen": [
-    "Steps that must be done in order: use a numbered flow",
+    "Steps that must be done in order: use Onboarding steps, or Stepper to only show them",
     "Moving between pages of a site: use Navigation menu or Sidebar",
     "Picking a value in a form: use Radio group"
   ],
-  "keywords": ["tab", "segmented", "views"]
+  "keywords": ["tab", "segmented", "views", "npm pnpm yarn", "code tabs"]
 }

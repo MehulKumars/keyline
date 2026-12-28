@@ -3,21 +3,32 @@
   "title": "Phone app",
   "kind": "page",
   "group": "App pages",
-  "summary": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+  "summary": "Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.",
   "useWhen": [
     "An app or web app that is used on a phone, with one thumb",
     "Consumer products with two to four areas"
   ],
   "avoidWhen": [
     "Dense tools on a desk: use App shell",
-    "A website that also has to work on phones: use site blocks"
+    "A website that also has to work on phones: use Landing page: app"
   ],
   "rules": [
     "Best in Lino",
     "Rows are at least 52px high",
     "Use PhoneApp in the product and PhoneScreens to show it"
   ],
-  "keywords": ["mobile", "ios", "android", "tab bar", "bottom sheet", "safe area", "consumer"],
+  "keywords": [
+    "mobile",
+    "ios",
+    "android",
+    "tab bar",
+    "bottom sheet",
+    "safe area",
+    "consumer",
+    "bottom navigation",
+    "bottom nav",
+    "settings on a phone"
+  ],
   "looks": {
     "*": "lino"
   }

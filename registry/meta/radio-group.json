@@ -3,7 +3,7 @@
   "title": "Radio group",
   "kind": "ui",
   "group": "Forms",
-  "summary": "One choice out of a few, as plain radios or cards.",
+  "summary": "One choice out of two to six, all visible at once, as plain radios or cards.",
   "useWhen": [
     "Two to five options worth seeing side by side",
     "Plans or delivery methods that need a price or a sentence (RadioCard)"

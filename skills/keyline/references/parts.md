@@ -45,15 +45,15 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Sparkline: data: number[], label, format?, range?
 
 **Data**
-- `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+- `data-table`: A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.
   - DataTable: columns, rows, getRowId, label, loading?, pageSize?, bulkActions?, empty?
-- `item`: A list row with media, title, description, meta and actions.
+- `item`: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
   - Item: render?, variant?: 'default'|'comfortable'
 - `stat`: One figure with its label, what changed and an optional sparkline.
   - Stat: label, value, change?: {text, direction: 'up'|'down'|'flat', tone?: 'good'|'bad'|'neutral'}, data?: number[]
 - `stepper`: Where the person is in a short series of steps, across or down.
   - Stepper: steps: {title, description?}[], current, orientation?: 'horizontal'|'vertical'
-- `table`: Semantic table parts with a sticky header and right aligned numbers.
+- `table`: A plain table to read and compare. Sorting and selecting rows: Data table.
   - Table: containerClassName?
   - TableHead: numeric?
   - TableCell: numeric?
@@ -68,7 +68,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - AvatarGroup: max?, total?, size?
 - `badge`: A short label for a state or a count, quiet by default, in six tones.
   - Badge: variant?: 'neutral'|'brand'|'success'|'warning'|'destructive'|'info', dot?
-- `card`: A panel with header, action, content and footer for one thing that stands on its own.
+- `card`: A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.
   - CardTitle: as?: 'h2'|'h3'|'h4'|'div'
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
   - CodeBlock: code, filename?, highlight?: number[], defaultWrap?
@@ -83,13 +83,13 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `separator`: A hairline between groups, across or down.
 
 **Feedback**
-- `alert`: A callout in the page for information, success, warnings and errors, with actions.
+- `alert`: A message that stays in the page until it is solved. After a click: Toast.
   - Alert: variant?, icon?
 - `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
   - EmptyTitle: as?: 'h1'|'h2'|'h3'|'h4'|'div'
-- `meter`: How much of a fixed amount is in use, turning amber then red with words.
+- `meter`: How much of a limit is used, such as storage or seats, turning amber then red with words.
   - Meter: label, format?, warnAt?, dangerAt?, warnText?, dangerText?
-- `progress`: A bar for how far a task has got, with an unknown-length state.
+- `progress`: A bar for a task that is running. A limit being used up: Meter.
   - Progress: label?, showValue?
 - `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
   - Skeleton: shape?: 'block'|'text'|'circle', lines?
@@ -100,7 +100,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `checkbox`: A tick box for yes or no, with a mixed state.
 - `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
   - ColorPicker: value?, defaultValue?, onValueChange?, alpha?, saved?: {name, hex}[], label?
-- `combobox`: A searchable list for one choice or several shown as chips.
+- `combobox`: A list people search by typing, for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
   - FieldLabel: hint?
@@ -113,21 +113,21 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
-- `radio-group`: One choice out of a few, as plain radios or cards.
+- `radio-group`: One choice out of two to six, all visible at once, as plain radios or cards.
   - RadioCard: value, title, description?, aside?, disabled?
 - `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
   - Rating: label, value?, defaultValue?, onValueChange?, max?, words?: string[], name?, required?, disabled?
   - RatingValue: value, max?, size?
-- `select`: Pick one from a short known list that opens on click.
+- `select`: Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.
   - SelectTrigger: placeholder?
   - SelectGroupLabel: + SelectPrimitive props
 - `slider`: Drag to set a rough number or a range.
-- `switch`: An on or off setting that applies immediately.
+- `switch`: An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.
 - `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
   - TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
-- `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+- `toggle-group`: A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.
   - ToggleGroupItem: value
 
 **Media**
@@ -141,10 +141,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - VideoPlayer: src, title, captions?: {src, lang, label}, ratio?
 
 **Navigation**
-- `accordion`: Headings that open to show their answer.
+- `accordion`: Several headings that open to show their answer. On a website for questions: the block Questions.
 - `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
   - Breadcrumb: items: {label, href}[], max?
-- `collapsible`: One block that can be shown or hidden.
+- `collapsible`: One block that can be shown or hidden, such as advanced options.
 - `command`: A search box over actions, inline or as a Ctrl K palette.
   - Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?
   - CommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?, open?, onOpenChange?, trigger?, hotkey?, title?
@@ -154,31 +154,31 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
   - MenubarTrigger: + DropdownMenuTrigger props
   - MenubarContent: + DropdownMenuContent props
-- `navigation-menu`: A site header menu whose panel changes size as you move between items.
+- `navigation-menu`: Panels of links that open from a website header. Up to five plain links: Site header alone.
 - `pagination`: Page numbers with previous and next, shortened on phones.
   - Pagination: page, count, onPageChange?, hrefFor?
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
   - ScrollArea: viewportClassName?, orientation?: 'vertical'|'horizontal'|'both', fade?, label?
-- `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
+- `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
   - SidebarGroup: label?
   - SidebarItem: render?, icon, count?, active?
-- `tabs`: Switches between a few views of the same thing, with an indicator that slides.
+- `tabs`: Two to six panels of one thing at the same level, with an indicator that slides.
 - `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
 
 **Overlays**
 - `alert-dialog`: A confirmation that must be answered before anything is lost.
 - `context-menu`: The right-click or long-press menu of an object.
-- `dialog`: A window over the page for one short decision or form. Traps focus and closes with Escape.
+- `dialog`: A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.
   - DialogContent: showClose?
-- `drawer`: A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- `drawer`: A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.
 - `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
 - `popover`: A small floating panel tied to the button that opened it.
 - `preview-card`: A peek at where a link goes, shown on hover.
   - PreviewCardContent: side, align, sideOffset
-- `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
-- `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
+- `sheet`: A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.
+- `toast`: A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.
   - Toaster: limit?
 - `tooltip`: A short label that appears on hover or keyboard focus.
   - TooltipContent: side, align, sideOffset, shortcut?
@@ -392,7 +392,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Site**
 - `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
   - AnnouncementBar: link?: {label, href}, remember?
-- `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- `closing-action`: The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.
   - ClosingAction: title, action, after, doubts?: {worry, answer}[]
 - `comparison`: A table that sets your product against the way people do it today. On phones two columns stack under each row label, and more scroll with the labels staying put. Answers "why would I change?"
   - Comparison: title, intro?, columns: string[], rows: {label, values}[], fair?
@@ -418,9 +418,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Newsletter: title, onSubscribe, submit?, primary?, done?, promise?
 - `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
   - Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?
-- `questions`: Questions on the right, title and a way to ask the rest on the left. Answers "what about my case?"
+- `questions`: The FAQ of a website: questions on the right, title and a way to ask the rest on the left.
   - Questions: title, contact?, items: {question, answer}[], open?
-- `quote`: One quote, set large, with who said it. Answers "does someone like me use this?"
+- `quote`: A testimonial: one real sentence from one real person, set large.
   - Quote: name, about?, picture?, source?
 - `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
   - SiteFooter: closing?, links: {label, href, external?}[], note?
@@ -454,7 +454,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
   - MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'
-- `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
+- `phone-app`: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
   - PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'
   - PhoneScreens: content?
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
@@ -500,7 +500,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Showcase**
 - `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
 - `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
-- `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- `portfolio-page`: A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.
   - HouseScene: label?
   - HallScene: label?
   - StairScene: label?
