@@ -38,7 +38,7 @@ const tiles = {
       const r = at(4)
       return (
         <path
-          d={`M0 ${at(42)}a${r} ${r} 0 0 0 ${r} ${-r}V${at(10)}a${r} ${r} 0 0 1 ${r * 2} 0V${at(42) - r}a${r} ${r} 0 0 0 ${r} ${r}`}
+          d={`M-.5 ${at(42)}a${r} ${r} 0 0 0 ${r} ${-r}V${at(10)}a${r} ${r} 0 0 1 ${r * 2} 0V${at(42) - r}a${r} ${r} 0 0 0 ${r} ${r}h1`}
         />
       )
     },
