@@ -5,6 +5,7 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Logo](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/logo.tsx): A mark and a name on one line, lined up and spaced the same way at every size.
 - [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
 - [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
 - [Chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
@@ -55,11 +56,13 @@
 - [Accordion](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
 - [Breadcrumb](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
 - [Collapsible](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
+- [Command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/command.tsx): A search box over actions, inline or as a Ctrl K palette.
 - [Kbd](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
 - [Link](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
 - [Navigation menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
 - [Pagination](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
 - [Scroll area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
+- [Sidebar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sidebar.tsx): App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
 - [Tabs](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tabs.tsx): Switches between a few views of the same thing, with an indicator that slides.
 - [Toolbar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toolbar.tsx): A row of controls for the thing you are working on, one stop for Tab.
 - [Alert dialog](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
@@ -89,12 +92,42 @@
 - [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
 - [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
 
+## Backgrounds
+
+- [Contours](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/contours.tsx): Height lines of an invented landscape, like on a walking map. Every seed is another place.
+- [Crop marks](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/crop-marks.tsx): What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
+- [Dimensions](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/dimensions.tsx): Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+- [Hatching](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/hatching.tsx): The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
+- [Keylines](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/keylines.tsx): Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
+- [Relief](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/relief.tsx): Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+
+## Blocks (page sections)
+
+- [Onboarding steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/onboarding-steps.tsx): A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+- [Reset password](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/reset-password.tsx): Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+- [Sign in](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-in.tsx): Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+- [Sign up](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-up.tsx): An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+- [Verify code](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/verify-code.tsx): Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
+- [Announcement bar](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/announcement-bar.tsx): One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
+- [Closing action](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/closing-action.tsx): The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- [Hero demo](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-demo.tsx): An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
+- [Hero media](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-media.tsx): An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
+- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- [Site footer](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-footer.tsx): The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
+- [Site header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-header.tsx): The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+
+## Pages (whole screens)
+
+- [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
+
 ## Hooks
 
+- [useBox](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-box.ts): The width, height and corner radius of an element, kept up to date.
 - [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

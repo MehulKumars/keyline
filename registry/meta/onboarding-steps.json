@@ -1,0 +1,15 @@
+{
+  "name": "onboarding-steps",
+  "title": "Onboarding steps",
+  "kind": "block",
+  "group": "Sign in",
+  "summary": "A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.",
+  "useWhen": ["Two to four things the product cannot work without", "The first minutes after signing up"],
+  "avoidWhen": [
+    "Tasks people do over days: use Setup checklist",
+    "One short form: use Form",
+    "Showing progress of a process they do not fill in: use Stepper"
+  ],
+  "rules": ["Mark every step that can wait as optional", "Nothing typed is lost when going back"],
+  "keywords": ["wizard", "setup", "multi-step form", "welcome", "first run"]
+}

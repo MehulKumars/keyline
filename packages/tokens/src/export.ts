@@ -29,7 +29,10 @@ export function scopedThemeCss(spec: ThemeSpec, isDefault: boolean) {
   const light = isDefault
     ? `:root, ${own}, .light${own}, .dark .light${own}`
     : `${own}, .light${own}, .dark .light${own}`
-  const dark = isDefault ? `.dark, .dark ${own}, .dark${own}` : `.dark ${own}, .dark${own}`
+  // The last one lets a single section go dark on a light page: <section class="dark">.
+  const dark = isDefault
+    ? `.dark, .dark ${own}, .dark${own}`
+    : `.dark ${own}, .dark${own}, ${own} .dark:not([data-theme])`
   return `/* ${spec.title}: ${spec.look} */\n${light} {\n  color-scheme: light;\n${cssLines(t.shape)}\n${cssLines(t.light)}\n}\n${dark} {\n  color-scheme: dark;\n${cssLines(t.dark)}\n}`
 }
 

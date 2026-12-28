@@ -1,0 +1,14 @@
+{
+  "name": "crop-marks",
+  "title": "Crop marks",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+  "useWhen": [
+    "Previews of something that will be printed: posters, cards, labels, books",
+    "Framing one picture on a page about design or print"
+  ],
+  "avoidWhen": ["Around ordinary cards or sections", "More than one per screen"],
+  "rules": ["The parent needs relative and isolate and padding of at least the bleed"],
+  "keywords": ["print", "registration", "proof", "frame", "bleed"]
+}
