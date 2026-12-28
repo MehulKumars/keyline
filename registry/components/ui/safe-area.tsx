@@ -65,7 +65,10 @@ export function PhoneFrame({
       )}
       {...props}
     >
-      {typeof children === 'function' ? children(frame) : children}
+      {/* Its own layer, so that a sheet opened in the frame covers a header that sticks. */}
+      <div className="isolate flex min-h-0 flex-1 flex-col">
+        {typeof children === 'function' ? children(frame) : children}
+      </div>
       <span
         aria-hidden
         className="pointer-events-none absolute top-3 left-6 z-30 font-semibold text-sm tabular-nums"

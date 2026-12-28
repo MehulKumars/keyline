@@ -140,14 +140,11 @@ export function PullRefresh({
       </motion.div>
       <motion.div style={{ y }} className="relative h-full bg-background">
         <div ref={box} className="h-full overflow-y-auto overscroll-y-contain">
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => void run.current()}
-            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-1/2 focus-visible:z-20 focus-visible:-translate-x-1/2 focus-visible:bg-background focus-visible:px-3"
-          >
-            Refresh
-          </Button>
+          <div className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:top-2 focus-within:left-1/2 focus-within:z-20 focus-within:-translate-x-1/2">
+            <Button size="sm" variant="outline" onClick={() => void run.current()}>
+              Refresh
+            </Button>
+          </div>
           <p role="status" className="sr-only">
             {state === 'busy' ? busy : ''}
           </p>

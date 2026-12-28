@@ -61,6 +61,8 @@ export function ScreenHeader({
   const fade = useTransform(progress, [0.45, 0.9], [1, 0])
   const small = useTransform(progress, [0.7, 1], [0, 1])
   const lift = useTransform(progress, [0.7, 1], [still ? 0 : 8, 0])
+  // With nothing to press in the bar it takes no room, and only fades in over the content.
+  const bare = !onBack && !action
 
   return (
     <>
@@ -68,12 +70,18 @@ export function ScreenHeader({
         data-slot="screen-header"
         data-stuck={stuck || undefined}
         className={cn(
-          'sticky top-0 z-10 shrink-0 border-transparent border-b bg-background pt-[var(--safe-top,env(safe-area-inset-top,0px))]',
-          'transition-[border-color] duration-quick data-stuck:border-border',
+          'sticky top-0 z-10 shrink-0 border-transparent bg-background pt-[var(--safe-top,env(safe-area-inset-top,0px))]',
+          !bare && 'border-b transition-[border-color] duration-quick data-stuck:border-border',
           className,
         )}
       >
-        <div className="grid min-h-12 grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center gap-2 px-2">
+        <motion.div
+          style={{ opacity: bare ? small : 1 }}
+          className={cn(
+            'grid min-h-12 grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center gap-2 px-2',
+            bare && 'pointer-events-none absolute inset-x-0 top-full border-b bg-inherit',
+          )}
+        >
           <div className="flex min-w-0">
             {onBack && (
               <Button
@@ -95,12 +103,12 @@ export function ScreenHeader({
             {title}
           </motion.p>
           <div className="flex min-w-0 justify-end">{action}</div>
-        </div>
+        </motion.div>
       </div>
       <motion.div
         ref={large}
         style={{ opacity: fade, scale }}
-        className="grid shrink-0 origin-bottom-left gap-1 px-5 pt-1 pb-4"
+        className={cn('grid shrink-0 origin-bottom-left gap-1 px-5 pb-4', bare ? 'pt-5' : 'pt-1')}
       >
         <h1 className="type-display text-balance break-words text-3xl">{title}</h1>
         {description && <p className="text-muted-foreground text-sm">{description}</p>}

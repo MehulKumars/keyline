@@ -28,7 +28,7 @@ export function useKeyboardInset() {
   return inset
 }
 
-/** The one thing people come to this screen to do. Give the list under it `pb-24`, so its last row stays readable. */
+/** The one thing people come to this screen to do. Give the list under it `pb-28`, so its last row stays readable. */
 export function Fab({
   className,
   icon: Glyph,
@@ -55,7 +55,7 @@ export function Fab({
       aria-label={label}
       style={{ '--keyboard': `${inset}px`, ...style } as CSSProperties}
       className={cn(
-        'group/fab fixed right-4 z-10 h-14 min-w-14 gap-0 rounded-xl px-4 text-base shadow-md',
+        'group/fab fixed right-4 z-10 h-14 min-w-14 gap-0 rounded-xl px-4 text-base shadow-md has-[>svg:first-child]:pl-4 [&_svg]:size-6',
         'bottom-[calc(var(--fab-bar)+1rem+var(--safe-bottom,env(safe-area-inset-bottom,0px)))]',
         aboveTabBar ? '[--fab-bar:3.25rem]' : '[--fab-bar:0rem]',
         // The keyboard covers the tab bar and the home bar too, so only its own height counts.
@@ -64,7 +64,7 @@ export function Fab({
       )}
       {...props}
     >
-      <Glyph aria-hidden weight="bold" className="size-6" />
+      <Glyph aria-hidden weight="bold" />
       <span className="grid grid-cols-[1fr] transition-[opacity] duration-quick ease-out group-data-small/fab:grid-cols-[0fr] group-data-small/fab:opacity-0">
         <span className="overflow-hidden whitespace-nowrap">
           <span className="pr-1 pl-2">{label}</span>

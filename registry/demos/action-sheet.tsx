@@ -22,6 +22,8 @@ import { ScreenHeader } from '@/components/ui/screen-header'
 /** One recording, and what can be done with it. Deleting stands apart from the rest. */
 export function Recording() {
   const [said, setSaid] = useState('')
+  // It is open from the start here, and must not take the focus of the page around it.
+  const [pressed, setPressed] = useState(false)
   return (
     <PhoneFrame>
       {(frame) => (
@@ -38,7 +40,10 @@ export function Recording() {
           </p>
           <div className="px-5 pt-5">
             <ActionSheet defaultOpen modal={false}>
-              <ActionSheetTrigger render={<Button variant="outline" size="lg" />}>
+              <ActionSheetTrigger
+                onClick={() => setPressed(true)}
+                render={<Button variant="outline" size="lg" />}
+              >
                 What to do with it
               </ActionSheetTrigger>
               <ActionSheetContent

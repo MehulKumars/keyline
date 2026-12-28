@@ -34,7 +34,14 @@ export function SwimmingSpots() {
   const scroller = useRef<HTMLDivElement>(null)
   return (
     <PhoneFrame>
-      <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-24">
+      <div
+        ref={scroller}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard
+        tabIndex={0}
+        role="region"
+        aria-label={place}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-24 -outline-offset-2"
+      >
         {place === 'spots' ? (
           <>
             <ScreenHeader title="Swimming spots" description="Water measured this morning" />

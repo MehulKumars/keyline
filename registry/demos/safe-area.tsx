@@ -12,10 +12,10 @@ export function FerryTicket() {
       </SafeArea>
       <div className="flex-1 overflow-y-auto px-5 py-4">
         <DescriptionList>
-          <DescriptionItem label="Leaves">Today, 17:30</DescriptionItem>
-          <DescriptionItem label="Lane">3, behind the blue sign</DescriptionItem>
-          <DescriptionItem label="On board">1 van, 2 adults, 1 dog</DescriptionItem>
-          <DescriptionItem label="Crossing">25 minutes</DescriptionItem>
+          <DescriptionItem term="Leaves">Today, 17:30</DescriptionItem>
+          <DescriptionItem term="Lane">3, behind the blue sign</DescriptionItem>
+          <DescriptionItem term="On board">1 van, 2 adults, 1 dog</DescriptionItem>
+          <DescriptionItem term="Crossing">25 minutes</DescriptionItem>
         </DescriptionList>
       </div>
       <SafeArea edge={['bottom']} min="1rem" className="border-t px-5 pt-3">

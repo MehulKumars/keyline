@@ -4,7 +4,7 @@ import { ArchiveIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyActions, EmptyDescription, EmptyTitle } from '@/components/ui/empty'
-import { PhoneFrame } from '@/components/ui/safe-area'
+import { PhoneFrame, SafeArea } from '@/components/ui/safe-area'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { SwipeRow } from '@/components/ui/swipe-row'
 
@@ -39,7 +39,11 @@ const calls = [
 /** Swipe a row to the left, or use the button at its end. */
 export function Voicemail() {
   const [list, setList] = useState(calls)
-  const remove = (who: string) => setList((now) => now.filter((c) => c.who !== who))
+  const [last, setLast] = useState<{ said: string; before: typeof calls } | null>(null)
+  const remove = (who: string, did: string) => {
+    setLast({ said: `${did}: ${who}`, before: list })
+    setList(list.filter((c) => c.who !== who))
+  }
   return (
     <PhoneFrame>
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
@@ -66,9 +70,9 @@ export function Voicemail() {
                       label: 'Delete',
                       icon: TrashIcon,
                       tone: 'destructive',
-                      onSelect: () => remove(call.who),
+                      onSelect: () => remove(call.who, 'Deleted'),
                     },
-                    { label: 'Archive', icon: ArchiveIcon, onSelect: () => remove(call.who) },
+                    { label: 'Archive', icon: ArchiveIcon, onSelect: () => remove(call.who, 'Archived') },
                   ]}
                 >
                   <div className="grid gap-0.5 py-3 pl-5">
@@ -84,6 +88,24 @@ export function Voicemail() {
           </ul>
         )}
       </div>
+      <SafeArea edge={['bottom']} role="status" className="empty:hidden">
+        {last && (
+          <div className="flex min-h-14 items-center gap-3 border-t py-1.5 pr-3 pl-5 text-sm">
+            <span className="min-w-0 flex-1 truncate">{last.said}</span>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="hit-area text-brand-text"
+              onClick={() => {
+                setList(last.before)
+                setLast(null)
+              }}
+            >
+              Undo
+            </Button>
+          </div>
+        )}
+      </SafeArea>
     </PhoneFrame>
   )
 }

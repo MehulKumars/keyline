@@ -84,18 +84,25 @@ export function ActionSheetItem({
     <DrawerClose
       data-slot="action-sheet-item"
       className={cn(
-        'flex min-h-13 w-full items-center gap-3 px-4 py-2.5 text-left font-medium text-base -outline-offset-2',
-        'transition-colors duration-quick hover:bg-accent active:bg-accent data-disabled:opacity-45',
+        'group/action flex min-h-13 w-full items-center gap-3 px-4 py-2.5 text-left font-medium text-base -outline-offset-2',
+        'transition-colors duration-quick not-data-disabled:hover:bg-accent not-data-disabled:active:bg-accent',
         destructive && 'text-destructive-text',
         className,
       )}
       {...props}
     >
       {Glyph && (
-        <Glyph aria-hidden className={cn('size-5 shrink-0', !destructive && 'text-muted-foreground')} />
+        <Glyph
+          aria-hidden
+          className={cn(
+            'size-5 shrink-0 group-data-disabled/action:opacity-45',
+            !destructive && 'text-muted-foreground',
+          )}
+        />
       )}
       <span className="grid min-w-0 flex-1">
-        <span className="break-words">{children}</span>
+        {/* The reason below stays readable. */}
+        <span className="break-words group-data-disabled/action:opacity-45">{children}</span>
         {description && <span className="font-normal text-muted-foreground text-sm">{description}</span>}
       </span>
     </DrawerClose>
