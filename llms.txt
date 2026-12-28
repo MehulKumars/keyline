@@ -25,6 +25,14 @@
 - [Table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
 - [Timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
 - [Tree](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
+- [Build steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/build-steps.tsx): The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- [Changed files](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/file-tree-diff.tsx): The files a change touches, in their folders, with lines added and removed and which ones were viewed.
+- [Install command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/install-command.tsx): One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
+- [JSON view](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/json-view.tsx): Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- [Key values](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/key-values.tsx): Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- [Log viewer](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/log-viewer.tsx): Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- [Resizable panels](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/resizable-panels.tsx): Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- [Terminal](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/terminal.tsx): A recorded session as text: prompt, command and output, where copy takes only the commands.
 - [Avatar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
 - [Badge](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
 - [Card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
@@ -65,6 +73,7 @@
 - [Toggle group](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
 - [Audio player](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/audio-player.tsx): Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - [Carousel](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/carousel.tsx): Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- [Image crop](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/image-crop.tsx): Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - [Video player](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/video-player.tsx): A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 - [Accordion](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
 - [Breadcrumb](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
@@ -89,6 +98,21 @@
 - [Sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sheet.tsx): A panel from the edge of the screen for details or a longer form beside the page.
 - [Toast](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toast.tsx): Short messages in the corner: saved, failed, undo, or waiting on a task.
 - [Tooltip](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tooltip.tsx): A short label that appears on hover or keyboard focus.
+- [Action sheet](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/action-sheet.tsx): Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+- [Floating action button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/fab.tsx): The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+- [Grouped list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/grouped-list.tsx): Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+- [Pull refresh](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pull-refresh.tsx): A scrolling screen that fetches again when pulled down, and says so when that fails.
+- [Safe area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/safe-area.tsx): Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+- [Screen header](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/screen-header.tsx): A large screen title that shrinks into the bar as you scroll, with back and one action.
+- [Swipe row](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/swipe-row.tsx): A list row that slides aside to show its actions, with the same actions in a menu.
+- [Tab bar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tab-bar.tsx): The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
+- [Annotation](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/annotation.tsx): Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
+- [Markdown](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/markdown.tsx): Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
+- [Markdown editor](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/markdown-editor.tsx): A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
+- [Mention input](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/mention-input.tsx): A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
+- [Reactions](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/reactions.tsx): A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
+- [Save status](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/save-status.tsx): One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
+- [Version history](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/version-history.tsx): The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
 
 ## Motion
 
@@ -121,12 +145,23 @@
 - [Empty inbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/empty-inbox.tsx): A letter tray with nothing in it but a bird on top.
 - [First project](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/first-project.tsx): A sheet of paper with the first line on it and a pencil.
 - [No results](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/no-results.tsx): A magnifying glass next to a dashed outline of what is not there.
+- [Nothing yet](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/nothing-yet.tsx): A pot with a name tag in it, and nothing growing so far.
 - [All done](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/all-done.tsx): A finished list with a round stamp on it.
+- [Message sent](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/message-sent.tsx): A letter with a stamp and a fresh postmark.
+- [Payment received](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/payment-received.tsx): A card reader with a tick on it, and the receipt coming out.
+- [Trash emptied](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/trash-emptied.tsx): A bin turned over, and the last ball of paper that fell out.
+- [Pattern tiles](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/pattern-tiles.tsx): Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+- [Game shelf scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/game-shelf-scene.tsx): A shelf with cartridges, a boxed game and a handheld with a level left on.
+- [Lecture desk scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/lecture-desk-scene.tsx): A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- [Shop front scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/shop-front-scene.tsx): A small shop at evening. The window, the door and the street lamp are lit.
+- [Workbench scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/workbench-scene.tsx): A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 - [Locked](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/locked.tsx): A closed padlock.
 - [Not found](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/not-found.tsx): A signpost whose two signs are blank.
 - [Offline](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/offline.tsx): A plug and a socket that are not connected.
+- [Reading a file](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/reading-file.tsx): A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - [Something broke](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/something-broke.tsx): A pencil snapped in two.
 - [Under repair](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/under-repair.tsx): A striped barrier with two lamps.
+- [Waiting for approval](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/waiting-approval.tsx): A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ## Blocks (page sections)
 
@@ -142,6 +177,7 @@
 - [Notifications](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/notifications.tsx): A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
 - [Overview](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/overview.tsx): What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
 - [Page header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/page-header.tsx): Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
+- [Phone stage](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/phone-stage.tsx): Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
 - [Record detail](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/record-detail.tsx): One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
 - [Settings section](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/settings-section.tsx): Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - [Setup checklist](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/setup-checklist.tsx): The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
@@ -161,13 +197,32 @@
 - [Slot picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/slot-picker.tsx): A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
 - [Week view](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/week-view.tsx): Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
 - [Invoice](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/invoice.tsx): One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+- [API reference](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/api-reference.tsx): One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
+- [Comment thread](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/comment-thread.tsx): One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
 - [Dialogue box](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/dialogue-box.tsx): Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - [Game hero](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-hero.tsx): The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
 - [Game menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-menu.tsx): A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+- [Game settings](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-settings.tsx): Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.
 - [HUD bars](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hud-bars.tsx): Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+- [Inventory grid](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/inventory-grid.tsx): What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.
+- [Key bindings](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/key-bindings.tsx): Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.
+- [Level select](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/level-select.tsx): All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.
+- [Loading screen](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/loading-screen.tsx): Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
 - [Media strip](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/media-strip.tsx): Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+- [Objective tracker](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/objective-tracker.tsx): What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.
 - [Platform links](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/platform-links.tsx): Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
 - [Release timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/release-timeline.tsx): The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
+- [Result screen](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/result-screen.tsx): The end of a round, won or lost: what happened, one number to compare, and the next step one press away.
+- [Save slots](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/save-slots.tsx): Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.
+- [Subtitles](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/subtitles.tsx): Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.
+- [Algorithm view](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/algorithm-view.tsx): A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
+- [Certificate](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/certificate.tsx): A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?
+- [Code exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/code-exercise.tsx): A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?
+- [Course map](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/course-map.tsx): The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?
+- [Flash cards](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/flash-cards.tsx): One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?
+- [Progress card](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/progress-card.tsx): What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?
+- [Quiz result](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/quiz-result.tsx): What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?
+- [Step through](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/step-through.tsx): Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?
 - [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
 - [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
 - [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
@@ -201,7 +256,7 @@
 - [Gallery](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/gallery.tsx): Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - [Hero demo](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-demo.tsx): An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - [Hero media](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-media.tsx): An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers "is this for me?"
 - [How it works](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/how-it-works.tsx): Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - [Logo row](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/logo-row.tsx): Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - [Newsletter](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/newsletter.tsx): One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -239,6 +294,15 @@
 - [Landing page: app](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-app.tsx): A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
 - [Landing page: launch](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-launch.tsx): A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
 - [Landing page: tool](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-tool.tsx): A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+- [Course page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/course-page.tsx): The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
+- [Practice page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/practice-page.tsx): A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
+- [Phone camera](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-camera.tsx): Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
+- [Phone detail](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-detail.tsx): One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
+- [Phone onboarding](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-onboarding.tsx): Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
+- [Phone paywall](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-paywall.tsx): What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
+- [Phone profile](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-profile.tsx): One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
+- [Phone screenshots](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-screenshots.tsx): A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
+- [Phone search](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-search.tsx): Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
 - [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
@@ -260,9 +324,15 @@
 ## Helpers
 
 - [CSV](https://github.com/MehulKumars/keyline/blob/main/registry/lib/csv.ts): Reads and writes CSV text, and hands the person a text file.
+- [App link](https://github.com/MehulKumars/keyline/blob/main/registry/lib/app-link.tsx): Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
-- [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, without empty decimals.
+- [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Run code](https://github.com/MehulKumars/keyline/blob/main/registry/lib/run-code.ts): Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.
+- [Scene](https://github.com/MehulKumars/keyline/blob/main/registry/lib/scene.tsx): The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- [Theme script](https://github.com/MehulKumars/keyline/blob/main/registry/lib/theme-script.ts): One line of script for the head that sets light or dark before the first paint.
+- [unwired](https://github.com/MehulKumars/keyline/blob/main/registry/lib/unwired.ts): The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
