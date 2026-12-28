@@ -154,7 +154,7 @@ export function SaveSlots({
                 disabled={off}
                 onClick={() => pick(slot)}
                 className={cn(
-                  'relative h-auto min-w-0 flex-1 justify-start gap-4 whitespace-normal rounded-none bg-background/70 p-2 text-left font-normal text-base hover:bg-accent active:scale-100',
+                  'relative h-auto min-w-0 flex-1 justify-start gap-4 whitespace-normal rounded-none bg-background/70 p-2 text-left font-normal text-base hover:bg-accent active:scale-100 [&_svg]:size-full',
                   'before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-brand before:opacity-0 hover:before:opacity-100 focus-visible:before:opacity-100',
                   'disabled:opacity-100 data-disabled:opacity-100',
                 )}
@@ -164,10 +164,10 @@ export function SaveSlots({
                   className={cn(
                     'relative ml-1 grid aspect-video w-24 shrink-0 place-items-center overflow-hidden bg-muted sm:w-36',
                     !save && 'border border-border-strong border-dashed bg-transparent',
-                    save?.broken && 'text-warning-text [&_svg]:size-5',
+                    save?.broken && 'text-warning-text',
                   )}
                 >
-                  {save?.broken ? <WarningIcon weight="bold" /> : save?.picture}
+                  {save?.broken ? <WarningIcon weight="bold" className="size-5!" /> : <span className="absolute inset-0">{save?.picture}</span>}
                 </span>
                 {save ? (
                   <span className="grid min-w-0 flex-1 gap-0.5 sm:grid-cols-[1fr_auto] sm:gap-x-6">

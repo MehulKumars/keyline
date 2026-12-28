@@ -43,7 +43,7 @@ export function LevelStars({ stars, className }: { stars: number; className?: st
         <StarIcon
           key={n}
           weight="fill"
-          className={cn('size-4', n <= stars ? 'text-brand' : 'text-foreground/20')}
+          className={cn('size-4!', n <= stars ? 'text-brand' : 'text-foreground/20')}
         />
       ))}
     </span>
@@ -142,7 +142,7 @@ export function LevelSelect({
                 onFocus={() => setAt(i)}
                 onClick={() => play(i)}
                 className={cn(
-                  'relative h-auto w-full justify-start gap-4 whitespace-normal rounded-none bg-background/70 p-2 text-left font-normal text-base hover:bg-accent active:scale-100',
+                  'relative h-auto w-full justify-start gap-4 whitespace-normal rounded-none bg-background/70 p-2 text-left font-normal text-base hover:bg-accent active:scale-100 [&_svg]:size-full',
                   'before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-brand before:opacity-0',
                   i === at && 'before:opacity-100',
                   l.needs && 'cursor-default text-muted-foreground hover:bg-background/70',
@@ -150,9 +150,9 @@ export function LevelSelect({
               >
                 <span
                   aria-hidden
-                  className="relative ml-1 grid aspect-video w-24 shrink-0 place-items-center overflow-hidden bg-muted sm:w-36 [&>svg]:size-5"
+                  className="relative ml-1 grid aspect-video w-24 shrink-0 place-items-center overflow-hidden bg-muted sm:w-36"
                 >
-                  {l.needs ? <LockSimpleIcon weight="bold" /> : l.picture}
+                  {l.needs ? <LockSimpleIcon weight="bold" className="size-5!" /> : <span className="absolute inset-0">{l.picture}</span>}
                 </span>
                 <span className="grid min-w-0 flex-1 gap-0.5">
                   <span className="wrap-anywhere font-semibold">{l.name}</span>
@@ -233,7 +233,7 @@ export function LevelSelect({
                     i === at && 'outline-3 outline-ring outline-offset-3',
                   )}
                 >
-                  {l.needs ? <LockSimpleIcon weight="bold" className="size-5" /> : i + 1}
+                  {l.needs ? <LockSimpleIcon weight="bold" className="size-5!" /> : i + 1}
                 </Button>
                 {l.stars !== undefined && (
                   <span className="absolute top-full mt-1.5 rounded-sm bg-background px-1" aria-hidden>
@@ -242,7 +242,7 @@ export function LevelSelect({
                 )}
                 {l.done && l.stars === undefined && (
                   <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-brand text-brand-foreground">
-                    <CheckIcon weight="bold" className="size-3" />
+                    <CheckIcon weight="bold" className="size-3!" />
                   </span>
                 )}
               </div>
