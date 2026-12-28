@@ -11,5 +11,5 @@ export function Highlighted() {
 }
 
 export function Command() {
-  return <CodeBlock className="max-w-xl" code="npx shadcn@latest add MehulKumars/millwork/meter" />
+  return <CodeBlock className="max-w-xl" code="npx shadcn@latest add MehulKumars/keyline/meter" />
 }

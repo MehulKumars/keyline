@@ -1,10 +1,10 @@
 /*
- * Millwork base layer. Import after Tailwind and a theme:
+ * Keyline base layer. Import after Tailwind and a theme:
  *
  *   @import "tailwindcss";
- *   @import "./millwork/theme.css";
- *   @import "./millwork/tailwind.css";
- *   @import "./millwork/base.css";
+ *   @import "./keyline/theme.css";
+ *   @import "./keyline/tailwind.css";
+ *   @import "./keyline/base.css";
  */
 
 @layer base {
@@ -148,10 +148,10 @@
 
 /* A faint inner edge so pictures never melt into the page. */
 @utility image-edge {
-  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline: 1px solid oklch(0 0 0 / 0.1); /* design-ok: must show on any picture */
   outline-offset: -1px;
   &:where(.dark, .dark *) {
-    outline-color: oklch(1 0 0 / 0.1);
+    outline-color: oklch(1 0 0 / 0.1); /* design-ok: same, on dark */
   }
 }
 
