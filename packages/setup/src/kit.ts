@@ -14,6 +14,8 @@ export interface Kit {
   /** Base styles for Tailwind, and the part of them that works without it. */
   base: string
   plainBase: string
+  /** The parts as ready classes, for projects without React and Tailwind. */
+  classes: string
   /** The short index that every session sees, and the long list it points to. */
   index: string
   parts: string
