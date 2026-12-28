@@ -1,0 +1,82 @@
+import { useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { CodeBlock } from '@/components/ui/code-block'
+import { CopyButton } from '@/components/ui/copy-button'
+import { cn } from '@/lib/cn'
+import type { Lang, Line } from './lib/highlight'
+
+/** One line to paste in a terminal. */
+export function Command({ children, className }: { children: string; className?: string }) {
+  return (
+    <div
+      className={cn(
+        'flex min-h-control-lg max-w-full items-center gap-2 rounded-md bg-muted py-1 pr-1.5 pl-4',
+        className,
+      )}
+    >
+      <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm">
+        {children}
+      </code>
+      <CopyButton value={children} label="Copy the command" />
+    </div>
+  )
+}
+
+/** Code with highlighting that arrives after the text, so there is always something to read. */
+export function Code({
+  code,
+  lang = 'tsx',
+  className,
+  name,
+}: {
+  code: string
+  lang?: Lang
+  className?: string
+  name?: string
+}) {
+  const [lines, setLines] = useState<Line[] | null>(null)
+  useEffect(() => {
+    let live = true
+    setLines(null)
+    import('./lib/highlight')
+      .then((m) => m.highlight(code.trimEnd(), lang))
+      .then((next) => live && setLines(next))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [code, lang])
+  return (
+    <CodeBlock code={code} filename={name} className={className}>
+      {lines?.map((line, i) => (
+        <span key={i} className="px-4">
+          {line.length
+            ? line.map((t, j) => (
+                <span key={j} style={{ color: t.color }}>
+                  {t.content}
+                </span>
+              ))
+            : ' '}
+        </span>
+      ))}
+    </CodeBlock>
+  )
+}
+
+/** A long file, folded to its first lines until asked for. */
+export function LongCode({ code, name, lang }: { code: string; name: string; lang?: Lang }) {
+  const count = code.trimEnd().split('\n').length
+  const [open, setOpen] = useState(count <= 32)
+  return (
+    <div className="relative">
+      <Code code={code} name={name} lang={lang} className={open ? undefined : 'max-h-96'} />
+      {!open && (
+        <div className="absolute inset-x-px bottom-px flex justify-center rounded-b-lg bg-linear-to-t from-40% from-sunken to-transparent pt-20 pb-5">
+          <Button variant="outline" onClick={() => setOpen(true)}>
+            Show all {count} lines
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}

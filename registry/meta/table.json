@@ -1,0 +1,15 @@
+{
+  "name": "table",
+  "title": "Table",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "Semantic table parts with a sticky header and right aligned numbers.",
+  "useWhen": ["Comparing a few records across the same fields", "Quotes, invoices, price or spec tables"],
+  "avoidWhen": [
+    "Sorting, filtering or selecting rows: use Data table",
+    "One record: use Description list",
+    "A list of people or files: use Item"
+  ],
+  "rules": ["Mark number columns with numeric on both head and cell"],
+  "keywords": ["grid", "rows", "columns"]
+}

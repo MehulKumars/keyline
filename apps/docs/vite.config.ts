@@ -1,4 +1,4 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -19,10 +19,34 @@ const spa404 = (): Plugin => {
   }
 }
 
+/** `virtual:parts`: the catalog cut down to what the index and search need. */
+const partLines = (): Plugin => {
+  const file = at('../../catalog.json')
+  const id = '\0virtual:parts'
+  return {
+    name: 'part-lines',
+    resolveId: (source) => (source === 'virtual:parts' ? id : undefined),
+    load(source) {
+      if (source !== id) return
+      this.addWatchFile(file)
+      const { parts } = JSON.parse(readFileSync(file, 'utf8')) as { parts: Record<string, unknown>[] }
+      const lines = parts.map(({ name, title, kind, group, summary, keywords }) => ({
+        name,
+        title,
+        kind,
+        group,
+        summary,
+        keywords,
+      }))
+      return `export const parts = ${JSON.stringify(lines)}`
+    },
+  }
+}
+
 export default defineConfig({
   root: at('.'),
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), spa404()],
+  plugins: [react(), tailwindcss(), partLines(), spa404()],
   resolve: {
     alias: { '@tokens': at('../../packages/tokens/src'), '@': at('../../registry') },
     dedupe: ['react', 'react-dom'],

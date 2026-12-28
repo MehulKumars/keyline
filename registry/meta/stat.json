@@ -1,0 +1,15 @@
+{
+  "name": "stat",
+  "title": "Stat",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "One figure with its label, what changed and an optional sparkline.",
+  "useWhen": ["The one or two figures a screen exists to show"],
+  "avoidWhen": [
+    "A row of many round numbers: use a Table",
+    "A limit being used up: use Meter",
+    "A full trend: use Line chart"
+  ],
+  "rules": ["Use sparingly", "Set tone from whether it is good news, not from the direction"],
+  "keywords": ["metric", "kpi", "number", "figure"]
+}
