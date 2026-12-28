@@ -3380,6 +3380,289 @@
       ]
     },
     {
+      "name": "contours",
+      "title": "Contours",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+      "useWhen": [
+        "Travel, outdoors, maps, weather, land",
+        "Telling several places apart when there is no photo: one seed for each"
+      ],
+      "avoidWhen": [
+        "A real map or a real photo exists: show that",
+        "Data with real heights: draw a chart",
+        "Behind body text without calm"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Use the same seed for the same thing every time",
+        "Brand tone only on small areas"
+      ],
+      "keywords": [
+        "topographic",
+        "map",
+        "lines",
+        "terrain",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/contours.tsx",
+      "demo": "registry/demos/contours.tsx",
+      "demos": [
+        "RouteHeader",
+        "Places"
+      ],
+      "exports": [
+        "Contours"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "crop-marks",
+      "title": "Crop marks",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+      "useWhen": [
+        "Previews of something that will be printed: posters, cards, labels, books",
+        "Framing one picture on a page about design or print"
+      ],
+      "avoidWhen": [
+        "Around ordinary cards or sections",
+        "More than one per screen"
+      ],
+      "rules": [
+        "The parent needs relative and isolate and padding of at least the bleed"
+      ],
+      "keywords": [
+        "print",
+        "registration",
+        "proof",
+        "frame",
+        "bleed"
+      ],
+      "source": "registry/components/backgrounds/crop-marks.tsx",
+      "demo": "registry/demos/crop-marks.tsx",
+      "demos": [
+        "PrintProof"
+      ],
+      "exports": [
+        "CropMarks"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "dimensions",
+      "title": "Dimensions",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+      "useWhen": [
+        "Planners and configurators: shelves, prints, windows, rooms",
+        "Documentation that shows how large a part is"
+      ],
+      "avoidWhen": [
+        "Sizes that are known but not drawn to scale: write them in a table",
+        "Decoration around things nobody measures"
+      ],
+      "rules": [
+        "Say the size in text as well when it matters, the lines are hidden from screen readers",
+        "Use format to turn pixels into the unit of the reader"
+      ],
+      "keywords": [
+        "blueprint",
+        "measure",
+        "size",
+        "ruler",
+        "width",
+        "height"
+      ],
+      "source": "registry/components/backgrounds/dimensions.tsx",
+      "demo": "registry/demos/dimensions.tsx",
+      "demos": [
+        "ShelfPlanner"
+      ],
+      "exports": [
+        "Dimensions"
+      ],
+      "needs": [
+        "cn",
+        "use-box"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hatching",
+      "title": "Hatching",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+      "useWhen": [
+        "Marking what is not available: sold, closed, no data, blocked days",
+        "A narrow strip or margin that should read as empty on purpose",
+        "Real section drawings and material keys"
+      ],
+      "avoidWhen": [
+        "Whole pages or anything larger than a panel",
+        "Meaning that is only in the pattern: add a word",
+        "A loading state: use Skeleton"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Give text on top a plain background of its own",
+        "Use plain unless the material is meant"
+      ],
+      "keywords": [
+        "pattern",
+        "stripes",
+        "unavailable",
+        "diagonal lines",
+        "section"
+      ],
+      "source": "registry/components/backgrounds/hatching.tsx",
+      "demo": "registry/demos/hatching.tsx",
+      "demos": [
+        "Plots",
+        "WallSection"
+      ],
+      "exports": [
+        "Hatching"
+      ],
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "keylines",
+      "title": "Keylines",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+      "useWhen": [
+        "The top of a site about design, tools, type or building things",
+        "Showing how a logo or icon is made: put it inside as the child",
+        "An empty panel that should look prepared, not forgotten"
+      ],
+      "avoidWhen": [
+        "Subjects that have nothing to do with drawing or making: use Contours for places, or nothing",
+        "Apps people work in all day: use no background",
+        "Behind text without calm set to that side"
+      ],
+      "rules": [
+        "The parent needs relative and isolate, except when it has a child",
+        "One per page",
+        "Set draw to false when the page already has a Reveal"
+      ],
+      "keywords": [
+        "grid",
+        "guides",
+        "construction",
+        "logo",
+        "blueprint",
+        "geometry",
+        "hero background"
+      ],
+      "source": "registry/components/backgrounds/keylines.tsx",
+      "demo": "registry/demos/keylines.tsx",
+      "demos": [
+        "OpeningScreen",
+        "AroundAMark",
+        "AroundAButton"
+      ],
+      "exports": [
+        "Keylines"
+      ],
+      "needs": [
+        "cn",
+        "surface",
+        "use-box"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "relief",
+      "title": "Relief",
+      "kind": "background",
+      "group": "Surfaces",
+      "summary": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+      "useWhen": [
+        "One closing band or one cover that should feel like an object",
+        "Paper, print, packaging, jewellery, music"
+      ],
+      "avoidWhen": [
+        "More than two on a page: each one is a running canvas",
+        "Behind long text: use a plain bg-sunken",
+        "Screens people work in"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Move the centre away from the text with at, and keep depth under 0.4 there"
+      ],
+      "keywords": [
+        "shader",
+        "webgl",
+        "emboss",
+        "paper",
+        "texture",
+        "3d"
+      ],
+      "source": "registry/components/backgrounds/relief.tsx",
+      "demo": "registry/demos/relief.tsx",
+      "demos": [
+        "ClosingBand",
+        "Papers"
+      ],
+      "exports": [
+        "Relief"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "use-box",
+      "title": "useBox",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "The width, height and corner radius of an element, kept up to date.",
+      "useWhen": [
+        "Drawing something that must fit the real size of an element"
+      ],
+      "avoidWhen": [
+        "Changing layout by size: use container queries in CSS"
+      ],
+      "keywords": [
+        "resize",
+        "measure",
+        "size",
+        "resizeobserver"
+      ],
+      "source": "registry/hooks/use-box.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useBox"
+      ],
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "use-theme",
       "title": "useTheme",
       "kind": "hook",
@@ -3471,6 +3754,37 @@
       "needs": [],
       "packages": [
         "motion"
+      ]
+    },
+    {
+      "name": "surface",
+      "title": "Surface",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+      "useWhen": [
+        "Writing your own background so it behaves like the others"
+      ],
+      "avoidWhen": [
+        "Using a background: they already include it"
+      ],
+      "keywords": [
+        "background",
+        "tone",
+        "mask",
+        "seed",
+        "random"
+      ],
+      "source": "registry/lib/surface.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "surface",
+        "random"
+      ],
+      "needs": [],
+      "packages": [
+        "class-variance-authority"
       ]
     },
     {
