@@ -23,6 +23,7 @@
 /* The mono faces differ a lot in height. This makes code the same size to the eye in every theme. */
 pre,
 code,
-kbd {
+kbd,
+.font-mono {
   font-size-adjust: 0.5;
 }
