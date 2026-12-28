@@ -19,7 +19,8 @@ import { cn } from '@/lib/cn'
 /** Replace all of this with your own. The posters are drawn at the bottom of the file. */
 const content = {
   name: 'Small Tools Fair',
-  statement: 'Forty programs made by one or two people, on tables you can walk up\u00a0to, for two days in March.',
+  statement:
+    'Forty programs made by one or two people, on tables you can walk up\u00a0to, for two days in March.',
   when: 'Saturday 13 and Sunday 14 March 2027',
   where: 'The Old Tram Depot, Carrow Street',
   action: { label: 'Save me a place', href: '#place' },
@@ -133,7 +134,10 @@ function Programme() {
 }
 
 export function LandingLaunch({
-  onSubscribe = async () => {},
+  // Not wired up must look like not sent.
+  onSubscribe = async () => {
+    throw new Error('This page cannot save addresses yet. Please write to us instead.')
+  },
 }: {
   /** Saves the address of someone who wants a table or a reminder. */
   onSubscribe?: (email: string) => Promise<void>
@@ -218,7 +222,7 @@ export function LandingLaunch({
           { label: 'How to behave', href: '#conduct' },
           { label: 'Write to us', href: 'mailto:fair@example.com' },
         ]}
-        note="Small Tools Fair is run by five volunteers and makes no money."
+        note="The fair is invented for this page."
       />
     </>
   )

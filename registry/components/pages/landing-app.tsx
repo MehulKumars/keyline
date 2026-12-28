@@ -330,7 +330,7 @@ export function LandingApp() {
           { label: 'Privacy', href: '#privacy' },
           { label: 'Write to us', href: 'mailto:hello@example.com' },
         ]}
-        note="Made by two people with one small freezer."
+        note="Thaw is invented for this page."
       />
     </>
   )

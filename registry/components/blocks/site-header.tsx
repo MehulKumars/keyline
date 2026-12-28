@@ -118,8 +118,8 @@ export function SiteHeader({
               >
                 <ListIcon />
               </SheetTrigger>
-              {/* From the bottom, where the thumb already is. */}
-              <SheetContent side="bottom" className="md:hidden">
+              {/* From the bottom, where the thumb already is. It stays when the phone is turned while it is open. */}
+              <SheetContent side="bottom">
                 <SheetHeader>
                   <SheetTitle className="font-normal text-base text-muted-foreground">Menu</SheetTitle>
                 </SheetHeader>

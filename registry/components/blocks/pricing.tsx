@@ -139,7 +139,7 @@ export function Pricing({
             {rows.map((r) => (
               <div key={r.label} className="flex items-baseline justify-between gap-6 border-b py-3">
                 <dt>{r.label}</dt>
-                <dd className="flex shrink-0 items-center self-center text-right font-medium">
+                <dd className="flex min-w-0 items-center self-center text-right font-medium">
                   {r.values[0] === true ? <Yes /> : r.values[0] || 'No'}
                 </dd>
               </div>
@@ -218,7 +218,7 @@ export function Pricing({
                 .map((r) => (
                   <div key={r.label} className="flex items-baseline justify-between gap-6">
                     <dt className="text-muted-foreground">{r.label}</dt>
-                    <dd className="flex shrink-0 items-center self-center text-right font-medium">
+                    <dd className="flex min-w-0 items-center self-center text-right font-medium">
                       {r.values[i] === true ? <Yes /> : r.values[i]}
                     </dd>
                   </div>

@@ -196,7 +196,7 @@ function PullRequestNote() {
       <p className="font-semibold">Drydock found 1 statement that blocks writes</p>
       <p className="mt-2 max-w-[56ch] text-muted-foreground">
         <code className="font-mono text-foreground text-sm">0042_orders_placed_at.sql</code>, line 1. The
-        table has 48 million rows in production, so expect minutes and not seconds.
+        table has 48 million rows in production, so expect this to take minutes.
       </p>
       <p className="mt-4 border-t pt-3 text-sm">
         The check stays red until the line changes, or until someone writes{' '}
@@ -221,31 +221,33 @@ export function LandingTool() {
           <LockReader />
         </HeroDemo>
         <LogoRow label="Reads migrations from" items={content.reads.map((name) => ({ name }))} />
-        <HowItWorks
-          title="Set it up once, then forget it is there"
-          steps={[
-            {
-              title: 'Try it on your last migration',
-              body: 'One program with no server. It does not need a database to give the first answer.',
-              picture: <CodeBlock code="npx drydock check db/migrations" defaultWrap />,
-            },
-            {
-              title: 'Add it to your checks',
-              body: 'It runs in a few seconds. With a read-only connection it also knows how large your tables are.',
-              picture: (
-                <CodeBlock
-                  filename=".github/workflows/check.yml"
-                  code={'- uses: actions/checkout@v5\n- run: npx drydock check --changed'}
-                />
-              ),
-            },
-            {
-              title: 'Read the answer in the pull request',
-              body: 'The person who wrote the change sees it, with the safer version ready to copy.',
-              picture: <PullRequestNote />,
-            },
-          ]}
-        />
+        <div id="install">
+          <HowItWorks
+            title="Set it up once, then forget it is there"
+            steps={[
+              {
+                title: 'Try it on your last migration',
+                body: 'One program with no server. It does not need a database to give the first answer.',
+                picture: <CodeBlock code="npx @you/drydock check db/migrations" defaultWrap />,
+              },
+              {
+                title: 'Add it to your checks',
+                body: 'It runs in a few seconds. With a read-only connection it also knows how large your tables are.',
+                picture: (
+                  <CodeBlock
+                    filename=".github/workflows/check.yml"
+                    code={'- uses: actions/checkout@v5\n- run: npx @you/drydock check --changed'}
+                  />
+                ),
+              },
+              {
+                title: 'Read the answer in the pull request',
+                body: 'The person who wrote the change sees it, with the safer version ready to copy.',
+                picture: <PullRequestNote />,
+              },
+            ]}
+          />
+        </div>
         <div id="checks" className="bg-sunken">
           <FeatureIndex title="What it looks for" groups={content.checks} />
         </div>
@@ -266,7 +268,7 @@ export function LandingTool() {
               { label: 'Knows why the change is needed', values: [false, true, false] },
               { label: 'Finds slow queries', values: [false, 'Sometimes', true] },
             ]}
-            fair="It reads statements, not intentions. Keep the reviewer."
+            fair="It cannot tell why you want the change. Keep the reviewer."
           />
         </div>
         <ClosingAction
@@ -289,7 +291,7 @@ export function LandingTool() {
           ]}
         />
       </main>
-      <SiteFooter links={content.links} note="Drydock is open source under the MIT licence." />
+      <SiteFooter links={content.links} note="Drydock is invented for this page." />
     </>
   )
 }
