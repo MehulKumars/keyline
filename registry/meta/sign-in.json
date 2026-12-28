@@ -1,0 +1,21 @@
+{
+  "name": "sign-in",
+  "title": "Sign in",
+  "kind": "block",
+  "group": "Sign in",
+  "summary": "Asks for the email first, then only for the password or the code that account needs. Answers \"how did I sign in here again?\"",
+  "useWhen": [
+    "People come back with different ways in: password, code or a provider",
+    "You can look up an address before asking for a password"
+  ],
+  "avoidWhen": [
+    "Creating an account: use Sign up",
+    "Confirming an address or a payment with a code: use Verify code",
+    "The whole page around it: use Sign-in page"
+  ],
+  "rules": [
+    "Every problem says what to do next",
+    "Do not say whether an address has an account if that is private in your product: always answer password"
+  ],
+  "keywords": ["login", "log in", "password", "oauth", "sso", "passkey", "auth"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "lesson-page",
+  "title": "Lesson page",
+  "kind": "page",
+  "group": "Reading",
+  "theme": "folio",
+  "summary": "One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.",
+  "useWhen": [
+    "A learning platform or an online course",
+    "A tutorial that asks the reader to answer something"
+  ],
+  "avoidWhen": ["Docs people search in: use Docs page", "A single article: use Article page"],
+  "rules": ["Drawn for the Folio theme", "Let people try the thing inside the text before you ask about it"],
+  "keywords": ["course", "learning platform", "tutorial", "quiz", "education"]
+}
