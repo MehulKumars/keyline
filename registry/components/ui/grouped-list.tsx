@@ -128,7 +128,7 @@ export function GroupedListItem({
           )}
         </>
       ),
-    } as ComponentProps<'button'>,
+    } as Record<string, unknown>,
   })
   return <li>{item}</li>
 }

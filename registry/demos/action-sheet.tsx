@@ -48,6 +48,7 @@ export function Recording() {
               </ActionSheetTrigger>
               <ActionSheetContent
                 container={frame}
+                initialFocus={pressed}
                 title="Rain on the tin roof"
                 description="38 MB, only on this phone"
               >

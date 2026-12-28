@@ -31,14 +31,13 @@ const words: Record<string, [string, string]> = {
 /** Scroll down and the bar steps aside. Press the open place again to go back to the top. */
 export function SwimmingSpots() {
   const [place, setPlace] = useState('spots')
-  const scroller = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLElement>(null)
   return (
     <PhoneFrame>
-      <div
+      <section
         ref={scroller}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard
         tabIndex={0}
-        role="region"
         aria-label={place}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-24 -outline-offset-2"
       >
@@ -63,7 +62,7 @@ export function SwimmingSpots() {
             <EmptyDescription>{words[place]?.[1]}</EmptyDescription>
           </Empty>
         )}
-      </div>
+      </section>
       <TabBar
         value={place}
         onValueChange={setPlace}

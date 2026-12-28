@@ -53,7 +53,7 @@ export function Fab({
       data-slot="fab"
       data-small={small || undefined}
       aria-label={label}
-      style={{ '--keyboard': `${inset}px`, ...style } as CSSProperties}
+      style={{ ['--keyboard' as string]: `${inset}px`, ...style } as CSSProperties}
       className={cn(
         'group/fab fixed right-4 z-10 h-14 min-w-14 gap-0 rounded-xl px-4 text-base shadow-md has-[>svg:first-child]:pl-4 [&_svg]:size-6',
         'bottom-[calc(var(--fab-bar)+1rem+var(--safe-bottom,env(safe-area-inset-bottom,0px)))]',
