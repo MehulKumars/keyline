@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowElbowDownLeftIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -67,7 +69,13 @@ export function CodeBlock({
           !filename && 'mr-20',
         )}
       >
-        <code className={cn('grid [&_[data-highlighted]]:bg-brand-soft', !wrap && 'min-w-max')}>
+        {/* The column may be narrower than its longest word. Otherwise wrapped lines still run out of the box. */}
+        <code
+          className={cn(
+            'grid [&_[data-highlighted]]:bg-brand-soft',
+            wrap ? 'grid-cols-[minmax(0,1fr)]' : 'min-w-max',
+          )}
+        >
           {children ??
             code
               .replace(/\n$/, '')

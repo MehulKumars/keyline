@@ -1,3 +1,5 @@
+'use client'
+
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 import { Tabs } from '@base-ui/react/tabs'
@@ -6,7 +8,7 @@ import { type ComponentProps, type ReactNode, useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { NumberField } from '@/components/ui/number-field'
 import { cn } from '@/lib/cn'
-import { money } from '@/lib/money'
+import { addUp, money } from '@/lib/money'
 
 export interface ProductPicture {
   id: string
@@ -86,7 +88,7 @@ export function ProductDetail({
 
   const chosen = options.map((o) => o.values.find((v) => v.value === choice[o.id]))
   const missing = chosen.find((v) => v?.soldOut)
-  const each = price + chosen.reduce((sum, v) => sum + (v?.extra ?? 0), 0)
+  const each = addUp([price, ...chosen.map((v) => v?.extra ?? 0)], currency)
 
   const pick = (option: ProductOption, value: string) => {
     setChoice({ ...choice, [option.id]: value })
@@ -213,7 +215,8 @@ export function ProductDetail({
               min={1}
               max={99}
               value={quantity}
-              onValueChange={(n) => setQuantity(n ?? 1)}
+              // Null is an emptied box, on the way to another number.
+              onValueChange={(n) => n !== null && setQuantity(n)}
               disabled={!!missing}
               className="w-32 [&>div]:h-control-lg"
             />

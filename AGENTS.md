@@ -97,6 +97,16 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `timeline`: Events in order, with time, icon and detail.
 - `tree`: A file tree with full keyboard support.
 
+**Developer**
+- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- `file-tree-diff`: The files a change touches, in their folders, with lines added and removed and which ones were viewed.
+- `install-command`: One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
+- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
+
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
 - `badge`: A short label for a state or a count, quiet by default, in six tones.
@@ -144,6 +154,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
@@ -172,6 +183,25 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
 - `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
 - `tooltip`: A short label that appears on hover or keyboard focus.
+
+**Phone**
+- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
+- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
+- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
+- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
+
+**Writing**
+- `annotation`: Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.
+- `markdown`: Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.
+- `markdown-editor`: A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.
+- `mention-input`: A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.
+- `reactions`: A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.
+- `save-status`: One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.
+- `version-history`: The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.
 
 ### Motion
 
@@ -215,16 +245,31 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
 - `first-project`: A sheet of paper with the first line on it and a pencil.
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+- `message-sent`: A letter with a stamp and a fresh postmark.
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 
 **System**
 - `locked`: A closed padlock.
 - `not-found`: A signpost whose two signs are blank.
 - `offline`: A plug and a socket that are not connected.
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - `something-broke`: A pencil snapped in two.
 - `under-repair`: A striped barrier with two lamps.
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ### Blocks (page sections)
 
@@ -246,12 +291,26 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
+- `phone-stage`: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
 - `survey`: Questions one at a time or on one page, with progress, a way back and a way to stop and go on another day.
 - `usage`: What is used of a plan against how far the month is, when it starts again, the day it runs out at this pace, and what happens then.
+
+**App flows**
+- `api-keys`: Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers "what has access, and is it still needed?"
+- `audit-log`: Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers "who changed this?"
+- `delete-account`: Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers "what do I lose, and can I still come back?"
+- `export-dialog`: Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers "what exactly will be in this file?"
+- `import-wizard`: A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers "how do I bring my list with me?"
+- `invite-accept`: The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers "what am I joining, and as whom?"
+- `passkey-setup`: Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers "how do I stop typing a password, and what if I lose this phone?"
+- `plan-change`: Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers "what happens to my money and my things if I press this?"
+- `share-dialog`: One thing shared with people by email and role, and with a link that has limits and an end. Answers "who can open this right now?"
+- `two-factor-setup`: Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers "how do I lock my account without locking myself out?"
+- `webhooks`: Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers "why did my server not hear about it?"
 
 **Booking**
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
@@ -261,14 +320,39 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
 
+**Developer**
+- `api-reference`: One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
+
+**Discussion**
+- `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
+
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+- `game-settings`: Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+- `inventory-grid`: What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.
+- `key-bindings`: Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.
+- `level-select`: All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.
+- `loading-screen`: Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+- `objective-tracker`: What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
+- `result-screen`: The end of a round, won or lost: what happened, one number to compare, and the next step one press away.
+- `save-slots`: Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.
+- `subtitles`: Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.
+
+**Learning**
+- `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
+- `certificate`: A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?
+- `code-exercise`: A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?
+- `course-map`: The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?
+- `flash-cards`: One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?
+- `progress-card`: What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?
+- `quiz-result`: What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?
+- `step-through`: Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?
 
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
@@ -312,7 +396,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers "is this for me?"
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -363,6 +447,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 
+**Learning pages**
+- `course-page`: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
+- `practice-page`: A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
+
+**Phone pages**
+- `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
+- `phone-detail`: One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
+- `phone-onboarding`: Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
+- `phone-paywall`: What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
+- `phone-profile`: One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
+- `phone-screenshots`: A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
+- `phone-search`: Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
+
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
@@ -393,12 +490,21 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Helpers
 
+**App flows**
+- `csv`: Reads and writes CSV text, and hands the person a text file.
+
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `run-code`: Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

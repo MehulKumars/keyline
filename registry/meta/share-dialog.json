@@ -1,0 +1,18 @@
+{
+  "name": "share-dialog",
+  "title": "Share dialog",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "One thing shared with people by email and role, and with a link that has limits and an end. Answers \"who can open this right now?\"",
+  "useWhen": ["Sharing one document, file, board or recording"],
+  "avoidWhen": [
+    "Everyone in a workspace and their roles: use Members",
+    "Handing a page to other apps on a phone: use the system share sheet"
+  ],
+  "rules": [
+    "The link starts off, and starts with the smallest right",
+    "Changes apply at once, so there is no Save button",
+    "Say in words who can open it now"
+  ],
+  "keywords": ["share", "invite", "permissions", "link", "access", "collaborate"]
+}

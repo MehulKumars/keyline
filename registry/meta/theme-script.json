@@ -1,0 +1,11 @@
+{
+  "name": "theme-script",
+  "title": "Theme script",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "One line of script for the head that sets light or dark before the first paint.",
+  "useWhen": ["Any page where people can choose light or dark, together with useTheme or Theme toggle"],
+  "avoidWhen": ["The site has one mode only: put class=\"dark\" on <html> or leave it out"],
+  "rules": ["In Next.js: import it in app/layout.tsx, and set suppressHydrationWarning on <html>"],
+  "keywords": ["flash", "dark mode", "next", "layout", "head", "fouc"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "inventory-grid",
+  "title": "Inventory grid",
+  "kind": "block",
+  "group": "Game",
+  "summary": "What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.",
+  "useWhen": ["Bags, chests and sheds where the player decides what goes where"],
+  "avoidWhen": ["Files: use File browser", "A list in one order: use Reorder list"],
+  "rules": [
+    "Pictures must differ in shape, not only in colour",
+    "Say in about what a thing is good for, with its numbers",
+    "Ask before something is destroyed. Leaving it on the floor needs no question"
+  ],
+  "keywords": ["items", "bag", "backpack", "chest", "loot", "drag and drop"],
+  "looks": { "*": "nightshift dark", "TheShed": "enamel" }
+}

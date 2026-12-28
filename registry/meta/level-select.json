@@ -1,0 +1,16 @@
+{
+  "name": "level-select",
+  "title": "Level select",
+  "kind": "block",
+  "group": "Game",
+  "summary": "All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.",
+  "useWhen": ["Games with levels, nights, streets or chapters that open one after another"],
+  "avoidWhen": ["Lessons of a course: use Lesson layout", "Saved games: use Save slots"],
+  "rules": [
+    "Every lock says what opens it, with the number still missing",
+    "Do not lock a level behind waiting or paying",
+    "Use the path up to about forty levels, then split it into places"
+  ],
+  "keywords": ["map", "world", "stages", "chapters", "stars", "unlock"],
+  "looks": { "*": "nightshift dark", "StreetsOnAPhone": "enamel" }
+}

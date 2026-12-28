@@ -1,0 +1,19 @@
+{
+  "name": "step-through",
+  "title": "Step through",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?",
+  "useWhen": [
+    "Showing someone new to code what a loop or a function really does",
+    "Explaining a bug by the moment a value goes wrong"
+  ],
+  "avoidWhen": ["Code to copy: use Code block", "Moves inside one list: use Algorithm view"],
+  "rules": [
+    "One step is one thing that happens, not one line of the file",
+    "Say what happened and why, in one sentence without new terms",
+    "Give draw a picture when the value is a list or a place, not for a single number"
+  ],
+  "keywords": ["debugger", "trace", "visualize", "code", "variables", "learning", "loop", "execution"],
+  "looks": { "*": "folio" }
+}

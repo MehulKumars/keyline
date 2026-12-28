@@ -5,18 +5,24 @@ import { cn } from '@/lib/cn'
 const CALM = {
   bottom: {
     text: 'items-end',
-    scrim: 'max-md:from-60% inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background to-transparent',
+    scrim: 'inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background to-transparent max-md:hidden',
+    plain: true,
   },
   left: {
     text: 'items-end md:items-center md:*:max-w-[min(32rem,45%)]',
     scrim:
-      'max-md:from-60% inset-x-0 bottom-0 h-4/5 bg-linear-to-t from-background to-transparent md:inset-y-0 md:right-auto md:h-full md:w-3/5 md:via-background/75 md:bg-linear-to-r',
+      'inset-y-0 left-0 w-3/5 bg-linear-to-r from-background via-background/75 to-transparent max-md:hidden',
+    plain: true,
   },
   top: {
     text: 'items-start',
     scrim: 'inset-x-0 top-0 h-3/5 bg-linear-to-b from-background via-background/75 to-transparent',
+    plain: false,
   },
 }
+/** On phones the plain colour belongs to the words: it fades in just above them, however tall the screen is. */
+const PLAIN =
+  'max-md:relative max-md:w-full max-md:max-w-none max-md:before:absolute max-md:before:-inset-x-6 max-md:before:-top-24 max-md:before:-bottom-20 max-md:before:-z-10 max-md:before:[background:linear-gradient(transparent,var(--background)_5.5rem)]'
 
 export interface HeroMediaProps {
   /** An image, a silent looping video or a canvas. It is stretched to cover the section. */
@@ -60,7 +66,7 @@ export function HeroMedia({
           CALM[calm].text,
         )}
       >
-        <div className="max-w-lg">
+        <div className={cn('max-w-lg', CALM[calm].plain && PLAIN)}>
           <h1 className="type-display text-6xl">{title}</h1>
           {children && <div className="mt-4 max-w-[44ch] text-lg">{children}</div>}
           {action && <div className="mt-7 flex flex-wrap items-center gap-3">{action}</div>}

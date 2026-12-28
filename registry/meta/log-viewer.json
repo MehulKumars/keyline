@@ -1,0 +1,22 @@
+{
+  "name": "log-viewer",
+  "title": "Log viewer",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.",
+  "useWhen": [
+    "The output of a server, a job or a device, still running or finished",
+    "Finding the one error in a long file"
+  ],
+  "avoidWhen": [
+    "A few lines from one command: use Terminal",
+    "Records to sort and compare by column: use Data table",
+    "What people did: use Activity feed"
+  ],
+  "rules": [
+    "Give the time as text in the time zone the reader works in",
+    "Append to the array, never cut it from the start while someone reads"
+  ],
+  "keywords": ["logs", "console", "output", "tail", "stream", "virtual list", "windowing"],
+  "looks": { "*": "primer dark", "Finished": "chalkline" }
+}

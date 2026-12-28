@@ -1,0 +1,19 @@
+{
+  "name": "loading-screen",
+  "title": "Loading screen",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.",
+  "useWhen": ["A level or a whole game that takes more than two seconds to load"],
+  "avoidWhen": [
+    "Waits inside an app: use Skeleton or Progress",
+    "Loads under two seconds: keep the last picture"
+  ],
+  "rules": [
+    "Never invent progress. Use useLoading with real jobs, or pass null",
+    "Give each job its size as weight, so the bar moves evenly",
+    "Tips tell something that helps in the place ahead"
+  ],
+  "keywords": ["progress", "level", "tips", "preloader", "splash"],
+  "looks": { "*": "nightshift dark" }
+}

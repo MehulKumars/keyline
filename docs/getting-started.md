@@ -17,7 +17,7 @@ git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
-It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed.
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
 
 ## Set up by hand
 
@@ -27,7 +27,7 @@ Use this instead when you only want the theme and the parts. If the project has 
 npx shadcn@latest init
 ```
 
-Then add a theme. This one is Primer, the safe start. The [themes page](https://mehulkumars.github.io/keyline/themes) shows all six at work.
+Then add a theme. This one is Primer, the safe start. The [themes page](https://mehulkumars.github.io/keyline/themes) shows all ten at work.
 
 ```bash
 npx shadcn@latest add MehulKumars/keyline/theme-primer
@@ -113,6 +113,8 @@ Any other agent that speaks MCP can start the same server with `node keyline/pac
 Then say what you want, name Keyline, and name a theme:
 
 > Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
+
+For a whole project, take a [recipe](recipes.md): what to settle first, which parts in which order, and a prompt to paste. There are twelve, from a small shop to restyling a project you already have.
 
 Without the plugin, three files are there for it to read. [llms.txt](../llms.txt) lists every part in one line each. [catalog.json](../catalog.json) says when to use a part and when to use another one. [DESIGN.md](../DESIGN.md) holds the rules that keep a page from looking machine-made.
 

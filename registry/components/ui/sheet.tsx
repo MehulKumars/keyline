@@ -1,3 +1,5 @@
+'use client'
+
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { XIcon } from '@phosphor-icons/react'
 import type { ComponentProps } from 'react'
@@ -49,7 +51,7 @@ export function SheetContent({
         {showClose && (
           <DialogPrimitive.Close
             render={<Button variant="ghost" size="icon-sm" aria-label="Close" />}
-            className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+            className="absolute top-[calc(--spacing(5)+(var(--text-lg)*var(--text-lg--line-height)-var(--control-sm))/2)] right-[calc(--spacing(5)-(var(--control-sm)-1rem)/2)] text-muted-foreground hover:text-foreground"
           >
             <XIcon />
           </DialogPrimitive.Close>
@@ -77,7 +79,10 @@ export function SheetFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn('flex justify-end gap-2 border-t px-5 py-4', className)}
+      className={cn(
+        'flex justify-end gap-2 border-t px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]',
+        className,
+      )}
       {...props}
     />
   )

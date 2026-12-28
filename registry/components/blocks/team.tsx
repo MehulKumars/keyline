@@ -27,8 +27,8 @@ export function Team({ title, intro, people, className }: TeamProps) {
       className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
     >
       <div className="grid gap-x-16 gap-y-3 md:grid-cols-2">
-        <h2 className="type-display text-3xl">{title}</h2>
-        {intro && <div className="max-w-[48ch] text-muted-foreground">{intro}</div>}
+        <h2 className="type-display max-w-[16ch] text-4xl">{title}</h2>
+        {intro && <div className="max-w-[48ch] self-end text-muted-foreground">{intro}</div>}
       </div>
       <ul className="mt-10 border-t">
         {people.map((p) => (

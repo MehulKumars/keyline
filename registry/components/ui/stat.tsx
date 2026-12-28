@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowDownRightIcon, ArrowRightIcon, ArrowUpRightIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Sparkline } from '@/components/ui/sparkline'

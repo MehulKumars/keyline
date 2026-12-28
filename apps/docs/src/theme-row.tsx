@@ -3,7 +3,7 @@ import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { themes } from '@tokens/themes'
 import { setLook, useLook } from './lib/theme'
 
-/** Six paint chips across the page. Pressing one changes the whole page to that theme. */
+/** A paint chip for each theme. Pressing one changes the whole page to that theme. */
 export function ThemeRow() {
   const { theme } = useLook()
   return (
@@ -11,7 +11,7 @@ export function ThemeRow() {
       aria-label="Theme"
       value={[theme]}
       onValueChange={([next]) => next && setLook({ theme: next })}
-      className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6"
+      className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-5"
     >
       {themes.map((t) => (
         <Toggle
@@ -20,7 +20,7 @@ export function ThemeRow() {
           data-line
           className="group grid gap-2 rounded-md text-left text-muted-foreground text-sm hover:text-foreground data-pressed:font-medium data-pressed:text-foreground"
         >
-          {/* The height is the page's, so the six names stand on one line whatever the themes say. */}
+          {/* The height is the page's, so the names stand on one line whatever the themes say. */}
           <span className="pressable block h-12">
             <span
               data-theme={t.id}
