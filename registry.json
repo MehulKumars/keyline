@@ -5811,6 +5811,180 @@
       ]
     },
     {
+      "name": "algorithm-view",
+      "type": "registry:block",
+      "title": "Algorithm view",
+      "description": "A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/step-through"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/algorithm-view.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/algorithm-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "certificate",
+      "type": "registry:block",
+      "title": "Certificate",
+      "description": "A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/certificate.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/certificate.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-exercise",
+      "type": "registry:block",
+      "title": "Code exercise",
+      "description": "A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/code-exercise.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/code-exercise.tsx"
+        }
+      ]
+    },
+    {
+      "name": "course-map",
+      "type": "registry:block",
+      "title": "Course map",
+      "description": "The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/course-map.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/course-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flash-cards",
+      "type": "registry:block",
+      "title": "Flash cards",
+      "description": "One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/flash-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/flash-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-card",
+      "type": "registry:block",
+      "title": "Progress card",
+      "description": "What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/progress-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/progress-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-result",
+      "type": "registry:block",
+      "title": "Quiz result",
+      "description": "What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?",
+      "categories": [
+        "learning"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/quiz-result.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/quiz-result.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-through",
+      "type": "registry:block",
+      "title": "Step through",
+      "description": "Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?",
+      "categories": [
+        "learning"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/step-through.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/step-through.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-header",
       "type": "registry:block",
       "title": "Article header",
@@ -7420,6 +7594,60 @@
       ]
     },
     {
+      "name": "course-page",
+      "type": "registry:block",
+      "title": "Course page",
+      "description": "The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.",
+      "categories": [
+        "learning-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/course-map",
+        "MehulKumars/keyline/exercise",
+        "MehulKumars/keyline/prose",
+        "MehulKumars/keyline/step-through",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/course-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/course-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "practice-page",
+      "type": "registry:block",
+      "title": "Practice page",
+      "description": "A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.",
+      "categories": [
+        "learning-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/algorithm-view",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-exercise",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/run-code",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/practice-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/practice-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "article-page",
       "type": "registry:block",
       "title": "Article page",
@@ -7828,6 +8056,22 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "run-code",
+      "type": "registry:lib",
+      "title": "Run code",
+      "description": "Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/run-code.ts",
+          "type": "registry:lib",
+          "target": "@lib/run-code.ts"
         }
       ]
     },

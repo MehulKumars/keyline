@@ -302,6 +302,26 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
   - ReleaseTimeline: title, milestones: {when, title, text?, state: 'done'|'now'|'next'}[]
 
+**Learning**
+- `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
+  - AlgorithmView: title, steps: {say, items: {id, value}[], pointers?, look?: number[], settled?: number[], out?: number[]}[], every?, start?
+- `certificate`: A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?
+  - Certificate: issuer, person, course, shown: string[], date, locale?, check: {id, url}, signed?: {name, role, signature?}, actions?
+- `code-exercise`: A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?
+  - CodeEditor: value, onValueChange, onRun?, badLine?, indent?
+  - CodeExercise: title, task, starter, defaultCode?, onCodeChange?, run, hints?, solution?, explanation?, solutionAfter?, filename?, indent?, onSolved?, after?
+- `course-map`: The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?
+  - CourseMap: topics: {id, title, href, state: 'done'|'current'|'open'|'locked', needs?: string[], length?}[], label?
+- `flash-cards`: One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?
+  - FlashCards: title, cards: {id, front, back, source?: {title, href}}[], comesBack, onGrade?, after?
+- `progress-card`: What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?
+  - ProgressCard: skills: {can, proof?: {title, href}, when?}[], next?: {will, left?, title, href}, show?, allHref?
+- `quiz-result`: What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?
+  - QuizResult: quiz, topics: {title, lesson: {title, href, length?}, asked, missed: {question, yours, right, why?}[]}[], next?: {title, href}, onRetry?
+- `step-through`: Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?
+  - StepControls: steps
+  - StepThrough: title, code, steps: {line, say, values?, output?}[], draw?, every?, start?
+
 **Reading**
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
   - ArticleHeader: title, summary?, author?: {name, href?, src?}, date, dateTime, updated?, readingTime?, topic?: {label, href}, media?, caption?
@@ -457,6 +477,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - LandingLaunch: onSubscribe?
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 
+**Learning pages**
+- `course-page`: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
+- `practice-page`: A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
+
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
@@ -501,6 +525,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `run-code`: Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 
 **Overlays**
