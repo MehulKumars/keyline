@@ -139,7 +139,7 @@ export function DatePicker({
           <Popover.Trigger
             disabled={disabled}
             aria-label="Open calendar"
-            className="hit-area grid size-7 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent"
+            className="hit-area grid aspect-square h-[calc(100%-0.375rem)] shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground data-popup-open:bg-accent"
           >
             <CalendarBlankIcon className="size-4" />
           </Popover.Trigger>
