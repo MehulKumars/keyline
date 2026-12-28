@@ -2,6 +2,7 @@
 
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
+import { AppLink } from '@/lib/app-link'
 import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
@@ -38,9 +39,9 @@ export function Pagination({ page, count, onPageChange, hrefFor, className, ...p
       onClick: () => onPageChange?.(to),
     }
     return hrefFor && !off ? (
-      <a href={hrefFor(to)} {...shared}>
+      <AppLink href={hrefFor(to)} {...shared}>
         {label}
-      </a>
+      </AppLink>
     ) : (
       <button
         type="button"

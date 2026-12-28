@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { Link } from '@/components/ui/link'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface DocsPageLink {
@@ -42,13 +43,13 @@ function Pages({ nav, current }: Pick<DocsLayoutProps, 'nav' | 'current'>) {
           <ul className="mt-1.5">
             {section.pages.map((page) => (
               <li key={page.href}>
-                <a
+                <AppLink
                   href={page.href}
                   aria-current={page.href === current ? 'page' : undefined}
                   className="block rounded-sm py-1.5 text-muted-foreground text-sm transition-colors duration-quick hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-brand-text pointer-coarse:py-3"
                 >
                   {page.title}
-                </a>
+                </AppLink>
               </li>
             ))}
           </ul>
@@ -144,20 +145,20 @@ export function DocsLayout({
                 className="flex flex-wrap justify-between gap-x-8 gap-y-5"
               >
                 {previous && (
-                  <a href={previous.href} className="group rounded-sm">
+                  <AppLink href={previous.href} className="group rounded-sm">
                     <span className="block text-muted-foreground">Before this</span>
                     <span className="mt-0.5 block font-medium decoration-brand-line underline-offset-4 group-hover:underline">
                       {previous.title}
                     </span>
-                  </a>
+                  </AppLink>
                 )}
                 {next && (
-                  <a href={next.href} className="group ml-auto rounded-sm text-right">
+                  <AppLink href={next.href} className="group ml-auto rounded-sm text-right">
                     <span className="block text-muted-foreground">After this</span>
                     <span className="mt-0.5 block font-medium decoration-brand-line underline-offset-4 group-hover:underline">
                       {next.title}
                     </span>
-                  </a>
+                  </AppLink>
                 )}
               </nav>
             )}

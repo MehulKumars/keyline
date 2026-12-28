@@ -115,7 +115,7 @@ export function Billing({
             </TableHeader>
             <TableBody>
               {invoices.map((i) => (
-                <TableRow key={i.id}>
+                <TableRow key={i.id} className="[tbody>&]:hover:*:bg-transparent">
                   <TableCell className="whitespace-nowrap pl-0">{i.date}</TableCell>
                   <TableCell className="hidden font-mono text-muted-foreground text-xs @xl:table-cell">
                     {i.id}

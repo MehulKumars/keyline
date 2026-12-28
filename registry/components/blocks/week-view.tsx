@@ -20,10 +20,10 @@ export interface WeekViewProps extends Omit<ComponentProps<'section'>, 'title'> 
   /** Any day of the week on show. */
   week: Date
   onWeekChange: (week: Date) => void
-  /** Events that end on the day they start. */
+  /** Events within one day. One that goes past midnight is cut there. */
   events: WeekEvent[]
   onOpen?: (event: WeekEvent) => void
-  /** First and last full hour on show. */
+  /** First and last full hour on show. Grows by itself when an event lies outside. */
   hours?: [from: number, to: number]
   /** The present, for the line. Left out, it is the clock of the device. */
   now?: Date
@@ -34,8 +34,10 @@ export interface WeekViewProps extends Omit<ComponentProps<'section'>, 'title'> 
 
 const HOUR = 3.25
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
-const same = (a: Date, b: Date) => a.toDateString() === b.toDateString()
+const same = (a: Date, b?: Date) => a.toDateString() === b?.toDateString()
 const hour = (d: Date) => d.getHours() + d.getMinutes() / 60
+/** Midnight at the end of a day is 24, not 0. */
+const endHour = (e: WeekEvent) => (same(e.start, e.end) ? hour(e.end) : 24)
 const TONE = {
   mine: 'bg-active text-active-foreground',
   neutral: 'bg-brand-soft text-brand-text hover:bg-brand-soft-hover',
@@ -77,23 +79,27 @@ export function WeekView({
   className,
   ...props
 }: WeekViewProps) {
-  const [clock, setClock] = useState(() => new Date())
+  // Empty until it runs in the browser: the server does not know what time it is there.
+  const [clock, setClock] = useState<Date>()
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (given) return
+    setClock(new Date())
     const timer = setInterval(() => setClock(new Date()), 60_000)
     return () => clearInterval(timer)
   }, [given])
   const now = given ?? clock
 
-  const [from, to] = hours
   const first = addDays(week, -((week.getDay() - weekStartsOn + 7) % 7))
   const days = Array.from({ length: 7 }, (_, i) => addDays(first, i))
   const byDay = days.map((d) => lanes(events.filter((e) => same(e.start, d))))
-  const start = byDay.flat()[0]?.event.id
+  const all = byDay.flat().map((l) => l.event)
+  const from = Math.min(hours[0], ...all.map((e) => e.start.getHours()))
+  const to = Math.max(hours[1], ...all.map((e) => Math.ceil(endHour(e))))
+  const start = all[0]?.id
   const [stop, setStop] = useState<string>()
   // The one event that Tab reaches. Arrow keys go on from there.
-  const tabStop = byDay.flat().some((l) => l.event.id === stop) ? stop : start
+  const tabStop = all.some((e) => e.id === stop) ? stop : start
 
   const time = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' })
   const range = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' })
@@ -133,7 +139,7 @@ export function WeekView({
         <h2 aria-live="polite" className="mr-auto font-semibold text-lg">
           {range.formatRange(first, addDays(first, 6))}
         </h2>
-        <Button variant="outline" size="sm" onClick={() => onWeekChange(now)}>
+        <Button variant="outline" size="sm" onClick={() => onWeekChange(now ?? new Date())}>
           This week
         </Button>
         <Button
@@ -181,13 +187,11 @@ export function WeekView({
                 className={cn('relative ml-14', i > 0 && 'border-t')}
                 style={{ height: `${HOUR}rem` }}
               >
-                {i > 0 && (
-                  <span className="absolute top-0 right-full -translate-y-1/2 pr-2 text-muted-foreground text-xs tabular-nums">
-                    {new Intl.DateTimeFormat(locale, { hour: 'numeric' }).format(
-                      new Date(2026, 0, 1, from + i),
-                    )}
-                  </span>
-                )}
+                <span className="absolute top-0 right-full -translate-y-1/2 whitespace-nowrap pr-2 text-muted-foreground text-xs tabular-nums">
+                  {new Intl.DateTimeFormat(locale, { hour: 'numeric' }).format(
+                    new Date(2026, 0, 1, from + i),
+                  )}
+                </span>
               </div>
             ))}
           </div>
@@ -199,9 +203,8 @@ export function WeekView({
               className={cn('relative border-l', same(d, now) && 'bg-brand-soft/30')}
             >
               {byDay[i]?.map(({ event, lane, of }) => {
-                const top = Math.max(hour(event.start), from)
-                const bottom = Math.min(hour(event.end), to)
-                if (bottom <= top) return null
+                const top = hour(event.start)
+                const bottom = endHour(event)
                 const brief = bottom - top < 0.9
                 return (
                   <li
@@ -241,7 +244,7 @@ export function WeekView({
                   </li>
                 )
               })}
-              {same(d, now) && hour(now) >= from && hour(now) <= to && (
+              {now && same(d, now) && hour(now) >= from && hour(now) <= to && (
                 <li
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 h-0.5 -translate-y-1/2 bg-destructive before:absolute before:top-1/2 before:left-0 before:size-2 before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-destructive"

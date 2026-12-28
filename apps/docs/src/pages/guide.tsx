@@ -1,35 +1,43 @@
+import { CaretUpDownIcon } from '@phosphor-icons/react'
 import { Suspense, use, useEffect, useMemo } from 'react'
 import { Link, Navigate, NavLink, useLocation, useParams } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/cn'
 import { repoUrl } from '../lib/catalog'
-import { type Guide, guides, loadGuide } from '../lib/guides'
+import { type Guide, guideGroups, guides, loadGuide } from '../lib/guides'
 import { useTitle } from '../lib/hooks'
 import { parse } from '../lib/markdown'
 import { Markdown } from '../markdown'
 import NotFound from './not-found'
 
-function Contents({ className }: { className?: string }) {
+function Contents() {
   return (
-    <nav aria-label="Guides" className={className}>
-      <ul className="grid gap-0.5">
-        {guides.map((g) => (
-          <li key={g.slug}>
-            <NavLink
-              to={`/guides/${g.slug}`}
-              className={({ isActive }) =>
-                cn(
-                  'flex min-h-8 items-center rounded-sm px-2 text-sm pointer-coarse:min-h-11',
-                  isActive
-                    ? 'bg-brand-soft font-medium text-brand-text'
-                    : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                )
-              }
-            >
-              {g.title}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+    <nav aria-label="Guides" className="grid gap-5">
+      {guideGroups.map((group) => (
+        <section key={group.title} aria-label={group.title}>
+          <h2 className="px-2 pb-1 font-semibold text-sm">{group.title}</h2>
+          <ul className="grid gap-0.5">
+            {group.guides.map((g) => (
+              <li key={g.slug}>
+                <NavLink
+                  to={`/guides/${g.slug}`}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex min-h-8 items-center rounded-sm px-2 text-sm pointer-coarse:min-h-11',
+                      isActive
+                        ? 'bg-brand-soft font-medium text-brand-text'
+                        : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                    )
+                  }
+                >
+                  {g.title}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </nav>
   )
 }
@@ -86,7 +94,20 @@ export default function GuidePage() {
         <Contents />
       </aside>
       <main id="main" className="min-w-0">
-        <Contents className="border-b px-2 py-3 lg:hidden" />
+        {/* Closed on phones, so the text comes first. The key closes it again on the next guide. */}
+        <Collapsible key={guide.slug} className="border-b px-2 py-2 lg:hidden">
+          <CollapsibleTrigger
+            render={
+              <Button variant="ghost" className="w-full justify-between has-[>svg:last-child]:pr-2 px-2" />
+            }
+          >
+            <span>All guides</span>
+            <CaretUpDownIcon />
+          </CollapsibleTrigger>
+          <CollapsibleContent className="pt-3 pb-2">
+            <Contents />
+          </CollapsibleContent>
+        </Collapsible>
         <Suspense fallback={<div className="min-h-dvh" />}>
           <Text key={guide.slug} guide={guide} />
         </Suspense>

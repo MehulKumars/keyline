@@ -18,7 +18,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 const content = {
   name: 'Safelight',
   title: 'A darkroom by the hour',
-  line: 'Three enlargers, running water and fixed chemistry in an old dairy behind the station in Pune. Bring negatives and paper.',
+  line: 'Three enlargers, running water and fresh chemistry in an old dairy behind the station in Pune. Bring negatives and paper.',
   timeZone: 'Asia/Kolkata',
   place: 'Pune',
   hourPrice: 350,
@@ -29,7 +29,7 @@ const content = {
     { label: 'What is there', href: '#room' },
   ],
   room: {
-    title: 'What is there, and what is not',
+    title: 'What is there, and what to bring',
     rows: [
       ['Enlargers', 'Two for 35 mm, one that also takes 6 by 6 and 6 by 9. Lenses are on them.'],
       ['Chemistry', 'Developer, stop and fixer are mixed fresh every morning.'],
@@ -91,8 +91,10 @@ export function BookingPage() {
           <h1 className="type-display text-balance text-6xl">{content.title}</h1>
           <p className="max-w-[48ch] text-lg text-muted-foreground">{content.line}</p>
         </div>
-        <div className="h-60 overflow-hidden sm:h-80 md:h-96">
-          <DarkroomBench />
+        <div className="mx-auto max-w-6xl sm:px-6">
+          <div className="aspect-[4/3] overflow-hidden sm:aspect-[30/13] sm:rounded-xl">
+            <DarkroomBench />
+          </div>
         </div>
 
         <section
@@ -106,7 +108,11 @@ export function BookingPage() {
               <ToggleGroup
                 aria-label="How long"
                 value={[hours]}
-                onValueChange={([next]) => next && setHours(String(next))}
+                onValueChange={([next]) => {
+                  if (!next) return
+                  setHours(next)
+                  setBooked(false)
+                }}
               >
                 {content.hours.map((h) => (
                   <ToggleGroupItem key={h} value={h}>
