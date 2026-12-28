@@ -235,12 +235,12 @@ export const themes: ThemeSpec[] = [
   {
     id: 'awning',
     title: 'Awning',
-    look: 'Persimmon buttons on clean white, with sturdy lettering like a painted shop sign.',
+    look: 'Chestnut brown on clean white, with sturdy lettering like a painted shop sign.',
     goodFor:
       'Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.',
-    notFor: 'Banks, clinics and screens full of warnings, which sit too close to its orange.',
+    notFor: 'Banks, clinics, and anything that should feel new and technical.',
     neutral: { hue: 60, chroma: 0.005 },
-    brand: { l: 0.71, c: 0.18, h: 45 },
+    brand: { l: 0.41, c: 0.088, h: 48 },
     primary: 'brand',
     leads: 'light',
     edge: 'fill',
