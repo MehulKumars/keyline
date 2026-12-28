@@ -7674,6 +7674,50 @@
       "packages": []
     },
     {
+      "name": "game-settings",
+      "title": "Game settings",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.",
+      "useWhen": [
+        "The settings of a game, from the main menu or the pause menu"
+      ],
+      "avoidWhen": [
+        "Two or three settings: put them in Game menu",
+        "Settings of an app: use Settings section"
+      ],
+      "rules": [
+        "Changes apply at once. Never ask to save them",
+        "Put accessibility first, and offer it before the first scene",
+        "Say what a setting costs or changes, not only its name"
+      ],
+      "keywords": [
+        "options",
+        "graphics",
+        "audio",
+        "accessibility",
+        "controls",
+        "gamepad"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/game-settings.tsx",
+      "demo": "registry/demos/game-settings.tsx",
+      "demos": [
+        "InAHorrorGame"
+      ],
+      "exports": [
+        "GameSettings"
+      ],
+      "props": "GameSettings: sections: {id, label, hint?, settings: {id, label, hint?}[]}[], values, onChange, defaults, preview?, onClose?, title?, autoFocus?",
+      "needs": [
+        "cn",
+        "game-menu"
+      ],
+      "packages": []
+    },
+    {
       "name": "hud-bars",
       "title": "HUD bars",
       "kind": "block",
@@ -7716,6 +7760,201 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "inventory-grid",
+      "title": "Inventory grid",
+      "kind": "block",
+      "group": "Game",
+      "summary": "What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.",
+      "useWhen": [
+        "Bags, chests and sheds where the player decides what goes where"
+      ],
+      "avoidWhen": [
+        "Files: use File browser",
+        "A list in one order: use Reorder list"
+      ],
+      "rules": [
+        "Pictures must differ in shape, not only in colour",
+        "Say in about what a thing is good for, with its numbers",
+        "Ask before something is destroyed. Leaving it on the floor needs no question"
+      ],
+      "keywords": [
+        "items",
+        "bag",
+        "backpack",
+        "chest",
+        "loot",
+        "drag and drop"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "TheShed": "enamel"
+      },
+      "source": "registry/components/blocks/inventory-grid.tsx",
+      "demo": "registry/demos/inventory-grid.tsx",
+      "demos": [
+        "TheBag",
+        "TheShed"
+      ],
+      "exports": [
+        "InventoryGrid"
+      ],
+      "props": "InventoryGrid: items, onChange, columns?, label?, actions?, onClose?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "key-bindings",
+      "title": "Key bindings",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.",
+      "useWhen": [
+        "Games played with keyboard and mouse",
+        "Tools with shortcuts people may change"
+      ],
+      "avoidWhen": [
+        "Only showing shortcuts: use Kbd in a table"
+      ],
+      "rules": [
+        "Save codes, not letters, so the keys stay in place on every keyboard",
+        "Write actions as the player says them: \"Open, pick up\", not \"Interact\"",
+        "Do not let the player leave with an action that has no key without telling them"
+      ],
+      "keywords": [
+        "controls",
+        "remap",
+        "shortcuts",
+        "keyboard",
+        "rebind"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/key-bindings.tsx",
+      "demo": "registry/demos/key-bindings.tsx",
+      "demos": [
+        "ChangeAKey",
+        "OneWithoutAKey"
+      ],
+      "exports": [
+        "keyName",
+        "KeyBindings"
+      ],
+      "props": "KeyBindings: actions: {id, label, group?}[], value, onChange, defaults",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "level-select",
+      "title": "Level select",
+      "kind": "block",
+      "group": "Game",
+      "summary": "All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.",
+      "useWhen": [
+        "Games with levels, nights, streets or chapters that open one after another"
+      ],
+      "avoidWhen": [
+        "Lessons of a course: use Lesson layout",
+        "Saved games: use Save slots"
+      ],
+      "rules": [
+        "Every lock says what opens it, with the number still missing",
+        "Do not lock a level behind waiting or paying",
+        "Use the path up to about forty levels, then split it into places"
+      ],
+      "keywords": [
+        "map",
+        "world",
+        "stages",
+        "chapters",
+        "stars",
+        "unlock"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "StreetsOnAPhone": "enamel"
+      },
+      "source": "registry/components/blocks/level-select.tsx",
+      "demo": "registry/demos/level-select.tsx",
+      "demos": [
+        "StreetsOnAPhone",
+        "Nights"
+      ],
+      "exports": [
+        "LevelStars",
+        "LevelSelect"
+      ],
+      "props": "LevelStars: stars\nLevelSelect: levels: {id, name, line?, done?, stars?, best?, needs?, picture?}[], onPlay, layout?: 'path'|'list', label?, autoFocus?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "loading-screen",
+      "title": "Loading screen",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.",
+      "useWhen": [
+        "A level or a whole game that takes more than two seconds to load"
+      ],
+      "avoidWhen": [
+        "Waits inside an app: use Skeleton or Progress",
+        "Loads under two seconds: keep the last picture"
+      ],
+      "rules": [
+        "Never invent progress. Use useLoading with real jobs, or pass null",
+        "Give each job its size as weight, so the bar moves evenly",
+        "Tips tell something that helps in the place ahead"
+      ],
+      "keywords": [
+        "progress",
+        "level",
+        "tips",
+        "preloader",
+        "splash"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/loading-screen.tsx",
+      "demo": "registry/demos/loading-screen.tsx",
+      "demos": [
+        "BeforeALevel",
+        "SomethingIsMissing"
+      ],
+      "exports": [
+        "useLoading",
+        "LoadingScreen"
+      ],
+      "props": "LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, help?, onRetry?, tips?: string[], media?",
+      "needs": [
+        "button",
+        "cn",
+        "progress",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "media-strip",
@@ -7764,6 +8003,52 @@
         "cn",
         "dialog",
         "surface"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "objective-tracker",
+      "title": "Objective tracker",
+      "kind": "block",
+      "group": "Game",
+      "summary": "What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.",
+      "useWhen": [
+        "Games where the player can lose the thread",
+        "A tutorial inside a playable demo"
+      ],
+      "avoidWhen": [
+        "First days in an app: use Setup checklist",
+        "Steps of a form: use Stepper"
+      ],
+      "rules": [
+        "Begin each step with what to do: find, light, open",
+        "At most five steps at once. New ones come when the old ones close",
+        "Switch to brief in quiet scenes"
+      ],
+      "keywords": [
+        "quest",
+        "mission",
+        "goals",
+        "hud",
+        "tasks"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/objective-tracker.tsx",
+      "demo": "registry/demos/objective-tracker.tsx",
+      "demos": [
+        "InTheCorner",
+        "OnlyTheNext"
+      ],
+      "exports": [
+        "ObjectiveTracker"
+      ],
+      "props": "ObjectiveTracker: title, steps: {id, label, done?, count?, optional?, away?}[], brief?",
+      "needs": [
+        "cn"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -7855,6 +8140,151 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "result-screen",
+      "title": "Result screen",
+      "kind": "block",
+      "group": "Game",
+      "summary": "The end of a round, won or lost: what happened, one number to compare, and the next step one press away.",
+      "useWhen": [
+        "The end of a level, a match or a run",
+        "The end of a quiz played like a game"
+      ],
+      "avoidWhen": [
+        "A saved form or a finished payment: use Toast or a page with Empty"
+      ],
+      "rules": [
+        "After a loss, say what did it and what to try. The first action is the retry",
+        "One number large, the rest as facts",
+        "Never put an advert or a price between a loss and the retry"
+      ],
+      "keywords": [
+        "game over",
+        "victory",
+        "win",
+        "lose",
+        "score",
+        "share"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "PuzzleSolved": "enamel"
+      },
+      "source": "registry/components/blocks/result-screen.tsx",
+      "demo": "registry/demos/result-screen.tsx",
+      "demos": [
+        "TheLampWentDark",
+        "TheNightIsOver",
+        "PuzzleSolved"
+      ],
+      "exports": [
+        "ResultScreen"
+      ],
+      "props": "ResultScreen: outcome: 'won'|'lost', title, line?, score?: {label, value, compared?}, facts?: {label, value}[], actions, share?: {text, url?}, autoFocus?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "save-slots",
+      "title": "Save slots",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.",
+      "useWhen": [
+        "Games with more than one save",
+        "Several players on one device"
+      ],
+      "avoidWhen": [
+        "Versions of a document: use Timeline",
+        "Files: use File browser"
+      ],
+      "rules": [
+        "Name the place, not the slot number. People remember where they were",
+        "The game's own save is first and cannot be overwritten by hand",
+        "Say why a save cannot be opened, and what to do"
+      ],
+      "keywords": [
+        "load",
+        "save",
+        "continue",
+        "profile",
+        "autosave"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/save-slots.tsx",
+      "demo": "registry/demos/save-slots.tsx",
+      "demos": [
+        "SaveTheGame",
+        "LoadAGame"
+      ],
+      "exports": [
+        "SaveSlots"
+      ],
+      "props": "SaveSlots: slots: {id, save?: {place, picture?, played, when, auto?, broken?}}[], mode: 'save'|'load', onPick, onDelete?, onClose?, title?, note?",
+      "needs": [
+        "alert-dialog",
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "subtitles",
+      "title": "Subtitles",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.",
+      "useWhen": [
+        "Any game with voices, or with noises that matter",
+        "The preview in a game's settings"
+      ],
+      "avoidWhen": [
+        "Talk the player reads and answers: use Dialogue box",
+        "Captions in a video file: use a text track"
+      ],
+      "rules": [
+        "On from the first start, medium size, soft background",
+        "Describe the noise and not the mood: \"A door closes upstairs\", not \"Scary sound\"",
+        "Give a side only when the source is off the screen"
+      ],
+      "keywords": [
+        "captions",
+        "accessibility",
+        "closed captions",
+        "deaf",
+        "speech"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/subtitles.tsx",
+      "demo": "registry/demos/subtitles.tsx",
+      "demos": [
+        "AsThePlayerLikes",
+        "ThreeAtOnce"
+      ],
+      "exports": [
+        "Subtitles"
+      ],
+      "props": "Subtitles: cues: {id, who?, text, sound?, from?: 'left'|'right'}[], size?, background?, names?, sounds?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "algorithm-view",

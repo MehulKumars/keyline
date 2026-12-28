@@ -416,17 +416,36 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
   - GameMenu: title, label, items: {label, hint?, disabled?}[], onClose?, autoFocus?
+- `game-settings`: Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.
+  - GameSettings: sections: {id, label, hint?, settings: {id, label, hint?}[]}[], values, onChange, defaults, preview?, onClose?, title?, autoFocus?
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
   - HudBar: label, value, max?, tone?, parts?, low?, icon?, showValue?
   - HudCount: label, value, max?, spare?, icon?
   - Hud: lower?, lowerRight?, upper?, upperRight?
+- `inventory-grid`: What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.
+  - InventoryGrid: items, onChange, columns?, label?, actions?, onClose?
+- `key-bindings`: Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.
+  - KeyBindings: actions: {id, label, group?}[], value, onChange, defaults
+- `level-select`: All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.
+  - LevelStars: stars
+  - LevelSelect: levels: {id, name, line?, done?, stars?, best?, needs?, picture?}[], onPlay, layout?: 'path'|'list', label?, autoFocus?
+- `loading-screen`: Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
+  - LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, help?, onRetry?, tips?: string[], media?
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
   - MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]
   - ArtToCome: label?, note?, seed?
+- `objective-tracker`: What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.
+  - ObjectiveTracker: title, steps: {id, label, done?, count?, optional?, away?}[], brief?
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
   - PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
   - ReleaseTimeline: title, milestones: {when, title, text?, state: 'done'|'now'|'next'}[]
+- `result-screen`: The end of a round, won or lost: what happened, one number to compare, and the next step one press away.
+  - ResultScreen: outcome: 'won'|'lost', title, line?, score?: {label, value, compared?}, facts?: {label, value}[], actions, share?: {text, url?}, autoFocus?
+- `save-slots`: Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.
+  - SaveSlots: slots: {id, save?: {place, picture?, played, when, auto?, broken?}}[], mode: 'save'|'load', onPick, onDelete?, onClose?, title?, note?
+- `subtitles`: Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.
+  - Subtitles: cues: {id, who?, text, sound?, from?: 'left'|'right'}[], size?, background?, names?, sounds?
 
 **Learning**
 - `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?

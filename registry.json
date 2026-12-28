@@ -8830,6 +8830,26 @@
       ]
     },
     {
+      "name": "game-settings",
+      "type": "registry:block",
+      "title": "Game settings",
+      "description": "Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.",
+      "categories": [
+        "game"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/game-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/game-settings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/game-settings.tsx"
+        }
+      ]
+    },
+    {
       "name": "hud-bars",
       "type": "registry:block",
       "title": "HUD bars",
@@ -8845,6 +8865,102 @@
           "path": "registry/components/blocks/hud-bars.tsx",
           "type": "registry:component",
           "target": "@components/blocks/hud-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inventory-grid",
+      "type": "registry:block",
+      "title": "Inventory grid",
+      "description": "What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/inventory-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/inventory-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-bindings",
+      "type": "registry:block",
+      "title": "Key bindings",
+      "description": "Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/key-bindings.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/key-bindings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "level-select",
+      "type": "registry:block",
+      "title": "Level select",
+      "description": "All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/level-select.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/level-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading-screen",
+      "type": "registry:block",
+      "title": "Loading screen",
+      "description": "Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/progress",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/loading-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/loading-screen.tsx"
         }
       ]
     },
@@ -8875,6 +8991,28 @@
           "path": "registry/components/blocks/art-to-come.tsx",
           "type": "registry:component",
           "target": "@components/blocks/art-to-come.tsx"
+        }
+      ]
+    },
+    {
+      "name": "objective-tracker",
+      "type": "registry:block",
+      "title": "Objective tracker",
+      "description": "What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/objective-tracker.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/objective-tracker.tsx"
         }
       ]
     },
@@ -8917,6 +9055,77 @@
           "path": "registry/components/blocks/release-timeline.tsx",
           "type": "registry:component",
           "target": "@components/blocks/release-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "result-screen",
+      "type": "registry:block",
+      "title": "Result screen",
+      "description": "The end of a round, won or lost: what happened, one number to compare, and the next step one press away.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/result-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/result-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-slots",
+      "type": "registry:block",
+      "title": "Save slots",
+      "description": "Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert-dialog",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-gamepad"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/save-slots.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/save-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subtitles",
+      "type": "registry:block",
+      "title": "Subtitles",
+      "description": "Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.",
+      "categories": [
+        "game"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/subtitles.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/subtitles.tsx"
         }
       ]
     },

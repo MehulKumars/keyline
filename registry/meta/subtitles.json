@@ -1,0 +1,19 @@
+{
+  "name": "subtitles",
+  "title": "Subtitles",
+  "kind": "block",
+  "group": "Game",
+  "summary": "Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.",
+  "useWhen": ["Any game with voices, or with noises that matter", "The preview in a game's settings"],
+  "avoidWhen": [
+    "Talk the player reads and answers: use Dialogue box",
+    "Captions in a video file: use a text track"
+  ],
+  "rules": [
+    "On from the first start, medium size, soft background",
+    "Describe the noise and not the mood: \"A door closes upstairs\", not \"Scary sound\"",
+    "Give a side only when the source is off the screen"
+  ],
+  "keywords": ["captions", "accessibility", "closed captions", "deaf", "speech"],
+  "looks": { "*": "nightshift dark" }
+}

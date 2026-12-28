@@ -309,10 +309,19 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
+- `game-settings`: Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
+- `inventory-grid`: What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.
+- `key-bindings`: Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.
+- `level-select`: All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.
+- `loading-screen`: Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
+- `objective-tracker`: What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
+- `result-screen`: The end of a round, won or lost: what happened, one number to compare, and the next step one press away.
+- `save-slots`: Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.
+- `subtitles`: Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.
 
 **Learning**
 - `algorithm-view`: A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?
