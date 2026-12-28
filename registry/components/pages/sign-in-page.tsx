@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import { SignIn, type SignInProps } from '@/components/blocks/sign-in'
 import { Skeleton } from '@/components/ui/skeleton'
