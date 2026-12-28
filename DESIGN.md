@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: Millwork
-description: Quiet parts, exact joints. A calm, precise interface kit where one thing per screen is allowed to be loud.
+name: Keyline
+description: Quiet parts, exact lines. A calm, precise interface kit where one thing per screen is allowed to be loud.
 colors:
   background: "var(--background)"
   foreground: "var(--foreground)"
@@ -19,7 +19,7 @@ spacing:
   unit: "var(--spacing)"
 ---
 
-# Millwork design rules
+# Keyline design rules
 
 These rules are for people and for AI agents. They are written to be checked, not admired. `pnpm check-design` finds the ones a machine can find.
 

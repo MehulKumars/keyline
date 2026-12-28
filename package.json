@@ -1,12 +1,12 @@
 {
-  "name": "millwork",
+  "name": "keyline",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "A themeable design system and React parts library that people and AI agents can build from.",
   "license": "MIT",
   "author": "Mehul Kumar",
-  "repository": "github:MehulKumars/millwork",
+  "repository": "github:MehulKumars/keyline",
   "engines": {
     "node": ">=22.18"
   },

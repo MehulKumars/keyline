@@ -1,0 +1,19 @@
+{
+  "name": "reveal",
+  "title": "Reveal",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+  "useWhen": ["The first screen of a site that people see once or twice"],
+  "avoidWhen": [
+    "Sections further down the page: show them, do not fade them in on scroll",
+    "Apps, dashboards and docs: people come back every day",
+    "Headlines over about 12 words: use one Reveal around the whole block"
+  ],
+  "rules": [
+    "One per page, at the top",
+    "Finished within a second, buttons included",
+    "Do not add it to the picture that loads last, that only makes the page feel slower"
+  ],
+  "keywords": ["hero animation", "text animation", "entrance", "split text", "fade in"]
+}

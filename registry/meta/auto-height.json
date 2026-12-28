@@ -1,0 +1,19 @@
+{
+  "name": "auto-height",
+  "title": "Auto height",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "A box that follows the height of its content smoothly when the content changes.",
+  "useWhen": [
+    "One answer in a form shows more or fewer fields",
+    "Steps of a small wizard inside a dialog",
+    "An error message appears under a field and pushes the rest down"
+  ],
+  "avoidWhen": [
+    "Opening and closing one section: use Accordion or Collapsible",
+    "Long pages or lists: moving everything below costs more than it explains",
+    "Content that changes while the person types"
+  ],
+  "rules": ["Keep what changes under about half a screen", "Do not nest one inside another"],
+  "keywords": ["height animation", "resize", "expand", "smooth height"]
+}

@@ -911,6 +911,42 @@
       "packages": []
     },
     {
+      "name": "calendar",
+      "title": "Calendar",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A month of days that picks one date or a range, with full keyboard support.",
+      "useWhen": [
+        "Booking, stays and schedules where the month should stay visible"
+      ],
+      "avoidWhen": [
+        "A date inside a form: use Date picker",
+        "A date of birth or other far-off date: use Date picker and let people type"
+      ],
+      "keywords": [
+        "month",
+        "date range",
+        "schedule"
+      ],
+      "source": "registry/components/ui/calendar.tsx",
+      "demo": "registry/demos/calendar.tsx",
+      "demos": [
+        "Stay",
+        "SundayFirst"
+      ],
+      "exports": [
+        "addMonths",
+        "Calendar"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "checkbox",
       "title": "Checkbox",
       "kind": "ui",
@@ -987,6 +1023,42 @@
       ]
     },
     {
+      "name": "date-picker",
+      "title": "Date picker",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A date field that takes typed text or a pick from a calendar.",
+      "useWhen": [
+        "Any single date in a form"
+      ],
+      "avoidWhen": [
+        "A range or an always visible month: use Calendar",
+        "Card expiry or month only: use Select or Input"
+      ],
+      "keywords": [
+        "date input",
+        "calendar popup"
+      ],
+      "source": "registry/components/ui/date-picker.tsx",
+      "demo": "registry/demos/date-picker.tsx",
+      "demos": [
+        "Appointment"
+      ],
+      "exports": [
+        "parseDate",
+        "DatePicker"
+      ],
+      "needs": [
+        "calendar",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "field",
       "title": "Field",
       "kind": "ui",
@@ -1026,6 +1098,80 @@
         "FieldGroup",
         "FieldSet",
         "FieldLegend"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "file-drop",
+      "title": "File drop",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+      "useWhen": [
+        "Attaching documents or pictures, one or many"
+      ],
+      "avoidWhen": [
+        "A profile picture with cropping: build on this and show a preview",
+        "Importing pasted text: use Textarea"
+      ],
+      "keywords": [
+        "upload",
+        "attachment",
+        "dropzone",
+        "progress"
+      ],
+      "source": "registry/components/ui/file-drop.tsx",
+      "demo": "registry/demos/file-drop.tsx",
+      "demos": [
+        "Receipts",
+        "Disabled"
+      ],
+      "exports": [
+        "formatBytes",
+        "checkFiles",
+        "FileDrop",
+        "FileList"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A form that names each problem under its field and focuses the first after submit.",
+      "useWhen": [
+        "Any form with validation or server errors"
+      ],
+      "avoidWhen": [
+        "A single search box: use Input group",
+        "A setting that saves itself: use Switch"
+      ],
+      "keywords": [
+        "validation",
+        "submit",
+        "errors"
+      ],
+      "source": "registry/components/ui/form.tsx",
+      "demo": "registry/demos/form.tsx",
+      "demos": [
+        "TableBooking"
+      ],
+      "exports": [
+        "Form",
+        "FormStatus"
       ],
       "needs": [
         "cn"
@@ -1519,6 +1665,378 @@
       ]
     },
     {
+      "name": "accordion",
+      "title": "Accordion",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Headings that open to show their answer.",
+      "useWhen": [
+        "Questions and answers",
+        "Long settings that most people skip"
+      ],
+      "avoidWhen": [
+        "Content everyone needs: just show it",
+        "A single section: use Collapsible"
+      ],
+      "keywords": [
+        "faq",
+        "expand",
+        "disclosure"
+      ],
+      "source": "registry/components/ui/accordion.tsx",
+      "demo": "registry/demos/accordion.tsx",
+      "demos": [
+        "Questions",
+        "WithPlus"
+      ],
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "The path to this page, with the middle folded into a menu when it is long.",
+      "useWhen": [
+        "Nested folders, categories or settings three or more deep"
+      ],
+      "avoidWhen": [
+        "A flat site with one level: leave it out",
+        "Steps in a process: use a numbered flow"
+      ],
+      "keywords": [
+        "path",
+        "trail",
+        "hierarchy"
+      ],
+      "source": "registry/components/ui/breadcrumb.tsx",
+      "demo": "registry/demos/breadcrumb.tsx",
+      "demos": [
+        "DeepFolder",
+        "ShortPath"
+      ],
+      "exports": [
+        "Breadcrumb"
+      ],
+      "needs": [
+        "cn",
+        "dropdown-menu"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "One block that can be shown or hidden.",
+      "useWhen": [
+        "Advanced options",
+        "A long detail under a summary"
+      ],
+      "avoidWhen": [
+        "Several headings: use Accordion"
+      ],
+      "keywords": [
+        "expand",
+        "show more",
+        "disclosure"
+      ],
+      "source": "registry/components/ui/collapsible.tsx",
+      "demo": "registry/demos/collapsible.tsx",
+      "demos": [
+        "MoreSettings"
+      ],
+      "exports": [
+        "Collapsible",
+        "CollapsibleTrigger",
+        "CollapsibleContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A keyboard key, drawn as a key.",
+      "useWhen": [
+        "Shortcut help and hints beside actions"
+      ],
+      "avoidWhen": [
+        "Code or commands: use a code element",
+        "Inside a menu item: use DropdownMenuShortcut"
+      ],
+      "keywords": [
+        "keyboard",
+        "shortcut",
+        "key"
+      ],
+      "source": "registry/components/ui/kbd.tsx",
+      "demo": "registry/demos/kbd.tsx",
+      "demos": [
+        "Shortcuts"
+      ],
+      "exports": [
+        "Kbd",
+        "KbdGroup"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "link",
+      "title": "Link",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A text link, inline or quiet, with an optional mark for leaving the site.",
+      "useWhen": [
+        "Links in sentences, lists and footers"
+      ],
+      "avoidWhen": [
+        "The main action of a screen: use Button",
+        "A button that only looks like a link: use Button variant link"
+      ],
+      "keywords": [
+        "anchor",
+        "href",
+        "external"
+      ],
+      "source": "registry/components/ui/link.tsx",
+      "demo": "registry/demos/link.tsx",
+      "demos": [
+        "InText",
+        "Quiet"
+      ],
+      "exports": [
+        "Link"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation menu",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A site header menu whose panel changes size as you move between items.",
+      "useWhen": [
+        "Site headers with groups of pages"
+      ],
+      "avoidWhen": [
+        "Actions on an object: use Dropdown menu",
+        "App navigation: use Sidebar",
+        "Three plain links: write links"
+      ],
+      "rules": [
+        "Collapse into a Sheet or Drawer on phones"
+      ],
+      "keywords": [
+        "header",
+        "navbar",
+        "mega menu"
+      ],
+      "source": "registry/components/ui/navigation-menu.tsx",
+      "demo": "registry/demos/navigation-menu.tsx",
+      "demos": [
+        "SiteHeader"
+      ],
+      "exports": [
+        "NavigationMenu",
+        "NavigationMenuList",
+        "NavigationMenuItem",
+        "NavigationMenuTrigger",
+        "NavigationMenuContent",
+        "NavigationMenuLink",
+        "NavigationMenuTopLink"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Page numbers with previous and next, shortened on phones.",
+      "useWhen": [
+        "Long tables or search results where people return to a place"
+      ],
+      "avoidWhen": [
+        "Feeds read top to bottom: use a Load more button",
+        "Under about thirty rows: show them all"
+      ],
+      "rules": [
+        "Give hrefFor on public pages"
+      ],
+      "keywords": [
+        "pages",
+        "next",
+        "previous"
+      ],
+      "source": "registry/components/ui/pagination.tsx",
+      "demo": "registry/demos/pagination.tsx",
+      "demos": [
+        "Orders",
+        "FewPages"
+      ],
+      "exports": [
+        "Pagination"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll area",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A scrolling box with a thin bar that appears when needed.",
+      "useWhen": [
+        "A list in a card, menu or side panel"
+      ],
+      "avoidWhen": [
+        "The page itself: let the browser scroll it"
+      ],
+      "rules": [
+        "Give it a height"
+      ],
+      "keywords": [
+        "scrollbar",
+        "overflow",
+        "fade"
+      ],
+      "source": "registry/components/ui/scroll-area.tsx",
+      "demo": "registry/demos/scroll-area.tsx",
+      "demos": [
+        "ReleaseNotes",
+        "Sideways"
+      ],
+      "exports": [
+        "ScrollArea"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Switches between a few views of the same thing, with an indicator that slides.",
+      "useWhen": [
+        "Two to six views at one level",
+        "A pill switch for day, week, month"
+      ],
+      "avoidWhen": [
+        "Steps that must be done in order: use a numbered flow",
+        "Moving between pages of a site: use Navigation menu or Sidebar",
+        "Picking a value in a form: use Radio group"
+      ],
+      "keywords": [
+        "tab",
+        "segmented",
+        "views"
+      ],
+      "source": "registry/components/ui/tabs.tsx",
+      "demo": "registry/demos/tabs.tsx",
+      "demos": [
+        "ProjectSections",
+        "ViewSwitch"
+      ],
+      "exports": [
+        "Tabs",
+        "TabsList",
+        "TabsTab",
+        "TabsPanel"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "title": "Toolbar",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A row of controls for the thing you are working on, one stop for Tab.",
+      "useWhen": [
+        "Editors, canvases and table actions"
+      ],
+      "avoidWhen": [
+        "One or two buttons: use Button",
+        "Switching views: use Tabs"
+      ],
+      "rules": [
+        "Icon buttons need aria-label"
+      ],
+      "keywords": [
+        "actions",
+        "editor",
+        "formatting"
+      ],
+      "source": "registry/components/ui/toolbar.tsx",
+      "demo": "registry/demos/toolbar.tsx",
+      "demos": [
+        "TextEditor"
+      ],
+      "exports": [
+        "Toolbar",
+        "ToolbarButton",
+        "ToolbarGroup",
+        "ToolbarSeparator"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
       "name": "alert-dialog",
       "title": "Alert dialog",
       "kind": "ui",
@@ -1973,11 +2491,578 @@
       ]
     },
     {
+      "name": "expand-card",
+      "title": "Expand card",
+      "kind": "motion",
+      "group": "Lists",
+      "summary": "A list item grows into its own detail view and shrinks back to its place. Escape closes it.",
+      "useWhen": [
+        "A small set of things with a picture, looked at one by one: walks, rooms, projects",
+        "Seeing where the detail came from helps to find the way back"
+      ],
+      "avoidWhen": [
+        "The detail has its own address or is worth sharing: use a page",
+        "A form or a decision: use Dialog",
+        "Dense tables and lists opened many times a day: use Sheet, it is quicker"
+      ],
+      "rules": [
+        "Always include ExpandCardTitle in the content",
+        "ExpandCardShared is for text both views have, ExpandCardPicture for the picture. Use the same name in each",
+        "Put everything else in ExpandCardDetail"
+      ],
+      "keywords": [
+        "shared element",
+        "layoutid",
+        "morph",
+        "detail view",
+        "hero transition"
+      ],
+      "source": "registry/components/motion/expand-card.tsx",
+      "demo": "registry/demos/expand-card.tsx",
+      "demos": [
+        "Walks"
+      ],
+      "exports": [
+        "ExpandCard",
+        "ExpandCardTrigger",
+        "ExpandCardShared",
+        "ExpandCardPicture",
+        "ExpandCardTitle",
+        "ExpandCardDetail",
+        "ExpandCardContent"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "presence-list",
+      "title": "Presence list",
+      "kind": "motion",
+      "group": "Lists",
+      "summary": "A list where items arrive, leave and close the gap, so a change is easy to follow.",
+      "useWhen": [
+        "Short lists the person edits: tags, guests, attachments, a basket",
+        "Items that arrive one at a time and stay"
+      ],
+      "avoidWhen": [
+        "Filtering or searching: results should be there at once, with no animation",
+        "More than about 50 rows",
+        "The order can be changed by hand: use ReorderList"
+      ],
+      "rules": [
+        "Every item needs a stable key, never the index",
+        "After removing an item, move focus to its neighbour",
+        "Offer Undo in a toast when removing loses work"
+      ],
+      "keywords": [
+        "animate list",
+        "add remove",
+        "enter exit",
+        "animatepresence"
+      ],
+      "source": "registry/components/motion/presence-list.tsx",
+      "demo": "registry/demos/presence-list.tsx",
+      "demos": [
+        "PackingList"
+      ],
+      "exports": [
+        "PresenceList",
+        "PresenceItem"
+      ],
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "title": "Reorder list",
+      "kind": "motion",
+      "group": "Lists",
+      "summary": "A list sorted by dragging a handle or with the arrow keys, and it says where the item went.",
+      "useWhen": [
+        "The order means something and only the person knows it: priorities, a set list, stops on a route"
+      ],
+      "avoidWhen": [
+        "The order can be worked out: sort it, or offer a sort menu",
+        "More than about 20 items: add Move to top and Move to position in a menu",
+        "Moving between columns: this part handles one list"
+      ],
+      "rules": [
+        "Save in onSettle, not in onReorder",
+        "getLabel must give the name people know the item by"
+      ],
+      "keywords": [
+        "drag and drop",
+        "sortable",
+        "dnd",
+        "sort",
+        "rank"
+      ],
+      "source": "registry/components/motion/reorder-list.tsx",
+      "demo": "registry/demos/reorder-list.tsx",
+      "demos": [
+        "SetList"
+      ],
+      "exports": [
+        "ReorderList"
+      ],
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "compare",
+      "title": "Compare",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.",
+      "useWhen": [
+        "Before and after of the same frame: a restored photo, a renovation, an edit",
+        "The same interface in two themes"
+      ],
+      "avoidWhen": [
+        "The two pictures are framed differently: put them side by side",
+        "More than two versions: use Tabs",
+        "Facts and numbers: use a Table"
+      ],
+      "rules": [
+        "Both sides must have the same size and line up",
+        "Label each side with what it is when Before and After do not fit"
+      ],
+      "keywords": [
+        "before after",
+        "image comparison",
+        "slider",
+        "diff"
+      ],
+      "source": "registry/components/motion/compare.tsx",
+      "demo": "registry/demos/compare.tsx",
+      "demos": [
+        "TwoThemes",
+        "WornFloor"
+      ],
+      "exports": [
+        "Compare"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "scroll-progress",
+      "title": "Scroll progress",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A thin line at the top that shows how much of an article is read.",
+      "useWhen": [
+        "Long reading over about five screens: guides, essays, reports"
+      ],
+      "avoidWhen": [
+        "Marketing pages and apps: the scrollbar is enough",
+        "Steps in a form: use Steps",
+        "Loading or uploading: use Progress"
+      ],
+      "rules": [
+        "Pass target so that comments and footer are not counted",
+        "Leave the line in the brand colour and at this height"
+      ],
+      "keywords": [
+        "reading progress",
+        "scroll indicator",
+        "article"
+      ],
+      "source": "registry/components/motion/scroll-progress.tsx",
+      "demo": "registry/demos/scroll-progress.tsx",
+      "demos": [
+        "LongArticle"
+      ],
+      "exports": [
+        "ScrollProgress"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "tilt-frame",
+      "title": "Tilt frame",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.",
+      "useWhen": [
+        "One object shown for its own sake: a poster, a cover, a ticket, a card you just earned"
+      ],
+      "avoidWhen": [
+        "Cards in a grid, or anything with text to read or controls to click",
+        "More than one per page",
+        "A screenshot of your product: people want to read it"
+      ],
+      "rules": [
+        "Leave the angle under 4 degrees"
+      ],
+      "keywords": [
+        "3d card",
+        "hover",
+        "parallax",
+        "perspective"
+      ],
+      "source": "registry/components/motion/tilt-frame.tsx",
+      "demo": "registry/demos/tilt-frame.tsx",
+      "demos": [
+        "Poster"
+      ],
+      "exports": [
+        "TiltFrame"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "confetti",
+      "title": "Confetti",
+      "kind": "motion",
+      "group": "Rare moments",
+      "summary": "A short handful of paper trimmings in the colours of the theme, for one real success.",
+      "useWhen": [
+        "Something people worked for and do once: first published site, course finished, goal reached"
+      ],
+      "avoidWhen": [
+        "Saving, sending, signing up, paying: use Toast or a success message",
+        "When the page opens",
+        "When the success is yours and not theirs, such as buying a plan"
+      ],
+      "rules": [
+        "The message must say what happened, the trimmings are extra",
+        "Fire it from the thing that succeeded"
+      ],
+      "keywords": [
+        "celebrate",
+        "success",
+        "burst",
+        "party"
+      ],
+      "source": "registry/components/motion/confetti.tsx",
+      "demo": "registry/demos/confetti.tsx",
+      "demos": [
+        "FirstPublish"
+      ],
+      "exports": [
+        "throwConfetti",
+        "Confetti"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "reveal",
+      "title": "Reveal",
+      "kind": "motion",
+      "group": "Rare moments",
+      "summary": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "useWhen": [
+        "The first screen of a site that people see once or twice"
+      ],
+      "avoidWhen": [
+        "Sections further down the page: show them, do not fade them in on scroll",
+        "Apps, dashboards and docs: people come back every day",
+        "Headlines over about 12 words: use one Reveal around the whole block"
+      ],
+      "rules": [
+        "One per page, at the top",
+        "Finished within a second, buttons included",
+        "Do not add it to the picture that loads last, that only makes the page feel slower"
+      ],
+      "keywords": [
+        "hero animation",
+        "text animation",
+        "entrance",
+        "split text",
+        "fade in"
+      ],
+      "source": "registry/components/motion/reveal.tsx",
+      "demo": "registry/demos/reveal.tsx",
+      "demos": [
+        "Hero"
+      ],
+      "exports": [
+        "RevealText",
+        "Reveal"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "auto-height",
+      "title": "Auto height",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "A box that follows the height of its content smoothly when the content changes.",
+      "useWhen": [
+        "One answer in a form shows more or fewer fields",
+        "Steps of a small wizard inside a dialog",
+        "An error message appears under a field and pushes the rest down"
+      ],
+      "avoidWhen": [
+        "Opening and closing one section: use Accordion or Collapsible",
+        "Long pages or lists: moving everything below costs more than it explains",
+        "Content that changes while the person types"
+      ],
+      "rules": [
+        "Keep what changes under about half a screen",
+        "Do not nest one inside another"
+      ],
+      "keywords": [
+        "height animation",
+        "resize",
+        "expand",
+        "smooth height"
+      ],
+      "source": "registry/components/motion/auto-height.tsx",
+      "demo": "registry/demos/auto-height.tsx",
+      "demos": [
+        "Delivery"
+      ],
+      "exports": [
+        "AutoHeight"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "hold-button",
+      "title": "Hold button",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "Runs only after being held down for a second, with a fill that shows how far you are.",
+      "useWhen": [
+        "A rare action that cannot be undone and where a dialog would be one more thing to click away"
+      ],
+      "avoidWhen": [
+        "It can be undone: do it at once and offer Undo in a toast",
+        "People must read what will be lost first: use Alert dialog",
+        "Anything done many times a day",
+        "Making a button feel special: this is for danger"
+      ],
+      "rules": [
+        "Say Hold to in the label",
+        "Never the only way to do something for people who cannot hold: a screen reader click asks for a second press, keep that"
+      ],
+      "keywords": [
+        "long press",
+        "press and hold",
+        "confirm",
+        "delete",
+        "destructive"
+      ],
+      "source": "registry/components/motion/hold-button.tsx",
+      "demo": "registry/demos/hold-button.tsx",
+      "demos": [
+        "DeleteRecording"
+      ],
+      "exports": [
+        "HoldButton"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "swap"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "number-roll",
+      "title": "Number roll",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "useWhen": [
+        "The person changed something and the total follows: quantity, plan, slider",
+        "One key figure that updates every few minutes"
+      ],
+      "avoidWhen": [
+        "Counting up from zero when the page loads: show the real number at once",
+        "Tables and lists of numbers: change them in place",
+        "Values that update every second or faster"
+      ],
+      "rules": [
+        "One rolling number per view, two when one causes the other",
+        "Set the same format for every value so the digits keep their places"
+      ],
+      "keywords": [
+        "counter",
+        "odometer",
+        "animated number",
+        "ticker",
+        "price"
+      ],
+      "source": "registry/components/motion/number-roll.tsx",
+      "demo": "registry/demos/number-roll.tsx",
+      "demos": [
+        "OrderTotal",
+        "MonthlyOrYearly"
+      ],
+      "exports": [
+        "NumberRoll"
+      ],
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "swap",
+      "title": "Swap",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "Crossfades between two or more icons or short words in one place, without changing the width.",
+      "useWhen": [
+        "A button answers its own click: Copy link becomes Copied",
+        "Play and pause, sun and moon, mute and unmute"
+      ],
+      "avoidWhen": [
+        "The new content has a different size or more than a few words: use AutoHeight",
+        "A number that goes up or down: use NumberRoll",
+        "The change happens many times a minute, such as a live status: switch it with no animation"
+      ],
+      "rules": [
+        "Keep the words about the same length, the widest one sets the width",
+        "An icon-only button still needs aria-label that says what the next click does"
+      ],
+      "keywords": [
+        "icon swap",
+        "crossfade",
+        "copy button",
+        "morph",
+        "toggle icon"
+      ],
+      "source": "registry/components/motion/swap.tsx",
+      "demo": "registry/demos/swap.tsx",
+      "demos": [
+        "CopyLink",
+        "IconButtons"
+      ],
+      "exports": [
+        "Swap"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "theme-toggle",
+      "title": "Theme toggle",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "Switches between light and dark. Dark comes down over the page like a blind, light raises it.",
+      "useWhen": [
+        "A site or app that supports both modes and has a header or settings page"
+      ],
+      "avoidWhen": [
+        "Three choices with System: build a radio group or menu on useTheme",
+        "A page that only works in one mode: set the class on html and leave the button out"
+      ],
+      "rules": [
+        "Put themeScript from use-theme in the head so the page does not flash",
+        "One per screen"
+      ],
+      "keywords": [
+        "dark mode",
+        "light mode",
+        "view transition",
+        "sun moon"
+      ],
+      "source": "registry/components/motion/theme-toggle.tsx",
+      "demo": "registry/demos/theme-toggle.tsx",
+      "demos": [
+        "InHeader"
+      ],
+      "exports": [
+        "ThemeToggle"
+      ],
+      "needs": [
+        "button",
+        "swap",
+        "use-theme"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "use-theme",
+      "title": "useTheme",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "Light, dark or system mode and the theme name, saved, and shared between components and tabs.",
+      "useWhen": [
+        "Building a theme switch, or drawing on a canvas that must know the mode"
+      ],
+      "avoidWhen": [
+        "Styling: use the colour tokens and the dark: variant, they already follow",
+        "A framework that ships its own theme provider: use one or the other"
+      ],
+      "rules": [
+        "Put themeScript in the head, before the styles"
+      ],
+      "keywords": [
+        "dark mode",
+        "system",
+        "data-theme",
+        "localstorage"
+      ],
+      "source": "registry/hooks/use-theme.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useTheme",
+        "themeScript"
+      ],
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "cn",
       "title": "cn",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Joins class names, later ones win. Knows Millwork's own utilities.",
+      "summary": "Joins class names, later ones win. Knows Keyline's own utilities.",
       "useWhen": [
         "Every component that accepts className"
       ],

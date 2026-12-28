@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "millwork",
-  "homepage": "https://mehulkumars.github.io/millwork",
+  "name": "keyline",
+  "homepage": "https://mehulkumars.github.io/keyline",
   "items": [
     {
       "name": "theme-primer",
@@ -2902,8 +2902,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/spinner"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
       ],
       "files": [
         {
@@ -2922,7 +2922,7 @@
         "charts"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -2945,13 +2945,13 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/checkbox",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/empty",
-        "MehulKumars/millwork/input",
-        "MehulKumars/millwork/skeleton",
-        "MehulKumars/millwork/table"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/table"
       ],
       "files": [
         {
@@ -2973,7 +2973,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -2995,8 +2995,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/sparkline"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/sparkline"
       ],
       "files": [
         {
@@ -3018,7 +3018,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3037,7 +3037,7 @@
         "data"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3056,7 +3056,7 @@
         "data"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3078,7 +3078,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3100,7 +3100,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3122,7 +3122,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3141,7 +3141,7 @@
         "display"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3163,9 +3163,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/copy-button"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
       ],
       "files": [
         {
@@ -3187,8 +3187,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3207,7 +3207,7 @@
         "display"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3229,7 +3229,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3251,7 +3251,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3270,7 +3270,7 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3293,7 +3293,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3315,7 +3315,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3334,7 +3334,7 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3353,13 +3353,36 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
           "path": "registry/components/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "@ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of days that picks one date or a range, with full keyboard support.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
         }
       ]
     },
@@ -3376,7 +3399,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3399,14 +3422,39 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
           "path": "registry/components/ui/combobox.tsx",
           "type": "registry:ui",
           "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A date field that takes typed text or a pick from a calendar.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/calendar",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
         }
       ]
     },
@@ -3423,13 +3471,59 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
           "path": "registry/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A form that names each problem under its field and focuses the first after submit.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form.tsx"
         }
       ]
     },
@@ -3445,7 +3539,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3467,9 +3561,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3488,7 +3582,7 @@
         "forms"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3511,8 +3605,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3534,8 +3628,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3558,8 +3652,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3581,7 +3675,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3604,8 +3698,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3627,7 +3721,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3649,7 +3743,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3671,8 +3765,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3694,7 +3788,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3717,15 +3811,237 @@
         "motion"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/motion",
-        "MehulKumars/millwork/toggle"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/toggle"
       ],
       "files": [
         {
           "path": "registry/components/ui/toggle-group.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Headings that open to show their answer.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The path to this page, with the middle folded into a menu when it is long.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One block that can be shown or hidden.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard key, drawn as a key.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A text link, inline or quiet, with an optional mark for leaving the site.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "A site header menu whose panel changes size as you move between items.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page numbers with previous and next, shortened on phones.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A scrolling box with a thin bar that appears when needed.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between a few views of the same thing, with an indicator that slides.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of controls for the thing you are working on, one stop for Tab.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toolbar.tsx"
         }
       ]
     },
@@ -3741,7 +4057,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3764,8 +4080,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/menu-styles"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/menu-styles"
       ],
       "files": [
         {
@@ -3788,8 +4104,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3811,7 +4127,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3834,8 +4150,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/menu-styles"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/menu-styles"
       ],
       "files": [
         {
@@ -3857,7 +4173,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3879,7 +4195,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3902,8 +4218,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3926,9 +4242,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/spinner"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
       ],
       "files": [
         {
@@ -3950,7 +4266,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3961,10 +4277,309 @@
       ]
     },
     {
+      "name": "expand-card",
+      "type": "registry:component",
+      "title": "Expand card",
+      "description": "A list item grows into its own detail view and shrinks back to its place. Escape closes it.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/expand-card.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/expand-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "presence-list",
+      "type": "registry:component",
+      "title": "Presence list",
+      "description": "A list where items arrive, leave and close the gap, so a change is easy to follow.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/presence-list.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/presence-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:component",
+      "title": "Reorder list",
+      "description": "A list sorted by dragging a handle or with the arrow keys, and it says where the item went.",
+      "categories": [
+        "lists"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/reorder-list.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/reorder-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "type": "registry:component",
+      "title": "Compare",
+      "description": "Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/compare.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:component",
+      "title": "Scroll progress",
+      "description": "A thin line at the top that shows how much of an article is read.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/scroll-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/scroll-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-frame",
+      "type": "registry:component",
+      "title": "Tilt frame",
+      "description": "A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/tilt-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/tilt-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confetti",
+      "type": "registry:component",
+      "title": "Confetti",
+      "description": "A short handful of paper trimmings in the colours of the theme, for one real success.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/confetti.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/confetti.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "categories": [
+        "rare-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auto-height",
+      "type": "registry:component",
+      "title": "Auto height",
+      "description": "A box that follows the height of its content smoothly when the content changes.",
+      "categories": [
+        "state-changes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/auto-height.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/auto-height.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold button",
+      "description": "Runs only after being held down for a second, with a fill that shows how far you are.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/hold-button.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/hold-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-roll",
+      "type": "registry:component",
+      "title": "Number roll",
+      "description": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/number-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/number-roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swap",
+      "type": "registry:component",
+      "title": "Swap",
+      "description": "Crossfades between two or more icons or short words in one place, without changing the width.",
+      "categories": [
+        "state-changes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/swap.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme toggle",
+      "description": "Switches between light and dark. Dark comes down over the page like a blind, light raises it.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/swap",
+        "MehulKumars/keyline/use-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-theme",
+      "type": "registry:hook",
+      "title": "useTheme",
+      "description": "Light, dark or system mode and the theme name, saved, and shared between components and tabs.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-theme.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-theme.ts"
+        }
+      ]
+    },
+    {
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",
-      "description": "Joins class names, later ones win. Knows Millwork's own utilities.",
+      "description": "Joins class names, later ones win. Knows Keyline's own utilities.",
       "categories": [
         "helpers"
       ],
