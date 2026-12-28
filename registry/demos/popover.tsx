@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import {
   Popover,
   PopoverClose,
@@ -17,11 +18,7 @@ export function RenameBoard() {
           <PopoverTitle>Rename board</PopoverTitle>
           <PopoverDescription>Everyone on the team sees the new name.</PopoverDescription>
         </div>
-        <input
-          aria-label="Board name"
-          defaultValue="Spring menu"
-          className="h-control-md rounded-md border border-input bg-background px-3"
-        />
+        <Input aria-label="Board name" defaultValue="Spring menu" />
         <div className="flex justify-end gap-2">
           <PopoverClose render={<Button variant="ghost" size="sm" />}>Cancel</PopoverClose>
           <PopoverClose render={<Button size="sm" />}>Rename</PopoverClose>

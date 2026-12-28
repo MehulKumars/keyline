@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AutoHeight } from '@/components/motion/auto-height'
 import { Button } from '@/components/ui/button'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/cn'
 
 const ways = [
@@ -14,9 +15,12 @@ export function Delivery() {
   const [way, setWay] = useState<(typeof ways)[number]['id']>('collect')
   return (
     <div className="panel w-full max-w-sm p-5">
-      <fieldset className="grid gap-1">
-        <legend className="mb-2 font-semibold">How should the table get to you?</legend>
+      <p id="delivery-way" className="mb-2 font-semibold">
+        How should the table get to you?
+      </p>
+      <RadioGroup aria-labelledby="delivery-way" value={way} onValueChange={setWay} className="gap-1">
         {ways.map((w) => (
+          // biome-ignore lint/a11y/noLabelWithoutControl: the radio inside is the control
           <label
             key={w.id}
             className={cn(
@@ -24,18 +28,12 @@ export function Delivery() {
               way === w.id ? 'bg-muted' : 'hover:bg-muted/60',
             )}
           >
-            <input
-              type="radio"
-              name="way"
-              className="accent-(--brand)"
-              checked={way === w.id}
-              onChange={() => setWay(w.id)}
-            />
+            <RadioGroupItem value={w.id} />
             <span className="flex-1">{w.name}</span>
             <span className="text-muted-foreground">{w.price}</span>
           </label>
         ))}
-      </fieldset>
+      </RadioGroup>
       <AutoHeight>
         <div className="pt-3 text-muted-foreground text-sm">
           {way === 'collect' && <p>Open Monday to Friday, 8:00 to 16:30. Bring a blanket.</p>}

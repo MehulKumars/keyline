@@ -11,6 +11,7 @@ interface Part {
   useWhen: string[]
   avoidWhen: string[]
   rules?: string[]
+  props: string
 }
 
 const KIND: Record<string, string> = {
@@ -39,6 +40,15 @@ export function withoutUtilities(css: string): string {
     i = j + 1
   }
   return out
+}
+
+/** Takes the script out of the hook's source, with its constants filled in, so there is one place to change it. */
+function themeScript(source: string): string {
+  const value = (name: string) => new RegExp(`^const ${name} = '(.*)'$`, 'm').exec(source)?.[1]
+  const script = /^export const themeScript = `(.*)`$/m.exec(source)?.[1]
+  const filled = script?.replace(/\$\{(\w+)\}/g, (all, name) => value(name) ?? all)
+  if (!filled || filled.includes('${')) throw new Error('themeScript in use-theme.ts could not be read')
+  return filled
 }
 
 export function load(root: string): Kit {
@@ -84,6 +94,7 @@ export function load(root: string): Kit {
     parts: `# Keyline parts
 
 Written by the Keyline setup. Add one with \`npx shadcn@latest add MehulKumars/keyline/<name>\`.
+Props leave out \`className\`, \`children\` and what the element or Base UI part takes.
 
 ${groups
   .map(
@@ -97,6 +108,7 @@ ${groups
             `- Use when: ${p.useWhen.join('; ')}`,
             `- Not when: ${p.avoidWhen.join('; ')}`,
             p.rules?.length ? `- Rules: ${p.rules.join('; ')}` : '',
+            p.props ? `- Props: ${p.props.replaceAll('\n', '\n  ')}` : '',
           ]
             .filter(Boolean)
             .join('\n'),
@@ -109,5 +121,6 @@ ${groups
       .replace(/^---\n[\s\S]*?\n---\n+/, '')
       .replaceAll('`pnpm check-design`', 'The `check-design` script'),
     check: read('packages/check/dist/check.mjs'),
+    themeScript: themeScript(read('registry/hooks/use-theme.ts')),
   }
 }

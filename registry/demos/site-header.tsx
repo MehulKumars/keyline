@@ -1,5 +1,6 @@
 import { AnnouncementBar } from '@/components/blocks/announcement-bar'
 import { SiteHeader } from '@/components/blocks/site-header'
+import { ThemeToggle } from '@/components/motion/theme-toggle'
 import { buttonVariants } from '@/components/ui/button'
 
 const links = [
@@ -46,6 +47,19 @@ export function WhileScrolling() {
         </p>
       </div>
     </section>
+  )
+}
+
+/** A toggle and two words. On a phone the toggle moves into the menu and the button gets smaller. */
+export function WithExtras() {
+  return (
+    <SiteHeader
+      logo={<Logo />}
+      homeLabel="Low Door, home"
+      links={links}
+      extra={<ThemeToggle />}
+      action={book}
+    />
   )
 }
 

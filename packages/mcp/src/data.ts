@@ -14,6 +14,7 @@ export interface Part {
   demo: string | null
   demos: string[]
   exports: string[]
+  props?: string
   needs: string[]
   packages: string[]
 }

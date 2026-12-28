@@ -1,10 +1,10 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { Dimensions } from '@/components/backgrounds/dimensions'
+import { Slider } from '@/components/ui/slider'
 
 /** One pixel is four millimetres here. The numbers follow the shelf, not the other way round. */
 export function ShelfPlanner() {
   const [width, setWidth] = useState(70)
-  const id = useId()
   return (
     <div className="grid w-full max-w-xl gap-6">
       <div style={{ width: `${width}%` }}>
@@ -22,18 +22,17 @@ export function ShelfPlanner() {
           </div>
         </Dimensions>
       </div>
-      <label htmlFor={id} className="flex items-center gap-4 text-sm">
-        Width
-        <input
-          id={id}
-          type="range"
+      <div className="flex items-center gap-4 text-sm">
+        <span aria-hidden>Width</span>
+        <Slider
+          value={width}
+          onValueChange={(v) => setWidth(v as number)}
           min={45}
           max={100}
-          value={width}
-          onChange={(e) => setWidth(Number(e.target.value))}
-          className="flex-1 accent-(--brand)"
+          thumbLabels={['Width']}
+          formatValue={(v) => `${v}%`}
         />
-      </label>
+      </div>
     </div>
   )
 }
