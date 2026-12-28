@@ -22,14 +22,21 @@ export interface ArtToComeProps {
 export function ArtToCome({ label, note, seed = 0, className }: ArtToComeProps) {
   const id = useId()
   const next = random(seed + 11)
+  /** Rolling ground: points at uneven heights, joined through their midpoints so nothing is pointed. */
   const ridge = (base: number, rise: number, step: number) => {
-    let d = `M0 900V${base}`
-    for (let x = step; x <= 1600; x += step)
-      d += `L${x - step * next() * 0.5} ${base - rise * next()}L${x} ${base}`
+    const points = Array.from({ length: Math.ceil(1600 / step) + 3 }, (_, i) => [
+      (i - 1) * step + next() * step * 0.4,
+      base - rise * next(),
+    ]) as [number, number][]
+    let d = `M-${step} 900`
+    for (const [i, [x, y]] of points.entries()) {
+      const [nx, ny] = points[i + 1] ?? [x + step, y]
+      d += i ? `Q${x} ${y} ${(x + nx) / 2} ${(y + ny) / 2}` : `L${x} ${y}`
+    }
     return `${d}V900Z`
   }
-  const far = ridge(400, 190, 200)
-  const near = ridge(470, 90, 320)
+  const far = ridge(430, 230, 230)
+  const near = ridge(480, 110, 380)
   // The first one stands in the middle, where every crop shows it. The others wander.
   const x = seed ? 420 + next() * 760 : 800
   const h = seed ? 130 + next() * 170 : 210
