@@ -1,0 +1,14 @@
+{
+  "name": "markdown-editor",
+  "title": "Markdown editor",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.",
+  "useWhen": [
+    "Release notes, issue text, docs and lesson text",
+    "People who know some Markdown, next to people who do not"
+  ],
+  "avoidWhen": ["One or two lines: use Textarea", "Only showing the text: use Markdown"],
+  "rules": ["Pass a label or put it inside a Field", "Put SaveStatus or the send button in the footer"],
+  "keywords": ["rich text", "wysiwyg", "write", "preview", "toolbar", "md", "text editor"]
+}

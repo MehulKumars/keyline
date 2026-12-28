@@ -1,0 +1,19 @@
+{
+  "name": "game-shelf-scene",
+  "title": "Game shelf scene",
+  "kind": "illustration",
+  "group": "Scenes",
+  "summary": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+  "useWhen": ["The head of a games collection, a wish list or a small studio’s page"],
+  "avoidWhen": [
+    "The page of one game: show the game",
+    "There is a real photo or a real screen to show: that is always better"
+  ],
+  "rules": [
+    "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+    "One per page, at the head of it",
+    "Leave the space around it empty: no panel, no border",
+    "Put the collection right under it"
+  ],
+  "keywords": ["games", "cartridge", "handheld", "console", "collection", "retro", "hero"]
+}

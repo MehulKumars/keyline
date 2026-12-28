@@ -1,0 +1,16 @@
+{
+  "name": "certificate",
+  "title": "Certificate",
+  "kind": "block",
+  "group": "Learning",
+  "summary": "A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?",
+  "useWhen": ["The end of a course with work that was checked"],
+  "avoidWhen": ["Ending a single lesson: use Progress card", "Legal or state diplomas"],
+  "rules": [
+    "List what was built or shown, not hours spent",
+    "Give an address where anyone can check the number",
+    "Name only people who really stand behind it"
+  ],
+  "keywords": ["diploma", "print", "award", "course", "completion", "learning"],
+  "looks": { "*": "folio" }
+}

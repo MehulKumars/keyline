@@ -1,3 +1,5 @@
+'use client'
+
 import { DownloadSimpleIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { BoatScene, HallScene, HouseScene, StairScene } from '@/components/pages/game-scenes'
@@ -116,7 +118,7 @@ export function PressKitPage() {
             <h1 className="type-display text-5xl">{content.title}</h1>
             <p className="mt-3 max-w-[48ch] text-lg text-muted-foreground">{content.intro}</p>
           </div>
-          <Button size="lg" nativeButton={false} render={<a href={content.zip.href} download />}>
+          <Button size="lg" nativeButton={false} render={<a href={content.zip.href} />}>
             <DownloadSimpleIcon weight="bold" />
             {content.zip.label}, {content.zip.size}
           </Button>
@@ -159,7 +161,7 @@ export function PressKitPage() {
                     size="sm"
                     nativeButton={false}
                     aria-label={`Download: ${p.label}`}
-                    render={<a href={p.href} download />}
+                    render={<a href={p.href} />}
                   >
                     <DownloadSimpleIcon weight="bold" /> Download
                   </Button>
@@ -170,9 +172,7 @@ export function PressKitPage() {
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
             {content.marks.map((m) => (
               <li key={m.href}>
-                <Link href={m.href} download>
-                  {m.label}
-                </Link>
+                <Link href={m.href}>{m.label}</Link>
               </li>
             ))}
           </ul>

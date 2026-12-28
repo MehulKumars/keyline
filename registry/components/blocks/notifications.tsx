@@ -1,8 +1,11 @@
+'use client'
+
 import { BellIcon, CheckIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface NotificationItem {
@@ -106,7 +109,7 @@ export function Notifications({
                     .filter((i) => i.group === group)
                     .map((item) => (
                       <li key={item.id} className="group/note relative flex items-start hover:bg-muted">
-                        <a
+                        <AppLink
                           href={item.href ?? '#'}
                           onClick={(event) => {
                             onRead(item.id, true)
@@ -123,7 +126,7 @@ export function Notifications({
                             </span>
                           )}
                           <span className="grid min-w-0 gap-0.5">
-                            <span className={cn('wrap-break-word', !item.read && 'font-medium')}>
+                            <span className={cn('wrap-anywhere', !item.read && 'font-medium')}>
                               {item.title}
                             </span>
                             {item.detail && (
@@ -131,7 +134,7 @@ export function Notifications({
                             )}
                             <span className="text-muted-foreground text-xs">{item.time}</span>
                           </span>
-                        </a>
+                        </AppLink>
                         {/* design-ok: the unread dot itself */}
                         <button
                           type="button"

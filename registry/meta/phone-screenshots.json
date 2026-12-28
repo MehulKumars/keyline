@@ -1,0 +1,25 @@
+{
+  "name": "phone-screenshots",
+  "title": "Phone screenshots",
+  "kind": "page",
+  "group": "Phone pages",
+  "summary": "A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.",
+  "useWhen": [
+    "A gallery, scans or receipts that people look for by remembering a word",
+    "Many things have to be moved or deleted at once on a phone"
+  ],
+  "avoidWhen": [
+    "Files with folders on a desk: use File browser",
+    "A handful of pictures to look at: use Gallery"
+  ],
+  "rules": [
+    "Every result says why it is there",
+    "Related words can be switched off one by one",
+    "Deleting has an undo instead of a question",
+    "Say where the pictures are read, on the phone or elsewhere"
+  ],
+  "keywords": ["mobile", "gallery", "photos", "ocr", "search", "tags", "multi select", "long press"],
+  "looks": {
+    "*": "lino"
+  }
+}

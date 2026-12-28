@@ -1,9 +1,11 @@
+'use client'
+
 import { CheckIcon, WifiSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 
 export interface OfflineNoticeProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** What still works without a connection, and what happens to changes. */
+  /** Add what still works and what happens to changes, but only what your app really does. */
   text?: string
   /** Shown for a few seconds when the connection is back. */
   backText?: string
@@ -13,8 +15,8 @@ export interface OfflineNoticeProps extends Omit<ComponentProps<'div'>, 'childre
 
 /** Appears at the lower edge while there is no connection, says what is safe, and leaves by itself. */
 export function OfflineNotice({
-  text = 'No connection. Your changes are kept here and sent when it is back.',
-  backText = 'Connected again. Everything is sent.',
+  text = 'No connection.',
+  backText = 'Connected again.',
   offline,
   className,
   ...props
@@ -47,11 +49,14 @@ export function OfflineNotice({
     <div
       data-slot="offline-notice"
       role="status"
-      className={cn('pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center p-4', className)}
+      className={cn(
+        'pointer-events-none fixed inset-x-0 bottom-(--offline-notice-bottom,0px) z-40 flex justify-center p-4',
+        className,
+      )}
       {...props}
     >
       {(off || back) && (
-        <p className="pointer-events-auto flex max-w-[60ch] items-start gap-2.5 rounded-lg bg-primary px-4 py-3 text-primary-foreground text-sm shadow-lg transition-[opacity,translate] duration-base ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:starting:translate-none">
+        <p className="flex max-w-[60ch] items-start gap-2.5 rounded-lg bg-primary px-4 py-3 text-primary-foreground text-sm shadow-lg transition-[opacity,translate] duration-base ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:starting:translate-none">
           {off ? (
             <WifiSlashIcon aria-hidden weight="bold" className="mt-0.5 size-4 shrink-0" />
           ) : (

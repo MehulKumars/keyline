@@ -37,6 +37,7 @@ const HELP = `Makes every picture a site or app needs from one mark.
   --tile          What icons stand on: brand, ink or paper
   --favicon       mark or tile
   --config        JSON file with any of the above. brand.json is read by itself
+  --replace       Write over files that are already there and look different
 
   --og            Layout of the share pictures
 ${list(layouts)}
@@ -92,6 +93,7 @@ function main() {
       config: text,
       og: text,
       style: text,
+      replace: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   })
@@ -157,10 +159,20 @@ function main() {
   }
   const { files, notes } = makeKit(input)
   const head = values.head ?? beside(config.head) ?? join(out, 'head.html')
+  // An icon or a manifest that is already there may be made by hand.
+  const place = (file: string) => (file === 'head.html' ? head : join(out, file))
+  const taken = [...files].filter(
+    ([file, content]) =>
+      existsSync(place(file)) && !readFileSync(place(file)).equals(Buffer.from(content as string)),
+  )
+  if (taken.length && !values.replace)
+    throw new Error(
+      `Already there, and different: ${taken.map(([file]) => relative('.', place(file))).join(', ')}. Nothing was written. Use --replace to write over them.`,
+    )
   mkdirSync(out, { recursive: true })
   mkdirSync(dirname(head), { recursive: true })
   for (const [file, content] of files) {
-    writeFileSync(file === 'head.html' ? head : join(out, file), content)
+    writeFileSync(place(file), content)
     console.log(`  ${file.padEnd(24)}${(Buffer.byteLength(content) / 1024).toFixed(1).padStart(7)} KB`)
   }
   console.log(

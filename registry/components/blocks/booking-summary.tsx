@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { money } from '@/lib/money'
+import { addUp, money } from '@/lib/money'
 
 export interface BookingSummaryProps extends Omit<ComponentProps<'section'>, 'title'> {
   /** What is booked: "Darkroom, one enlarger". */
@@ -45,7 +45,10 @@ export function BookingSummary({
   const to = from && new Date(from.getTime() + minutes * 60_000)
   const time = (d: Date) =>
     new Intl.DateTimeFormat(locale, { timeZone, hour: 'numeric', minute: '2-digit' }).format(d)
-  const total = prices.reduce((sum, p) => sum + p.amount, 0)
+  const total = addUp(
+    prices.map((p) => p.amount),
+    currency,
+  )
 
   return (
     <section

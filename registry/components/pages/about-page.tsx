@@ -16,7 +16,7 @@ const content = {
     title: 'Why we made it',
     paragraphs: [
       'The paper worked until somebody turned it over. Then a bisque load went in with a glaze load, a shelf of other people’s cups was lost, and nobody could say whose mistake it was. It was the paper’s.',
-      'We wrote the first Kiln Queue for our own studio over a winter. It did one thing: it showed which shelves were taken, and by whom. Other studios asked for it, so we made it theirs too.',
+      'We wrote the first Kiln Queue for our own studio over a winter. It did one thing: it showed which shelves were taken, and by whom. Then we let the studio next door use it.',
       'It is still small on purpose. If a feature would not help somebody standing next to a hot kiln with clay on their hands, we leave it out.',
     ],
   },
@@ -124,6 +124,7 @@ export function AboutPage() {
           { label: 'Terms', href: '/terms' },
           { label: 'Status', href: '/status' },
         ]}
+        note="Kiln Queue and its story are invented for this page."
       />
     </div>
   )

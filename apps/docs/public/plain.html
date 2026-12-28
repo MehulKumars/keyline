@@ -11,6 +11,7 @@
   try { var saved = JSON.parse(localStorage.getItem('keyline-theme') || '{}').mode } catch (e) {}
   document.documentElement.classList.toggle('dark', saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
 </script>
+<link rel="stylesheet" href="plain/fonts.css">
 <link rel="stylesheet" href="plain/theme.css">
 <link rel="stylesheet" href="plain/base.css">
 <link rel="stylesheet" href="plain/classes.css">

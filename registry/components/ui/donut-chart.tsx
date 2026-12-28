@@ -1,3 +1,5 @@
+'use client'
+
 import { Pie, PieChart } from 'recharts'
 import { ChartContainer, ChartLegend, ChartTooltip, chartColor, formatValue } from '@/components/ui/chart'
 import { cn } from '@/lib/cn'
@@ -46,7 +48,7 @@ export function DonutChart({
               outerRadius="96%"
               startAngle={90}
               endAngle={-270}
-              stroke="var(--background)"
+              stroke="var(--surface)"
               strokeWidth={2}
               isAnimationActive={false}
             />

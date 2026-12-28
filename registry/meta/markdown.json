@@ -1,0 +1,18 @@
+{
+  "name": "markdown",
+  "title": "Markdown",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.",
+  "useWhen": ["Comments, notes, release notes and answers from a model", "Text that is stored as Markdown"],
+  "avoidWhen": [
+    "MDX or HTML you already turned into elements: use Prose",
+    "Someone has to write it: use Markdown editor"
+  ],
+  "rules": [
+    "Turn images off for text from strangers",
+    "Pass onSourceChange to let people tick tasks",
+    "Footnotes, reference links and HTML tags are not supported"
+  ],
+  "keywords": ["md", "gfm", "rich text", "render", "safe", "sanitize", "callout", "task list"]
+}

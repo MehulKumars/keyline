@@ -21,7 +21,8 @@ export function WithMark() {
     <SiteFooter
       closing={
         <div className="@container">
-          <p className="type-display text-[length:24cqw] leading-none">Lastrun</p>
+          {/* At this size the empty space inside the L shows, so the word moves left by that much. */}
+          <p className="type-display -ml-[0.07em] text-[length:24cqw] leading-none">Lastrun</p>
         </div>
       }
       links={[
