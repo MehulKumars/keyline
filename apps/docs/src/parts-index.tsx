@@ -2,6 +2,7 @@ import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { Kbd } from '@/components/ui/kbd'
 import { cn } from '@/lib/cn'
 import { kindTitle, type PartLine, parts, search, shelves } from './lib/catalog'
 
@@ -85,7 +86,7 @@ export function PartsIndex({ className, hotkey }: { className?: string; hotkey?:
           />
           {hotkey && !query && (
             <InputGroupAddon>
-              <kbd className="font-mono text-xs">/</kbd>
+              <Kbd>/</Kbd>
             </InputGroupAddon>
           )}
         </InputGroup>

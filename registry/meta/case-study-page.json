@@ -1,0 +1,15 @@
+{
+  "name": "case-study-page",
+  "title": "Case study page",
+  "kind": "page",
+  "group": "Showcase",
+  "theme": "primer",
+  "summary": "One project told through its decisions, each beside a picture that can be compared before and after.",
+  "useWhen": ["Showing how you work, for a portfolio", "A write-up of a redesign"],
+  "avoidWhen": ["Showing many projects: use Portfolio page", "A technical article: use Article page"],
+  "rules": [
+    "Two to four Case sections, one decision each",
+    "Say what did not work. It is the part people believe"
+  ],
+  "keywords": ["portfolio", "case study", "redesign", "project"]
+}

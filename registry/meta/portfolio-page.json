@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-page",
+  "title": "Portfolio page",
+  "kind": "page",
+  "group": "Showcase",
+  "theme": "primer",
+  "summary": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+  "useWhen": [
+    "The site of a developer, designer or game maker",
+    "PortfolioPage for tools and web work, GamePortfolioPage for anything visual"
+  ],
+  "avoidWhen": [
+    "A single project in depth: use Case study page",
+    "A page to print or attach: use Resume page",
+    "The site of one game: use Game page"
+  ],
+  "rules": [
+    "Replace the content object at the top, not the layout",
+    "Three to six projects. Leave weak ones out",
+    "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
+  ],
+  "keywords": ["portfolio", "personal site", "about", "freelance", "developer", "game developer"],
+  "files": ["components/pages/project-pictures.tsx", "components/pages/game-scenes.tsx"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "gallery",
+  "title": "Gallery",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers \"what does it really look like?\"",
+  "useWhen": ["Five to twelve pictures worth looking at: work, places, scenes from a game"],
+  "avoidWhen": [
+    "One strong picture: use Hero media",
+    "Before and after: use Compare",
+    "Files with names and dates: use Item or Data table"
+  ],
+  "rules": [
+    "One picture is large, and it is the best one",
+    "Every picture has a title that says what it shows",
+    "Give images width and height or an aspect class"
+  ],
+  "keywords": ["images", "photos", "lightbox", "portfolio", "screenshots", "grid"]
+}

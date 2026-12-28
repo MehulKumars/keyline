@@ -91,7 +91,7 @@ export function TableOfContents({
                   aria-current={item.id === active ? 'location' : undefined}
                   className={cn(
                     '-ml-px block border-transparent border-l-2 py-1.5 text-muted-foreground transition-colors duration-quick hover:text-foreground',
-                    'aria-[current=location]:border-brand aria-[current=location]:text-foreground',
+                    'aria-[current=location]:border-active aria-[current=location]:text-foreground',
                     item.level === 3 ? 'pl-7' : 'pl-3.5',
                   )}
                 >

@@ -1,0 +1,21 @@
+{
+  "name": "how-it-works",
+  "title": "How it works",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Real numbered steps on one line, each with a picture of what you see. Answers \"what do I have to do?\"",
+  "useWhen": [
+    "Setting up or using the thing takes two to five steps in a fixed order",
+    "People worry that starting is hard"
+  ],
+  "avoidWhen": [
+    "The points have no order: use Feature pair or Feature index",
+    "A task the person is doing right now: use Stepper",
+    "History or events in time: use Timeline"
+  ],
+  "rules": [
+    "Start each title with what the person does",
+    "Show the real command, screen or message in every picture"
+  ],
+  "keywords": ["steps", "process", "setup", "onboarding", "numbered"]
+}

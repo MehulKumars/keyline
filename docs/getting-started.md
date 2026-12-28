@@ -4,7 +4,18 @@ You need a React project with Tailwind 4. Keyline puts files into it: a theme, a
 
 ## Set up
 
-If the project has no `components.json` yet, make one. It tells the installer where your files live.
+Get Keyline once, then run its setup on your project. It works for Vite, Next, Astro and plain HTML.
+
+```bash
+git clone https://github.com/MehulKumars/keyline
+node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
+```
+
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds a `check-design` script that finds what breaks the design rules. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time: it keeps files you changed.
+
+## Set up by hand
+
+Use this instead when you only want the theme and the parts. If the project has no `components.json` yet, make one. It tells the installer where your files live.
 
 ```bash
 npx shadcn@latest init
@@ -54,11 +65,20 @@ document.documentElement.classList.toggle('dark')
 
 ## Build with Claude
 
-Say what you want, name Keyline, and name a theme:
+In Claude Code, add the plugin once. It brings a skill with the way of working, and a server that finds parts, gives themes and checks the result.
+
+```bash
+claude plugin marketplace add MehulKumars/keyline
+claude plugin install keyline@keyline
+```
+
+Any other agent that speaks MCP can start the same server with `node keyline/packages/mcp/dist/server.mjs`.
+
+Then say what you want, name Keyline, and name a theme:
 
 > Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
 
-Three files are there for it to read. [llms.txt](../llms.txt) lists every part in one line each. [catalog.json](../catalog.json) says when to use a part and when to use another one. [DESIGN.md](../DESIGN.md) holds the rules that keep a page from looking machine-made.
+Without the plugin, three files are there for it to read. [llms.txt](../llms.txt) lists every part in one line each. [catalog.json](../catalog.json) says when to use a part and when to use another one. [DESIGN.md](../DESIGN.md) holds the rules that keep a page from looking machine-made.
 
 ## When something looks wrong
 

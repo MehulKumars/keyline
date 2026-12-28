@@ -1,0 +1,292 @@
+# Keyline
+
+A design system and React parts library, made so that people and AI agents can build good interfaces quickly. This file is for agents that work in this repository. Projects that use Keyline get their own short section, written by `packages/setup`.
+
+## Before you build interface
+
+1. Look in the index at the end of this file. If a part exists, use it. If it nearly fits, pass `className` or compose it.
+2. Read `DESIGN.md` once per session. It is short, and every rule has a reason.
+3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
+4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
+
+## What is where
+
+| Path | What it is |
+|---|---|
+| `DESIGN.md` | The rules for how things look, move and read |
+| `packages/tokens/src/themes.ts` | The themes. About 20 decisions each. Everything else is worked out from them |
+| `registry/components`, `registry/lib` | The parts people copy into projects |
+| `registry/demos/<name>.tsx` | Each part in real situations. Docs and tests use the same file |
+| `registry/meta/<name>.json` | When to use it, when not, rules, search words |
+| `packages/check` | The design checker, also as one file: `packages/check/dist/check.mjs` |
+| `packages/mcp` | The MCP server, also as one file: `packages/mcp/dist/server.mjs` |
+| `skills/keyline`, `.claude-plugin` | The skill and the plugin that carry all this into other projects |
+| `apps/docs` | The website. `/bench/<name>` shows one part on an empty page |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm check` | Everything CI runs: generate, lint, types, tests |
+| `pnpm generate` | Rebuilds every generated file |
+| `pnpm format` | Fixes formatting |
+| `pnpm check-design [paths]` | Finds what breaks `DESIGN.md`. `--rules` lists the rules |
+| `pnpm shot <names>` | Pictures of parts in `shots/`. Add `--themes all`, `--width 390`, `--click "Label"` |
+| `pnpm dev` | The website, with live reload |
+
+## Rules that are easy to miss
+
+- Never edit a generated file: `registry.json`, `catalog.json`, `llms.txt`, `registry/items.gen.json`, anything in `packages/*/dist`, or the index below. Change the source and run `pnpm generate`. CI fails when they are out of date.
+- Colours, sizes, radii, shadows and durations come from tokens. Tailwind's own colours do not exist here, so `bg-indigo-500` draws nothing.
+- Behaviour comes from Base UI (`@base-ui/react`), composed with `render={<Button />}`. There is no Radix and no `asChild`.
+- Import with `@/` only: `@/components/ui/button`, `@/lib/cn`.
+- Icons come from `@phosphor-icons/react`, and their names end in `Icon`.
+- Do not add a package without a reason in the pull request.
+- Demo text is specific and believable. No invented customers, numbers or praise.
+
+## Common jobs
+
+**Add a part.** Follow `docs/building-parts.md`: three files (component, demo, meta), then `pnpm generate`. The index, the search, the registry and the docs pick it up by themselves.
+
+**Change how everything looks.** Change the theme in `packages/tokens/src/themes.ts`, not the parts. If a part looks wrong in only one theme, the part has a fixed value that should be a token.
+
+**Add a rule.** If a machine can check it, add it to `packages/check/src/rules.ts` with snippets it must catch and snippets it must leave alone in `tests/check-design.test.ts`. Run it on `registry` before you trust it.
+
+**Fix something the checker says wrongly.** Fix the rule. Use `// design-ok: reason` only when the line is a real exception.
+
+## Git
+
+One branch and one pull request for each feature, then merge. Never commit to `main` directly. Small commits, each with a plain sentence that says what changed. The author is Mehul Kumar, as set in the repository, with no tool names in commits or pull requests.
+
+## Parts
+
+<!-- parts:start -->
+### Components
+
+**Actions**
+- `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+
+**Brand**
+- `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
+
+**Charts**
+- `area-chart`: A total over time, optionally stacked into what it is made of.
+- `bar-chart`: Amounts across categories or periods, side by side or stacked.
+- `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- `donut-chart`: Shares of one total, with the total in the middle.
+- `heatmap`: Activity per day as a calendar of weeks.
+- `line-chart`: Change over time for up to five series.
+- `sparkline`: A tiny line of a series with a hover readout, drawn without a chart library.
+
+**Data**
+- `data-table`: A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
+- `item`: A list row with media, title, description, meta and actions.
+- `stat`: One figure with its label, what changed and an optional sparkline.
+- `stepper`: Where the person is in a short series of steps, across or down.
+- `table`: Semantic table parts with a sticky header and right aligned numbers.
+- `timeline`: Events in order, with time, icon and detail.
+- `tree`: A file tree with full keyboard support.
+
+**Display**
+- `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
+- `badge`: A short label for a state or a count, quiet by default, in six tones.
+- `card`: A panel with header, action, content and footer for one thing that stands on its own.
+- `code-block`: Source with a filename, copy, wrap toggle and marked lines.
+- `copy-button`: Copies a value, turns into a tick and tells screen readers.
+- `description-list`: Names and values of one record, as rows or a grid.
+- `loop-video`: A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.
+- `prose`: Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
+- `separator`: A hairline between groups, across or down.
+
+**Feedback**
+- `alert`: A callout in the page for information, success, warnings and errors, with actions.
+- `empty`: The state of a list or screen with nothing in it: what will be here and the first step.
+- `meter`: How much of a fixed amount is in use, turning amber then red with words.
+- `progress`: A bar for how far a task has got, with an unknown-length state.
+- `skeleton`: Grey shapes with a shimmer that hold the layout while content loads.
+- `spinner`: A small ring for short waits of unknown length.
+
+**Forms**
+- `calendar`: A month of days that picks one date or a range, with full keyboard support.
+- `checkbox`: A tick box for yes or no, with a mixed state.
+- `combobox`: A searchable list for one choice or several shown as chips.
+- `date-picker`: A date field that takes typed text or a pick from a calendar.
+- `field`: A label, help text and error around one control, plus field sets for related ones.
+- `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
+- `form`: A form that names each problem under its field and focuses the first after submit.
+- `input`: A single line of text.
+- `input-group`: An input with an icon, unit or button inside one outline.
+- `label`: The words that name a control outside a Field.
+- `number-field`: An exact number with step buttons and a label you can drag.
+- `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
+- `password-field`: A password box with show and hide, and an optional length and variety hint.
+- `radio-group`: One choice out of a few, as plain radios or cards.
+- `select`: Pick one from a short known list that opens on click.
+- `slider`: Drag to set a rough number or a range.
+- `switch`: An on or off setting that applies immediately.
+- `textarea`: Several lines of text in a box that grows as you type.
+- `toggle`: A button that stays pressed.
+- `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+
+**Navigation**
+- `accordion`: Headings that open to show their answer.
+- `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
+- `collapsible`: One block that can be shown or hidden.
+- `command`: A search box over actions, inline or as a Ctrl K palette.
+- `kbd`: A keyboard key, drawn as a key.
+- `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+- `navigation-menu`: A site header menu whose panel changes size as you move between items.
+- `pagination`: Page numbers with previous and next, shortened on phones.
+- `scroll-area`: A scrolling box with a thin bar that appears when needed.
+- `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
+- `tabs`: Switches between a few views of the same thing, with an indicator that slides.
+- `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
+
+**Overlays**
+- `alert-dialog`: A confirmation that must be answered before anything is lost.
+- `context-menu`: The right-click or long-press menu of an object.
+- `dialog`: A window over the page for one short decision or form. Traps focus and closes with Escape.
+- `drawer`: A bottom sheet for phones with a handle, drag to dismiss and snap points.
+- `dropdown-menu`: A list of actions or view settings under a button, with shortcuts, ticks and submenus.
+- `popover`: A small floating panel tied to the button that opened it.
+- `preview-card`: A peek at where a link goes, shown on hover.
+- `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
+- `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
+- `tooltip`: A short label that appears on hover or keyboard focus.
+
+### Motion
+
+**Lists**
+- `expand-card`: A list item grows into its own detail view and shrinks back to its place. Escape closes it.
+- `presence-list`: A list where items arrive, leave and close the gap, so a change is easy to follow.
+- `reorder-list`: A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
+
+**Pictures and pages**
+- `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
+- `scroll-progress`: A thin line at the top that shows how much of an article is read.
+- `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
+
+**Rare moments**
+- `confetti`: A short handful of paper trimmings in the colours of the theme, for one real success.
+- `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+
+**State changes**
+- `auto-height`: A box that follows the height of its content smoothly when the content changes.
+- `hold-button`: Runs only after being held down for a second, with a fill that shows how far you are.
+- `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
+- `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
+- `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
+
+### Backgrounds
+
+**Drawn**
+- `contours`: Height lines of an invented landscape, like on a walking map. Every seed is another place.
+- `crop-marks`: What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
+- `dimensions`: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+- `hatching`: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
+- `keylines`: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
+
+**Surfaces**
+- `relief`: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+
+### Illustrations
+
+**Empty**
+- `empty-folder`: An open folder, and a moth flying out of it.
+- `empty-inbox`: A letter tray with nothing in it but a bird on top.
+- `first-project`: A sheet of paper with the first line on it and a pencil.
+- `no-results`: A magnifying glass next to a dashed outline of what is not there.
+
+**Good moments**
+- `all-done`: A finished list with a round stamp on it.
+
+**System**
+- `locked`: A closed padlock.
+- `not-found`: A signpost whose two signs are blank.
+- `offline`: A plug and a socket that are not connected.
+- `something-broke`: A pencil snapped in two.
+- `under-repair`: A striped barrier with two lamps.
+
+### Blocks (page sections)
+
+**Reading**
+- `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- `changelog-entry`: One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- `docs-layout`: Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+
+**Showcase**
+- `case-section`: One decision told as problem, choice and result, beside a picture that can be compared before and after. Answers: how does this person think?
+- `contact-panel`: One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?
+- `experience-list`: Jobs or studies with the years in one column. Answers: where has this person learned their trade?
+- `person-intro`: Who someone is and what they make, as one large sentence, with availability and how to reach them. Answers: is this the person I need, and are they free?
+- `project-grid`: Work as pictures of uneven sizes, with a name under each. Answers: what does the work look like?
+- `project-hero`: The finished thing, large and first, with its name and the facts under it. Answers: what is this, and what was your part in it?
+- `project-index`: Projects as a list of large names, with the picture of the one you point at beside it. Answers: what has this person made, and which one do I open?
+
+**Sign in**
+- `onboarding-steps`: A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+- `reset-password`: Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+- `sign-in`: Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+- `sign-up`: An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+- `verify-code`: Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
+
+**Site**
+- `announcement-bar`: One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
+- `closing-action`: The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
+- `comparison`: A table that sets your product against the way people do it today. The first column stays put on phones. Answers "why would I change?"
+- `feature-index`: Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
+- `feature-pair`: One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
+- `feature-story`: One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers "how would this go for me?"
+- `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
+- `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
+- `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
+- `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
+- `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
+- `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
+- `questions`: Questions on the right, title and a way to ask the rest on the left. Answers "what about my case?"
+- `quote`: One quote, set large, with who said it. Answers "does someone like me use this?"
+- `site-footer`: The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
+- `site-header`: The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
+- `specs`: Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
+- `team`: A list of the people, with large names, what they do and what to ask them. Answers "who will I be dealing with?"
+
+### Pages (whole screens)
+
+**Reading**
+- `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- `docs-page`: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+
+**Showcase**
+- `case-study-page`: One project told through its decisions, each beside a picture that can be compared before and after.
+- `open-source-page`: The front page of a repository: one line on what it does, the install command, and the tool working right there.
+- `portfolio-page`: A personal site in two forms: one for work told in words, one for games and films that have to be seen.
+- `resume-page`: A résumé on the web that prints cleanly on one A4 page, black on white in every theme.
+
+**Sign in**
+- `sign-in-page`: The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
+
+### Hooks
+
+**Hooks**
+- `use-box`: The width, height and corner radius of an element, kept up to date.
+- `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
+
+### Helpers
+
+**Helpers**
+- `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
+- `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
+- `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+
+**Overlays**
+- `menu-styles`: Class names shared by the dropdown and context menus.
+<!-- parts:end -->

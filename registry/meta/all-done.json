@@ -1,0 +1,18 @@
+{
+  "name": "all-done",
+  "title": "All done",
+  "kind": "illustration",
+  "group": "Good moments",
+  "summary": "A finished list with a round stamp on it.",
+  "useWhen": ["The end of a real piece of work: a checklist, a course, a review"],
+  "avoidWhen": [
+    "Saving or sending something small: use Toast",
+    "An empty list nobody worked on: use Empty inbox"
+  ],
+  "rules": [
+    "Between 96 and 320 pixels wide, set with a width class such as w-24",
+    "Put it straight into Empty, not into EmptyMedia, which is for icons",
+    "One illustration per screen"
+  ],
+  "keywords": ["success", "complete", "finished", "checklist"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "open-source-page",
+  "title": "Open source page",
+  "kind": "page",
+  "group": "Showcase",
+  "theme": "enamel",
+  "summary": "The front page of a repository: one line on what it does, the install command, and the tool working right there.",
+  "useWhen": [
+    "The site of a library, command line tool or small app",
+    "A project that can show itself in the browser"
+  ],
+  "avoidWhen": ["Docs: use Docs page", "A paid product with plans: use a landing page"],
+  "rules": [
+    "Drawn for the Enamel theme. It has the one full brand band a site gets",
+    "The proof must be real: run the tool or a small version of it, not a recording of it",
+    "No download counts or stars unless they are read live"
+  ],
+  "keywords": ["repository", "github", "library", "cli", "launch", "install"]
+}

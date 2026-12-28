@@ -73,6 +73,8 @@ for (const name of positionals.length ? positionals : ['']) {
       await page.goto(`http://localhost:${port}${values.path ?? `/bench/${name}`}?${query}`, {
         waitUntil: 'networkidle',
       })
+      if (!values.path)
+        await page.locator('[data-demo] > *').first().waitFor({ state: 'attached', timeout: 30_000 })
       await page.evaluate(() => document.fonts.ready)
       if (values.click) await page.getByRole('button', { name: values.click }).first().click()
       if (values.hover) await page.getByText(values.hover).first().hover()

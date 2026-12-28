@@ -1,0 +1,19 @@
+{
+  "name": "pricing",
+  "title": "Pricing",
+  "kind": "block",
+  "group": "Site",
+  "summary": "Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers \"what will it cost me in the end?\"",
+  "useWhen": ["One to four plans with prices you can publish"],
+  "avoidWhen": [
+    "Against other products: use Comparison",
+    "The price depends on use: put a slider and a sum on the page with Slider and Number field"
+  ],
+  "rules": [
+    "One plan has the primary button, the others outline",
+    "List every extra cost under Not included",
+    "No \"most popular\" mark unless it is true and you can show it",
+    "Leave yearly out when there is no yearly price"
+  ],
+  "keywords": ["plans", "price", "subscription", "tiers", "billing"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "contact-panel",
+  "title": "Contact panel",
+  "kind": "block",
+  "group": "Showcase",
+  "summary": "One address set large, what to write, when an answer comes, and the time where you are. Answers: how do I reach you, and when will I hear back?",
+  "useWhen": ["The end of a portfolio or a small studio site"],
+  "avoidWhen": ["Support with categories: use Form", "A sign-up: use a closing action block"],
+  "rules": [
+    "One main way in. The rest goes in the list with what it is for",
+    "Promise only the answer time you keep"
+  ],
+  "keywords": ["email", "contact", "hire", "reach"]
+}

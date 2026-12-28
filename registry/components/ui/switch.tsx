@@ -19,7 +19,7 @@ export function Switch({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="size-4 rounded-full bg-white shadow-xs transition-[translate] duration-quick ease-out data-checked:translate-x-4 motion-reduce:transition-none"
+        className="size-4 rounded-full bg-background shadow-xs data-checked:bg-active-foreground dark:not-data-checked:bg-foreground transition-[translate] duration-quick ease-out data-checked:translate-x-4 motion-reduce:transition-none"
       />
     </SwitchPrimitive.Root>
   )

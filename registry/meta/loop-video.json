@@ -1,0 +1,20 @@
+{
+  "name": "loop-video",
+  "title": "Loop video",
+  "kind": "ui",
+  "group": "Display",
+  "summary": "A silent clip that repeats, plays only while on screen, can be stopped, and stays still for people who asked for less movement.",
+  "useWhen": [
+    "Showing how something moves in a few seconds: a game, an interaction, a product",
+    "Moving pictures inside Project grid, Project index or a hero"
+  ],
+  "avoidWhen": [
+    "Video with sound or a story: use a normal video with controls",
+    "Movement you can draw: use CSS or an illustration"
+  ],
+  "rules": [
+    "Keep clips under ten seconds and two megabytes",
+    "The label says what happens, not what the file is"
+  ],
+  "keywords": ["gif", "clip", "autoplay", "background video", "media"]
+}
