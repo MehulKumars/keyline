@@ -1,0 +1,21 @@
+{
+  "name": "button",
+  "title": "Button",
+  "kind": "ui",
+  "group": "Actions",
+  "summary": "Starts an action. Seven variants, six sizes, and a loading state that keeps its width.",
+  "useWhen": [
+    "The click does something: save, send, open a dialog",
+    "Pass render={<a href=…/>} with nativeButton={false} when it goes to another page but must look like a button"
+  ],
+  "avoidWhen": [
+    "Moving between pages inside text: use a normal link",
+    "Switching something on or off: use Switch or Toggle"
+  ],
+  "rules": [
+    "One primary button per view",
+    "Label says what happens: Save changes, not Submit",
+    "Icon-only buttons need aria-label"
+  ],
+  "keywords": ["cta", "submit", "action", "link button"]
+}

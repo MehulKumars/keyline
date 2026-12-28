@@ -1,0 +1,14 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "kind": "ui",
+  "group": "Feedback",
+  "summary": "A small ring for short waits of unknown length.",
+  "useWhen": ["Inside a button or field while a request runs"],
+  "avoidWhen": ["Loading a page or list: use Skeleton", "Progress can be measured: use Progress"],
+  "rules": [
+    "Wait 200ms before showing it so fast answers do not flash",
+    "Put aria-busy on the thing that is loading"
+  ],
+  "keywords": ["loader", "loading", "busy"]
+}

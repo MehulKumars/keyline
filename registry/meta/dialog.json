@@ -1,0 +1,15 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "A window over the page for one short decision or form. Traps focus and closes with Escape.",
+  "useWhen": ["A short task that needs an answer before going on", "Forms with up to about five fields"],
+  "avoidWhen": [
+    "Destructive confirmation: use Alert dialog",
+    "Long or many-step content: use a page or Sheet",
+    "Showing that something worked: use Toast"
+  ],
+  "rules": ["Always include DialogTitle", "The main button repeats the verb of the trigger"],
+  "keywords": ["modal", "popup", "confirm", "window"]
+}

@@ -1,0 +1,246 @@
+{
+  "themes": [
+    {
+      "id": "primer",
+      "title": "Primer",
+      "look": "White surfaces, ink buttons and a deep evergreen that only marks what is active.",
+      "goodFor": "The safe start: product sites, web apps, developer tools, anything without a brand yet.",
+      "notFor": "Products that need to be loud in the first second.",
+      "leads": "light"
+    },
+    {
+      "id": "chalkline",
+      "title": "Chalkline",
+      "look": "Compact and blue, with tight corners and visible lines.",
+      "goodFor": "Dense tools people keep open all day: dashboards, admin panels, monitors, editors.",
+      "notFor": "Marketing pages that need air.",
+      "leads": "light"
+    },
+    {
+      "id": "folio",
+      "title": "Folio",
+      "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
+      "goodFor": "Reading: courses, docs, blogs, case studies, long explanations.",
+      "notFor": "Data tables and settings screens.",
+      "leads": "light"
+    },
+    {
+      "id": "enamel",
+      "title": "Enamel",
+      "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
+      "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
+      "notFor": "Calm products, health, finance.",
+      "leads": "light"
+    },
+    {
+      "id": "lino",
+      "title": "Lino",
+      "look": "Soft, round and berry coloured, with panels that float.",
+      "goodFor": "Phone apps and friendly consumer products.",
+      "notFor": "Developer tools and dense data.",
+      "leads": "light"
+    },
+    {
+      "id": "nightshift",
+      "title": "Nightshift",
+      "look": "Cold slate in the dark with one pale ice light. Tall, narrow headlines.",
+      "goodFor": "Games, films, music and media sites where pictures and video do the talking.",
+      "notFor": "Text-heavy pages read in daylight.",
+      "leads": "dark"
+    }
+  ],
+  "parts": [
+    {
+      "name": "button",
+      "title": "Button",
+      "kind": "ui",
+      "group": "Actions",
+      "summary": "Starts an action. Seven variants, six sizes, and a loading state that keeps its width.",
+      "useWhen": [
+        "The click does something: save, send, open a dialog",
+        "Pass render={<a href=…/>} with nativeButton={false} when it goes to another page but must look like a button"
+      ],
+      "avoidWhen": [
+        "Moving between pages inside text: use a normal link",
+        "Switching something on or off: use Switch or Toggle"
+      ],
+      "rules": [
+        "One primary button per view",
+        "Label says what happens: Save changes, not Submit",
+        "Icon-only buttons need aria-label"
+      ],
+      "keywords": [
+        "cta",
+        "submit",
+        "action",
+        "link button"
+      ],
+      "source": "registry/components/ui/button.tsx",
+      "demo": "registry/demos/button.tsx",
+      "demos": [
+        "Variants",
+        "Sizes",
+        "Loading"
+      ],
+      "exports": [
+        "buttonVariants",
+        "Button"
+      ],
+      "needs": [
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "kind": "ui",
+      "group": "Feedback",
+      "summary": "A small ring for short waits of unknown length.",
+      "useWhen": [
+        "Inside a button or field while a request runs"
+      ],
+      "avoidWhen": [
+        "Loading a page or list: use Skeleton",
+        "Progress can be measured: use Progress"
+      ],
+      "rules": [
+        "Wait 200ms before showing it so fast answers do not flash",
+        "Put aria-busy on the thing that is loading"
+      ],
+      "keywords": [
+        "loader",
+        "loading",
+        "busy"
+      ],
+      "source": "registry/components/ui/spinner.tsx",
+      "demo": "registry/demos/spinner.tsx",
+      "demos": [
+        "Sizes"
+      ],
+      "exports": [
+        "Spinner"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A window over the page for one short decision or form. Traps focus and closes with Escape.",
+      "useWhen": [
+        "A short task that needs an answer before going on",
+        "Forms with up to about five fields"
+      ],
+      "avoidWhen": [
+        "Destructive confirmation: use Alert dialog",
+        "Long or many-step content: use a page or Sheet",
+        "Showing that something worked: use Toast"
+      ],
+      "rules": [
+        "Always include DialogTitle",
+        "The main button repeats the verb of the trigger"
+      ],
+      "keywords": [
+        "modal",
+        "popup",
+        "confirm",
+        "window"
+      ],
+      "source": "registry/components/ui/dialog.tsx",
+      "demo": "registry/demos/dialog.tsx",
+      "demos": [
+        "Confirm"
+      ],
+      "exports": [
+        "Dialog",
+        "DialogTrigger",
+        "DialogClose",
+        "createDialogHandle",
+        "DialogContent",
+        "DialogHeader",
+        "DialogTitle",
+        "DialogDescription",
+        "DialogFooter"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "cn",
+      "title": "cn",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Joins class names, later ones win. Knows Millwork's own utilities.",
+      "useWhen": [
+        "Every component that accepts className"
+      ],
+      "avoidWhen": [
+        "The class list never changes"
+      ],
+      "keywords": [
+        "classnames",
+        "tailwind-merge"
+      ],
+      "source": "registry/lib/cn.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "cn"
+      ],
+      "needs": [],
+      "packages": [
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "motion",
+      "title": "Motion presets",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Shared easings, springs, enter and exit timings, and a capped stagger for Motion.",
+      "useWhen": [
+        "Any animation written with motion/react"
+      ],
+      "avoidWhen": [
+        "Hover and press feedback: use the pressable and duration-* utilities"
+      ],
+      "keywords": [
+        "spring",
+        "easing",
+        "transition",
+        "variants"
+      ],
+      "source": "registry/lib/motion.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "ease",
+        "spring",
+        "enter",
+        "exit",
+        "stagger",
+        "rise"
+      ],
+      "needs": [],
+      "packages": [
+        "motion"
+      ]
+    }
+  ]
+}
