@@ -440,18 +440,21 @@ export function BoatScene(props: SceneProps) {
       />
       <path d={swell(500, 26, 0)} style={tone(14)} />
       <path d={swell(560, 34, 90)} style={tone(10)} />
-      <g className="[transform-box:fill-box] [transform-origin:50%_100%] motion-safe:animate-[kl-bob_4s_ease-in-out_infinite_alternate]">
-        <path d="M590 560H850L812 632H636Z" style={tone(1)} />
-        <path
-          d="M700 560V400M700 416L800 540H700ZM692 430L630 540H692Z"
-          style={{ ...tone(38), stroke: 'var(--background)', strokeWidth: 5 }}
-        />
-        <circle cx="846" cy="536" r="170" fill={`url(#${id}b)`} />
-        <circle cx="846" cy="536" r="9" className="fill-brand" />
+      {/* Right of the middle, so a title on the left does not run into the bow. */}
+      <g transform="translate(120)">
+        <g className="[transform-box:fill-box] [transform-origin:50%_100%] motion-safe:animate-[kl-bob_4s_ease-in-out_infinite_alternate]">
+          <path d="M590 560H850L812 632H636Z" style={tone(1)} />
+          <path
+            d="M700 560V400M700 416L800 540H700ZM692 430L630 540H692Z"
+            style={{ ...tone(38), stroke: 'var(--background)', strokeWidth: 5 }}
+          />
+          <circle cx="846" cy="536" r="170" fill={`url(#${id}b)`} />
+          <circle cx="846" cy="536" r="9" className="fill-brand" />
+        </g>
       </g>
       <path d={swell(640, 40, 30)} style={tone(7)} />
       <path
-        d="M800 690H900M820 720H884M770 756H930M836 790H872"
+        d="M920 690H1020M940 720H1004M890 756H1050M956 790H992"
         className="stroke-brand"
         strokeWidth="6"
         strokeLinecap="round"

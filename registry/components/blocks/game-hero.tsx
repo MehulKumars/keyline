@@ -110,7 +110,7 @@ export function GameHero({
         <div>
           <h1 className={cn('type-display text-6xl', logo && 'sr-only')}>{title}</h1>
           {logo}
-          <p className="mt-4 max-w-[34ch] text-xl">{line}</p>
+          <p className="mt-4 max-w-[34ch] text-balance text-xl">{line}</p>
           {trailer && (
             <Dialog>
               <DialogTrigger render={<Button variant="secondary" size="lg" className="mt-6" />}>
