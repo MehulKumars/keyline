@@ -4932,6 +4932,110 @@
       ]
     },
     {
+      "name": "comparison",
+      "type": "registry:block",
+      "title": "Comparison",
+      "description": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/table"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/comparison.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/comparison.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-index",
+      "type": "registry:block",
+      "title": "Feature index",
+      "description": "Every feature as a dense list in groups, one line each. Answers \"does it have the thing I need?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/feature-index.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-index.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-pair",
+      "type": "registry:block",
+      "title": "Feature pair",
+      "description": "One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers \"what is the main thing, and what else comes with it?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/feature-pair.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-pair.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-story",
+      "type": "registry:block",
+      "title": "Feature story",
+      "description": "One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers \"how would this go for me?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/feature-story.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/feature-story.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "type": "registry:block",
+      "title": "Gallery",
+      "description": "Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers \"what does it really look like?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/gallery.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero-demo",
       "type": "registry:block",
       "title": "Hero demo",
@@ -4989,6 +5093,133 @@
       ]
     },
     {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it works",
+      "description": "Real numbered steps on one line, each with a picture of what you see. Answers \"what do I have to do?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/how-it-works.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-row",
+      "type": "registry:block",
+      "title": "Logo row",
+      "description": "Names or marks in one quiet, static row with a line that says what they have to do with you. Answers \"does it work with what I have?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        ", "
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/logo-row.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/logo-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:block",
+      "title": "Newsletter",
+      "description": "One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers \"how do I hear more without signing up?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/form",
+        "MehulKumars/keyline/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/newsletter.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:block",
+      "title": "Pricing",
+      "description": "Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers \"what will it cost me in the end?\"",
+      "categories": [
+        "site"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/table",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/pricing.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/pricing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questions",
+      "type": "registry:block",
+      "title": "Questions",
+      "description": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/accordion",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/questions.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/questions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote",
+      "type": "registry:block",
+      "title": "Quote",
+      "description": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/quote.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/quote.tsx"
+        }
+      ]
+    },
+    {
       "name": "site-footer",
       "type": "registry:block",
       "title": "Site footer",
@@ -5029,6 +5260,44 @@
           "path": "registry/components/blocks/site-header.tsx",
           "type": "registry:component",
           "target": "@components/blocks/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "specs",
+      "type": "registry:block",
+      "title": "Specs",
+      "description": "Facts as a two-column table of names and values, under a drawing if there is one. Answers \"will it fit, and what does it need?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/specs.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/specs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "type": "registry:block",
+      "title": "Team",
+      "description": "A list of the people, with large names, what they do and what to ask them. Answers \"who will I be dealing with?\"",
+      "categories": [
+        "site"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/team.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/team.tsx"
         }
       ]
     },
