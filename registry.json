@@ -8977,9 +8977,6 @@
       "categories": [
         "app"
       ],
-      "dependencies": [
-        " | "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
