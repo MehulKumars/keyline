@@ -11,7 +11,7 @@ import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { RadioCard, RadioGroup } from '@/components/ui/radio-group'
 import { cn } from '@/lib/cn'
-import { money } from '@/lib/money'
+import { addUp, money } from '@/lib/money'
 
 export interface DeliveryWay {
   value: string
@@ -77,7 +77,8 @@ export function Checkout({
   const [problem, setProblem] = useState<string>()
   const show = (amount: number) => (amount === 0 ? 'Free' : money(amount, currency, locale))
   const delivery = deliveries.find((d) => d.value === way)
-  const total = basketTotal(lines) + (delivery?.price ?? 0)
+  const goods = basketTotal(lines, currency)
+  const total = addUp([goods, delivery?.price ?? 0], currency)
   const count = lines.reduce((sum, l) => sum + l.quantity, 0)
 
   const summary = (
@@ -103,7 +104,7 @@ export function Checkout({
       </ul>
       <dl className="grid grid-cols-[1fr_auto] gap-y-1.5 border-t pt-4 text-sm tabular-nums">
         <dt className="text-muted-foreground">Goods</dt>
-        <dd className="text-right">{show(basketTotal(lines))}</dd>
+        <dd className="text-right">{show(goods)}</dd>
         <dt className="text-muted-foreground">{delivery?.label ?? 'Delivery'}</dt>
         <dd className="text-right">{show(delivery?.price ?? 0)}</dd>
         <dt className="pt-1 font-semibold text-lg">Total</dt>

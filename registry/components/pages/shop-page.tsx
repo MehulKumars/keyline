@@ -26,6 +26,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { DescriptionItem, DescriptionList } from '@/components/ui/description-list'
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Toaster } from '@/components/ui/toast'
+import { addUp } from '@/lib/money'
 
 /** Replace all of this with your own. */
 const content = {
@@ -150,7 +151,7 @@ export function ShopPage() {
               id,
               name: hook.name,
               detail: labels.map((v) => v?.label).join(', '),
-              price: hook.price + extra,
+              price: addUp([hook.price, extra]),
               quantity,
               media: <CoatHook finish={choice.finish === 'painted' ? 'painted' : 'raw'} />,
             },
