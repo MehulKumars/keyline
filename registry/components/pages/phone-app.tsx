@@ -181,13 +181,13 @@ function Table({ dinner, onPick }: { dinner: Dinner; onPick?: (dish: Dish) => vo
                   size="icon"
                   variant="outline"
                   aria-label={`Bring ${dish.wish.toLowerCase()}`}
-                  className="size-10 rounded-full border-brand-line border-dashed text-brand-text"
+                  className="size-10 rounded-full border-input border-dashed text-brand-text"
                   onClick={() => onPick(dish)}
                 >
                   <PlusIcon weight="bold" />
                 </Button>
               ) : (
-                <span className="block size-10 rounded-full border-2 border-brand-line border-dashed bg-background" />
+                <span className="block size-10 rounded-full border-2 border-input border-dashed bg-background" />
               )}
             </li>
           )
@@ -328,7 +328,7 @@ function DinnerDetail({
               ) : (
                 <span
                   aria-hidden
-                  className="size-10 shrink-0 rounded-full border-2 border-brand-line border-dashed"
+                  className="size-10 shrink-0 rounded-full border-2 border-input border-dashed"
                 />
               )}
               <span className="grid min-w-0 flex-1">

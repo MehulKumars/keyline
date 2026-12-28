@@ -228,7 +228,7 @@ export function SignInPage({
                               {gaps.map(([a, b]) => (
                                 <span
                                   key={a}
-                                  className="absolute inset-y-0 flex items-center overflow-hidden rounded-sm border border-brand-line bg-background px-2 font-medium text-brand-text text-xs"
+                                  className="absolute inset-y-0 flex items-center overflow-hidden rounded-sm border border-border-strong bg-background px-2 font-medium text-brand-text text-xs"
                                   style={{ left: share(a), right: `calc(100% - ${share(b)} + 2px)` }}
                                 >
                                   {b - a >= 1 && <span className="truncate">Free</span>}
