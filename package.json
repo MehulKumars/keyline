@@ -23,7 +23,7 @@
     "check-design": "node packages/check/bin/check.ts",
     "shot": "node scripts/shot.ts",
     "pictures": "node scripts/pictures.ts",
-    "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test && pnpm check-design registry apps/docs/src"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
