@@ -1,0 +1,18 @@
+{
+  "name": "board",
+  "title": "Board",
+  "kind": "block",
+  "group": "App",
+  "summary": "Columns of cards that move by dragging, with the keyboard or through a menu. Answers \"what stage is everything in, and what is stuck?\"",
+  "useWhen": ["Work that goes through three to six stages", "People move things themselves"],
+  "avoidWhen": [
+    "More than about 50 cards in a column: use Filter bar with a list",
+    "Order matters more than stage: use a sorted list",
+    "Dates matter most: use Calendar"
+  ],
+  "rules": [
+    "Keep the result of onMove in your state with moveCard",
+    "Set a limit only where the team agreed on one"
+  ],
+  "keywords": ["kanban", "drag and drop", "columns", "trello", "stages", "pipeline"]
+}

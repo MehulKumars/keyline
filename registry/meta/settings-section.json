@@ -1,0 +1,18 @@
+{
+  "name": "settings-section",
+  "title": "Settings section",
+  "kind": "block",
+  "group": "App",
+  "summary": "Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers \"how do I change this, and is it saved?\"",
+  "useWhen": ["Settings pages with a few topics", "Changes that should be saved together"],
+  "avoidWhen": [
+    "One switch that works at once: use Switch",
+    "A short form in a window: use Dialog with Form",
+    "Deleting things: use Danger zone"
+  ],
+  "rules": [
+    "Use useDraft to keep edits apart from saved values",
+    "Write under each setting what it changes for whom"
+  ],
+  "keywords": ["preferences", "options", "save bar", "unsaved changes", "dirty state"]
+}

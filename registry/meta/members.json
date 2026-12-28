@@ -1,0 +1,14 @@
+{
+  "name": "members",
+  "title": "Members",
+  "kind": "block",
+  "group": "App",
+  "summary": "People with access, their roles, open invitations and a window to invite more. Answers \"who can see this, and who can change it?\"",
+  "useWhen": ["Team or workspace settings"],
+  "avoidWhen": [
+    "Sharing one document with a link: use Dialog with Field",
+    "A public list of people: use Item"
+  ],
+  "rules": ["Say what each role may do", "Explain a locked role instead of hiding it"],
+  "keywords": ["team", "users", "roles", "invite", "permissions", "seats"]
+}
