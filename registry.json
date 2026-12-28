@@ -4560,6 +4560,150 @@
       ]
     },
     {
+      "name": "contours",
+      "type": "registry:component",
+      "title": "Contours",
+      "description": "Height lines of an invented landscape, like on a walking map. Every seed is another place.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/contours.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/contours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crop-marks",
+      "type": "registry:component",
+      "title": "Crop marks",
+      "description": "What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.",
+      "categories": [
+        "drawn"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/crop-marks.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/crop-marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dimensions",
+      "type": "registry:component",
+      "title": "Dimensions",
+      "description": "Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.",
+      "categories": [
+        "drawn"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/dimensions.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/dimensions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hatching",
+      "type": "registry:component",
+      "title": "Hatching",
+      "description": "The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/hatching.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/hatching.tsx"
+        }
+      ]
+    },
+    {
+      "name": "keylines",
+      "type": "registry:component",
+      "title": "Keylines",
+      "description": "Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/keylines.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/keylines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "relief",
+      "type": "registry:component",
+      "title": "Relief",
+      "description": "Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.",
+      "categories": [
+        "surfaces"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/relief.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/relief.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-box",
+      "type": "registry:hook",
+      "title": "useBox",
+      "description": "The width, height and corner radius of an element, kept up to date.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-box.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-box.ts"
+        }
+      ]
+    },
+    {
       "name": "use-theme",
       "type": "registry:hook",
       "title": "useTheme",
@@ -4611,6 +4755,25 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface",
+      "type": "registry:lib",
+      "title": "Surface",
+      "description": "What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.",
+      "categories": [
+        "helpers"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/surface.ts",
+          "type": "registry:lib",
+          "target": "@lib/surface.ts"
         }
       ]
     },

@@ -83,12 +83,23 @@
 - [Swap](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/swap.tsx): Crossfades between two or more icons or short words in one place, without changing the width.
 - [Theme toggle](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/theme-toggle.tsx): Switches between light and dark. Dark comes down over the page like a blind, light raises it.
 
+## Backgrounds
+
+- [Contours](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/contours.tsx): Height lines of an invented landscape, like on a walking map. Every seed is another place.
+- [Crop marks](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/crop-marks.tsx): What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
+- [Dimensions](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/dimensions.tsx): Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+- [Hatching](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/hatching.tsx): The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
+- [Keylines](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/keylines.tsx): Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
+- [Relief](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/relief.tsx): Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
+
 ## Hooks
 
+- [useBox](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-box.ts): The width, height and corner radius of an element, kept up to date.
 - [useTheme](https://github.com/MehulKumars/keyline/blob/main/registry/hooks/use-theme.ts): Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
