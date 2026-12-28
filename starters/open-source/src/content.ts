@@ -27,14 +27,14 @@ export const home = {
   before: {
     title: 'server.log',
     code: `POST /login user=mira@example.com 200
-db postgres://app:hunter2@10.0.4.17/prod
+db postgres://app:hunter2@10.0.4.17
 GET /cart token=tk-9fK2xQ71bLmZ 500
 retry in 3s`,
   },
   after: {
     title: 'blot server.log',
     code: `POST /login user=[email A] 200
-db postgres://app:[password B]@[address C]/prod
+db postgres://app:[password B]@[address C]
 GET /cart token=[key D] 500
 retry in 3s`,
   },
