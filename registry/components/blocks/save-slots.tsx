@@ -167,7 +167,11 @@ export function SaveSlots({
                     save?.broken && 'text-warning-text',
                   )}
                 >
-                  {save?.broken ? <WarningIcon weight="bold" className="size-5!" /> : <span className="absolute inset-0">{save?.picture}</span>}
+                  {save?.broken ? (
+                    <WarningIcon weight="bold" className="size-5!" />
+                  ) : (
+                    <span className="absolute inset-0">{save?.picture}</span>
+                  )}
                 </span>
                 {save ? (
                   <span className="grid min-w-0 flex-1 gap-0.5 sm:grid-cols-[1fr_auto] sm:gap-x-6">
