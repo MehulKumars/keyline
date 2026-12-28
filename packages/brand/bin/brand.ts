@@ -124,7 +124,7 @@ function main() {
   const one = <T extends string>(key: string, allowed: readonly T[]) => {
     const v = get(key)
     if (v && !allowed.includes(v as T))
-      throw new Error(`--${key} must be ${allowed.join(' or ')}, not "${v}"`)
+      throw new Error(`--${key} must be one of ${allowed.join(', ')}, not "${v}"`)
     return v as T | undefined
   }
   const markPath = values.mark ?? beside(config.mark)
@@ -167,6 +167,7 @@ function main() {
 try {
   main()
 } catch (error) {
-  console.error((error as Error).message)
+  const { code, path, message } = error as NodeJS.ErrnoException
+  console.error(code === 'ENOENT' && path ? `There is no file ${path}` : message)
   process.exit(1)
 }
