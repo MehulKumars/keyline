@@ -1,0 +1,14 @@
+{
+  "name": "line-chart",
+  "title": "Line chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "Change over time for up to five series.",
+  "useWhen": ["Trends across many points"],
+  "avoidWhen": [
+    "A few categories: use Bar chart",
+    "Parts of a total over time: use Area chart with stacked",
+    "Only the shape matters: use Sparkline"
+  ],
+  "keywords": ["trend", "graph", "time series"]
+}

@@ -96,6 +96,221 @@
       ]
     },
     {
+      "name": "area-chart",
+      "title": "Area chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "A total over time, optionally stacked into what it is made of.",
+      "useWhen": [
+        "Volume or a total and its parts over time"
+      ],
+      "avoidWhen": [
+        "Comparing series that cross: use Line chart"
+      ],
+      "keywords": [
+        "stacked",
+        "volume",
+        "graph"
+      ],
+      "source": "registry/components/ui/area-chart.tsx",
+      "demo": "registry/demos/area-chart.tsx",
+      "demos": [
+        "Storage"
+      ],
+      "exports": [
+        "AreaChart"
+      ],
+      "needs": [
+        "chart"
+      ],
+      "packages": [
+        "recharts"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "title": "Bar chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Amounts across categories or periods, side by side or stacked.",
+      "useWhen": [
+        "Comparing categories or months"
+      ],
+      "avoidWhen": [
+        "Many points over time: use Line chart",
+        "Shares of one total: use Donut chart"
+      ],
+      "keywords": [
+        "column",
+        "histogram",
+        "graph"
+      ],
+      "source": "registry/components/ui/bar-chart.tsx",
+      "demo": "registry/demos/bar-chart.tsx",
+      "demos": [
+        "Invoiced"
+      ],
+      "exports": [
+        "BarChart"
+      ],
+      "needs": [
+        "chart"
+      ],
+      "packages": [
+        "recharts"
+      ]
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.",
+      "useWhen": [
+        "A chart type the ready parts do not cover"
+      ],
+      "avoidWhen": [
+        "Line, bar, area or donut: use those parts",
+        "One figure: use Stat"
+      ],
+      "rules": [
+        "Series colours are chart-1 to chart-5 in order",
+        "Never use two y axes"
+      ],
+      "keywords": [
+        "recharts",
+        "graph",
+        "tooltip",
+        "legend"
+      ],
+      "source": "registry/components/ui/chart.tsx",
+      "demo": "registry/demos/chart.tsx",
+      "demos": [
+        "Custom"
+      ],
+      "exports": [
+        "chartColor",
+        "formatValue",
+        "xAxisProps",
+        "yAxisProps",
+        "gridProps",
+        "ChartTooltipContent",
+        "ChartTooltip",
+        "ChartLegend",
+        "ChartContainer",
+        "xyParts"
+      ],
+      "needs": [
+        "cn",
+        "empty"
+      ],
+      "packages": [
+        "recharts"
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "title": "Donut chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Shares of one total, with the total in the middle.",
+      "useWhen": [
+        "Two to five parts of one whole"
+      ],
+      "avoidWhen": [
+        "Comparing close values or many parts: use Bar chart",
+        "Change over time: use Area chart",
+        "One share of a limit: use Meter"
+      ],
+      "keywords": [
+        "pie",
+        "share",
+        "breakdown"
+      ],
+      "source": "registry/components/ui/donut-chart.tsx",
+      "demo": "registry/demos/donut-chart.tsx",
+      "demos": [
+        "Traffic"
+      ],
+      "exports": [
+        "DonutChart"
+      ],
+      "needs": [
+        "chart",
+        "cn"
+      ],
+      "packages": [
+        "recharts"
+      ]
+    },
+    {
+      "name": "heatmap",
+      "title": "Heatmap",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Activity per day as a calendar of weeks.",
+      "useWhen": [
+        "Commits, visits or habits over months"
+      ],
+      "avoidWhen": [
+        "Exact values matter: use Bar chart",
+        "Under a few weeks of data: use Bar chart"
+      ],
+      "keywords": [
+        "calendar",
+        "activity",
+        "contributions",
+        "streak"
+      ],
+      "source": "registry/components/ui/heatmap.tsx",
+      "demo": "registry/demos/heatmap.tsx",
+      "demos": [
+        "HalfYear"
+      ],
+      "exports": [
+        "Heatmap"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "line-chart",
+      "title": "Line chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Change over time for up to five series.",
+      "useWhen": [
+        "Trends across many points"
+      ],
+      "avoidWhen": [
+        "A few categories: use Bar chart",
+        "Parts of a total over time: use Area chart with stacked",
+        "Only the shape matters: use Sparkline"
+      ],
+      "keywords": [
+        "trend",
+        "graph",
+        "time series"
+      ],
+      "source": "registry/components/ui/line-chart.tsx",
+      "demo": "registry/demos/line-chart.tsx",
+      "demos": [
+        "Orders",
+        "NothingYet"
+      ],
+      "exports": [
+        "LineChart"
+      ],
+      "needs": [
+        "chart"
+      ],
+      "packages": [
+        "recharts"
+      ]
+    },
+    {
       "name": "sparkline",
       "title": "Sparkline",
       "kind": "ui",

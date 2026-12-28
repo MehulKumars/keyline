@@ -5,6 +5,12 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Area chart](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
+- [Bar chart](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
+- [Chart](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
+- [Donut chart](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/donut-chart.tsx): Shares of one total, with the total in the middle.
+- [Heatmap](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/heatmap.tsx): Activity per day as a calendar of weeks.
+- [Line chart](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/line-chart.tsx): Change over time for up to five series.
 - [Sparkline](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/sparkline.tsx): A tiny line of a series with a hover readout, drawn without a chart library.
 - [Data table](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/data-table.tsx): A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.
 - [Item](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/item.tsx): A list row with media, title, description, meta and actions.
