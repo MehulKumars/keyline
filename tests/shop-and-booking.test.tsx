@@ -16,22 +16,17 @@ const lines: BasketLine[] = [
   { id: 'pegs', name: 'Pegs', price: 220, quantity: 1 },
 ]
 
-describe('basket', () => {
-  function Shop() {
-    const [now, setNow] = useState(lines)
-    return (
-      <>
-        <Basket
-          lines={now}
-          onLinesChange={setNow}
-          delivery={60}
-          action={<button type="button">Pay</button>}
-        />
-        <Toaster />
-      </>
-    )
-  }
+function Shop() {
+  const [now, setNow] = useState(lines)
+  return (
+    <>
+      <Basket lines={now} onLinesChange={setNow} delivery={60} action={<button type="button">Pay</button>} />
+      <Toaster />
+    </>
+  )
+}
 
+describe('basket', () => {
   it('puts a removed line back where it was', async () => {
     const user = userEvent.setup()
     render(<Shop />)

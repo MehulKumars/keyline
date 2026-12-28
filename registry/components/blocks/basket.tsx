@@ -96,7 +96,9 @@ export function Basket({
       {lines.length === 0 ? (
         <Empty className="border-y">
           <EmptyTitle as={Name === 'p' ? 'div' : 'h3'}>Your basket is empty</EmptyTitle>
-          <EmptyDescription className="text-balance">What you add stays here until you order or take it out.</EmptyDescription>
+          <EmptyDescription className="text-balance">
+            What you add stays here until you order or take it out.
+          </EmptyDescription>
           {emptyAction && <EmptyActions>{emptyAction}</EmptyActions>}
         </Empty>
       ) : (
