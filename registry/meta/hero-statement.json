@@ -5,7 +5,7 @@
   "group": "Site",
   "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
   "useWhen": [
-    "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
+    "The thing cannot be tried or pictured: a service, a studio, a repair shop, an app that is not built yet",
     "There is nothing to show yet, not even a small example"
   ],
   "avoidWhen": [

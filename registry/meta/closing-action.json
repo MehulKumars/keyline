@@ -3,12 +3,15 @@
   "title": "Closing action",
   "kind": "block",
   "group": "Site",
-  "summary": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+  "summary": "The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.",
   "useWhen": [
     "The end of a landing page",
     "People like the thing but do not click: the reasons are written down here"
   ],
-  "avoidWhen": ["Many detailed questions: use Questions", "Opening a page: use a hero"],
+  "avoidWhen": [
+    "Many detailed questions: use Questions",
+    "Opening a page: use Hero demo, Hero media or Hero statement"
+  ],
   "rules": [
     "The button has the same words as at the top",
     "Say what the next screen is and how long it takes",

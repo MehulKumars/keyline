@@ -5,6 +5,6 @@
   "group": "Navigation",
   "summary": "The path to this page, with the middle folded into a menu when it is long.",
   "useWhen": ["Nested folders, categories or settings three or more deep"],
-  "avoidWhen": ["A flat site with one level: leave it out", "Steps in a process: use a numbered flow"],
-  "keywords": ["path", "trail", "hierarchy"]
+  "avoidWhen": ["A flat site with one level: leave it out", "Steps in a process: use Stepper"],
+  "keywords": ["path", "hierarchy"]
 }

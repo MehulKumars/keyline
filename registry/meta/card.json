@@ -3,7 +3,7 @@
   "title": "Card",
   "kind": "ui",
   "group": "Display",
-  "summary": "A panel with header, action, content and footer for one thing that stands on its own.",
+  "summary": "A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.",
   "useWhen": [
     "One self-contained object or setting the person acts on",
     "A grid of things that really are equal, such as projects or search results"

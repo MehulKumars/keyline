@@ -1,5 +1,5 @@
 import { GithubLogoIcon, GoogleLogoIcon } from '@phosphor-icons/react'
-import { SignUp } from '@/components/blocks/sign-up'
+import { SignUp, type SignUpProblem } from '@/components/blocks/sign-up'
 
 const wait = () => new Promise((done) => setTimeout(done, 700))
 const link = 'text-brand-text underline decoration-brand-line underline-offset-4'
@@ -45,28 +45,34 @@ export function BirdingLog() {
   )
 }
 
-/** The address is taken. The message offers the way in instead of a dead end. */
+const taken: SignUpProblem = {
+  field: 'email',
+  message: (
+    <>
+      This address already has a log.{' '}
+      <a href="#sign-in" className="underline underline-offset-2">
+        Sign in instead
+      </a>
+      , or use another one.
+    </>
+  ),
+}
+
+/**
+ * The address is taken. The message offers the way in instead of a dead end.
+ * What onSubmit returns is shown at its field. defaultProblem is only here so that the picture shows it.
+ */
 export function AlreadyRegistered() {
   return (
     <SignUp
       title="Start your bird log"
       submitLabel="Start my log"
-      onSubmit={async () => {
+      onSubmit={async ({ email }) => {
+        // Ask your server here. Return the problem, or nothing when the account exists.
         await wait()
-        return undefined
+        return email === 'noor@example.com' ? taken : undefined
       }}
-      defaultProblem={{
-        field: 'email',
-        message: (
-          <>
-            This address already has a log.{' '}
-            <a href="#sign-in" className="underline underline-offset-2">
-              Sign in instead
-            </a>
-            , or use another one.
-          </>
-        ),
-      }}
+      defaultProblem={taken}
       terms={terms}
     />
   )

@@ -3,7 +3,7 @@
   "title": "Navigation menu",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "A site header menu whose panel changes size as you move between items.",
+  "summary": "Panels of links that open from a website header. Up to five plain links: Site header alone.",
   "useWhen": ["Site headers with groups of pages"],
   "avoidWhen": [
     "Actions on an object: use Dropdown menu",

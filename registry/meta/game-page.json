@@ -12,7 +12,8 @@
   "rules": [
     "Drawn for Nightshift in dark mode",
     "Replace the scenes with your key art. Keep one light in the picture",
-    "Say what may be too much. It brings more people in than it keeps out"
+    "Say what may be too much. It brings more people in than it keeps out",
+    "The project needs the theme Nightshift and class=\"dark\" on <html>. The data-theme wrapper in the example is only for the Keyline website"
   ],
   "keywords": ["horror", "steam", "indie", "launch", "trailer"],
   "looks": {

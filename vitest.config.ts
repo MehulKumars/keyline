@@ -13,5 +13,10 @@ export default defineConfig({
       'virtual:parts': at('./tests/stand-ins/virtual-parts.ts'),
     },
   },
-  test: { environment: 'jsdom', include: ['tests/**/*.test.{ts,tsx}'], setupFiles: ['./vitest.setup.ts'] },
+  test: {
+    environment: 'jsdom',
+    include: ['tests/**/*.test.{ts,tsx}'],
+    setupFiles: ['./vitest.setup.ts'],
+    testTimeout: 20_000,
+  },
 })

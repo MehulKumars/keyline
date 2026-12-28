@@ -5,7 +5,10 @@
   "group": "Display",
   "summary": "Copies a value, turns into a tick and tells screen readers.",
   "useWhen": ["Links, keys, ids and commands people paste elsewhere"],
-  "avoidWhen": ["Code with a filename: Code block already has one", "Sharing to apps: use a Share button"],
+  "avoidWhen": [
+    "Code with a filename: Code block already has one",
+    "Sharing to apps: build a Button on navigator.share, there is no part for it"
+  ],
   "rules": ["Set label to say what is copied"],
   "keywords": ["clipboard", "copy", "paste"]
 }

@@ -9,5 +9,5 @@
     "A profile picture with cropping: build on this and show a preview",
     "Importing pasted text: use Textarea"
   ],
-  "keywords": ["upload", "attachment", "dropzone", "progress"]
+  "keywords": ["upload", "attachment", "dropzone", "progress", "file upload"]
 }

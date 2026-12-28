@@ -3,7 +3,7 @@
   "title": "Alert",
   "kind": "ui",
   "group": "Feedback",
-  "summary": "A callout in the page for information, success, warnings and errors, with actions.",
+  "summary": "A message that stays in the page until it is solved. After a click: Toast.",
   "useWhen": [
     "Something about this page that stays true until fixed",
     "An error that concerns a whole form or screen"
@@ -14,5 +14,16 @@
     "A single field error: show it under the field"
   ],
   "rules": ["Say what happened and what to do next"],
-  "keywords": ["callout", "banner", "warning", "error", "notice"]
+  "keywords": [
+    "callout",
+    "banner",
+    "warning",
+    "error",
+    "notice",
+    "admonition",
+    "tip",
+    "info box",
+    "error banner",
+    "error message"
+  ]
 }

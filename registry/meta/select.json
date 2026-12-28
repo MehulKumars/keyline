@@ -3,7 +3,7 @@
   "title": "Select",
   "kind": "ui",
   "group": "Forms",
-  "summary": "Pick one from a short known list that opens on click.",
+  "summary": "Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.",
   "useWhen": ["About five to fifteen fixed options", "Options that need icons or groups"],
   "avoidWhen": [
     "Two to four options worth seeing at once: use Radio group or Toggle group",

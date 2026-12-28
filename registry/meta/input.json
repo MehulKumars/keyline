@@ -13,6 +13,9 @@
     "Passwords: use Password field",
     "One-time codes: use OTP field"
   ],
-  "rules": ["Set autoComplete and inputMode"],
-  "keywords": ["text", "email", "textbox"]
+  "rules": [
+    "Set autoComplete and inputMode",
+    "For a phone number: type=\"tel\", inputMode=\"tel\" and autoComplete=\"tel\", with the country code typed by the person"
+  ],
+  "keywords": ["text", "email", "textbox", "phone number", "email field"]
 }

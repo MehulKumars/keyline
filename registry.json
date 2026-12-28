@@ -5400,7 +5400,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
-      "description": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+      "description": "A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.",
       "categories": [
         "data"
       ],
@@ -5430,7 +5430,7 @@
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
-      "description": "A list row with media, title, description, meta and actions.",
+      "description": "A list row with picture, title, description, facts and actions. For people, files, settings and search results.",
       "categories": [
         "data"
       ],
@@ -5497,7 +5497,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Semantic table parts with a sticky header and right aligned numbers.",
+      "description": "A plain table to read and compare. Sorting and selecting rows: Data table.",
       "categories": [
         "data"
       ],
@@ -5788,7 +5788,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A panel with header, action, content and footer for one thing that stands on its own.",
+      "description": "A panel for one thing that stands on its own. Not for wrapping sections, and not for rows of a list.",
       "categories": [
         "display"
       ],
@@ -5937,7 +5937,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "A callout in the page for information, success, warnings and errors, with actions.",
+      "description": "A message that stays in the page until it is solved. After a click: Toast.",
       "categories": [
         "feedback"
       ],
@@ -5978,7 +5978,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
-      "description": "How much of a fixed amount is in use, turning amber then red with words.",
+      "description": "How much of a limit is used, such as storage or seats, turning amber then red with words.",
       "categories": [
         "feedback"
       ],
@@ -6001,7 +6001,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "A bar for how far a task has got, with an unknown-length state.",
+      "description": "A bar for a task that is running. A limit being used up: Meter.",
       "categories": [
         "feedback"
       ],
@@ -6130,7 +6130,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "A searchable list for one choice or several shown as chips.",
+      "description": "A list people search by typing, for one choice or several shown as chips.",
       "categories": [
         "forms"
       ],
@@ -6384,7 +6384,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
-      "description": "One choice out of a few, as plain radios or cards.",
+      "description": "One choice out of two to six, all visible at once, as plain radios or cards.",
       "categories": [
         "forms"
       ],
@@ -6429,7 +6429,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Pick one from a short known list that opens on click.",
+      "description": "Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.",
       "categories": [
         "forms"
       ],
@@ -6475,7 +6475,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "An on or off setting that applies immediately.",
+      "description": "An on or off setting. It applies at once, except inside Settings section, where the save bar covers every change.",
       "categories": [
         "forms"
       ],
@@ -6565,7 +6565,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle group",
-      "description": "A segmented control with a sliding pill, or a row of toggles.",
+      "description": "A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.",
       "categories": [
         "forms"
       ],
@@ -6688,7 +6688,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Headings that open to show their answer.",
+      "description": "Several headings that open to show their answer. On a website for questions: the block Questions.",
       "categories": [
         "navigation"
       ],
@@ -6735,7 +6735,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "One block that can be shown or hidden.",
+      "description": "One block that can be shown or hidden, such as advanced options.",
       "categories": [
         "navigation"
       ],
@@ -6846,7 +6846,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation menu",
-      "description": "A site header menu whose panel changes size as you move between items.",
+      "description": "Panels of links that open from a website header. Up to five plain links: Site header alone.",
       "categories": [
         "navigation"
       ],
@@ -6915,7 +6915,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+      "description": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
       "categories": [
         "navigation"
       ],
@@ -6942,7 +6942,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Switches between a few views of the same thing, with an indicator that slides.",
+      "description": "Two to six panels of one thing at the same level, with an indicator that slides.",
       "categories": [
         "navigation"
       ],
@@ -7032,7 +7032,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A window over the page for one short decision or form. Traps focus and closes with Escape.",
+      "description": "A window over the page for one short decision or up to five fields. Deleting: Alert dialog. Longer: Sheet.",
       "categories": [
         "overlays"
       ],
@@ -7056,7 +7056,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+      "description": "A bottom sheet for phones that follows the finger. On a desk: Sheet or Dropdown menu.",
       "categories": [
         "overlays"
       ],
@@ -7146,7 +7146,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A panel from the edge of the screen for details or a longer form beside the page.",
+      "description": "A panel from the side for details or a longer form, with the page still in view. On phones for quick actions: Drawer.",
       "categories": [
         "overlays"
       ],
@@ -7170,7 +7170,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+      "description": "A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.",
       "categories": [
         "overlays"
       ],
@@ -10392,7 +10392,7 @@
       "name": "closing-action",
       "type": "registry:block",
       "title": "Closing action",
-      "description": "The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers \"what am I getting myself into?\"",
+      "description": "The call to action before the footer: the one action again, what happens after the click, and a line for each reason people wait.",
       "categories": [
         "site"
       ],
@@ -10595,9 +10595,6 @@
       "categories": [
         "site"
       ],
-      "dependencies": [
-        ", "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/cn"
       ],
@@ -10660,7 +10657,7 @@
       "name": "questions",
       "type": "registry:block",
       "title": "Questions",
-      "description": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+      "description": "The FAQ of a website: questions on the right, title and a way to ask the rest on the left.",
       "categories": [
         "site"
       ],
@@ -10680,7 +10677,7 @@
       "name": "quote",
       "type": "registry:block",
       "title": "Quote",
-      "description": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+      "description": "A testimonial: one real sentence from one real person, set large.",
       "categories": [
         "site"
       ],
@@ -11014,7 +11011,7 @@
       "name": "phone-app",
       "type": "registry:block",
       "title": "Phone app",
-      "description": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+      "description": "Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.",
       "categories": [
         "app-pages"
       ],
@@ -11210,9 +11207,6 @@
       "categories": [
         "company-pages"
       ],
-      "dependencies": [
-        ",\n      },\n      {\n        what: "
-      ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/link",
@@ -11401,9 +11395,6 @@
       "description": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.",
       "categories": [
         "landing-pages"
-      ],
-      "dependencies": [
-        " items={content.reads.map((name) => ({ name }))} "
       ],
       "registryDependencies": [
         "MehulKumars/keyline/badge",
@@ -11656,7 +11647,6 @@
         "phone-pages"
       ],
       "dependencies": [
-        "\n                value={[draft.after]}\n                onValueChange={([after]) => setDraft({ ...draft, after: after ?? ",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
@@ -11736,7 +11726,6 @@
         "reading"
       ],
       "dependencies": [
-        "@example/larder",
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
@@ -11872,7 +11861,7 @@
       "name": "portfolio-page",
       "type": "registry:block",
       "title": "Portfolio page",
-      "description": "A personal site in two forms: one for work told in words, one for games and films that have to be seen.",
+      "description": "A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.",
       "categories": [
         "showcase"
       ],

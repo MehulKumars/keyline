@@ -3,7 +3,7 @@
   "title": "Accordion",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "Headings that open to show their answer.",
+  "summary": "Several headings that open to show their answer. On a website for questions: the block Questions.",
   "useWhen": ["Questions and answers", "Long settings that most people skip"],
   "avoidWhen": ["Content everyone needs: just show it", "A single section: use Collapsible"],
   "keywords": ["faq", "expand", "disclosure"]
