@@ -1210,6 +1210,99 @@
       ]
     },
     {
+      "name": "alert-dialog",
+      "title": "Alert dialog",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A confirmation that must be answered before anything is lost.",
+      "useWhen": [
+        "Deleting or revoking something that cannot be undone"
+      ],
+      "avoidWhen": [
+        "It can be undone: do it at once and offer Undo in a toast",
+        "A form or a choice with no risk: use Dialog"
+      ],
+      "rules": [
+        "The title names the thing",
+        "The safe button comes first and the red one repeats the verb"
+      ],
+      "keywords": [
+        "confirm",
+        "delete",
+        "destructive",
+        "warning"
+      ],
+      "source": "registry/components/ui/alert-dialog.tsx",
+      "demo": "registry/demos/alert-dialog.tsx",
+      "demos": [
+        "DeleteInvoice",
+        "TypeTheName"
+      ],
+      "exports": [
+        "AlertDialog",
+        "AlertDialogTrigger",
+        "AlertDialogClose",
+        "AlertDialogContent",
+        "AlertDialogHeader",
+        "AlertDialogTitle",
+        "AlertDialogDescription",
+        "AlertDialogFooter"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context menu",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "The right-click or long-press menu of an object.",
+      "useWhen": [
+        "A shortcut to actions on files, rows or canvas objects"
+      ],
+      "avoidWhen": [
+        "The only way to reach an action: also give a Dropdown menu button"
+      ],
+      "keywords": [
+        "right click",
+        "long press",
+        "menu"
+      ],
+      "source": "registry/components/ui/context-menu.tsx",
+      "demo": "registry/demos/context-menu.tsx",
+      "demos": [
+        "OnAFile"
+      ],
+      "exports": [
+        "ContextMenu",
+        "ContextMenuTrigger",
+        "ContextMenuGroup",
+        "ContextMenuRadioGroup",
+        "ContextMenuSub",
+        "ContextMenuContent",
+        "ContextMenuItem",
+        "ContextMenuCheckboxItem",
+        "ContextMenuRadioItem",
+        "ContextMenuLabel",
+        "ContextMenuSeparator",
+        "ContextMenuShortcut",
+        "ContextMenuSubTrigger",
+        "ContextMenuSubContent"
+      ],
+      "needs": [
+        "cn",
+        "menu-styles"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "dialog",
       "title": "Dialog",
       "kind": "ui",

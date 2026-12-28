@@ -34,6 +34,8 @@
 - [Textarea](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/textarea.tsx): Several lines of text in a box that grows as you type.
 - [Toggle](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle.tsx): A button that stays pressed.
 - [Toggle group](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/toggle-group.tsx): A segmented control with a sliding pill, or a row of toggles.
+- [Alert dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.
+- [Context menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/context-menu.tsx): The right-click or long-press menu of an object.
 - [Dialog](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dialog.tsx): A window over the page for one short decision or form. Traps focus and closes with Escape.
 - [Drawer](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/drawer.tsx): A bottom sheet for phones with a handle, drag to dismiss and snap points.
 - [Dropdown menu](https://github.com/MehulKumars/millwork/blob/main/registry/components/ui/dropdown-menu.tsx): A list of actions or view settings under a button, with shortcuts, ticks and submenus.
