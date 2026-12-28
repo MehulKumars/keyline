@@ -42,7 +42,7 @@ export function MediaStrip({ title, items, className, ...props }: MediaStripProp
           >
             {item.media ?? <ArtToCome seed={i + 1} />}
             {(!item.media || item.length) && (
-              <p className="dark pointer-events-none absolute inset-x-0 bottom-0 flex items-baseline gap-3 bg-linear-to-t from-background to-transparent px-4 pt-12 pb-3.5 text-foreground text-sm">
+              <p className="dark pointer-events-none absolute inset-x-px bottom-px flex items-baseline gap-3 rounded-b-xl bg-linear-to-t from-background/85 to-transparent px-4 pt-12 pb-3.5 text-foreground text-sm">
                 <span className="min-w-0 flex-1 font-medium">{item.label}</span>
                 <span className="shrink-0 text-muted-foreground tabular-nums">
                   {item.media ? item.length : item.kind === 'clip' ? 'Clip to come' : 'Picture to come'}

@@ -41,14 +41,23 @@ export function ArtToCome({ label, note, seed = 0, className }: ArtToComeProps) 
   const x = seed ? 420 + next() * 760 : 800
   const h = seed ? 130 + next() * 170 : 210
   const w = h * 0.46
-  const foot = 500 + (h - 130) * 0.35
+  // Nearer is larger and lower. The first stays high enough for a title below it on a phone.
+  const foot = seed ? 500 + (h - 130) * 0.35 : 450
   const glow: CSSProperties = { stopColor: 'var(--brand)' }
   return (
     <div
       data-slot="art-to-come"
-      className={cn('relative size-full overflow-hidden bg-background', className)}
+      className={cn(
+        'grid size-full grid-cols-[minmax(0,1fr)] grid-rows-[13%_minmax(0,1fr)] overflow-hidden bg-background',
+        className,
+      )}
     >
-      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden className="size-full">
+      <svg
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+        className="col-start-1 row-span-2 row-start-1 size-full"
+      >
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" style={{ stopColor: tone(2) }} />
@@ -86,7 +95,7 @@ export function ArtToCome({ label, note, seed = 0, className }: ArtToComeProps) 
         />
       </svg>
       {(label || note) && (
-        <p className="absolute inset-x-4 top-[13%] text-center text-sm">
+        <p className="col-start-1 row-start-2 px-4 text-center text-sm">
           <span className="block font-medium">{label}</span>
           <span className="block text-muted-foreground">{note}</span>
         </p>
