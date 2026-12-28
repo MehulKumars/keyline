@@ -1,0 +1,18 @@
+{
+  "name": "newsletter",
+  "title": "Newsletter",
+  "kind": "block",
+  "group": "Site",
+  "summary": "One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers \"how do I hear more without signing up?\"",
+  "useWhen": [
+    "You really send something on a schedule",
+    "Something is not out yet and people want to know when"
+  ],
+  "avoidWhen": ["Creating an account: use a sign-in page", "Asking for more than an address: use Form"],
+  "rules": [
+    "Say how often and link to the last one",
+    "Ask only for the address",
+    "Say what happens next in done"
+  ],
+  "keywords": ["email", "subscribe", "signup", "waitlist", "updates"]
+}

@@ -4994,6 +4994,210 @@
       "packages": []
     },
     {
+      "name": "comparison",
+      "title": "Comparison",
+      "kind": "block",
+      "group": "Site",
+      "summary": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+      "useWhen": [
+        "The real rival is a habit: paper, a spreadsheet, a group chat",
+        "Two or three alternatives and four to ten rows"
+      ],
+      "avoidWhen": [
+        "Comparing your own plans: use Pricing",
+        "Sorting or filtering data: use Data table"
+      ],
+      "rules": [
+        "Write what happens, not only yes and no",
+        "Keep at least one row where the other way wins",
+        "Name another product only with facts you can show"
+      ],
+      "keywords": [
+        "versus",
+        "alternatives",
+        "table",
+        "compare",
+        "why us"
+      ],
+      "source": "registry/components/blocks/comparison.tsx",
+      "demo": "registry/demos/comparison.tsx",
+      "demos": [
+        "AgainstPaper"
+      ],
+      "exports": [
+        "Comparison"
+      ],
+      "needs": [
+        "cn",
+        "table"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "feature-index",
+      "title": "Feature index",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Every feature as a dense list in groups, one line each. Answers \"does it have the thing I need?\"",
+      "useWhen": [
+        "Ten to forty features that people search for one of",
+        "Tools that are compared by what they can do"
+      ],
+      "avoidWhen": [
+        "You want to explain one feature: use Feature story",
+        "Facts with a value, such as sizes and limits: use Specs",
+        "Fewer than eight features: write them as prose or use Feature pair"
+      ],
+      "rules": [
+        "Names are the words people search for",
+        "Details say how it behaves, in under 15 words",
+        "Groups follow what people do, not how the code is built"
+      ],
+      "keywords": [
+        "features",
+        "list",
+        "grid",
+        "capabilities",
+        "all features"
+      ],
+      "source": "registry/components/blocks/feature-index.tsx",
+      "demo": "registry/demos/feature-index.tsx",
+      "demos": [
+        "MapEditor"
+      ],
+      "exports": [
+        "FeatureIndex"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "feature-pair",
+      "title": "Feature pair",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers \"what is the main thing, and what else comes with it?\"",
+      "useWhen": [
+        "One feature matters most and two support it",
+        "You were about to make three equal cards"
+      ],
+      "avoidWhen": [
+        "The features are equally important and many: use Feature index",
+        "One feature needs several moments to explain: use Feature story"
+      ],
+      "rules": [
+        "Only the main feature gets a large picture",
+        "Give one or both of the others something small and real, such as a number or a message, never an icon"
+      ],
+      "keywords": [
+        "features",
+        "bento",
+        "two columns",
+        "highlight"
+      ],
+      "source": "registry/components/blocks/feature-pair.tsx",
+      "demo": "registry/demos/feature-pair.tsx",
+      "demos": [
+        "BakeryOrderBook"
+      ],
+      "exports": [
+        "FeaturePair"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "feature-story",
+      "title": "Feature story",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers \"how would this go for me?\"",
+      "useWhen": [
+        "The feature that makes people choose you, told in the order it happens",
+        "The pictures show the same thing at different moments, so the change means something"
+      ],
+      "avoidWhen": [
+        "Many small features: use Feature index",
+        "Setting up in a few steps: use How it works",
+        "Pictures that have nothing to do with each other: use Feature pair"
+      ],
+      "rules": [
+        "Once per page",
+        "Three to five parts, one paragraph or two each",
+        "Give all pictures about the same height",
+        "The picture is a small working screen, not a screenshot in a fake window"
+      ],
+      "keywords": [
+        "scroll",
+        "sticky",
+        "feature",
+        "scrollytelling",
+        "walkthrough"
+      ],
+      "source": "registry/components/blocks/feature-story.tsx",
+      "demo": "registry/demos/feature-story.tsx",
+      "demos": [
+        "TidePlanner"
+      ],
+      "exports": [
+        "FeatureStory"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "gallery",
+      "title": "Gallery",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers \"what does it really look like?\"",
+      "useWhen": [
+        "Five to twelve pictures worth looking at: work, places, scenes from a game"
+      ],
+      "avoidWhen": [
+        "One strong picture: use Hero media",
+        "Before and after: use Compare",
+        "Files with names and dates: use Item or Data table"
+      ],
+      "rules": [
+        "One picture is large, and it is the best one",
+        "Every picture has a title that says what it shows",
+        "Give images width and height or an aspect class"
+      ],
+      "keywords": [
+        "images",
+        "photos",
+        "lightbox",
+        "portfolio",
+        "screenshots",
+        "grid"
+      ],
+      "source": "registry/components/blocks/gallery.tsx",
+      "demo": "registry/demos/gallery.tsx",
+      "demos": [
+        "Maps"
+      ],
+      "exports": [
+        "Gallery"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "dialog"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "hero-demo",
       "title": "Hero demo",
       "kind": "block",
@@ -5118,6 +5322,254 @@
       "packages": []
     },
     {
+      "name": "how-it-works",
+      "title": "How it works",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Real numbered steps on one line, each with a picture of what you see. Answers \"what do I have to do?\"",
+      "useWhen": [
+        "Setting up or using the thing takes two to five steps in a fixed order",
+        "People worry that starting is hard"
+      ],
+      "avoidWhen": [
+        "The points have no order: use Feature pair or Feature index",
+        "A task the person is doing right now: use Stepper",
+        "History or events in time: use Timeline"
+      ],
+      "rules": [
+        "Start each title with what the person does",
+        "Show the real command, screen or message in every picture"
+      ],
+      "keywords": [
+        "steps",
+        "process",
+        "setup",
+        "onboarding",
+        "numbered"
+      ],
+      "source": "registry/components/blocks/how-it-works.tsx",
+      "demo": "registry/demos/how-it-works.tsx",
+      "demos": [
+        "CronWatcher"
+      ],
+      "exports": [
+        "HowItWorks"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "logo-row",
+      "title": "Logo row",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Names or marks in one quiet, static row with a line that says what they have to do with you. Answers \"does it work with what I have?\"",
+      "useWhen": [
+        "File formats, platforms and services you really work with",
+        "Customers who agreed to be named"
+      ],
+      "avoidWhen": [
+        "You have no such names: leave the section out",
+        "Each name needs a sentence: use Feature index"
+      ],
+      "rules": [
+        "The label says the relation, such as \"Runs on\"",
+        "No scrolling band: people cannot read moving names",
+        "Marks are svg in currentColor, all the same height"
+      ],
+      "keywords": [
+        "logos",
+        "integrations",
+        "partners",
+        "customers",
+        "works with"
+      ],
+      "source": "registry/components/blocks/logo-row.tsx",
+      "demo": "registry/demos/logo-row.tsx",
+      "demos": [
+        "FileFormats"
+      ],
+      "exports": [
+        "LogoRow"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        ", "
+      ]
+    },
+    {
+      "name": "newsletter",
+      "title": "Newsletter",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers \"how do I hear more without signing up?\"",
+      "useWhen": [
+        "You really send something on a schedule",
+        "Something is not out yet and people want to know when"
+      ],
+      "avoidWhen": [
+        "Creating an account: use a sign-in page",
+        "Asking for more than an address: use Form"
+      ],
+      "rules": [
+        "Say how often and link to the last one",
+        "Ask only for the address",
+        "Say what happens next in done"
+      ],
+      "keywords": [
+        "email",
+        "subscribe",
+        "signup",
+        "waitlist",
+        "updates"
+      ],
+      "source": "registry/components/blocks/newsletter.tsx",
+      "demo": "registry/demos/newsletter.tsx",
+      "demos": [
+        "BirdLetter",
+        "Refused"
+      ],
+      "exports": [
+        "Newsletter"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input"
+      ],
+      "packages": []
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers \"what will it cost me in the end?\"",
+      "useWhen": [
+        "One to four plans with prices you can publish"
+      ],
+      "avoidWhen": [
+        "Against other products: use Comparison",
+        "The price depends on use: put a slider and a sum on the page with Slider and Number field"
+      ],
+      "rules": [
+        "One plan has the primary button, the others outline",
+        "List every extra cost under Not included",
+        "No \"most popular\" mark unless it is true and you can show it",
+        "Leave yearly out when there is no yearly price"
+      ],
+      "keywords": [
+        "plans",
+        "price",
+        "subscription",
+        "tiers",
+        "billing"
+      ],
+      "source": "registry/components/blocks/pricing.tsx",
+      "demo": "registry/demos/pricing.tsx",
+      "demos": [
+        "ThreePlans",
+        "OnePlan"
+      ],
+      "exports": [
+        "Pricing"
+      ],
+      "needs": [
+        "cn",
+        "table",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "questions",
+      "title": "Questions",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+      "useWhen": [
+        "Four to twelve real questions people send you",
+        "The last doubts before Closing action"
+      ],
+      "avoidWhen": [
+        "Two to five worries with one-line answers: use Closing action",
+        "Help articles: make them pages"
+      ],
+      "rules": [
+        "Write the question as people ask it, with \"I\" and \"my\"",
+        "Answer in the first sentence",
+        "Give an address that someone reads",
+        "Use open for five short answers or fewer"
+      ],
+      "keywords": [
+        "faq",
+        "help",
+        "accordion",
+        "support"
+      ],
+      "source": "registry/components/blocks/questions.tsx",
+      "demo": "registry/demos/questions.tsx",
+      "demos": [
+        "TidePlanner",
+        "AllOpen"
+      ],
+      "exports": [
+        "Questions"
+      ],
+      "needs": [
+        "accordion",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "quote",
+      "title": "Quote",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+      "useWhen": [
+        "You have a real sentence from a real person who agreed to it",
+        "One quote says something you cannot say yourself"
+      ],
+      "avoidWhen": [
+        "You have no real quote: leave the section out",
+        "Several short ones: pick the best one"
+      ],
+      "rules": [
+        "Never invent or tidy up a quote",
+        "Pick one with a detail in it, not praise",
+        "Under 40 words",
+        "Link to where it was said when it was public"
+      ],
+      "keywords": [
+        "testimonial",
+        "review",
+        "customer",
+        "blockquote"
+      ],
+      "source": "registry/components/blocks/quote.tsx",
+      "demo": "registry/demos/quote.tsx",
+      "demos": [
+        "WithPicture"
+      ],
+      "exports": [
+        "Quote"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "site-footer",
       "title": "Site footer",
       "kind": "block",
@@ -5201,6 +5653,83 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "specs",
+      "title": "Specs",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Facts as a two-column table of names and values, under a drawing if there is one. Answers \"will it fit, and what does it need?\"",
+      "useWhen": [
+        "Hardware, formats, limits, system requirements: facts with a value",
+        "People who already want it and check the details"
+      ],
+      "avoidWhen": [
+        "Features that need words: use Feature index",
+        "A record inside an app: use Description list",
+        "Comparing with others: use Comparison"
+      ],
+      "rules": [
+        "Values with units, no adjectives",
+        "The facts that stop people from buying come first"
+      ],
+      "keywords": [
+        "specifications",
+        "technical",
+        "data sheet",
+        "requirements",
+        "dimensions"
+      ],
+      "source": "registry/components/blocks/specs.tsx",
+      "demo": "registry/demos/specs.tsx",
+      "demos": [
+        "NestBoxCamera"
+      ],
+      "exports": [
+        "Specs"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "team",
+      "title": "Team",
+      "kind": "block",
+      "group": "Site",
+      "summary": "A list of the people, with large names, what they do and what to ask them. Answers \"who will I be dealing with?\"",
+      "useWhen": [
+        "Studios, clinics, workshops and small companies where the people are the reason",
+        "Up to about ten people"
+      ],
+      "avoidWhen": [
+        "A large staff directory: use Data table",
+        "People in an app: use Item with Avatar"
+      ],
+      "rules": [
+        "Say what to ask each person, not where they studied",
+        "Use real photos in one style, or none for anyone"
+      ],
+      "keywords": [
+        "people",
+        "about",
+        "staff",
+        "members",
+        "crew"
+      ],
+      "source": "registry/components/blocks/team.tsx",
+      "demo": "registry/demos/team.tsx",
+      "demos": [
+        "BoatYard"
+      ],
+      "exports": [
+        "Team"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "article-page",
