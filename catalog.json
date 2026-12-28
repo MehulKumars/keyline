@@ -3636,6 +3636,394 @@
       "packages": []
     },
     {
+      "name": "empty-folder",
+      "title": "Empty folder",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "An open folder, and a moth flying out of it.",
+      "useWhen": [
+        "Files, documents, photos or a collection, and it is empty"
+      ],
+      "avoidWhen": [
+        "Things that are not files: use First project",
+        "Things others send: use Empty inbox",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Offer the upload right there"
+      ],
+      "keywords": [
+        "files",
+        "documents",
+        "upload",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/empty-folder.tsx",
+      "demo": "registry/demos/empty-folder.tsx",
+      "demos": [
+        "NewFolder"
+      ],
+      "exports": [
+        "EmptyFolderArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "empty-inbox",
+      "title": "Empty inbox",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A letter tray with nothing in it but a bird on top.",
+      "useWhen": [
+        "Messages, notifications, requests or tasks that come from others, and there are none right now"
+      ],
+      "avoidWhen": [
+        "The person has to add the first thing: use First project",
+        "A search found nothing: use No results",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "inbox zero",
+        "messages",
+        "notifications",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/empty-inbox.tsx",
+      "demo": "registry/demos/empty-inbox.tsx",
+      "demos": [
+        "QuietMorning",
+        "Sizes"
+      ],
+      "exports": [
+        "EmptyInboxArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "first-project",
+      "title": "First project",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A sheet of paper with the first line on it and a pencil.",
+      "useWhen": [
+        "A new account or a new space, where the person makes the first thing"
+      ],
+      "avoidWhen": [
+        "Files are only stored there: use Empty folder",
+        "There was something before and it is finished: use All done"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "One main button with the name of the thing: New floor plan, not Get started"
+      ],
+      "keywords": [
+        "get started",
+        "new",
+        "create",
+        "onboarding",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/first-project.tsx",
+      "demo": "registry/demos/first-project.tsx",
+      "demos": [
+        "FirstPlan"
+      ],
+      "exports": [
+        "FirstProjectArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "no-results",
+      "title": "No results",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A magnifying glass next to a dashed outline of what is not there.",
+      "useWhen": [
+        "A search or a filter that found nothing"
+      ],
+      "avoidWhen": [
+        "Nothing has been added yet: use First project or Empty folder",
+        "A page address that does not exist: use Not found",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Repeat what was searched for, and offer a wider search"
+      ],
+      "keywords": [
+        "search",
+        "filter",
+        "empty state",
+        "magnifier"
+      ],
+      "source": "registry/components/illustrations/no-results.tsx",
+      "demo": "registry/demos/no-results.tsx",
+      "demos": [
+        "NoTrains"
+      ],
+      "exports": [
+        "NoResultsArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "all-done",
+      "title": "All done",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A finished list with a round stamp on it.",
+      "useWhen": [
+        "The end of a real piece of work: a checklist, a course, a review"
+      ],
+      "avoidWhen": [
+        "Saving or sending something small: use Toast",
+        "An empty list nobody worked on: use Empty inbox"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "success",
+        "complete",
+        "finished",
+        "checklist"
+      ],
+      "source": "registry/components/illustrations/all-done.tsx",
+      "demo": "registry/demos/all-done.tsx",
+      "demos": [
+        "RoundFinished"
+      ],
+      "exports": [
+        "AllDoneArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "locked",
+      "title": "Locked",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A closed padlock.",
+      "useWhen": [
+        "The person has no access to this page, and somebody can give it to them"
+      ],
+      "avoidWhen": [
+        "A feature that costs money: show the feature and its price",
+        "A sign-in page: the form is enough"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say who can open it"
+      ],
+      "keywords": [
+        "private",
+        "permission",
+        "403",
+        "no access",
+        "security"
+      ],
+      "source": "registry/components/illustrations/locked.tsx",
+      "demo": "registry/demos/locked.tsx",
+      "demos": [
+        "PrivateBoard"
+      ],
+      "exports": [
+        "LockedArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "not-found",
+      "title": "Not found",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A signpost whose two signs are blank.",
+      "useWhen": [
+        "A 404 page",
+        "A link to something that was deleted or moved"
+      ],
+      "avoidWhen": [
+        "A search without results: use No results",
+        "No permission: use Locked"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Offer a way on: search, home, or the nearest page"
+      ],
+      "keywords": [
+        "404",
+        "missing page",
+        "lost",
+        "signpost"
+      ],
+      "source": "registry/components/illustrations/not-found.tsx",
+      "demo": "registry/demos/not-found.tsx",
+      "demos": [
+        "PageMissing"
+      ],
+      "exports": [
+        "NotFoundArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "offline",
+      "title": "Offline",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A plug and a socket that are not connected.",
+      "useWhen": [
+        "The device has no connection and the screen cannot work without it",
+        "A device or a service is not connected yet"
+      ],
+      "avoidWhen": [
+        "The app still works from saved data: use a thin Alert",
+        "Our server failed: use Something broke"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "no connection",
+        "disconnected",
+        "network",
+        "plug"
+      ],
+      "source": "registry/components/illustrations/offline.tsx",
+      "demo": "registry/demos/offline.tsx",
+      "demos": [
+        "NoConnection"
+      ],
+      "exports": [
+        "OfflineArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "something-broke",
+      "title": "Something broke",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A pencil snapped in two.",
+      "useWhen": [
+        "An action or a whole view failed and it is our fault: export, import, a crashed page"
+      ],
+      "avoidWhen": [
+        "One field or one row failed: use Alert or a field error",
+        "No internet: use Offline",
+        "Planned downtime: use Under repair"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say what is saved and what is not"
+      ],
+      "keywords": [
+        "error",
+        "crash",
+        "500",
+        "failed",
+        "broken"
+      ],
+      "source": "registry/components/illustrations/something-broke.tsx",
+      "demo": "registry/demos/something-broke.tsx",
+      "demos": [
+        "ExportFailed"
+      ],
+      "exports": [
+        "SomethingBrokeArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "under-repair",
+      "title": "Under repair",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A striped barrier with two lamps.",
+      "useWhen": [
+        "Planned maintenance, or a part of the site that is closed for a while"
+      ],
+      "avoidWhen": [
+        "Something failed without warning: use Something broke",
+        "A feature that does not exist yet: leave it out until it does"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say when it is back"
+      ],
+      "keywords": [
+        "maintenance",
+        "down",
+        "coming back",
+        "503",
+        "construction"
+      ],
+      "source": "registry/components/illustrations/under-repair.tsx",
+      "demo": "registry/demos/under-repair.tsx",
+      "demos": [
+        "Maintenance"
+      ],
+      "exports": [
+        "UnderRepairArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "use-box",
       "title": "useBox",
       "kind": "hook",
@@ -3721,6 +4109,38 @@
         "clsx",
         "tailwind-merge"
       ]
+    },
+    {
+      "name": "illustration",
+      "title": "Illustration",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.",
+      "useWhen": [
+        "Drawing another picture in the same style: read the comment at the top first"
+      ],
+      "avoidWhen": [
+        "Using a picture from the set: each one already includes it"
+      ],
+      "rules": [
+        "Keep to the units in the comment, then look at it at 96 and at 320 pixels"
+      ],
+      "keywords": [
+        "svg",
+        "drawing",
+        "style",
+        "spot illustration"
+      ],
+      "source": "registry/lib/illustration.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "Illustration"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "motion",
