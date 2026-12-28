@@ -248,9 +248,11 @@
 
 ## Helpers
 
+- [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, without empty decimals.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- [Theme script](https://github.com/MehulKumars/keyline/blob/main/registry/lib/theme-script.ts): One line of script for the head that sets light or dark before the first paint.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

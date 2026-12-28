@@ -1,3 +1,5 @@
+'use client'
+
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
 import { CheckCircleIcon, InfoIcon, WarningCircleIcon, WarningIcon, XIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'

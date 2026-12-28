@@ -73,7 +73,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `code-block`: Source with a filename, copy, wrap toggle and marked lines.
   - CodeBlock: code, filename?, highlight?: number[], defaultWrap?
 - `copy-button`: Copies a value, turns into a tick and tells screen readers.
-  - CopyButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?, value, label?
 - `description-list`: Names and values of one record, as rows or a grid.
   - DescriptionList: layout?: 'rows'|'grid'
   - DescriptionItem: term
@@ -110,7 +109,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `form`: A form that names each problem under its field and focuses the first after submit.
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
-  - InputGroupButton: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
 - `label`: The words that name a control outside a Field.
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
@@ -164,7 +162,6 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `sidebar`: App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
-  - SidebarTrigger: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
   - SidebarGroup: label?
   - SidebarItem: render?, icon, count?, active?
 - `tabs`: Switches between a few views of the same thing, with an indicator that slides.
@@ -528,12 +525,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 ### Helpers
 
 **Helpers**
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

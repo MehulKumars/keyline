@@ -1,6 +1,8 @@
+'use client'
+
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 /** First, last, the current page and its neighbours. Always seven slots, so the arrows never move. */
