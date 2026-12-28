@@ -3,7 +3,7 @@
 import { ReceiptIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Avatar } from '@/components/ui/avatar'
-import { type Mention, MentionInput, type MentionSource } from '@/components/ui/mention-input'
+import { findMentions, type Mention, MentionInput, type MentionSource } from '@/components/ui/mention-input'
 
 const people: MentionSource = {
   trigger: '@',
@@ -33,12 +33,12 @@ const orders: MentionSource = {
 }
 
 const SOURCES = [people, orders]
+const NOTE =
+  'The fabric for #2217 came in two shades. @Priya Raman can you match them before @Tomasz Wilk loads the van?'
 
 export function OrderNote() {
-  const [text, setText] = useState(
-    'The fabric for #2217 came in two shades. @Priya Raman can you match them before @Tomasz Wilk loads the van?',
-  )
-  const [named, setNamed] = useState<Mention[]>([])
+  const [text, setText] = useState(NOTE)
+  const [named, setNamed] = useState<Mention[]>(() => findMentions(NOTE, SOURCES))
   const told = named.filter((m) => m.trigger === '@').map((m) => m.label)
   return (
     <div className="grid w-full max-w-lg gap-2">

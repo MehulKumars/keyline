@@ -54,9 +54,12 @@ const MAX_DEPTH = 8
  * so `javascript:` and `data:` never reach the page, however they are spelled.
  */
 export function safeUrl(raw: string): string | undefined {
-  // Browsers skip control characters and spaces inside a scheme, so they go before looking at it.
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: that is the point
-  const url = raw.replace(/[\u0000-\u0020\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]/g, '')
+  // Browsers skip control characters inside a scheme, so they go before looking at it.
+  const url = raw
+    .trim()
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: that is the point
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]/g, '')
+    .replace(/ /g, '%20')
   const scheme = /^([^/?#:]*):/.exec(url)
   if (!scheme) return url || undefined
   return /^(https?|mailto|tel)$/i.test(scheme[1] as string) ? url : undefined
@@ -496,41 +499,41 @@ export function Markdown({
   }
 
   const inlineNode = (node: Inline, i: number): ReactNode => {
-      if (typeof node === 'string') return <Fragment key={i}>{node}</Fragment>
-      switch (node.kind) {
-        case 'strong':
-          return <strong key={i}>{inline(node.children)}</strong>
-        case 'em':
-          return <em key={i}>{inline(node.children)}</em>
-        case 'del':
-          return <del key={i}>{inline(node.children)}</del>
-        case 'code':
-          return <code key={i}>{node.text}</code>
-        case 'break':
-          return <br key={i} />
-        case 'link': {
-          const away = /^https?:/i.test(node.href) || node.href.startsWith('//')
-          return (
-            <a
-              key={i}
-              href={node.href}
-              title={node.title}
-              rel={away ? 'nofollow noopener noreferrer' : undefined}
-            >
-              {inline(node.children)}
-            </a>
-          )
-        }
-        case 'image':
-          return images ? (
-            <img key={i} src={node.src} alt={node.alt} loading="lazy" referrerPolicy="no-referrer" />
-          ) : (
-            <a key={i} href={node.src} rel="nofollow noopener noreferrer">
-              {node.alt || 'Picture'}
-            </a>
-          )
+    if (typeof node === 'string') return <Fragment key={i}>{node}</Fragment>
+    switch (node.kind) {
+      case 'strong':
+        return <strong key={i}>{inline(node.children)}</strong>
+      case 'em':
+        return <em key={i}>{inline(node.children)}</em>
+      case 'del':
+        return <del key={i}>{inline(node.children)}</del>
+      case 'code':
+        return <code key={i}>{node.text}</code>
+      case 'break':
+        return <br key={i} />
+      case 'link': {
+        const away = /^https?:/i.test(node.href) || node.href.startsWith('//')
+        return (
+          <a
+            key={i}
+            href={node.href}
+            title={node.title}
+            rel={away ? 'nofollow noopener noreferrer' : undefined}
+          >
+            {inline(node.children)}
+          </a>
+        )
       }
+      case 'image':
+        return images ? (
+          <img key={i} src={node.src} alt={node.alt} loading="lazy" referrerPolicy="no-referrer" />
+        ) : (
+          <a key={i} href={node.src} rel="nofollow noopener noreferrer">
+            {node.alt || 'Picture'}
+          </a>
+        )
     }
+  }
   const inline = (nodes: Inline[]): ReactNode => nodes.map(inlineNode)
 
   const block = (b: MarkdownBlock, i: number, tight = false): ReactNode => {
@@ -642,7 +645,11 @@ export function Markdown({
   }
 
   return (
-    <Prose data-slot="markdown" className={cn('[&_del]:text-muted-foreground', className)} {...props}>
+    <Prose
+      data-slot="markdown"
+      className={cn('[&_del]:text-muted-foreground [&_em]:[font-synthesis:style]', className)}
+      {...props}
+    >
       {blocks.map((b, i) => block(b, i))}
     </Prose>
   )

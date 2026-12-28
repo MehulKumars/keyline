@@ -23,6 +23,8 @@ describe('markdown stays safe', () => {
     (url) => expect(safeUrl(url)).toBe(url),
   )
 
+  it('keeps the spaces in a file name', () => expect(safeUrl('my notes.md')).toBe('my%20notes.md'))
+
   it('shows HTML as text', () => {
     const { container } = render(
       <Markdown source={'<script>alert(1)</script>\n\n<img src=x onerror=alert(1)> **ok <b onclick=x>**'} />,

@@ -23,8 +23,9 @@ const MAX_PAIRS = 4_000_000
 
 /** The changed places between two texts, each with a few lines around it. For DiffView. */
 export function diffText(before: string, after: string, around = 2): DiffHunk[] {
-  const a = before.replace(/\n$/, '').split('\n')
-  const b = after.replace(/\n$/, '').split('\n')
+  const split = (text: string) => (text ? text.replace(/\n$/, '').split('\n') : [])
+  const a = split(before)
+  const b = split(after)
   let head = 0
   while (head < a.length && head < b.length && a[head] === b[head]) head++
   let tail = 0
