@@ -48,6 +48,8 @@ const inputClass =
 const buttonClass =
   'hit-area grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground'
 
+const sameOption = (a: ComboboxOption, b: ComboboxOption) => a.value === b.value
+
 /** A list you can search by typing. Single choice, or many shown as chips. */
 export function Combobox({
   items,
@@ -60,7 +62,12 @@ export function Combobox({
   const { 'aria-label': label, ...root } = props
   return (
     // The two shapes of value are kept apart by ComboboxProps.
-    <ComboboxPrimitive.Root items={items} {...(root as object)} multiple={props.multiple}>
+    <ComboboxPrimitive.Root
+      items={items}
+      isItemEqualToValue={sameOption}
+      {...(root as object)}
+      multiple={props.multiple}
+    >
       <ComboboxPrimitive.InputGroup ref={anchor} data-slot="combobox" className={cn(groupClass, className)}>
         {props.multiple ? (
           <ComboboxPrimitive.Chips className="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-[0.1875rem] pl-[0.1875rem]">

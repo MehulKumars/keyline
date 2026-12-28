@@ -39,9 +39,7 @@ export function checkFiles(files: readonly File[], { accept, maxSize, maxFiles }
       kinds.some((k) =>
         k.startsWith('.')
           ? file.name.toLowerCase().endsWith(k)
-          : k.endsWith('/*')
-            ? file.type.startsWith(k.slice(0, -1))
-            : file.type === k,
+          : k === '*/*' || (k.endsWith('/*') ? file.type.startsWith(k.slice(0, -1)) : file.type === k),
       )
     if (!fits) rejected.push({ file, reason: `This type is not accepted. Use ${accept}.` })
     else if (maxSize && file.size > maxSize)
@@ -64,7 +62,6 @@ export type FileDropProps = Rules & {
   label?: ReactNode
   /** The rules in words, such as "PDF up to 5 MB". */
   hint?: ReactNode
-  name?: string
   className?: string
 }
 
@@ -78,7 +75,6 @@ export function FileDrop({
   disabled,
   label = 'Drop files here or choose them',
   hint,
-  name,
   className,
 }: FileDropProps) {
   const [over, setOver] = useState(false)
@@ -122,7 +118,6 @@ export function FileDrop({
         <input
           type="file"
           className="sr-only"
-          name={name}
           accept={accept}
           multiple={multiple}
           disabled={disabled}
@@ -167,7 +162,12 @@ export function FileList({
 }) {
   if (!files.length) return null
   return (
-    <ul data-slot="file-list" className={cn('grid w-full min-w-0 divide-y divide-border', className)}>
+    <ul
+      data-slot="file-list"
+      tabIndex={-1}
+      aria-label="Files"
+      className={cn('grid w-full min-w-0 divide-y divide-border outline-none', className)}
+    >
       {files.map((file) => (
         <li key={file.id} className="flex items-center gap-3 py-2 text-sm">
           <FileIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
@@ -205,7 +205,11 @@ export function FileList({
               variant="ghost"
               size="icon-sm"
               aria-label={`Remove ${file.name}`}
-              onClick={() => onRemove(file.id)}
+              onClick={(event) => {
+                // The pressed button goes with its file.
+                event.currentTarget.closest('ul')?.focus()
+                onRemove(file.id)
+              }}
             >
               <XIcon />
             </Button>

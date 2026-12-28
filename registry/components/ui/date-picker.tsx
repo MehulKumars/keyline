@@ -8,6 +8,26 @@ import { Calendar, type CalendarProps } from '@/components/ui/calendar'
 import { controlClass } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
 
+/** Lower case, without the dots and dashes some short names have. */
+const plain = (text: string) => text.toLowerCase().replace(/[\s\p{P}]+/gu, '')
+
+/** The month a word stands for, in the short or the long form. Null when it fits none, or more than one. */
+function readMonth(word: string, locale: string) {
+  const names = Array.from({ length: 12 }, (_, m) =>
+    (['medium', 'long'] as const).map((dateStyle) => {
+      const parts = new Intl.DateTimeFormat(locale, { dateStyle }).formatToParts(new Date(2000, m, 1))
+      return plain(parts.find((p) => p.type === 'month')?.value ?? '')
+    }),
+  )
+  const starts = (text: string) => (name: string) => word.length > 2 && name.startsWith(text)
+  // Three letters come last: in French "juin" and "juillet" share theirs.
+  for (const fits of [(name: string) => name === word, starts(word), starts(word.slice(0, 3))]) {
+    const found = names.flatMap((forms, m) => (forms.some(fits) ? [m] : []))
+    if (found.length) return found.length === 1 ? (found[0] as number) : null
+  }
+  return null
+}
+
 /**
  * Reads what a person typed: "12 Mar 2027", "12/03/2027" (in the locale's order)
  * or "2027-03-12". Returns null for anything that is not a real date.
@@ -16,35 +36,34 @@ export function parseDate(text: string, locale = 'en-IN'): Date | null {
   const words = text
     .trim()
     .toLowerCase()
-    .split(/[\s,./-]+/)
+    .split(/[\s\p{P}年月日]+/u)
     .filter(Boolean)
-  if (words.length !== 3) return null
-  const order = /^\d{4}$/.test(words[0] as string)
-    ? ['year', 'month', 'day']
-    : new Intl.DateTimeFormat(locale)
-        .formatToParts(new Date(2000, 10, 22))
-        .map((p) => p.type)
-        .filter((t) => t === 'day' || t === 'month' || t === 'year')
-  const named = words.findIndex((w) => /^\p{L}{3,}$/u.test(w))
+  const numbers = words.filter((w) => /\d/.test(w))
   const got: Record<string, number> = {}
-  if (named >= 0) {
-    const months = new Intl.DateTimeFormat(locale, { month: 'long' })
-    const word = words[named] as string
-    const month = Array.from({ length: 12 }, (_, m) =>
-      months.format(new Date(2000, m, 1)).toLowerCase(),
-    ).findIndex((name) => name.startsWith(word.slice(0, 3)))
-    if (month < 0) return null
-    const rest = words.filter((_, i) => i !== named).map(Number)
-    got.month = month + 1
-    got.day = rest[0] as number
-    got.year = rest[1] as number
-  } else {
+  if (numbers.length === 3) {
+    const order = /^\d{4}$/.test(numbers[0] as string)
+      ? ['year', 'month', 'day']
+      : new Intl.DateTimeFormat(locale)
+          .formatToParts(new Date(2000, 10, 22))
+          .map((p) => p.type)
+          .filter((t) => t === 'day' || t === 'month' || t === 'year')
     order.forEach((part, i) => {
-      got[part] = Number(words[i])
+      got[part] = Number(numbers[i])
     })
-  }
+  } else if (numbers.length === 2) {
+    // Other words may stand around the month, as in "12 de mar. de 2027".
+    const month = words
+      .filter((w) => !/\d/.test(w))
+      .map((w) => readMonth(w, locale))
+      .find((m) => m !== null)
+    if (month === undefined || month === null) return null
+    got.month = month + 1
+    got.day = Number(numbers[0])
+    got.year = Number(numbers[1])
+  } else return null
   let { year = Number.NaN } = got
-  if (year < 100) year += 2000
+  // Up to twenty years ahead is this century. The rest is the last one, as in a date of birth.
+  if (year < 100) year += year > (new Date().getFullYear() % 100) + 20 ? 1900 : 2000
   const date = new Date(year, (got.month as number) - 1, got.day as number)
   return date.getMonth() === (got.month as number) - 1 && date.getDate() === got.day && year > 999
     ? date
@@ -87,18 +106,27 @@ export function DatePicker({
   const problemId = useId()
   const box = useRef<HTMLDivElement>(null)
 
+  /** Shows the problem and tells the form, so that refused text cannot be sent. */
+  const report = (text: string) => {
+    setProblem(text)
+    box.current?.querySelector('input')?.setCustomValidity(text)
+  }
+  // A disabled Field or fieldset, and readOnly, reach the input but not the calendar button.
+  const show = (next: boolean) =>
+    setOpen(next && !box.current?.querySelector('input')?.matches(':disabled, [readonly]'))
+
   const set = (next: Date | null) => {
     setOwn(next)
     setDraft(null)
-    setProblem('')
+    report('')
     onValueChange?.(next)
   }
   const commit = () => {
     if (draft === null) return
     if (!draft.trim()) return set(null)
     const next = parseDate(draft, locale)
-    if (!next) setProblem(`Type a date like ${format(new Date(2027, 2, 12))}.`)
-    else if (isDateDisabled?.(next)) setProblem('That day cannot be picked. Choose another.')
+    if (!next) report(`Type a date like ${format(new Date(2027, 2, 12))}.`)
+    else if (isDateDisabled?.(next)) report('That day cannot be picked. Choose another.')
     else set(next)
   }
 
@@ -119,14 +147,14 @@ export function DatePicker({
         <Input
           {...(props as object)}
           disabled={disabled}
-          autoComplete="off"
+          autoComplete={props.autoComplete ?? 'off'}
           placeholder={props.placeholder ?? format(new Date(2027, 2, 12))}
           value={draft ?? format(date)}
-          aria-invalid={problem ? true : undefined}
+          aria-invalid={problem ? true : props['aria-invalid']}
           aria-describedby={problem ? problemId : undefined}
           onChange={(e) => {
             setDraft(e.currentTarget.value)
-            setProblem('')
+            report('')
           }}
           onBlur={(e) => {
             commit()
@@ -134,12 +162,12 @@ export function DatePicker({
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') commit()
-            if (e.key === 'ArrowDown' && e.altKey) setOpen(true)
+            if (e.key === 'ArrowDown' && e.altKey) show(true)
             onKeyDown?.(e)
           }}
           className="h-full min-w-0 flex-1 bg-transparent px-3 tabular-nums outline-none placeholder:text-muted-foreground focus-visible:outline-none"
         />
-        <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Root open={open} onOpenChange={show}>
           <Popover.Trigger
             disabled={disabled}
             aria-label="Open calendar"
