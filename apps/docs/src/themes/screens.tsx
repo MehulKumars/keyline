@@ -577,6 +577,7 @@ function StickerMaker() {
       <fieldset className="grid grid-cols-8 gap-1 rounded-2xl bg-card p-4 shadow-md">
         <legend className="sr-only">Sticker, eight by eight squares</legend>
         {squares.map((s, i) => (
+          // design-ok: a square of a drawing, coloured by its pen
           <button
             type="button"
             // biome-ignore lint/suspicious/noArrayIndexKey: a square is its place
@@ -628,7 +629,7 @@ function Elevation({ wide, seat, high }: { wide: number; seat: number; high: num
           d={`M${right + 90} ${floor}V${floor - high}M${right + 66} ${floor}h48M${right + 66} ${floor - high}h48`}
         />
       </g>
-      <g className="fill-brand-text stroke-none text-[44px] tabular-nums">
+      <g className="fill-brand-text stroke-none tabular-nums" fontSize="44">
         <text x="900" y={floor + 134} textAnchor="middle">
           {wide}
         </text>
@@ -649,6 +650,7 @@ function Workshop() {
         <ul className="divide-y border-y">
           {PIECES.map((p) => (
             <li key={p.name}>
+              {/* design-ok: a whole row of an index, marked by its underline */}
               <button
                 type="button"
                 aria-pressed={p === shown}

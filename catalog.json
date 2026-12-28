@@ -21,7 +21,7 @@
       "title": "Folio",
       "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
       "goodFor": "Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
-      "notFor": "Data tables and settings screens.",
+      "notFor": "Data tables, settings screens, and docs people search in.",
       "leads": "light"
     },
     {
@@ -29,7 +29,7 @@
       "title": "Enamel",
       "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
       "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
-      "notFor": "Calm products, health, finance, and dark or scary games.",
+      "notFor": "Calm products, health, finance, and games, which want Nightshift.",
       "leads": "light"
     },
     {
