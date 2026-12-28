@@ -1,7 +1,7 @@
 import { themes } from '@tokens/themes'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { Kbd } from '@/components/ui/kbd'
 import { cn } from '@/lib/cn'
@@ -188,12 +188,12 @@ export default function Home() {
               {count} finished React parts in {themes.length} themes, for you or Claude to build with
             </h1>
             <div className="flex flex-wrap gap-2">
-              <Button nativeButton={false} render={<a href="#project" />}>
+              <a href="#project" className={buttonVariants()}>
                 Put it in a project
-              </Button>
-              <Button variant="outline" nativeButton={false} render={<Link to="/parts" />}>
+              </a>
+              <Link to="/parts" className={buttonVariants({ variant: 'outline' })}>
                 See every part
-              </Button>
+              </Link>
             </div>
           </div>
           <div className="mt-10">

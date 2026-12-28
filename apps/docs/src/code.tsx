@@ -15,7 +15,8 @@ export function Command({ children, className }: { children: string; className?:
         className,
       )}
     >
-      <code className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm">
+      {/* On a phone it breaks onto a second line, so the end is never out of sight. */}
+      <code className="no-scrollbar wrap-anywhere min-w-0 flex-1 font-mono text-sm sm:overflow-x-auto sm:whitespace-nowrap">
         {children}
       </code>
       <CopyButton value={children} label="Copy the command" />

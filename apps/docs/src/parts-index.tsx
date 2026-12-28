@@ -27,6 +27,9 @@ function PartLink({ part, first, aside }: { part: PartLine; first?: boolean; asi
   )
 }
 
+/** What was searched last, so the column still shows it after opening one of the results. */
+let remembered = ''
+
 interface PartsIndexProps {
   className?: string
   hotkey?: boolean
@@ -37,7 +40,7 @@ interface PartsIndexProps {
 
 /** The list of every part. `/` jumps to the filter, arrows walk the list, Enter opens the first match. */
 export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIndexProps) {
-  const [own, setOwn] = useState('')
+  const [own, setOwn] = useState(hotkey ? remembered : '')
   const query = given ?? own
   const setQuery = onQuery ?? setOwn
   const box = useRef<HTMLDivElement>(null)
@@ -57,6 +60,10 @@ export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIn
     addEventListener('keydown', listen)
     return () => removeEventListener('keydown', listen)
   }, [hotkey])
+
+  useEffect(() => {
+    if (hotkey) remembered = query
+  }, [hotkey, query])
 
   // Opening a page deep in the list should show where you are.
   useEffect(() => {

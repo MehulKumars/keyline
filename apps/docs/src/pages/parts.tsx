@@ -1,6 +1,6 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { useDeferredValue, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
 import { type Kind, type PartLine, parts, search, shelves } from '../lib/catalog'
@@ -85,12 +85,31 @@ function Found({ query, found }: { query: string; found: PartLine[] }) {
   )
 }
 
+/** The search in the address. */
+const asked = () => new URLSearchParams(location.search).get('q') ?? ''
+
 /** The whole catalogue on one page. The search beside it filters the pictures too. */
 export default function PartsPage() {
   useTitle('Parts')
-  const [query, setQuery] = useState('')
-  const asked = useDeferredValue(query.trim())
-  const found = useMemo(() => (asked ? search(asked) : null), [asked])
+  const { key } = useLocation()
+  const [query, setQuery] = useState(asked)
+  // Pressing Parts in the header while a search is on starts over.
+  useEffect(() => setQuery(asked()), [key])
+  // The address holds the search, so going back from a part finds it again.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (query.trim()) params.set('q', query.trim())
+    else params.delete('q')
+    const to = params.size ? `?${params}` : ''
+    if (to === location.search) return
+    try {
+      history.replaceState(history.state, '', location.pathname + to + location.hash)
+    } catch {
+      // Browsers limit how often this may run. The next letter writes it again.
+    }
+  }, [query])
+  const settled = useDeferredValue(query.trim())
+  const found = useMemo(() => (settled ? search(settled) : null), [settled])
   const sorted = [...shelves].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))
   return (
     <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -115,7 +134,7 @@ export default function PartsPage() {
           />
         </InputGroup>
         {found ? (
-          <Found query={asked} found={found} />
+          <Found query={settled} found={found} />
         ) : (
           <>
             <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">

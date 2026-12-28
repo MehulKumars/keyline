@@ -1,7 +1,7 @@
 import { GithubLogoIcon, ListIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
@@ -91,16 +91,13 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
           <KeylinesSwitch />
           <ThemeMenu />
           <ModeButton />
-          <Button
-            variant="ghost"
-            size="icon"
-            nativeButton={false}
+          <a
+            href={repoUrl()}
             aria-label="Keyline on GitHub"
-            className="max-sm:hidden"
-            render={<a href={repoUrl()} />}
+            className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'max-sm:hidden')}
           >
             <GithubLogoIcon />
-          </Button>
+          </a>
         </div>
       </div>
     </header>
