@@ -51,7 +51,7 @@ export function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            'relative min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-border bg-popover text-popover-foreground shadow-md outline-none',
+            '[--outer-radius:var(--radius-lg)] relative min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow-md outline-none',
             'transition-[opacity,scale] duration-base ease-out data-ending-style:duration-press',
             'data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0',
             'motion-reduce:scale-100!',
@@ -83,7 +83,7 @@ export function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-sm px-2 py-1 text-sm outline-none',
+        'flex min-h-control-sm cursor-pointer select-none items-center gap-3 rounded-inner-1 px-2 py-1 text-sm outline-none',
         'data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:cursor-not-allowed data-disabled:opacity-45',
         'pointer-coarse:min-h-11',
         className,

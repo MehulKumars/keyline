@@ -148,7 +148,7 @@ export function DatePicker({
               <Popover.Popup
                 aria-label="Choose a date"
                 initialFocus={false}
-                className="origin-(--transform-origin) rounded-lg border border-border bg-popover p-3 text-popover-foreground shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press motion-reduce:scale-100!"
+                className="origin-(--transform-origin) rounded-lg bg-popover p-3 text-popover-foreground shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press motion-reduce:scale-100!"
               >
                 <Calendar
                   autoFocus
