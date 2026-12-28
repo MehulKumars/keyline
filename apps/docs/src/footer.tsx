@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
 import { repoUrl } from './lib/catalog'
-import { guides } from './lib/guides'
+import { guideGroups } from './lib/guides'
 
 const linkClass = 'rounded-sm hover:text-foreground'
 
-/** Only links that go somewhere. */
+/** Only links that go somewhere. The first guides are enough here, the guides page has them all. */
 export function Footer() {
   return (
     <footer className="border-t">
@@ -13,11 +13,14 @@ export function Footer() {
           Keyline is made by <span className="text-foreground">Mehul Kumar</span>. MIT licence.
         </p>
         <nav aria-label="More" className="flex flex-wrap gap-x-6 gap-y-2">
-          {guides.map((g) => (
+          {guideGroups[0]?.guides.map((g) => (
             <Link key={g.slug} to={`/guides/${g.slug}`} className={linkClass}>
               {g.title}
             </Link>
           ))}
+          <Link to="/guides/layout" className={linkClass}>
+            Learn to design
+          </Link>
           <a href={repoUrl()} className={linkClass}>
             GitHub
           </a>

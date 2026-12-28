@@ -1,3 +1,5 @@
+'use client'
+
 import { Progress as ProgressPrimitive } from '@base-ui/react/progress'
 import { cn } from '@/lib/cn'
 
@@ -43,7 +45,7 @@ export function Progress({
           )}
         </div>
       )}
-      <ProgressPrimitive.Track className="relative h-1.5 overflow-hidden rounded-full bg-muted">
+      <ProgressPrimitive.Track className="relative h-1.5 overflow-hidden rounded-full bg-secondary-hover">
         <style href="mw-progress" precedence="default">
           {'@keyframes mw-indeterminate{from{translate:-100% 0}to{translate:250% 0}}'}
         </style>

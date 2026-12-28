@@ -143,6 +143,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Media**
 - `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
 - `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
 - `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
@@ -171,6 +172,16 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `sheet`: A panel from the edge of the screen for details or a longer form beside the page.
 - `toast`: Short messages in the corner: saved, failed, undo, or waiting on a task.
 - `tooltip`: A short label that appears on hover or keyboard focus.
+
+**Phone**
+- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
+- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
+- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
+- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
 
 ### Motion
 
@@ -214,16 +225,31 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
 - `first-project`: A sheet of paper with the first line on it and a pencil.
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+- `message-sent`: A letter with a stamp and a fresh postmark.
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 
 **System**
 - `locked`: A closed padlock.
 - `not-found`: A signpost whose two signs are blank.
 - `offline`: A plug and a socket that are not connected.
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - `something-broke`: A pencil snapped in two.
 - `under-repair`: A striped barrier with two lamps.
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ### Blocks (page sections)
 
@@ -305,7 +331,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -395,11 +421,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

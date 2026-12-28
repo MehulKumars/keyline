@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mend Night: repair evenings in the old print hall</title>
+<meta name="description" content="A page made with Keyline's ready classes: plain HTML, no React, no Tailwind, no build step.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  // Before the first paint, so nothing flashes.
+  try { var saved = JSON.parse(localStorage.getItem('keyline-theme') || '{}').mode } catch (e) {}
+  document.documentElement.classList.toggle('dark', saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+</script>
+<link rel="stylesheet" href="plain/fonts.css">
+<link rel="stylesheet" href="plain/theme.css">
+<link rel="stylesheet" href="plain/base.css">
+<link rel="stylesheet" href="plain/classes.css">
+<style>
+  /* Only the layout of this page. Everything else comes from the classes. */
+  main { display: grid; gap: calc(var(--spacing) * 20); padding-block: calc(var(--spacing) * 10) calc(var(--spacing) * 20); }
+  .split { display: grid; gap: calc(var(--spacing) * 10); }
+  @media (min-width: 60rem) {
+    .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: calc(var(--spacing) * 16); align-items: start; }
+  }
+  .pair { display: grid; gap: calc(var(--spacing) * 4); }
+  @media (min-width: 40rem) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="k-header" data-sticky>
+  <div class="k-container">
+    <a href="#top">Mend Night</a>
+    <nav aria-label="Main">
+      <a href="#top" aria-current="page">Next evening</a>
+      <a href="#book">Book a bench</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <button class="k-button" data-variant="outline" data-size="sm" id="mode">Dark</button>
+  </div>
+</header>
+
+<main class="k-container" id="top">
+  <section class="split">
+    <div class="k-stack" data-gap="lg">
+      <div class="k-stack">
+        <h1 class="k-display-2">Bring it broken. We fix it together.</h1>
+        <p class="k-lead">Every first Thursday, six benches and the people who know them. You hold the screwdriver, they show you where.</p>
+      </div>
+      <div class="k-row">
+        <a class="k-button" data-size="lg" href="#book">Book a bench</a>
+        <button class="k-button" data-size="lg" data-variant="ghost" onclick="rules.showModal()">What to bring</button>
+      </div>
+    </div>
+
+    <div class="k-panel">
+      <div class="k-row" data-align="between">
+        <h2>Thursday, 7 January</h2>
+        <span class="k-badge" data-variant="success" data-dot>Booking open</span>
+      </div>
+      <div class="k-table">
+        <table>
+          <thead><tr><th>Bench</th><th>For</th><th data-numeric>Free</th></tr></thead>
+          <tbody>
+            <tr><td>Soldering</td><td>Lamps, radios, toasters</td><td data-numeric>2</td></tr>
+            <tr><td>Sewing</td><td>Zips, linings, tents</td><td data-numeric>4</td></tr>
+            <tr><td>Wood</td><td>Chairs, drawers, toys</td><td data-numeric>1</td></tr>
+            <tr><td>Bicycles</td><td>Brakes, gears, tubes</td><td data-numeric>Full</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="book">
+    <div class="k-stack">
+      <h2 class="k-display-3">Book a bench</h2>
+      <p class="k-lead">One thing per person, so that everyone gets a turn. It takes about forty minutes.</p>
+    </div>
+    <form class="k-stack" id="form">
+      <div class="pair">
+        <div class="k-field">
+          <label for="name">Your name</label>
+          <input class="k-input" id="name" required autocomplete="name" aria-describedby="name-error">
+          <p class="k-error" id="name-error">Write the name we should call out.</p>
+        </div>
+        <div class="k-field">
+          <label for="mail">Email</label>
+          <input class="k-input" id="mail" type="email" required autocomplete="email" aria-describedby="mail-help mail-error">
+          <p class="k-help" id="mail-help">Only for this booking.</p>
+          <p class="k-error" id="mail-error">This needs a name, an @ and a domain.</p>
+        </div>
+      </div>
+      <div class="k-field">
+        <label for="bench">Bench</label>
+        <select class="k-input" id="bench"><option>Soldering</option><option>Sewing</option><option>Wood</option></select>
+      </div>
+      <div class="k-field">
+        <label for="thing">What is broken?</label>
+        <textarea class="k-input" id="thing" placeholder="A desk lamp that flickers when I touch the cable"></textarea>
+      </div>
+      <label><input class="k-check" type="checkbox" checked> I can lift it onto a table by myself</label>
+      <label><input class="k-switch" type="checkbox"> Remind me the day before</label>
+      <button class="k-button" type="submit">Book this bench</button>
+    </form>
+  </section>
+
+  <section class="split" id="questions">
+    <h2 class="k-display-3">Before you come</h2>
+    <div>
+      <details class="k-details" open><summary>What does it cost?</summary><p>Nothing. If a part has to be bought, you pay what it costs in the shop.</p></details>
+      <details class="k-details"><summary>What if it cannot be fixed?</summary><p>Then you know why, and we take it apart for the parts that still work.</p></details>
+      <details class="k-details"><summary>Can children come?</summary><p>Yes, from eight years on, with an adult at the same bench.</p></details>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2 class="k-display-3">How this page is made</h2>
+    <div class="k-prose">
+      <p>Three stylesheets and no build step. <a href="https://github.com/MehulKumars/keyline/blob/main/docs/without-react.md">The guide</a> lists every class.</p>
+      <pre><code>&lt;button class="k-button" data-variant="secondary"&gt;
+  Save draft
+&lt;/button&gt;</code></pre>
+      <p>Set <code>class="dark"</code> on the <code>html</code> element and every colour follows.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="k-footer">
+  <div class="k-container">
+    <p>An invented repair evening, to show Keyline without a framework.</p>
+    <nav aria-label="Footer"><a href="https://github.com/MehulKumars/keyline">Keyline on GitHub</a></nav>
+  </div>
+</footer>
+
+<dialog class="k-dialog" id="rules" aria-labelledby="rules-title">
+  <header>
+    <h2 id="rules-title">What to bring</h2>
+    <p>The thing itself, its cable or key, and any screws that already fell out.</p>
+  </header>
+  <ul class="k-list">
+    <li>Batteries taken out, tanks empty</li>
+    <li>Clothes washed, please</li>
+    <li>No microwaves: they hold a charge that can kill</li>
+  </ul>
+  <footer><form method="dialog"><button class="k-button">Got it</button></form></footer>
+  <form method="dialog"><button class="k-button" data-variant="ghost" data-size="icon-sm" data-close aria-label="Close"></button></form>
+</dialog>
+
+<script>
+  const root = document.documentElement
+  const label = () => { mode.textContent = root.classList.contains('dark') ? 'Light' : 'Dark' }
+  mode.onclick = () => {
+    const dark = root.classList.toggle('dark')
+    try { localStorage.setItem('keyline-theme', JSON.stringify({ mode: dark ? 'dark' : 'light' })) } catch {}
+    label()
+  }
+  label()
+  form.onsubmit = (e) => {
+    e.preventDefault()
+    const button = form.querySelector('[type=submit]')
+    button.disabled = true
+    button.setAttribute('aria-busy', 'true')
+    setTimeout(() => {
+      button.removeAttribute('aria-busy')
+      button.textContent = 'Booked. This is only a demo.'
+    }, 900)
+  }
+</script>
+</body>
+</html>

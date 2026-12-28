@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import type { SignInProvider } from '@/components/blocks/sign-in'
 import { Alert } from '@/components/ui/alert'
@@ -85,12 +87,18 @@ export function SignUp({
       <Form
         onFormSubmit={async (values) => {
           setBusy('form')
-          const answer = await onSubmit({
-            email: String(values.email ?? '').trim(),
-            password: String(values.password ?? ''),
-          })
-          setBusy(null)
-          setProblem(answer)
+          try {
+            setProblem(
+              await onSubmit({
+                email: String(values.email ?? '').trim(),
+                password: String(values.password ?? ''),
+              }),
+            )
+          } catch {
+            setProblem({ message: 'The server did not answer. Check the connection and try again.' })
+          } finally {
+            setBusy(null)
+          }
         }}
       >
         {problem && !problem.field && (

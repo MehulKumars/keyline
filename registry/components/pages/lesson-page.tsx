@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useState } from 'react'
 import { type ExerciseQuestion, Quiz } from '@/components/blocks/exercise'
 import { type Lesson, LessonLayout } from '@/components/blocks/lesson-layout'
@@ -194,16 +196,29 @@ function Body({ play }: { play: ReactNode }) {
 
 /** A lesson with something to play with in the text and questions beside it. */
 export function LessonPage() {
+  const [complete, setComplete] = useState(false)
   return (
     <LessonLayout
       course={content.course}
       outline={content.outline}
       title={content.title}
       goal={content.goal}
+      complete={complete}
       previous={content.previous}
       next={content.next}
       asideLabel="Questions"
-      aside={<Quiz title="Check yourself" questions={questions} />}
+      aside={
+        <Quiz
+          title="Check yourself"
+          questions={questions}
+          onFinish={() => setComplete(true)}
+          after={
+            <Button nativeButton={false} render={<a href={content.next.href} />}>
+              Go to the next lesson
+            </Button>
+          }
+        />
+      }
     >
       <Body play={<Shelves />} />
     </LessonLayout>

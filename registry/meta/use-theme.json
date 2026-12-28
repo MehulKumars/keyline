@@ -9,6 +9,6 @@
     "Styling: use the colour tokens and the dark: variant, they already follow",
     "A framework that ships its own theme provider: use one or the other"
   ],
-  "rules": ["Put themeScript in the head, before the styles"],
+  "rules": ["Put themeScript from theme-script in the head, before the styles"],
   "keywords": ["dark mode", "system", "data-theme", "localstorage"]
 }
