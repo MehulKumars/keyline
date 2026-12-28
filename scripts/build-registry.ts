@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { themes } from '../packages/tokens/src/themes.ts'
+import { props } from './props.ts'
 
 export interface PartMeta {
   name: string
@@ -26,6 +27,8 @@ export interface Part extends PartMeta {
   demo: string | null
   demos: string[]
   exports: string[]
+  /** One line per exported component that has props of its own. */
+  props: string
   needs: string[]
   packages: string[]
 }
@@ -133,6 +136,15 @@ const parts: Part[] = metas
       demo: hasDemo ? `registry/${demo}` : null,
       demos: hasDemo ? names(read(`registry/${demo}`)) : [],
       exports: names(read(`registry/${source}`)),
+      props: files
+        .filter((f) => f.endsWith('.tsx'))
+        .flatMap((f) =>
+          props(read(`registry/${f}`), (path) => {
+            const file = [`registry/${path}.tsx`, `registry/${path}.ts`].find((x) => existsSync(at(x)))
+            return file ? read(file) : ''
+          }),
+        )
+        .join('\n'),
       ...scan(files, m.name),
     }
   })
@@ -201,27 +213,42 @@ const LABEL: Record<PartMeta['kind'], string> = {
   hook: 'Hooks',
   lib: 'Helpers',
 }
-const index = ORDER.map((kind) => {
-  const list = parts.filter((p) => p.kind === kind)
-  if (!list.length) return ''
-  const groups = [...new Set(list.map((p) => p.group))]
-  return `### ${LABEL[kind]}\n\n${groups
-    .map(
-      (g) =>
-        `**${g}**\n${list
-          .filter((p) => p.group === g)
-          .map((p) => `- \`${p.name}\`: ${p.summary}`)
-          .join('\n')}`,
-    )
-    .join('\n\n')}`
-})
-  .filter(Boolean)
-  .join('\n\n')
+const indexOf = (line: (p: Part) => string) =>
+  ORDER.map((kind) => {
+    const list = parts.filter((p) => p.kind === kind)
+    if (!list.length) return ''
+    const groups = [...new Set(list.map((p) => p.group))]
+    return `### ${LABEL[kind]}\n\n${groups
+      .map(
+        (g) =>
+          `**${g}**\n${list
+            .filter((p) => p.group === g)
+            .map(line)
+            .join('\n')}`,
+      )
+      .join('\n\n')}`
+  })
+    .filter(Boolean)
+    .join('\n\n')
 
-for (const file of ['AGENTS.md', 'skills/keyline/references/parts.md']) {
+const short = (p: Part) => `- \`${p.name}\`: ${p.summary}`
+const long = (p: Part) =>
+  [
+    short(p),
+    ...p.props
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => `  - ${l}`),
+  ].join('\n')
+
+// AGENTS.md is read every session, so it stays short. The skill's list carries the props.
+for (const [file, line] of [
+  ['AGENTS.md', short],
+  ['skills/keyline/references/parts.md', long],
+] as const) {
   if (!existsSync(at(file))) continue
   const text = read(file)
-  const next = text.replace(/(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/, `$1\n${index}\n$2`)
+  const next = text.replace(/(<!-- parts:start -->)[\s\S]*(<!-- parts:end -->)/, `$1\n${indexOf(line)}\n$2`)
   if (next !== text) writeFileSync(at(file), next)
 }
 

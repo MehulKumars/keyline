@@ -101,6 +101,7 @@ export function createServer(data: Data): McpServer {
         [
           `Install: ${install(p.name)}`,
           `Exports: ${p.exports.join(', ')}`,
+          p.props ? `Props (besides className, children and what the element takes):\n${p.props}` : '',
           p.needs.length ? `Brings along: ${p.needs.join(', ')}` : '',
           p.packages.length ? `Packages: ${p.packages.join(', ')}` : '',
         ]
