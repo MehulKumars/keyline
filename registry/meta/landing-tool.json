@@ -18,5 +18,8 @@
     "The demo must run real logic or real answers, not a recording",
     "Take a section out when you have nothing true to put in it"
   ],
-  "keywords": ["landing page", "developer tool", "saas", "homepage", "marketing site", "product page"]
+  "keywords": ["landing page", "developer tool", "saas", "homepage", "marketing site", "product page"],
+  "looks": {
+    "*": "primer"
+  }
 }

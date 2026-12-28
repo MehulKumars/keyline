@@ -11,5 +11,8 @@
     "Say what people can do now, not what was merged",
     "Give a picture only to a release that changes how the product looks or works"
   ],
-  "keywords": ["releases", "release notes", "updates", "history"]
+  "keywords": ["releases", "release notes", "updates", "history"],
+  "looks": {
+    "*": "primer"
+  }
 }

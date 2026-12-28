@@ -14,5 +14,8 @@
     "Drawn for the Folio theme. In other themes set face to sans on Prose",
     "Replace the content object and ArticleBody, keep the order"
   ],
-  "keywords": ["blog", "post", "essay", "writing"]
+  "keywords": ["blog", "post", "essay", "writing"],
+  "looks": {
+    "*": "folio"
+  }
 }

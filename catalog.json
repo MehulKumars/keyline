@@ -6470,6 +6470,9 @@
         "homepage",
         "phone"
       ],
+      "looks": {
+        "*": "lino"
+      },
       "source": "registry/components/pages/landing-app.tsx",
       "demo": "registry/demos/landing-app.tsx",
       "demos": [
@@ -6524,6 +6527,9 @@
         "release",
         "campaign"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/pages/landing-launch.tsx",
       "demo": "registry/demos/landing-launch.tsx",
       "demos": [
@@ -6575,6 +6581,9 @@
         "marketing site",
         "product page"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/landing-tool.tsx",
       "demo": "registry/demos/landing-tool.tsx",
       "demos": [
@@ -6626,6 +6635,9 @@
         "essay",
         "writing"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/pages/article-page.tsx",
       "demo": "registry/demos/article-page.tsx",
       "demos": [
@@ -6668,6 +6680,9 @@
         "updates",
         "history"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/changelog-page.tsx",
       "demo": "registry/demos/changelog-page.tsx",
       "demos": [
@@ -6710,6 +6725,9 @@
         "reference",
         "manual"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/docs-page.tsx",
       "demo": "registry/demos/docs-page.tsx",
       "demos": [
@@ -6759,6 +6777,9 @@
         "quiz",
         "education"
       ],
+      "looks": {
+        "*": "folio"
+      },
       "source": "registry/components/pages/lesson-page.tsx",
       "demo": "registry/demos/lesson-page.tsx",
       "demos": [
@@ -6804,6 +6825,9 @@
         "redesign",
         "project"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/case-study-page.tsx",
       "demo": "registry/demos/case-study-page.tsx",
       "demos": [
@@ -6851,6 +6875,9 @@
         "launch",
         "install"
       ],
+      "looks": {
+        "*": "enamel"
+      },
       "source": "registry/components/pages/open-source-page.tsx",
       "demo": "registry/demos/open-source-page.tsx",
       "demos": [
@@ -6900,6 +6927,10 @@
         "components/pages/project-pictures.tsx",
         "components/pages/game-scenes.tsx"
       ],
+      "looks": {
+        "Developer": "primer",
+        "GameDeveloper": "nightshift dark"
+      },
       "source": "registry/components/pages/portfolio-page.tsx",
       "demo": "registry/demos/portfolio-page.tsx",
       "demos": [
@@ -6951,6 +6982,9 @@
         "pdf",
         "job"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/resume-page.tsx",
       "demo": "registry/demos/resume-page.tsx",
       "demos": [
@@ -6990,6 +7024,9 @@
         "auth page",
         "landing"
       ],
+      "looks": {
+        "*": "primer"
+      },
       "source": "registry/components/pages/sign-in-page.tsx",
       "demo": "registry/demos/sign-in-page.tsx",
       "demos": [

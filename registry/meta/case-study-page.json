@@ -11,5 +11,8 @@
     "Two to four Case sections, one decision each",
     "Say what did not work. It is the part people believe"
   ],
-  "keywords": ["portfolio", "case study", "redesign", "project"]
+  "keywords": ["portfolio", "case study", "redesign", "project"],
+  "looks": {
+    "*": "primer"
+  }
 }

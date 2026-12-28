@@ -12,5 +12,8 @@
     "Nothing public to show: centre Sign in on an empty page"
   ],
   "rules": ["The board must be true and live, or leave it out", "The form never waits for the board"],
-  "keywords": ["login page", "auth page", "landing"]
+  "keywords": ["login page", "auth page", "landing"],
+  "looks": {
+    "*": "primer"
+  }
 }

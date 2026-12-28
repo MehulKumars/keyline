@@ -14,5 +14,8 @@
     "Drawn for the Primer theme",
     "Feed nav from your files, so the list and the search never disagree"
   ],
-  "keywords": ["documentation", "api", "reference", "manual"]
+  "keywords": ["documentation", "api", "reference", "manual"],
+  "looks": {
+    "*": "primer"
+  }
 }

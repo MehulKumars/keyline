@@ -20,5 +20,9 @@
     "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
   ],
   "keywords": ["portfolio", "personal site", "about", "freelance", "developer", "game developer"],
-  "files": ["components/pages/project-pictures.tsx", "components/pages/game-scenes.tsx"]
+  "files": ["components/pages/project-pictures.tsx", "components/pages/game-scenes.tsx"],
+  "looks": {
+    "Developer": "primer",
+    "GameDeveloper": "nightshift dark"
+  }
 }

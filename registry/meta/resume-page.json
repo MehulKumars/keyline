@@ -11,5 +11,8 @@
     "Check the print view after changing the text: one page is the goal",
     "Write points that someone could ask you about"
   ],
-  "keywords": ["cv", "resume", "print", "a4", "pdf", "job"]
+  "keywords": ["cv", "resume", "print", "a4", "pdf", "job"],
+  "looks": {
+    "*": "primer"
+  }
 }
