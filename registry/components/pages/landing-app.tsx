@@ -63,7 +63,12 @@ const Get = ({ size = 'lg' }: { size?: 'md' | 'lg' }) => (
 /** The edge of a phone around a real, small screen. */
 function Phone({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn('w-full max-w-88 rounded-2xl bg-foreground p-2.5 shadow-lg', className)}>
+    <div
+      className={cn(
+        'w-full max-w-88 rounded-2xl bg-foreground p-2.5 shadow-lg dark:bg-border-strong',
+        className,
+      )}
+    >
       <div className="overflow-hidden rounded-inner-2 bg-background [--outer-radius:var(--radius-2xl)]">
         <div className="flex justify-center pt-3">
           <span className="h-1.5 w-16 rounded-full bg-border-strong" />
