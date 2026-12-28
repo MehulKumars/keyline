@@ -1,0 +1,10 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Several lines of text in a box that grows as you type.",
+  "useWhen": ["Notes, messages, descriptions"],
+  "avoidWhen": ["A one-line answer: use Input"],
+  "keywords": ["multiline", "message", "comment", "autogrow"]
+}
