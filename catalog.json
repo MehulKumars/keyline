@@ -3011,6 +3011,387 @@
       ]
     },
     {
+      "name": "action-sheet",
+      "title": "Action sheet",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+      "useWhen": [
+        "Three to eight actions for one photo, message or file on a phone"
+      ],
+      "avoidWhen": [
+        "With a mouse: use Dropdown menu",
+        "A question that must be answered: use Alert dialog",
+        "A form or a long list: use Drawer"
+      ],
+      "rules": [
+        "The title is the name of the thing, not the word Options",
+        "Deleting gets a group of its own",
+        "A choice that cannot be used says why"
+      ],
+      "keywords": [
+        "bottom sheet",
+        "options",
+        "menu",
+        "mobile",
+        "ios"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/action-sheet.tsx",
+      "demo": "registry/demos/action-sheet.tsx",
+      "demos": [
+        "Recording"
+      ],
+      "exports": [
+        "ActionSheet",
+        "ActionSheetTrigger",
+        "ActionSheetContent",
+        "ActionSheetGroup",
+        "ActionSheetItem"
+      ],
+      "props": "ActionSheetContent: + DrawerContent props, title, description?, media?, cancel?\nActionSheetItem: icon?, description?, destructive?",
+      "needs": [
+        "button",
+        "cn",
+        "drawer"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "fab",
+      "title": "Floating action button",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "The one main action of a phone screen, in reach of the thumb and never under the keyboard.",
+      "useWhen": [
+        "A list people mostly add to: notes, costs, tasks"
+      ],
+      "avoidWhen": [
+        "Two or more equal actions: use Toolbar",
+        "Saving a form: use a button at its end",
+        "Wide screens: use a button in the page header"
+      ],
+      "rules": [
+        "One per screen",
+        "The label is a verb and a noun",
+        "Give the list pb-28 so the last row can be read"
+      ],
+      "keywords": [
+        "floating button",
+        "add",
+        "create",
+        "compose",
+        "mobile"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/fab.tsx",
+      "demo": "registry/demos/fab.tsx",
+      "demos": [
+        "TripCosts"
+      ],
+      "exports": [
+        "useKeyboardInset",
+        "Fab"
+      ],
+      "props": "Fab: + Button props, icon, label, scroller?, aboveTabBar?",
+      "needs": [
+        "button",
+        "cn",
+        "tab-bar"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "grouped-list",
+      "title": "Grouped list",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Settings rows with a value, a switch or a chevron, in groups with a note that explains them.",
+      "useWhen": [
+        "Settings of a phone app",
+        "Facts about one thing where some rows open another screen"
+      ],
+      "avoidWhen": [
+        "Settings on a wide screen: use Settings section",
+        "Search results or people: use Item"
+      ],
+      "rules": [
+        "Switches apply at once, without a save button",
+        "A chevron means another screen opens. Turn it off for actions that happen here"
+      ],
+      "keywords": [
+        "settings",
+        "table view",
+        "cells",
+        "preferences",
+        "ios"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/grouped-list.tsx",
+      "demo": "registry/demos/grouped-list.tsx",
+      "demos": [
+        "HeatingSettings",
+        "LoadingAndLongText"
+      ],
+      "exports": [
+        "GroupedList",
+        "GroupedListItem",
+        "GroupedListSwitch"
+      ],
+      "props": "GroupedList: title?, note?, loading?\nGroupedListItem: icon?, description?, value?, render?, onClick?, chevron?, destructive?, pending?, disabled?\nGroupedListSwitch: icon?, description?, + Switch props",
+      "needs": [
+        "cn",
+        "skeleton",
+        "spinner",
+        "switch"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "title": "Pull refresh",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A scrolling screen that fetches again when pulled down, and says so when that fails.",
+      "useWhen": [
+        "Lists that change while you look: departures, messages, deliveries"
+      ],
+      "avoidWhen": [
+        "Content that updates by itself",
+        "Pages that never change"
+      ],
+      "rules": [
+        "Reject the promise when it fails, the old content stays with a note",
+        "Give the parent a height, the part scrolls inside"
+      ],
+      "keywords": [
+        "reload",
+        "update",
+        "gesture",
+        "mobile",
+        "pull to refresh"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/pull-refresh.tsx",
+      "demo": "registry/demos/pull-refresh.tsx",
+      "demos": [
+        "TramStop",
+        "NoAnswer"
+      ],
+      "exports": [
+        "PullRefresh"
+      ],
+      "props": "PullRefresh: onRefresh, busy?, failed?, ref?",
+      "needs": [
+        "button",
+        "cn",
+        "motion",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "safe-area",
+      "title": "Safe area",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.",
+      "useWhen": [
+        "A web app that fills the whole screen of a phone",
+        "Showing a phone screen on a desk, with PhoneFrame"
+      ],
+      "avoidWhen": [
+        "Normal web pages inside browser bars: they need no extra padding"
+      ],
+      "rules": [
+        "Set viewport-fit=cover in the viewport meta tag, or the insets are always zero",
+        "Let colour reach the edge and pad only the content"
+      ],
+      "keywords": [
+        "notch",
+        "home indicator",
+        "inset",
+        "phone frame",
+        "pwa"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/safe-area.tsx",
+      "demo": "registry/demos/safe-area.tsx",
+      "demos": [
+        "FerryTicket"
+      ],
+      "exports": [
+        "SafeArea",
+        "PhoneFrame"
+      ],
+      "props": "SafeArea: edge?, min?\nPhoneFrame: time?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "screen-header",
+      "title": "Screen header",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A large screen title that shrinks into the bar as you scroll, with back and one action.",
+      "useWhen": [
+        "The top of every screen of a phone app"
+      ],
+      "avoidWhen": [
+        "The title of a page in a desktop tool: use Page header",
+        "The top of a website: use Site header"
+      ],
+      "rules": [
+        "Put it first inside the box that scrolls",
+        "Back names the screen it goes to",
+        "One action at most"
+      ],
+      "keywords": [
+        "large title",
+        "navigation bar",
+        "app bar",
+        "back button"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/screen-header.tsx",
+      "demo": "registry/demos/screen-header.tsx",
+      "demos": [
+        "LibraryLoans",
+        "LongTitle"
+      ],
+      "exports": [
+        "ScreenHeader"
+      ],
+      "props": "ScreenHeader: title, description?, backLabel?, onBack?, action?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "title": "Swipe row",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "A list row that slides aside to show its actions, with the same actions in a menu.",
+      "useWhen": [
+        "Mail, messages or tasks that people clear one after another on a phone"
+      ],
+      "avoidWhen": [
+        "One action per row: show it as a button",
+        "Lists used mostly with a mouse: use Item with a menu"
+      ],
+      "rules": [
+        "Never hide an action behind the swipe only. The menu stays",
+        "Offer undo after deleting, for example with Toast",
+        "One to three actions, one word each"
+      ],
+      "keywords": [
+        "swipe actions",
+        "delete",
+        "archive",
+        "gesture",
+        "mobile"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/swipe-row.tsx",
+      "demo": "registry/demos/swipe-row.tsx",
+      "demos": [
+        "Voicemail"
+      ],
+      "exports": [
+        "SwipeRow"
+      ],
+      "props": "SwipeRow: label, actions: {label, icon, tone?: 'default'|'destructive', onSelect}[], defaultOpen?",
+      "needs": [
+        "button",
+        "cn",
+        "dropdown-menu",
+        "motion"
+      ],
+      "packages": [
+        "@phosphor-icons/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "title": "Tab bar",
+      "kind": "ui",
+      "group": "Phone",
+      "summary": "The three to five places of a phone app at the bottom, with counts, that can step aside while reading.",
+      "useWhen": [
+        "Moving between the main places of an app on a phone"
+      ],
+      "avoidWhen": [
+        "Views of the same thing: use Tabs",
+        "Tools on a wide screen: use Sidebar",
+        "A single action: use Fab"
+      ],
+      "rules": [
+        "Three to five places, each with one short word",
+        "Pressing the open place again goes back to its top",
+        "Give the content pb-24 when you pass scroller"
+      ],
+      "keywords": [
+        "bottom navigation",
+        "bottom bar",
+        "mobile",
+        "badge"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/ui/tab-bar.tsx",
+      "demo": "registry/demos/tab-bar.tsx",
+      "demos": [
+        "SwimmingSpots"
+      ],
+      "exports": [
+        "useScrolledAway",
+        "TabBar",
+        "TabBarItem"
+      ],
+      "props": "TabBar: value?, onValueChange?, onReselect?, scroller?\nTabBarItem: render?, value, icon, label, badge?, badgeLabel?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "expand-card",
       "title": "Expand card",
       "kind": "motion",

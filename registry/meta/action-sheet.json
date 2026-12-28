@@ -1,0 +1,22 @@
+{
+  "name": "action-sheet",
+  "title": "Action sheet",
+  "kind": "ui",
+  "group": "Phone",
+  "summary": "Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.",
+  "useWhen": ["Three to eight actions for one photo, message or file on a phone"],
+  "avoidWhen": [
+    "With a mouse: use Dropdown menu",
+    "A question that must be answered: use Alert dialog",
+    "A form or a long list: use Drawer"
+  ],
+  "rules": [
+    "The title is the name of the thing, not the word Options",
+    "Deleting gets a group of its own",
+    "A choice that cannot be used says why"
+  ],
+  "keywords": ["bottom sheet", "options", "menu", "mobile", "ios"],
+  "looks": {
+    "*": "lino"
+  }
+}
