@@ -668,9 +668,13 @@ var rules = [
     fix: 'Use space, a line each, or a sentence: "Lisbon, 4 days ago".',
     find: (c) => {
       if (!isMarkup(c)) return [];
-      const texts = c.elements.flatMap((e) => /^(li|code|pre)$/.test(e.name) ? [] : e.texts);
-      const seen = new Set(texts.map((t) => t.pos));
-      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))];
+      const skip = /^(li|code|pre|title)$/;
+      const texts = c.elements.flatMap((e) => skip.test(e.name) ? [] : e.texts);
+      const seen = new Set(
+        c.elements.flatMap((e) => e.name === "title" || !skip.test(e.name) ? e.texts : []).map((t) => t.pos)
+      );
+      const titled = (pos) => /(document\.title\s*=|<title>)[^;\n<]*$/.test(c.code.slice(0, pos));
+      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))].filter((t) => !titled(t.pos));
       return all.filter(
         (t) => /(?:^|\S\s?)[·•](?:\s?\S|$)/.test(t.text) && !/^[•·]{2,}$/.test(t.text.replace(/\s/g, ""))
       ).map((t) => ({ pos: t.pos, message: "Bits of small text joined with dots." }));
