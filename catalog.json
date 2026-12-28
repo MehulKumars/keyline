@@ -96,6 +96,315 @@
       ]
     },
     {
+      "name": "sparkline",
+      "title": "Sparkline",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "A tiny line of a series with a hover readout, drawn without a chart library.",
+      "useWhen": [
+        "Beside a figure or in a table row to show its shape"
+      ],
+      "avoidWhen": [
+        "The person needs to read values or dates: use Line chart"
+      ],
+      "keywords": [
+        "trend",
+        "mini chart"
+      ],
+      "source": "registry/components/ui/sparkline.tsx",
+      "demo": "registry/demos/sparkline.tsx",
+      "demos": [
+        "InRows"
+      ],
+      "exports": [
+        "Sparkline"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+      "useWhen": [
+        "An admin list the person searches and acts on",
+        "Up to a few thousand rows already in the browser"
+      ],
+      "avoidWhen": [
+        "A small fixed table: use Table",
+        "Server side paging or virtual rows: build on Table",
+        "Browsing on a phone first: use Item"
+      ],
+      "rules": [
+        "The first column names the row and stays pinned on phones"
+      ],
+      "keywords": [
+        "datagrid",
+        "sort",
+        "filter",
+        "pagination",
+        "admin"
+      ],
+      "source": "registry/components/ui/data-table.tsx",
+      "demo": "registry/demos/data-table.tsx",
+      "demos": [
+        "Invoices",
+        "Loading",
+        "NoRows"
+      ],
+      "exports": [
+        "DataTable"
+      ],
+      "needs": [
+        "button",
+        "checkbox",
+        "cn",
+        "empty",
+        "input",
+        "skeleton",
+        "table"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A list row with media, title, description, meta and actions.",
+      "useWhen": [
+        "Members, files, notifications, settings and search results"
+      ],
+      "avoidWhen": [
+        "Comparing fields across records: use Table",
+        "One thing that stands alone: use Card"
+      ],
+      "rules": [
+        "Prefer a group of Items to a grid of cards",
+        "Make the row a link only when it has no actions"
+      ],
+      "keywords": [
+        "list",
+        "row",
+        "list item"
+      ],
+      "source": "registry/components/ui/item.tsx",
+      "demo": "registry/demos/item.tsx",
+      "demos": [
+        "Members",
+        "Links"
+      ],
+      "exports": [
+        "ItemGroup",
+        "Item",
+        "ItemMedia",
+        "ItemContent",
+        "ItemTitle",
+        "ItemDescription",
+        "ItemMeta",
+        "ItemActions"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "stat",
+      "title": "Stat",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "One figure with its label, what changed and an optional sparkline.",
+      "useWhen": [
+        "The one or two figures a screen exists to show"
+      ],
+      "avoidWhen": [
+        "A row of many round numbers: use a Table",
+        "A limit being used up: use Meter",
+        "A full trend: use Line chart"
+      ],
+      "rules": [
+        "Use sparingly",
+        "Set tone from whether it is good news, not from the direction"
+      ],
+      "keywords": [
+        "metric",
+        "kpi",
+        "number",
+        "figure"
+      ],
+      "source": "registry/components/ui/stat.tsx",
+      "demo": "registry/demos/stat.tsx",
+      "demos": [
+        "Revenue",
+        "BadNewsAndBigNumbers"
+      ],
+      "exports": [
+        "Stat"
+      ],
+      "needs": [
+        "cn",
+        "sparkline"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "stepper",
+      "title": "Stepper",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Where the person is in a short series of steps, across or down.",
+      "useWhen": [
+        "Checkout, setup or any flow of 3 to 6 steps"
+      ],
+      "avoidWhen": [
+        "How much of a task is done: use Progress",
+        "Past events: use Timeline",
+        "Switching views: use Tabs"
+      ],
+      "keywords": [
+        "steps",
+        "wizard",
+        "progress",
+        "checkout"
+      ],
+      "source": "registry/components/ui/stepper.tsx",
+      "demo": "registry/demos/stepper.tsx",
+      "demos": [
+        "Checkout",
+        "Vertical"
+      ],
+      "exports": [
+        "Stepper"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Semantic table parts with a sticky header and right aligned numbers.",
+      "useWhen": [
+        "Comparing a few records across the same fields",
+        "Quotes, invoices, price or spec tables"
+      ],
+      "avoidWhen": [
+        "Sorting, filtering or selecting rows: use Data table",
+        "One record: use Description list",
+        "A list of people or files: use Item"
+      ],
+      "rules": [
+        "Mark number columns with numeric on both head and cell"
+      ],
+      "keywords": [
+        "grid",
+        "rows",
+        "columns"
+      ],
+      "source": "registry/components/ui/table.tsx",
+      "demo": "registry/demos/table.tsx",
+      "demos": [
+        "Quote"
+      ],
+      "exports": [
+        "Table",
+        "TableCaption",
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableRow",
+        "TableHead",
+        "TableCell"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Events in order, with time, icon and detail.",
+      "useWhen": [
+        "Activity, history, audit or deploy logs"
+      ],
+      "avoidWhen": [
+        "Steps still to be done: use Stepper"
+      ],
+      "keywords": [
+        "activity",
+        "history",
+        "log",
+        "feed"
+      ],
+      "source": "registry/components/ui/timeline.tsx",
+      "demo": "registry/demos/timeline.tsx",
+      "demos": [
+        "Deploys"
+      ],
+      "exports": [
+        "Timeline",
+        "TimelineItem"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "tree",
+      "title": "Tree",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "A file tree with full keyboard support.",
+      "useWhen": [
+        "Files, folders or nested categories"
+      ],
+      "avoidWhen": [
+        "Site navigation: use a sidebar",
+        "One level: use Item"
+      ],
+      "keywords": [
+        "file tree",
+        "folders",
+        "explorer",
+        "nested"
+      ],
+      "source": "registry/components/ui/tree.tsx",
+      "demo": "registry/demos/tree.tsx",
+      "demos": [
+        "ProjectFiles"
+      ],
+      "exports": [
+        "Tree"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "avatar",
       "title": "Avatar",
       "kind": "ui",
@@ -602,6 +911,42 @@
       "packages": []
     },
     {
+      "name": "calendar",
+      "title": "Calendar",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A month of days that picks one date or a range, with full keyboard support.",
+      "useWhen": [
+        "Booking, stays and schedules where the month should stay visible"
+      ],
+      "avoidWhen": [
+        "A date inside a form: use Date picker",
+        "A date of birth or other far-off date: use Date picker and let people type"
+      ],
+      "keywords": [
+        "month",
+        "date range",
+        "schedule"
+      ],
+      "source": "registry/components/ui/calendar.tsx",
+      "demo": "registry/demos/calendar.tsx",
+      "demos": [
+        "Stay",
+        "SundayFirst"
+      ],
+      "exports": [
+        "addMonths",
+        "Calendar"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "checkbox",
       "title": "Checkbox",
       "kind": "ui",
@@ -632,6 +977,81 @@
       ],
       "needs": [
         "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A searchable list for one choice or several shown as chips.",
+      "useWhen": [
+        "Long lists such as cities, people or tags",
+        "Picking several items (multiple)"
+      ],
+      "avoidWhen": [
+        "A short fixed list: use Select",
+        "Free text with no list: use Input"
+      ],
+      "keywords": [
+        "autocomplete",
+        "search select",
+        "multi select",
+        "chips",
+        "tags"
+      ],
+      "source": "registry/components/ui/combobox.tsx",
+      "demo": "registry/demos/combobox.tsx",
+      "demos": [
+        "City",
+        "Diet"
+      ],
+      "exports": [
+        "Combobox"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date picker",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A date field that takes typed text or a pick from a calendar.",
+      "useWhen": [
+        "Any single date in a form"
+      ],
+      "avoidWhen": [
+        "A range or an always visible month: use Calendar",
+        "Card expiry or month only: use Select or Input"
+      ],
+      "keywords": [
+        "date input",
+        "calendar popup"
+      ],
+      "source": "registry/components/ui/date-picker.tsx",
+      "demo": "registry/demos/date-picker.tsx",
+      "demos": [
+        "Appointment"
+      ],
+      "exports": [
+        "parseDate",
+        "DatePicker"
+      ],
+      "needs": [
+        "calendar",
+        "cn",
+        "input"
       ],
       "packages": [
         "@base-ui/react",
@@ -678,6 +1098,80 @@
         "FieldGroup",
         "FieldSet",
         "FieldLegend"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "file-drop",
+      "title": "File drop",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.",
+      "useWhen": [
+        "Attaching documents or pictures, one or many"
+      ],
+      "avoidWhen": [
+        "A profile picture with cropping: build on this and show a preview",
+        "Importing pasted text: use Textarea"
+      ],
+      "keywords": [
+        "upload",
+        "attachment",
+        "dropzone",
+        "progress"
+      ],
+      "source": "registry/components/ui/file-drop.tsx",
+      "demo": "registry/demos/file-drop.tsx",
+      "demos": [
+        "Receipts",
+        "Disabled"
+      ],
+      "exports": [
+        "formatBytes",
+        "checkFiles",
+        "FileDrop",
+        "FileList"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A form that names each problem under its field and focuses the first after submit.",
+      "useWhen": [
+        "Any form with validation or server errors"
+      ],
+      "avoidWhen": [
+        "A single search box: use Input group",
+        "A setting that saves itself: use Switch"
+      ],
+      "keywords": [
+        "validation",
+        "submit",
+        "errors"
+      ],
+      "source": "registry/components/ui/form.tsx",
+      "demo": "registry/demos/form.tsx",
+      "demos": [
+        "TableBooking"
+      ],
+      "exports": [
+        "Form",
+        "FormStatus"
       ],
       "needs": [
         "cn"
@@ -802,6 +1296,117 @@
       "packages": []
     },
     {
+      "name": "number-field",
+      "title": "Number field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "An exact number with step buttons and a label you can drag.",
+      "useWhen": [
+        "Quantities, guests, money amounts"
+      ],
+      "avoidWhen": [
+        "A rough value on a scale: use Slider",
+        "Phone numbers, PIN codes, card numbers: use Input with inputMode numeric",
+        "One-time codes: use OTP field"
+      ],
+      "keywords": [
+        "stepper",
+        "quantity",
+        "counter"
+      ],
+      "source": "registry/components/ui/number-field.tsx",
+      "demo": "registry/demos/number-field.tsx",
+      "demos": [
+        "Booking",
+        "Disabled"
+      ],
+      "exports": [
+        "NumberField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "otp-field",
+      "title": "OTP field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Separate boxes for a one-time code, filled by typing or pasting.",
+      "useWhen": [
+        "Sign-in and verification codes of known length"
+      ],
+      "avoidWhen": [
+        "Passwords: use Password field",
+        "Numbers of unknown length: use Input"
+      ],
+      "keywords": [
+        "otp",
+        "verification code",
+        "pin",
+        "2fa"
+      ],
+      "source": "registry/components/ui/otp-field.tsx",
+      "demo": "registry/demos/otp-field.tsx",
+      "demos": [
+        "SignInCode",
+        "Partly"
+      ],
+      "exports": [
+        "OTPField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "password-field",
+      "title": "Password field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A password box with show and hide, and an optional length and variety hint.",
+      "useWhen": [
+        "Sign in, sign up and change password"
+      ],
+      "avoidWhen": [
+        "One-time codes: use OTP field",
+        "Other text: use Input"
+      ],
+      "keywords": [
+        "password",
+        "secret",
+        "strength",
+        "show hide"
+      ],
+      "source": "registry/components/ui/password-field.tsx",
+      "demo": "registry/demos/password-field.tsx",
+      "demos": [
+        "NewPassword",
+        "SignIn"
+      ],
+      "exports": [
+        "passwordStrength",
+        "PasswordField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "radio-group",
       "title": "Radio group",
       "kind": "ui",
@@ -832,6 +1437,84 @@
         "RadioGroup",
         "RadioGroupItem",
         "RadioCard"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Pick one from a short known list that opens on click.",
+      "useWhen": [
+        "About five to fifteen fixed options",
+        "Options that need icons or groups"
+      ],
+      "avoidWhen": [
+        "Two to four options worth seeing at once: use Radio group or Toggle group",
+        "A long list people search: use Combobox",
+        "Actions rather than values: use Dropdown menu"
+      ],
+      "keywords": [
+        "dropdown",
+        "picker",
+        "options"
+      ],
+      "source": "registry/components/ui/select.tsx",
+      "demo": "registry/demos/select.tsx",
+      "demos": [
+        "InARow",
+        "IconsAndGroups"
+      ],
+      "exports": [
+        "Select",
+        "SelectTrigger",
+        "SelectContent",
+        "SelectItem",
+        "SelectGroup",
+        "SelectGroupLabel",
+        "SelectSeparator"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag to set a rough number or a range.",
+      "useWhen": [
+        "Volume, brightness, price filters"
+      ],
+      "avoidWhen": [
+        "An exact number: use Number field",
+        "Progress of a task: use Progress"
+      ],
+      "keywords": [
+        "range",
+        "drag",
+        "filter"
+      ],
+      "source": "registry/components/ui/slider.tsx",
+      "demo": "registry/demos/slider.tsx",
+      "demos": [
+        "PriceRange",
+        "Single"
+      ],
+      "exports": [
+        "Slider"
       ],
       "needs": [
         "cn"
@@ -906,6 +1589,79 @@
       ],
       "packages": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A button that stays pressed.",
+      "useWhen": [
+        "Bold, pin, mute and other on or off actions in a toolbar"
+      ],
+      "avoidWhen": [
+        "A setting with a description: use Switch",
+        "Several related options: use Toggle group"
+      ],
+      "keywords": [
+        "pressed",
+        "toolbar button"
+      ],
+      "source": "registry/components/ui/toggle.tsx",
+      "demo": "registry/demos/toggle.tsx",
+      "demos": [
+        "Actions"
+      ],
+      "exports": [
+        "toggleClass",
+        "Toggle"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A segmented control with a sliding pill, or a row of toggles.",
+      "useWhen": [
+        "Switching between two to five views or ranges",
+        "Text formatting (plain, multiple)"
+      ],
+      "avoidWhen": [
+        "Switching whole panels of content: use Tabs",
+        "A form answer with descriptions: use Radio group",
+        "More than five options: use Select"
+      ],
+      "keywords": [
+        "segmented control",
+        "segment",
+        "view switcher"
+      ],
+      "source": "registry/components/ui/toggle-group.tsx",
+      "demo": "registry/demos/toggle-group.tsx",
+      "demos": [
+        "View",
+        "Formatting"
+      ],
+      "exports": [
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ],
+      "needs": [
+        "cn",
+        "motion",
+        "toggle"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "motion"
       ]
     },
     {
