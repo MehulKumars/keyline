@@ -72,7 +72,7 @@ export function Overview({
             <ul className="divide-y divide-border border-y">
               {loading
                 ? [0, 1].map((i) => (
-                    <li key={i} className="flex items-center gap-3 py-3.5">
+                    <li key={i} className="flex h-13 items-center gap-3">
                       <Skeleton shape="circle" className="size-4.5" />
                       <Skeleton shape="text" className="max-w-80" />
                     </li>
@@ -82,7 +82,7 @@ export function Overview({
                     return (
                       <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 text-sm">
                         <Icon aria-label={word} weight="fill" className={cn('size-4.5 shrink-0', ink)} />
-                        <div className="grid min-w-0 flex-1 basis-56 gap-x-4 @3xl:flex @3xl:items-baseline">
+                        <div className="grid min-w-0 flex-1 basis-56 gap-x-6 @3xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] @3xl:items-baseline">
                           <span className="font-medium">{title}</span>
                           {detail && <span className="text-muted-foreground">{detail}</span>}
                         </div>
@@ -100,13 +100,13 @@ export function Overview({
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
             <dl>
               <dt className="text-muted-foreground text-sm">{lead.label}</dt>
-              <dd className="font-semibold text-4xl">
+              <dd className="font-semibold text-4xl tabular-nums">
                 {loading ? <Skeleton className="my-1.5 h-9 w-36" /> : lead.value}
               </dd>
             </dl>
             {lead.note && !loading && <p className="pb-1 text-muted-foreground text-sm">{lead.note}</p>}
           </div>
-          {loading ? <Skeleton className="h-48" /> : lead.chart}
+          {loading ? <Skeleton className="h-36" /> : lead.chart}
         </section>
         <section aria-labelledby="overview-figures">
           <h2 id="overview-figures" className="pb-1 font-semibold text-sm">
@@ -116,7 +116,7 @@ export function Overview({
             {figures.map((f) => (
               <div key={f.label} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-2.5 text-sm">
                 <dt>{f.label}</dt>
-                <dd className="text-right font-semibold text-base">
+                <dd className="text-right font-semibold text-base tabular-nums">
                   {loading ? <Skeleton shape="text" className="w-12" /> : f.value}
                 </dd>
                 {f.note && !loading && <dd className="col-span-2 text-muted-foreground text-xs">{f.note}</dd>}

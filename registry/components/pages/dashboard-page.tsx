@@ -329,7 +329,7 @@ export function DashboardPage({
         {state === 'empty' ? (
           <Empty className="border-y py-20">
             <EmptyTitle as="h2">No job reports here yet</EmptyTitle>
-            <EmptyDescription>
+            <EmptyDescription className="text-balance">
               Add this line to the end of any cron job. It appears here the first time it runs, and we write
               to you when it does not.
             </EmptyDescription>
@@ -382,7 +382,7 @@ export function DashboardPage({
                 chart: (
                   <BarChart
                     label="Runs per hour"
-                    height={150}
+                    height={128}
                     data={content.hours}
                     x="hour"
                     series={[{ key: 'runs', label: 'Runs' }]}
@@ -441,8 +441,24 @@ export function DashboardPage({
                   {state === 'loading'
                     ? Array.from({ length: 6 }, (_, i) => (
                         <TableRow key={i}>
-                          <TableCell colSpan={6} className="pl-0">
-                            <Skeleton shape="text" className={i % 2 ? 'w-2/3' : 'w-4/5'} />
+                          {/* One bar per column, so nothing jumps when the jobs arrive. */}
+                          <TableCell className="h-15 pl-0">
+                            <Skeleton shape="text" className={i % 2 ? 'w-36' : 'w-28'} />
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton shape="text" className="w-16" />
+                          </TableCell>
+                          <TableCell className="max-lg:hidden">
+                            <Skeleton shape="text" className="w-32" />
+                          </TableCell>
+                          <TableCell className="max-md:hidden">
+                            <Skeleton className="h-6 w-28" />
+                          </TableCell>
+                          <TableCell className="max-xl:hidden">
+                            <Skeleton shape="text" className="w-20" />
+                          </TableCell>
+                          <TableCell className="pr-0 max-sm:hidden">
+                            <Skeleton shape="text" className="w-24" />
                           </TableCell>
                         </TableRow>
                       ))

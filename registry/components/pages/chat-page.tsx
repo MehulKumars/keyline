@@ -268,11 +268,15 @@ export function ChatPage({
         </header>
         {state === 'error' && (
           <div className="px-4 pt-4">
-            <Alert variant="warning" role="alert" className="mx-auto max-w-2xl items-center py-2.5">
+            <Alert
+              variant="warning"
+              role="alert"
+              className="mx-auto max-w-2xl items-center py-2.5 sm:[&>div]:flex sm:[&>div]:items-center sm:[&>div]:justify-between sm:[&>div]:gap-4"
+            >
               <AlertTitle className="font-normal">
                 Answers are not available right now. You can still read earlier ones.
               </AlertTitle>
-              <AlertActions className="mt-0">
+              <AlertActions className="mt-0 shrink-0">
                 <Button size="sm" variant="outline">
                   Try again
                 </Button>
@@ -281,12 +285,18 @@ export function ChatPage({
           </div>
         )}
         {/* biome-ignore lint/a11y: only catches clicks on the links inside, which have their own keys */}
-        <div className="flex min-h-0 flex-1" onClick={cite}>
+        <div
+          className="flex min-h-0 flex-1"
+          onClick={cite}
+          onKeyDown={(event) => event.key === 'Escape' && setPassage(undefined)}
+        >
           {state === 'loading' ? (
-            <div aria-busy="true" className="mx-auto grid w-full max-w-2xl content-start gap-8 px-4 pt-6">
-              <span className="sr-only">Loading the conversation</span>
-              <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl" />
-              <Skeleton shape="text" lines={5} />
+            <div aria-busy="true" className="w-full px-4 pt-6">
+              <div className="mx-auto grid max-w-2xl gap-8">
+                <span className="sr-only">Loading the conversation</span>
+                <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl rounded-br-xs" />
+                <Skeleton shape="text" lines={5} />
+              </div>
             </div>
           ) : (
             <Chat
@@ -316,6 +326,7 @@ export function ChatPage({
               }
               suggestions={content.suggestions}
               footer="Check the passage before you rely on an answer."
+              openSource={passage && `#passage-${passage.id}`}
             />
           )}
           {passage && (
@@ -341,7 +352,7 @@ export function ChatPage({
               </header>
               <div key={passage.id} className="grid gap-3 overflow-y-auto px-4 pb-6 text-sm">
                 <p className="text-muted-foreground">{passage.before}</p>
-                <blockquote className="border-brand border-l-2 bg-brand-soft py-2 pr-3 pl-3.5 text-base">
+                <blockquote className="-mx-2 rounded-sm bg-brand-soft px-2 py-1.5 text-base">
                   {passage.quote}
                 </blockquote>
                 <p className="text-muted-foreground">{passage.after}</p>
