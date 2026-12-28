@@ -1,4 +1,4 @@
-import { CheckIcon, SparkleIcon } from '@phosphor-icons/react'
+import { ChatTextIcon, CheckIcon } from '@phosphor-icons/react'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
@@ -47,7 +47,7 @@ export function CopyPrompt({ children }: { children: string }) {
   return (
     <>
       <Button variant="outline" size="lg" title={children} onClick={copy} className="rounded-md text-sm">
-        {state === 'copied' ? <CheckIcon className="text-success-text" /> : <SparkleIcon />}
+        {state === 'copied' ? <CheckIcon className="text-success-text" /> : <ChatTextIcon />}
         <span className="grid justify-items-start *:col-start-1 *:row-start-1">
           <span className={state === 'idle' ? undefined : 'invisible'}>Copy prompt</span>
           <span aria-hidden="true" className={state === 'idle' ? 'invisible' : undefined}>

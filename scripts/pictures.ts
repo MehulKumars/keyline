@@ -35,9 +35,9 @@ const page = await open(1280, 800)
 const small = await open(640, 400)
 const press = await browser.newPage()
 
-/** Where the words and controls of a demo are, and how wide the demo is. */
-const measure = (tab: Page) =>
-  tab.evaluate(() => {
+/** Where the words and controls of a demo are, with `surfaces` also everything that has a colour or a line. */
+const measure = (tab: Page, surfaces: boolean) =>
+  tab.evaluate((surfaces) => {
     const demo = document.querySelector('[data-demo]') as HTMLElement
     let [left, top, right, bottom] = [innerWidth, innerHeight * 4, 0, 0]
     const add = (r: DOMRect) => {
@@ -57,15 +57,21 @@ const measure = (tab: Page) =>
     }
     for (const el of demo.querySelectorAll('button, input, textarea, svg, img, canvas'))
       add(el.getBoundingClientRect())
+    for (const el of surfaces ? demo.querySelectorAll('*') : []) {
+      const look = getComputedStyle(el)
+      const filled = !/^rgba\(0, 0, 0, 0\)$|transparent/.test(look.backgroundColor)
+      if (filled || look.boxShadow !== 'none' || Number.parseFloat(look.borderTopWidth) > 0)
+        add(el.getBoundingClientRect())
+    }
     return { left, top, right, bottom, height: demo.getBoundingClientRect().height }
-  })
+  }, surfaces)
 
 /**
  * Sections with room of their own run from edge to edge, as they do on a site. Parts without it
  * would sit in the corner, so they get even space on all sides and the picture moves in on them.
  */
 async function frame(tab: Page, loose: boolean) {
-  const { left, right, height } = await measure(tab)
+  const { left, right, height } = await measure(tab, false)
   const bare = loose || left < 20 || right > 1264
   if (!bare && height >= 560) return undefined
   if (!bare) {
@@ -83,7 +89,7 @@ async function frame(tab: Page, loose: boolean) {
       [data-demo] > * { margin-inline: auto }`,
   })
   await tab.waitForTimeout(200)
-  const part = await measure(tab)
+  const part = await measure(tab, true)
   const space = 44
   const width = Math.min(
     1280,

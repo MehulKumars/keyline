@@ -13,6 +13,7 @@ class Observer {
 }
 vi.stubGlobal('ResizeObserver', Observer)
 vi.stubGlobal('IntersectionObserver', Observer)
+vi.stubGlobal('scrollTo', () => {})
 Element.prototype.scrollIntoView = () => {}
 
 const title = () => screen.getByRole('heading', { level: 1 }).textContent
@@ -54,6 +55,7 @@ describe('the search on the parts page', () => {
     expect(location.search).toBe('')
     expect(field().value).toBe('')
     expect(title()).toMatch(/^\d+ parts$/)
+    expect(screen.getByRole('heading', { name: /^Components/ })).toBeTruthy()
   })
 })
 
