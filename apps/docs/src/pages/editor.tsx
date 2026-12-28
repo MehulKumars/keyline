@@ -32,10 +32,10 @@ import { fromHash, shuffle, slug, starter, toHash, toSource } from '../editor/sp
 import { useTitle } from '../lib/hooks'
 import { useLook } from '../lib/theme'
 
-async function copy(text: string, done: string) {
+async function copy(text: string, done: string, next?: string) {
   try {
     await navigator.clipboard.writeText(text)
-    toast.success(done)
+    toast.success(done, next ? { description: next } : undefined)
   } catch {
     toast.error('The browser did not allow copying', { description: 'Download the file instead.' })
   }
@@ -172,7 +172,15 @@ export default function EditorPage() {
                 Export <CaretDownIcon weight="bold" className="size-3!" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => copy(themeCss(spec), 'CSS copied')}>
+                <DropdownMenuItem
+                  onClick={() =>
+                    copy(
+                      themeCss(spec),
+                      'CSS copied',
+                      'Paste it into your stylesheet, in place of the theme that is there.',
+                    )
+                  }
+                >
                   Copy the CSS
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => copy(toSource(spec), 'Theme copied')}>

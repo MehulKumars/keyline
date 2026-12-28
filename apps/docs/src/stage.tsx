@@ -1,7 +1,7 @@
 import { ArrowsOutSimpleIcon, CodeIcon } from '@phosphor-icons/react'
 import { themes } from '@tokens/themes'
 import { Component, type ReactNode, use, useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { Code } from './code'
 import { drawnFor, type Part } from './lib/catalog'
@@ -55,6 +55,8 @@ export function Frame({
   const frame = useRef<HTMLIFrameElement>(null)
   const [tall, setTall] = useState(height ?? 320)
   const [scale, setScale] = useState(1)
+  // An empty frame is white whatever the page is, so it stays out of sight until it has something to show.
+  const [ready, setReady] = useState(false)
 
   const sync = useCallback(() => {
     const doc = frame.current?.contentDocument
@@ -73,6 +75,7 @@ export function Frame({
   useEffect(() => () => watcher.current?.disconnect(), [])
   const onLoad = () => {
     sync()
+    setReady(true)
     const doc = frame.current?.contentDocument
     if (!doc || height) return
     if (pad) doc.body.style.padding = '1.5rem'
@@ -99,7 +102,10 @@ export function Frame({
         title={title}
         loading="lazy"
         onLoad={onLoad}
-        className="block origin-top-left border-0"
+        className={cn(
+          'block origin-top-left border-0 transition-opacity duration-quick',
+          !ready && 'opacity-0',
+        )}
         style={{ width: width ?? '100%', height: tall, scale: scale === 1 ? undefined : String(scale) }}
       />
     </div>
@@ -175,14 +181,14 @@ export function Stage({ part, demo, view }: { part: Part; demo: string; view: Vi
           </Button>
         )}
         {section && (
-          <Button
-            variant="ghost"
-            size="sm"
-            nativeButton={false}
-            render={<a href={frameUrl(part.name, demo, look)} target="_blank" rel="noreferrer" />}
+          <a
+            href={frameUrl(part.name, demo, look)}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: 'ghost', size: 'sm' })}
           >
             <ArrowsOutSimpleIcon weight="bold" /> Open alone
-          </Button>
+          </a>
         )}
         <Button
           variant={showCode ? 'secondary' : 'ghost'}
