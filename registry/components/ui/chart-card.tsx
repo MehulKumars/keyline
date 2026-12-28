@@ -53,7 +53,7 @@ export function ChartCard({
         </CardAction>
       </CardHeader>
       {/* While new numbers load, the old picture stays, only fainter. Nothing jumps. */}
-      <CardContent className={cn('grid min-w-0 gap-4', loading && 'opacity-45')}>
+      <CardContent className={cn('grid min-w-0 gap-4', loading && '[&_svg]:opacity-45')}>
         {rows ? (
           <Table>
             <TableHeader>

@@ -103,17 +103,15 @@ function Finished() {
           <p className="text-muted-foreground text-sm">and says where the money went</p>
           <dl className="mt-3 grid gap-3" aria-live="polite">
             {ranked.map(([kind, sum]) => (
-              <div key={kind}>
-                <div className="flex justify-between gap-4 text-sm">
-                  <dt>{kind}</dt>
-                  <dd className="font-medium tabular-nums">{sum}</dd>
-                </div>
-                <div aria-hidden className="mt-1.5 h-2 rounded-full bg-muted">
+              <div key={kind} className="grid grid-cols-[1fr_auto] gap-x-4 text-sm">
+                <dt>{kind}</dt>
+                <dd className="font-medium tabular-nums">{sum}</dd>
+                <dd aria-hidden className="col-span-2 mt-1.5 h-2 rounded-full bg-muted">
                   <div
                     className="h-full origin-left rounded-full bg-chart-1"
                     style={{ width: `${(sum / most) * 100}%` }}
                   />
-                </div>
+                </dd>
               </div>
             ))}
           </dl>
