@@ -1,3 +1,5 @@
+'use client'
+
 /*
  * Who is looking: someone with two rolls of film and no place to print them.
  * What they came to do: get a few hours at an enlarger this week.

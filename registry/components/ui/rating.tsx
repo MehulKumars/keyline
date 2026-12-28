@@ -1,3 +1,5 @@
+'use client'
+
 import { Radio } from '@base-ui/react/radio'
 import { RadioGroup } from '@base-ui/react/radio-group'
 import { StarIcon } from '@phosphor-icons/react'
