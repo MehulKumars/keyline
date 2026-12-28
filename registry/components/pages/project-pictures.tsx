@@ -18,7 +18,7 @@ export function LedgerPicture() {
     ['Suri', 'New hinge for the oven', '11.90'],
   ] as const
   return (
-    <div inert className={cn(still, 'grid place-items-center bg-brand-soft p-[8%]')}>
+    <div inert className={cn(still, 'grid place-items-center bg-brand-soft p-[5%]')}>
       <div className="w-full max-w-sm rounded-xl bg-popover p-5 text-popover-foreground shadow-md">
         <p className="font-semibold">Storgata 14</p>
         <ul className="mt-2 divide-y text-sm">

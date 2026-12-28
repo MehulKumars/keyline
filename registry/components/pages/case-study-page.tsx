@@ -148,7 +148,7 @@ export function CaseStudyPage() {
         problem="The old page was the printed sheet, made small. To find the next bus you had to know the time, the kind of day, and what the little ² meant."
         decision="The page answers one question, in minutes, from the stop you are at. The full timetable is one press away. We lost the overview on purpose."
         result="People stopped looking up the road before they looked at the page. That was the only thing we set out to change."
-        compare={{ before: <TimetableBefore />, after: <StopAfter />, defaultValue: 38 }}
+        compare={{ before: <TimetableBefore />, after: <StopAfter />, defaultValue: 32 }}
         caption="The same stop at the same minute."
       />
       <CaseSection
