@@ -1,0 +1,14 @@
+{
+  "name": "stepper",
+  "title": "Stepper",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "Where the person is in a short series of steps, across or down.",
+  "useWhen": ["Checkout, setup or any flow of 3 to 6 steps"],
+  "avoidWhen": [
+    "How much of a task is done: use Progress",
+    "Past events: use Timeline",
+    "Switching views: use Tabs"
+  ],
+  "keywords": ["steps", "wizard", "progress", "checkout"]
+}
