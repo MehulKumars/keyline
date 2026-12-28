@@ -1,0 +1,11 @@
+{
+  "name": "input-group",
+  "title": "Input group",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "An input with an icon, unit or button inside one outline.",
+  "useWhen": ["Search boxes, prices with a currency, copy-a-link rows"],
+  "avoidWhen": ["No extra content: use Input", "Show and hide a password: use Password field"],
+  "rules": ["Icon-only buttons need an aria-label"],
+  "keywords": ["addon", "prefix", "suffix", "search", "affix"]
+}
