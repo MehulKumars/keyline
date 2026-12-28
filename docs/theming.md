@@ -34,7 +34,9 @@ You pick the hue and the strength. The lightness of every text colour is then mo
 
 ## Make your own
 
-A theme lives in `packages/tokens/src/themes.ts`. Copy the one that is closest and change it.
+The [theme editor](https://mehulkumars.github.io/keyline/editor) shows every change on real screens, in light and dark. Take the CSS from it and paste that into your project in place of the theme you installed. The address of the page holds the whole theme, so a link is enough to share it.
+
+To keep a theme in Keyline itself, copy it from the editor for `packages/tokens/src/themes.ts`, or write it there by hand.
 
 ```tsx
 {
