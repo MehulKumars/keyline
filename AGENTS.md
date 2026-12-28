@@ -229,6 +229,9 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
 
+**Company**
+- `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+
 **Game**
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
@@ -301,6 +304,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
+
+**Company pages**
+- `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
+- `contact-page`: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
+- `help-page`: Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers "how do I fix this now?"
+- `legal-page`: Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers "what am I agreeing to, and what changed?"
+- `pricing-page`: A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers "what will this really cost me?"
+- `status-page`: Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers "is it broken, or is it me?"
+- `waitlist-page`: One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers "what am I signing up for, and when?"
 
 **Game**
 - `game-page`: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.

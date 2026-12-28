@@ -1,0 +1,21 @@
+{
+  "name": "pricing-page",
+  "title": "Pricing page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers \"what will this really cost me?\"",
+  "useWhen": ["A product with prices you can publish on a page of its own"],
+  "avoidWhen": [
+    "Prices as one part of a landing page: use Pricing",
+    "The plan and invoices of a customer who already pays: use Billing"
+  ],
+  "rules": [
+    "Name every cost a customer can meet, also the ones that go to someone else",
+    "Say what happens when they stop paying",
+    "Answer the money questions openly, not behind folds"
+  ],
+  "keywords": ["pricing", "plans", "cost", "faq", "fees", "refund"],
+  "looks": {
+    "*": "lino"
+  }
+}

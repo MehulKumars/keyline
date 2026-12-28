@@ -1,0 +1,22 @@
+{
+  "name": "contact-page",
+  "title": "Contact page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers \"how do I reach the right person?\"",
+  "useWhen": ["People write for different reasons and different people answer"],
+  "avoidWhen": [
+    "One person and one address, such as a portfolio: use Contact panel",
+    "Finding an answer without writing: use Help page"
+  ],
+  "rules": [
+    "Put the most urgent need first, with a phone number if there is one",
+    "Ask for the one detail that saves a second email",
+    "Say who answers and how soon, and keep to it",
+    "Link to a need with the about prop"
+  ],
+  "keywords": ["contact", "support", "form", "message", "email", "phone"],
+  "looks": {
+    "*": "primer"
+  }
+}

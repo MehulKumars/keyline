@@ -4953,6 +4953,55 @@
       ]
     },
     {
+      "name": "invoice",
+      "title": "Invoice",
+      "kind": "block",
+      "group": "Company",
+      "summary": "One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.",
+      "useWhen": [
+        "Showing, printing or saving one invoice or receipt"
+      ],
+      "avoidWhen": [
+        "The list of past invoices and the current plan: use Billing",
+        "A short thank you after a payment by email: use the receipt in packages/email"
+      ],
+      "rules": [
+        "Pass prices without tax. The sums are worked out",
+        "A paid invoice says when, and hides the account number",
+        "Put window.print() on a button in actions"
+      ],
+      "keywords": [
+        "invoice",
+        "receipt",
+        "bill",
+        "tax",
+        "VAT",
+        "print",
+        "PDF"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/blocks/invoice.tsx",
+      "demo": "registry/demos/invoice.tsx",
+      "demos": [
+        "ToPay",
+        "Paid",
+        "Overdue"
+      ],
+      "exports": [
+        "invoiceTotals",
+        "Invoice"
+      ],
+      "props": "Invoice: number, from: {name, address: string[], taxId?}, to: {name, address: string[], taxId?}, issued, due, paid?, lines: {what, detail?, quantity, price, tax}[], currency?, locale?, taxName?, payTo?: {label, value}[], actions?, overdue?, note?",
+      "needs": [
+        "badge",
+        "cn",
+        "table"
+      ],
+      "packages": []
+    },
+    {
       "name": "dialogue-box",
       "title": "Dialogue box",
       "kind": "block",
@@ -7520,6 +7569,345 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "about-page",
+      "title": "About page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers \"are these people I want to rely on?\"",
+      "useWhen": [
+        "A small company or a maker with a true story to tell"
+      ],
+      "avoidWhen": [
+        "One person showing their work: use Portfolio page",
+        "Only names and roles inside another page: use Team",
+        "Facts and pictures for journalists: use Press kit page"
+      ],
+      "rules": [
+        "The opening says something only you could say",
+        "Each rule names what it costs you or means for the customer",
+        "List people by what to ask them, with a real address"
+      ],
+      "keywords": [
+        "about",
+        "company",
+        "story",
+        "team",
+        "mission",
+        "values"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/pages/about-page.tsx",
+      "demo": "registry/demos/about-page.tsx",
+      "demos": [
+        "KilnQueue"
+      ],
+      "exports": [
+        "AboutPage"
+      ],
+      "props": "",
+      "needs": [
+        "link",
+        "site-footer",
+        "site-header"
+      ],
+      "packages": []
+    },
+    {
+      "name": "contact-page",
+      "title": "Contact page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers \"how do I reach the right person?\"",
+      "useWhen": [
+        "People write for different reasons and different people answer"
+      ],
+      "avoidWhen": [
+        "One person and one address, such as a portfolio: use Contact panel",
+        "Finding an answer without writing: use Help page"
+      ],
+      "rules": [
+        "Put the most urgent need first, with a phone number if there is one",
+        "Ask for the one detail that saves a second email",
+        "Say who answers and how soon, and keep to it",
+        "Link to a need with the about prop"
+      ],
+      "keywords": [
+        "contact",
+        "support",
+        "form",
+        "message",
+        "email",
+        "phone"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/contact-page.tsx",
+      "demo": "registry/demos/contact-page.tsx",
+      "demos": [
+        "FromABill",
+        "NothingChosen",
+        "Urgent"
+      ],
+      "exports": [
+        "ContactPage"
+      ],
+      "props": "ContactPage: about?, onSend?",
+      "needs": [
+        "button",
+        "field",
+        "form",
+        "input",
+        "link",
+        "radio-group",
+        "textarea"
+      ],
+      "packages": []
+    },
+    {
+      "name": "help-page",
+      "title": "Help page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers \"how do I fix this now?\"",
+      "useWhen": [
+        "A help centre with roughly ten to a hundred pages"
+      ],
+      "avoidWhen": [
+        "Guides and reference for developers: use Docs page",
+        "Under ten questions: use Questions",
+        "Getting to a person: use Contact page"
+      ],
+      "rules": [
+        "Give each page the wrong words people type for it",
+        "Write questions the way a customer says them",
+        "No result always offers a person"
+      ],
+      "keywords": [
+        "help centre",
+        "support",
+        "faq",
+        "search",
+        "knowledge base"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/help-page.tsx",
+      "demo": "registry/demos/help-page.tsx",
+      "demos": [
+        "KilnQueue",
+        "Searching",
+        "NothingFound"
+      ],
+      "exports": [
+        "HelpPage"
+      ],
+      "props": "HelpPage: search?",
+      "needs": [
+        "input-group",
+        "link",
+        "site-header"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "legal-page",
+      "title": "Legal page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "Terms or a privacy policy that people can find their way in: a short version beside each clause, a list of clauses that follows the reader, and dated changes on top. Answers \"what am I agreeing to, and what changed?\"",
+      "useWhen": [
+        "Terms, privacy policy, licence or house rules with five clauses or more"
+      ],
+      "avoidWhen": [
+        "An article to read from top to bottom: use Article page",
+        "Asking for consent to cookies: use Cookie notice"
+      ],
+      "rules": [
+        "Have the full text checked by someone who knows the law. The demo text is not legal advice",
+        "The short version may not promise more than the full text",
+        "List every change with its date and link it to the clause"
+      ],
+      "keywords": [
+        "terms",
+        "privacy",
+        "policy",
+        "legal",
+        "clauses",
+        "agreement"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/pages/legal-page.tsx",
+      "demo": "registry/demos/legal-page.tsx",
+      "demos": [
+        "Terms"
+      ],
+      "exports": [
+        "LegalPage"
+      ],
+      "props": "",
+      "needs": [
+        "link",
+        "table-of-contents"
+      ],
+      "packages": []
+    },
+    {
+      "name": "pricing-page",
+      "title": "Pricing page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "A whole pricing page: one table of plans, a list of costs the price leaves out and who gets them, and the questions people have before paying. Answers \"what will this really cost me?\"",
+      "useWhen": [
+        "A product with prices you can publish on a page of its own"
+      ],
+      "avoidWhen": [
+        "Prices as one part of a landing page: use Pricing",
+        "The plan and invoices of a customer who already pays: use Billing"
+      ],
+      "rules": [
+        "Name every cost a customer can meet, also the ones that go to someone else",
+        "Say what happens when they stop paying",
+        "Answer the money questions openly, not behind folds"
+      ],
+      "keywords": [
+        "pricing",
+        "plans",
+        "cost",
+        "faq",
+        "fees",
+        "refund"
+      ],
+      "looks": {
+        "*": "lino"
+      },
+      "source": "registry/components/pages/pricing-page.tsx",
+      "demo": "registry/demos/pricing-page.tsx",
+      "demos": [
+        "KilnQueue"
+      ],
+      "exports": [
+        "PricingPage"
+      ],
+      "props": "",
+      "needs": [
+        "button",
+        "link",
+        "pricing",
+        "questions",
+        "site-footer",
+        "site-header"
+      ],
+      "packages": [
+        ",\n      },\n      {\n        what: "
+      ]
+    },
+    {
+      "name": "status-page",
+      "title": "Status page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "Says in one sentence if it works right now, then each service, then past incidents told plainly. The sentence is worked out from the services. Answers \"is it broken, or is it me?\"",
+      "useWhen": [
+        "The public status of a product people depend on"
+      ],
+      "avoidWhen": [
+        "Numbers and alerts for the team that runs it: use Monitor page",
+        "The product itself is down for planned work: use Maintenance",
+        "One notice inside an app: use Alert"
+      ],
+      "rules": [
+        "Host it apart from the product, or it goes down with it",
+        "Name services by what customers do with them",
+        "An incident says what people noticed, why it happened and what is different now",
+        "Give the time of the next news while something is wrong"
+      ],
+      "keywords": [
+        "status",
+        "uptime",
+        "incident",
+        "outage",
+        "down",
+        "health"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/status-page.tsx",
+      "demo": "registry/demos/status-page.tsx",
+      "demos": [
+        "AllWell",
+        "AlertsAreSlow"
+      ],
+      "exports": [
+        "StatusPage"
+      ],
+      "props": "StatusPage: services?: {name, does, state: 'working'|'slow'|'down', now?}[], checked?",
+      "needs": [
+        "cn",
+        "link"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "waitlist-page",
+      "title": "Waitlist page",
+      "kind": "page",
+      "group": "Company pages",
+      "summary": "One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers \"what am I signing up for, and when?\"",
+      "useWhen": [
+        "A product that is not open yet and lets people in over time"
+      ],
+      "avoidWhen": [
+        "The product can be used today: use a landing page with Sign up",
+        "Regular news by email: use Newsletter",
+        "A launch with a lot to show: use Landing launch"
+      ],
+      "rules": [
+        "Ask for the address and nothing else",
+        "Give real dates, and say how often you will write",
+        "Do not show a number of people waiting unless it is true",
+        "Swap the drawing for one of your subject"
+      ],
+      "keywords": [
+        "waitlist",
+        "coming soon",
+        "early access",
+        "launch",
+        "beta",
+        "sign up"
+      ],
+      "looks": {
+        "*": "enamel"
+      },
+      "source": "registry/components/pages/waitlist-page.tsx",
+      "demo": "registry/demos/waitlist-page.tsx",
+      "demos": [
+        "KilnQueue"
+      ],
+      "exports": [
+        "WaitlistPage"
+      ],
+      "props": "WaitlistPage: onJoin?",
+      "needs": [
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input"
+      ],
+      "packages": []
     },
     {
       "name": "game-page",
