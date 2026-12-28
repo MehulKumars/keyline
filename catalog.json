@@ -6409,16 +6409,18 @@
       "group": "Site",
       "summary": "An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers \"what does it do?\" by letting people do it.",
       "useWhen": [
+        "The first choice for any tool, app or service: one filled-in example with two or three things to change is enough",
         "The core of the product can run in the page: a calculator, an editor, a planner, a converter",
         "People understand it faster by trying than by reading"
       ],
       "avoidWhen": [
-        "The product needs an account or real data before it makes sense: use Hero statement",
+        "There is nothing to show even with made-up example data: use Hero statement",
         "The thing is a game, a film or a place: use Hero media"
       ],
       "rules": [
         "The slot takes a real, working piece, never a screenshot or a fake window",
-        "Start it half done, so there is something to change",
+        "Start it half done, so there is something to change, and one thing in it already in the brand colour",
+        "A product behind a sign-in is shown with example data. Say in the detail that it is an example",
         "The title says what it is in one line. No slogan",
         "Keep the primary button of the page out of the demo"
       ],
@@ -6428,7 +6430,11 @@
         "opening",
         "live demo",
         "interactive",
-        "product"
+        "product",
+        "saas",
+        "app",
+        "tool",
+        "try it"
       ],
       "source": "registry/components/blocks/hero-demo.tsx",
       "demo": "registry/demos/hero-demo.tsx",
@@ -6495,19 +6501,19 @@
       "title": "Hero statement",
       "kind": "block",
       "group": "Site",
-      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers \"is this for me?\"",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
       "useWhen": [
         "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
-        "There is no good picture yet"
+        "There is nothing to show yet, not even a small example"
       ],
       "avoidWhen": [
-        "People can try it on the page: use Hero demo",
+        "It can be shown at all, even as one filled-in example: use Hero demo",
         "A picture says more than a sentence: use Hero media"
       ],
       "rules": [
         "A full sentence with a verb, 12 to 25 words, about this product only",
         "Do not colour single words",
-        "Put price, platforms and limits in the second column"
+        "Put price, platforms and limits under the line, in one or two short paragraphs"
       ],
       "keywords": [
         "hero",
