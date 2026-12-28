@@ -183,7 +183,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Pictures and pages**
 - `compare`: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
-- `cursor-preview`: A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.
+- `cursor-preview`: A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
 - `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.
 - `scroll-steps`: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.

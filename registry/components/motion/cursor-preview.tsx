@@ -7,8 +7,8 @@ import {
   type ReactNode,
   use,
   useCallback,
-  useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -17,68 +17,128 @@ import { createPortal } from 'react-dom'
 import { cn } from '@/lib/cn'
 import { enter, exit } from '@/lib/motion'
 
+type Side = 'left' | 'right'
 interface Preview {
   id: string
   node: ReactNode
 }
 interface Layer {
-  show: (preview: Preview, at: { x: number; y: number }) => void
+  /** No room beside the list, so each row carries its own picture. */
+  inline: boolean
+  show: (preview: Preview, y: number) => void
   hide: () => void
 }
 
 const Context = createContext<Layer | null>(null)
 const FOLLOW = { stiffness: 520, damping: 46, mass: 0.7 }
-const GAP = 24
+const EDGE = 8
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Whether something else stands in this strip. Boxes around the list and decoration do not count. */
+function taken(list: Element, left: number, right: number, top: number, bottom: number) {
+  for (let inside = list; inside.parentElement; inside = inside.parentElement)
+    for (const other of inside.parentElement.children) {
+      if (other === inside || other.getAttribute('aria-hidden') === 'true') continue
+      const o = other.getBoundingClientRect()
+      const seen = o.width > 0 && o.height > 0
+      if (seen && o.left < right && o.right > left && o.top < bottom && o.bottom > top) return true
+    }
+  return false
+}
+
+/** The left edge of the free strip beside the list, first on the side that was asked for, or null. */
+function freeStrip(list: Element, w: number, h: number, side: Side, gap: number) {
+  const r = list.getBoundingClientRect()
+  const right = r.right + gap
+  const left = r.left - gap - w
+  for (const x of side === 'right' ? [right, left] : [left, right]) {
+    const fits = x >= EDGE && x + w <= document.documentElement.clientWidth - EDGE
+    if (fits && !taken(list, x, x + w, r.top, Math.max(r.bottom, r.top + h))) return x
+  }
+  return null
+}
 
 export interface CursorPreviewProps extends Omit<ComponentProps<'ul'>, 'ref'> {
-  /** Size of the picture beside the pointer. */
+  /** Where the picture stands. It changes sides when there is no room. */
+  side?: Side
+  /** Pixels between the list and the picture. */
+  gap?: number
+  /** Size of the picture beside the list. */
   previewClassName?: string
 }
 
-/** A list whose rows show their picture beside the pointer. Put `CursorPreviewItem`s inside. */
-export function CursorPreview({ previewClassName, className, children, ...props }: CursorPreviewProps) {
-  const [active, setActive] = useState<Preview | null>(null)
+/**
+ * A list whose rows show their picture in the free space beside it, level with the pointer. It never covers
+ * the list or anything next to it. With no free space on either side the pictures stand in the rows.
+ */
+export function CursorPreview({
+  side = 'right',
+  gap = 24,
+  previewClassName,
+  className,
+  children,
+  ...props
+}: CursorPreviewProps) {
   // The server has no body to put the picture in.
   const [ready, setReady] = useState(false)
-  useEffect(() => setReady(true), [])
+  const [inline, setInline] = useState(false)
+  const [active, setActive] = useState<Preview | null>(null)
   const now = useRef<string | null>(null)
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined)
   const box = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
-  const px = useMotionValue(0)
-  const py = useMotionValue(0)
-  const x = useSpring(px, FOLLOW)
-  const y = useSpring(py, FOLLOW)
+  const x = useMotionValue(0)
+  const goal = useMotionValue(0)
+  const y = useSpring(goal, FOLLOW)
 
+  useLayoutEffect(() => {
+    setReady(true)
+    return () => clearTimeout(leaving.current)
+  }, [])
+
+  useLayoutEffect(() => {
+    const [rows, picture] = [list.current, box.current]
+    if (!ready || !rows || !picture) return
+    let before = ''
+    const observer = new ResizeObserver(() => {
+      // Only widths. Pictures in the rows make the list higher, and that must not start it all over again.
+      const widths = `${document.documentElement.clientWidth} ${rows.offsetWidth}`
+      if (widths === before) return
+      before = widths
+      setInline(freeStrip(rows, picture.offsetWidth, picture.offsetHeight, side, gap) === null)
+    })
+    observer.observe(rows)
+    observer.observe(document.documentElement)
+    return () => observer.disconnect()
+  }, [ready, side, gap])
+
+  /** Puts the picture level with this height and says whether there is room for it. */
   const aim = useCallback(
-    (at: { x: number; y: number }, jump: boolean) => {
-      const w = box.current?.offsetWidth ?? 240
-      const h = box.current?.offsetHeight ?? 180
-      // Names stand on the left of the rows. The picture keeps off them, or it would hide the next ones.
-      const rows = list.current?.getBoundingClientRect()
-      const beside = Math.max(at.x + GAP, rows ? rows.left + rows.width * 0.45 : 0)
-      const to = {
-        x: beside + w < innerWidth - 8 ? beside : Math.max(8, at.x - GAP - w),
-        y: Math.min(innerHeight - h - 8, Math.max(8, at.y - h / 2)),
-      }
+    (at: number, jump: boolean) => {
+      const [rows, picture] = [list.current, box.current]
+      if (!rows || !picture) return false
+      const h = picture.offsetHeight
+      const strip = freeStrip(rows, picture.offsetWidth, h, side, gap)
+      if (strip === null) return false
+      const r = rows.getBoundingClientRect()
+      const lowest = Math.min(Math.max(r.top, r.bottom - h), innerHeight - h - EDGE)
+      const to = Math.max(r.top, EDGE, Math.min(lowest, at - h / 2))
+      x.jump(strip)
       if (jump) {
-        px.jump(to.x)
-        py.jump(to.y)
-        x.jump(to.x)
-        y.jump(to.y)
-      } else {
-        px.set(to.x)
-        py.set(to.y)
-      }
+        goal.jump(to)
+        y.jump(to)
+      } else goal.set(to)
+      return true
     },
-    [px, py, x, y],
+    [x, y, goal, side, gap],
   )
 
   const layer = useMemo<Layer>(
     () => ({
+      inline,
       show: (preview, at) => {
         clearTimeout(leaving.current)
-        aim(at, now.current === null)
+        if (inline || !aim(at, now.current === null || calm())) return
         now.current = preview.id
         setActive(preview)
       },
@@ -91,7 +151,7 @@ export function CursorPreview({ previewClassName, className, children, ...props 
         }, 60)
       },
     }),
-    [aim],
+    [aim, inline],
   )
 
   return (
@@ -100,8 +160,7 @@ export function CursorPreview({ previewClassName, className, children, ...props 
         ref={list}
         data-slot="cursor-preview"
         onPointerMove={(e) => {
-          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-          if (e.pointerType === 'mouse' && now.current && !calm) aim({ x: e.clientX, y: e.clientY }, false)
+          if (e.pointerType === 'mouse' && now.current && !calm()) aim(e.clientY, false)
         }}
         className={cn('w-full', className)}
         {...props}
@@ -120,7 +179,7 @@ export function CursorPreview({ previewClassName, className, children, ...props 
             )}
           >
             <AnimatePresence>
-              {active && (
+              {active && !inline && (
                 <motion.div
                   key={active.id}
                   initial={{ opacity: 0 }}
@@ -150,9 +209,9 @@ export function CursorPreviewItem({ href, preview, className, children, ...props
   const layer = use(Context)
   if (!layer) throw new Error('CursorPreviewItem must be inside CursorPreview')
   const id = useId()
-  const beside = (row: HTMLElement) => {
+  const middle = (row: HTMLElement) => {
     const r = row.getBoundingClientRect()
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+    return r.top + r.height / 2
   }
   return (
     <li data-slot="cursor-preview-item">
@@ -160,13 +219,12 @@ export function CursorPreviewItem({ href, preview, className, children, ...props
         href={href}
         onPointerEnter={(e) => {
           if (e.pointerType !== 'mouse') return
-          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-          layer.show({ id, node: preview }, calm ? beside(e.currentTarget) : { x: e.clientX, y: e.clientY })
+          layer.show({ id, node: preview }, calm() ? middle(e.currentTarget) : e.clientY)
         }}
         onPointerLeave={() => layer.hide()}
         onFocus={(e) =>
           e.currentTarget.matches(':focus-visible') &&
-          layer.show({ id, node: preview }, beside(e.currentTarget))
+          layer.show({ id, node: preview }, middle(e.currentTarget))
         }
         onBlur={() => layer.hide()}
         className={cn(
@@ -177,7 +235,10 @@ export function CursorPreviewItem({ href, preview, className, children, ...props
       >
         <span
           aria-hidden="true"
-          className="hidden aspect-4/3 w-24 shrink-0 overflow-clip rounded-md [&>*]:size-full [&>*]:object-cover [@media(hover:none)]:block"
+          className={cn(
+            'hidden aspect-4/3 w-24 shrink-0 overflow-clip rounded-md [&>*]:size-full [&>*]:object-cover [@media(hover:none)]:block',
+            layer.inline && 'block',
+          )}
         >
           {preview}
         </span>

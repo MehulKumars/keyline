@@ -50,7 +50,7 @@ function Section({ path }: { path: string }) {
 /** Few people know these by name, everybody knows them by their shape. */
 export function Mouldings() {
   return (
-    <div className="grid w-full max-w-xl gap-3">
+    <div className="grid w-full max-w-md gap-3">
       <h3 className="font-semibold text-lg">Mouldings, cut to length</h3>
       <CursorPreview>
         {mouldings.map((m) => (

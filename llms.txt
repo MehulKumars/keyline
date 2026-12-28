@@ -98,7 +98,7 @@
 - [Reorder list](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/reorder-list.tsx): A list sorted by dragging a handle or with the arrow keys, and it says where the item went.
 - [Stack cards](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/stack-cards.tsx): A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
 - [Compare](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/compare.tsx): Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
-- [Cursor preview](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/cursor-preview.tsx): A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.
+- [Cursor preview](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/cursor-preview.tsx): A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
 - [Page transition](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/page-transition.tsx): Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
 - [Scroll progress](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-progress.tsx): A thin line at the top that shows how much of an article is read.
 - [Scroll steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/motion/scroll-steps.tsx): A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.

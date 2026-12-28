@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react'
-import { MotionConfig, motion, type PanInfo } from 'motion/react'
+import { MotionConfig, motion, type PanInfo, useReducedMotion } from 'motion/react'
 import { Children, type ComponentProps, type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
@@ -34,6 +34,7 @@ export function StackCards({
   ...props
 }: StackCardsProps) {
   const cards = Children.toArray(children)
+  const calm = useReducedMotion()
   const [own, setOwn] = useState(defaultIndex)
   const at = Math.min(Math.max(0, controlled ?? own), Math.max(0, cards.length - 1))
 
@@ -80,7 +81,8 @@ export function StackCards({
                 initial={false}
                 animate={
                   under < 0
-                    ? { x: -340, y: 0, rotate: -5, scale: 1, opacity: 0 }
+                    ? // Without travel it fades where it lies, or it would be seen for a moment beside the deck.
+                      { x: calm ? 0 : -340, y: 0, rotate: calm ? 0 : -5, scale: 1, opacity: 0 }
                     : {
                         x: 0,
                         y: Math.min(under, 3) * 10,

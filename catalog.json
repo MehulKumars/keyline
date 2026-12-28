@@ -3851,7 +3851,7 @@
       "title": "Cursor preview",
       "kind": "motion",
       "group": "Pictures and pages",
-      "summary": "A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.",
+      "summary": "A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.",
       "useWhen": [
         "Names people do not know but would recognise: shapes, places, typefaces, plants",
         "A long list of text that pictures would make too long"
@@ -3863,7 +3863,8 @@
       ],
       "rules": [
         "The row must make sense without the picture",
-        "Pictures of one format, or they jump in size"
+        "Pictures of one format, or they jump in size",
+        "Leave about 270 pixels free on one side of the list if the pictures should float"
       ],
       "keywords": [
         "hover image",
@@ -3881,7 +3882,7 @@
         "CursorPreview",
         "CursorPreviewItem"
       ],
-      "props": "CursorPreview: previewClassName?\nCursorPreviewItem: href, preview",
+      "props": "CursorPreview: side?: 'left'|'right', gap?, previewClassName?\nCursorPreviewItem: href, preview",
       "needs": [
         "cn",
         "motion"

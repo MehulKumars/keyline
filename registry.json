@@ -4994,7 +4994,7 @@
       "name": "cursor-preview",
       "type": "registry:component",
       "title": "Cursor preview",
-      "description": "A list of links that shows the picture of a row beside the pointer. On touch the pictures stand in the rows.",
+      "description": "A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.",
       "categories": [
         "pictures-and-pages"
       ],

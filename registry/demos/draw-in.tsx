@@ -35,7 +35,7 @@ export function RainwaterPlan() {
             className="fill-background stroke-foreground"
             strokeWidth="2"
           />
-          <text x="278" y="238" textAnchor="middle" className="fill-muted-foreground text-xs">
+          <text x="278" y="238" textAnchor="middle" className="fill-muted-foreground text-xl sm:text-xs">
             Filter
           </text>
           <path d="M290 204h54" className="fill-none stroke-brand" strokeWidth="3" strokeLinecap="round" />
@@ -49,7 +49,12 @@ export function RainwaterPlan() {
             strokeWidth="2"
           />
           <path d="M346 222h132v28a14 14 0 0 1-14 14H360a14 14 0 0 1-14-14Z" className="fill-brand-soft" />
-          <text x="412" y="248" textAnchor="middle" className="fill-foreground font-medium text-xs">
+          <text
+            x="412"
+            y="248"
+            textAnchor="middle"
+            className="fill-foreground font-medium text-xl sm:text-xs"
+          >
             4,000 l tank
           </text>
           <g className="fill-none stroke-brand" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -57,13 +62,13 @@ export function RainwaterPlan() {
             <path d="M360 126H160v26" />
             <path d="M412 126h48v28" />
           </g>
-          <text x="160" y="170" textAnchor="middle" className="fill-muted-foreground text-xs">
+          <text x="160" y="170" textAnchor="middle" className="fill-muted-foreground text-xl sm:text-xs">
             Toilet
           </text>
-          <text x="460" y="172" textAnchor="middle" className="fill-muted-foreground text-xs">
+          <text x="468" y="173" textAnchor="middle" className="fill-muted-foreground text-xl sm:text-xs">
             Garden tap
           </text>
-          <text x="318" y="116" textAnchor="middle" className="fill-muted-foreground text-xs">
+          <text x="318" y="116" textAnchor="middle" className="fill-muted-foreground text-xl sm:text-xs">
             Pump, 0.8 kW
           </text>
         </svg>
