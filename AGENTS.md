@@ -339,6 +339,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.

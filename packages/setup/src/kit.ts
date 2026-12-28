@@ -21,4 +21,6 @@ export interface Kit {
   check: string
   /** Plain script for <head> that sets light or dark before the page is drawn. */
   themeScript: string
+  /** Source of registry/lib/app-link.tsx, which the provider for Next needs before any part is added. */
+  appLink: string
 }

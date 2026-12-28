@@ -1,6 +1,7 @@
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { buttonVariants } from '@/components/ui/button'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 /** First, last, the current page and its neighbours. Always seven slots, so the arrows never move. */
@@ -36,9 +37,9 @@ export function Pagination({ page, count, onPageChange, hrefFor, className, ...p
       onClick: () => onPageChange?.(to),
     }
     return hrefFor && !off ? (
-      <a href={hrefFor(to)} {...shared}>
+      <AppLink href={hrefFor(to)} {...shared}>
         {label}
-      </a>
+      </AppLink>
     ) : (
       <button type="button" disabled={off} {...shared}>
         {label}

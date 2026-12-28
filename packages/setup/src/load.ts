@@ -122,5 +122,6 @@ ${groups
       .replaceAll('`pnpm check-design`', 'The `check-design` script'),
     check: read('packages/check/dist/check.mjs'),
     themeScript: themeScript(read('registry/hooks/use-theme.ts')),
+    appLink: read('registry/lib/app-link.tsx'),
   }
 }

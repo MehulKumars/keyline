@@ -10,6 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface HeaderLink {
@@ -71,24 +72,24 @@ export function SiteHeader({
         )}
       >
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          <a
+          <AppLink
             href={home}
             aria-label={homeLabel}
             className="mr-auto flex min-h-11 min-w-0 items-center overflow-hidden rounded-sm"
           >
             {logo}
-          </a>
+          </AppLink>
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-1">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a
+                  <AppLink
                     href={l.href}
                     aria-current={l.current ? 'page' : undefined}
                     className="flex h-control-md items-center rounded-md px-3 text-muted-foreground text-sm transition-colors duration-quick hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                   >
                     {l.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -128,14 +129,14 @@ export function SiteHeader({
                     <ul className="divide-y border-t">
                       {links.map((l) => (
                         <li key={l.href}>
-                          <a
+                          <AppLink
                             href={l.href}
                             aria-current={l.current ? 'page' : undefined}
                             onClick={() => setOpen(false)}
                             className="block rounded-sm py-3.5 font-medium text-xl aria-[current=page]:text-brand-text"
                           >
                             {l.label}
-                          </a>
+                          </AppLink>
                         </li>
                       ))}
                     </ul>

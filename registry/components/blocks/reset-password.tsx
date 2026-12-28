@@ -8,6 +8,7 @@ import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { PasswordField } from '@/components/ui/password-field'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 function Heading({ title, children }: { title: string; children: ReactNode }) {
@@ -45,7 +46,7 @@ export function ResetPassword({
   const [busy, setBusy] = useState(false)
   const back = signInHref && (
     <p className="text-sm">
-      <Button variant="link" render={<a href={signInHref} />} nativeButton={false}>
+      <Button variant="link" render={<AppLink href={signInHref} />} nativeButton={false}>
         Back to sign in
       </Button>
     </p>
