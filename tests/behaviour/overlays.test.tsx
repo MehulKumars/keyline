@@ -158,9 +158,9 @@ describe('tabs', () => {
     await user.keyboard('{ArrowRight}')
     expect(focused()).toBe('Files')
     await user.keyboard('{Enter}')
-    expect(screen.getByRole('tabpanel').textContent).toBe('The files')
+    await waitFor(() => expect(screen.getByRole('tabpanel').textContent).toBe('The files'))
     await user.keyboard('{Home}{Enter}')
-    expect(screen.getByRole('tabpanel').textContent).toBe('The notes')
+    await waitFor(() => expect(screen.getByRole('tabpanel').textContent).toBe('The notes'))
   })
 })
 

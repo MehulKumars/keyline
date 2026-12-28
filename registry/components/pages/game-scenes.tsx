@@ -419,23 +419,44 @@ export function BoatScene(props: SceneProps) {
           <stop offset="0" className="[stop-color:var(--brand)]" stopOpacity="0.55" />
           <stop offset="1" className="[stop-color:var(--brand)]" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id={`${id}n`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={stop(2)} />
+          <stop offset="0.58" style={stop(19)} />
+        </linearGradient>
+        <radialGradient id={`${id}h`}>
+          <stop offset="0.2" style={stop(60, 0.34)} />
+          <stop offset="1" style={stop(60, 0)} />
+        </radialGradient>
       </defs>
-      <rect width="1600" height="900" style={tone(9)} />
-      <circle cx="1230" cy="210" r="74" style={tone(24)} />
-      <path d={swell(500, 26, 0)} style={tone(15)} />
-      <path d={swell(560, 34, 90)} style={tone(11)} />
-      <g className="[transform-box:fill-box] [transform-origin:50%_100%] motion-safe:animate-[kl-bob_4s_ease-in-out_infinite_alternate]">
-        <path d="M590 560H850L812 632H636Z" style={tone(1)} />
-        <path
-          d="M700 560V400M700 416L800 540H700ZM692 430L630 540H692Z"
-          style={{ ...tone(38), stroke: 'var(--background)', strokeWidth: 5 }}
-        />
-        <circle cx="846" cy="536" r="170" fill={`url(#${id}b)`} />
-        <circle cx="846" cy="536" r="9" className="fill-brand" />
+      <rect width="1600" height="900" fill={`url(#${id}n)`} />
+      <circle cx="1230" cy="210" r="300" fill={`url(#${id}h)`} />
+      <circle cx="1230" cy="210" r="62" style={tone(52)} />
+      {/* The weather it has to be home before: long banks, one of them over the moon. */}
+      <path
+        d="M900 236C1010 214 1130 236 1240 226S1480 204 1660 230V262C1500 250 1400 268 1260 260S1020 268 900 236ZM-60 330C120 300 300 330 470 318S760 322 860 336C700 356 560 346 400 356S80 366-60 352Z"
+        style={tone(12)}
+      />
+      <path
+        d="M1040 150C1130 136 1220 150 1330 142S1540 128 1660 140V160C1540 156 1450 168 1330 164S1130 172 1040 150Z"
+        style={tone(8)}
+      />
+      <path d={swell(500, 26, 0)} style={tone(14)} />
+      <path d={swell(560, 34, 90)} style={tone(10)} />
+      {/* Right of the middle, so a title on the left does not run into the bow. */}
+      <g transform="translate(120)">
+        <g className="[transform-box:fill-box] [transform-origin:50%_100%] motion-safe:animate-[kl-bob_4s_ease-in-out_infinite_alternate]">
+          <path d="M590 560H850L812 632H636Z" style={tone(1)} />
+          <path
+            d="M700 560V400M700 416L800 540H700ZM692 430L630 540H692Z"
+            style={{ ...tone(38), stroke: 'var(--background)', strokeWidth: 5 }}
+          />
+          <circle cx="846" cy="536" r="170" fill={`url(#${id}b)`} />
+          <circle cx="846" cy="536" r="9" className="fill-brand" />
+        </g>
       </g>
       <path d={swell(640, 40, 30)} style={tone(7)} />
       <path
-        d="M800 690H900M820 720H884M770 756H930M836 790H872"
+        d="M920 690H1020M940 720H1004M890 756H1050M956 790H992"
         className="stroke-brand"
         strokeWidth="6"
         strokeLinecap="round"
