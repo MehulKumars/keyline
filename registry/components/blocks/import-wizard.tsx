@@ -222,9 +222,9 @@ export function ImportWizard({
               .map((f) => f.label.toLowerCase())
               .join(', ')}
             .{' '}
-            <button
-              type="button"
-              className="rounded-sm text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current"
+            <Button
+              variant="link"
+              className="inline h-auto whitespace-normal text-left font-normal"
               onClick={() =>
                 downloadText(
                   `${noun[1]}.csv`,
@@ -237,7 +237,7 @@ export function ImportWizard({
               }
             >
               Download an empty file with the right columns
-            </button>
+            </Button>
           </p>
         </div>
       )}
