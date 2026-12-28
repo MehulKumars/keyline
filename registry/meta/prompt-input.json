@@ -1,0 +1,22 @@
+{
+  "name": "prompt-input",
+  "title": "Prompt input",
+  "kind": "ui",
+  "group": "Assistant",
+  "summary": "The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.",
+  "useWhen": [
+    "Your own conversation layout needs the writing box alone",
+    "One prompt starts a job, such as making an image or a report"
+  ],
+  "avoidWhen": [
+    "A whole conversation with messages: use the Chat block, it has its own box",
+    "Long text in a form: use Textarea",
+    "Looking something up: use Input group or Command"
+  ],
+  "rules": [
+    "Pass onStop whenever running can be true",
+    "Return false from onSend when sending failed, so the words stay",
+    "Give each conversation its own draftKey"
+  ],
+  "keywords": ["ai", "composer", "prompt", "chat input", "attach", "model picker", "llm"]
+}

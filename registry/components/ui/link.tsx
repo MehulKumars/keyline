@@ -1,3 +1,5 @@
+'use client'
+
 import { useRender } from '@base-ui/react/use-render'
 import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { cn } from '@/lib/cn'

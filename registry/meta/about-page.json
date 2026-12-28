@@ -1,0 +1,22 @@
+{
+  "name": "about-page",
+  "title": "About page",
+  "kind": "page",
+  "group": "Company pages",
+  "summary": "Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers \"are these people I want to rely on?\"",
+  "useWhen": ["A small company or a maker with a true story to tell"],
+  "avoidWhen": [
+    "One person showing their work: use Portfolio page",
+    "Only names and roles inside another page: use Team",
+    "Facts and pictures for journalists: use Press kit page"
+  ],
+  "rules": [
+    "The opening says something only you could say",
+    "Each rule names what it costs you or means for the customer",
+    "List people by what to ask them, with a real address"
+  ],
+  "keywords": ["about", "company", "story", "team", "mission", "values"],
+  "looks": {
+    "*": "folio"
+  }
+}

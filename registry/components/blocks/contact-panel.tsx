@@ -1,3 +1,5 @@
+'use client'
+
 import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import { CopyButton } from '@/components/ui/copy-button'
 import { cn } from '@/lib/cn'

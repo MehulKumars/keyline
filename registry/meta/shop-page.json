@@ -1,0 +1,24 @@
+{
+  "name": "shop-page",
+  "title": "Shop page",
+  "kind": "page",
+  "group": "Shop",
+  "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+  "useWhen": [
+    "A small shop with a point of view and up to a few dozen products",
+    "One maker who sells a handful of things"
+  ],
+  "avoidWhen": [
+    "Selling software: use Landing page: tool or Landing page: app",
+    "Renting by the hour: use Booking page"
+  ],
+  "rules": [
+    "Lead with one real product, not with a slogan",
+    "Replace the drawings with your own pictures on plain grounds"
+  ],
+  "keywords": ["store", "ecommerce", "storefront", "homepage", "products"],
+  "looks": {
+    "*": "enamel"
+  },
+  "files": ["components/pages/shop-pictures.tsx"]
+}

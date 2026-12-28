@@ -1,3 +1,5 @@
+'use client'
+
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react'
 import { type ComponentProps, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'

@@ -1,7 +1,8 @@
 import { type CSSProperties, useState } from 'react'
 import { HeroDemo } from '@/components/blocks/hero-demo'
 import { NumberRoll } from '@/components/motion/number-roll'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 const HOURS = [14, 15, 16, 17, 18, 19, 20, 21, 22]
