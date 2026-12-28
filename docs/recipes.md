@@ -4,18 +4,18 @@ From a request to a finished page, one short file for each kind of project. For 
 
 | Recipe | Also asked for as | Theme | Start from |
 |---|---|---|---|
-| [Open source project site](recipes/open-source-site.md) | repository page, library site, command line tool | Enamel | `open-source-page` |
-| [Landing page for a developer tool](recipes/tool-landing.md) | product site, home page, startup, waitlist | Primer | `landing-tool` |
-| [Web app, from sign-in to settings](recipes/web-app.md) | product screens, admin, internal tool, accounts | Primer | `app-shell` |
-| [Dashboard](recipes/dashboard.md) | monitor, metrics, reports, status wall | Chalkline | `dashboard-page` |
-| [Portfolio for someone who makes games and apps](recipes/maker-portfolio.md) | personal site, developer site, résumé | Nightshift | `portfolio-page` |
-| [Game launch site with press kit](recipes/game-site.md) | Steam page, trailer site, wishlist, demo | Nightshift | `game-page` |
-| [Course platform](recipes/course-platform.md) | lessons, exercises, tutorial, learning site | Folio | `lesson-page` |
-| [Docs site](recipes/docs-site.md) | documentation, guide, reference, knowledge base | Primer | `docs-page` |
-| [Phone web app](recipes/phone-app.md) | mobile app, home screen app, companion app | Lino | `phone-app` |
-| [Small shop](recipes/small-shop.md) | store, selling, basket, checkout | Enamel | `shop-page` |
-| [Booking site](recipes/booking-site.md) | reservations, appointments, renting by the hour | Nightshift | `booking-page` |
-| [Restyle an existing project](recipes/restyle.md) | redesign, new look, clean up the design | from the use | your own project |
+| [Open source project site](recipes/open-source-site.md) | repository page, library site, command line tool, GitHub project | Enamel | `open-source-page` |
+| [Landing page for a developer tool](recipes/tool-landing.md) | developer product, SDK, API service, editor add-on | Primer | `landing-tool` |
+| [Web app, from sign-in to settings](recipes/web-app.md) | product screens, internal tool, app with accounts, client portal | Primer | `app-shell` |
+| [Dashboard](recipes/dashboard.md) | monitor, metrics, reports, admin, status wall | Chalkline | `dashboard-page` |
+| [Portfolio for someone who makes games and apps](recipes/maker-portfolio.md) | game portfolio, developer portfolio, indie developer site | Nightshift | `portfolio-page` |
+| [Game launch site with press kit](recipes/game-site.md) | game, Steam page, trailer, wishlist, demo | Nightshift | `game-page` |
+| [Course platform](recipes/course-platform.md) | course, lessons, exercises, learning site, tutorials | Folio | `lesson-page` |
+| [Docs site](recipes/docs-site.md) | docs, documentation, guide, reference, knowledge base | Primer | `docs-page` |
+| [Phone web app](recipes/phone-app.md) | phone app, mobile app, home screen app, companion app | Lino | `phone-app` |
+| [Small shop](recipes/small-shop.md) | shop, online store, products, selling, basket | Enamel | `shop-page` |
+| [Booking site](recipes/booking-site.md) | booking, reservations, appointments, renting by the hour | Lino | `booking-page` |
+| [Restyle an existing project](recipes/restyle.md) | restyle, redesign, refresh, modernise, new look | from the use | your own project |
 
 Nothing fits? Take the nearest one for its questions, and let the content decide the parts.
 

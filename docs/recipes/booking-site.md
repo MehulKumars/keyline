@@ -11,7 +11,7 @@ For a place or a person that is booked by the hour: a studio, a workshop, lesson
 
 ## Theme
 
-`booking-page` is drawn for Nightshift in the dark, which suits a darkroom, a stage or a recording studio. Take Folio for lessons and quiet places, Lino for friendly, everyday ones.
+Lino, because most people book on a phone, between two other things. When the place itself is dark, such as a darkroom, a stage or a recording studio, take Nightshift, which `booking-page` is drawn for. Folio suits lessons and quiet places.
 
 ## Parts, in page order
 
@@ -60,7 +60,7 @@ Then open it twice and book the same hour in both windows. One of them must be t
 
 ```text
 Build a booking site with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/booking-site.md there. Theme: [Nightshift, Folio or Lino].
+Follow docs/recipes/booking-site.md there. Theme: [Lino, Nightshift or Folio].
 
 What people book: [...]. Price: [...]. Shortest and longest time: [...]
 Open: [days and hours]. Can be moved or cancelled until: [...]

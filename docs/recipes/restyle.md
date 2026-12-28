@@ -17,7 +17,7 @@ Choose from where the product is used, not from what it looks like now. A brand 
 
 One branch, one commit for each step. After each step the project runs and can be shipped.
 
-1. **See it as it is.** Pictures of every screen, light and dark, phone and desktop. Run the tests. List the three things that bother people most.
+1. **See it as it is.** Pictures of every screen, light and dark, phone and desktop. Run the tests. List the three things that bother people most, and copy the text of each page, section by section. That text is your content.
 2. **Dry run.** `node keyline/packages/setup/dist/setup.mjs --theme <id> --dir . --dry-run`, and read what would change. With Tailwind 3, upgrade first, as its own step.
 3. **Theme with a bridge.** Setup switches Tailwind's own palette off, so `bg-blue-600` draws nothing. Before you look at the result, give the old names new values, after the Keyline lines in your stylesheet:
 
@@ -33,11 +33,12 @@ One branch, one commit for each step. After each step the project runs and can b
 4. **Small parts everywhere.** Swap one kind at a time through the whole project: `button`, then `field` with `input`, `select`, `checkbox`, `switch`, then `badge`, `dialog`, `dropdown-menu`, `toast`. Keep the handlers, names and labels.
 5. **The frame.** `app-shell` or `site-header` and `site-footer`, with the same links in the same order.
 6. **One screen at a time,** the most used first. Now the order on the page may change. Use the recipe for that kind of screen, and add the states it never had: `empty`, `skeleton`, `error-page`.
-7. **Take the bridge down.** Replace the old colour names with the real ones until the list is empty, then delete it with the old components and styles.
+7. **Take the bridge down.** `npm run check-design` names every old colour. White boxes become `panel`, a white page `bg-background`, pale grey `bg-sunken`, dark text `text-foreground`, grey text `text-muted-foreground`, coloured links `text-brand-text`, pale tints `bg-brand-soft`. Red, green and amber become `destructive`, `success` and `warning`. When the list is empty, delete the bridge, the old components and the old styles.
 
 ## Leave out
 
-- New features, new words and new addresses in the same change
+- New features, new claims and new addresses in the same change
+- A section, unless you say so at the end
 - Restyling two screens at once
 - Old and new versions of one part on the same screen for longer than step 4
 
