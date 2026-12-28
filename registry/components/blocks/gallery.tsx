@@ -17,6 +17,8 @@ export interface GalleryPicture {
   note?: string
   /** An img, video or svg. In the grid it is cropped, in the window it is shown whole. */
   picture: ReactNode
+  /** For the window, when it is not the same: a larger file, or an svg that is not cropped. */
+  large?: ReactNode
   size?: keyof typeof SIZE
 }
 
@@ -62,7 +64,9 @@ export function Gallery({ title, pictures, className }: GalleryProps) {
               else if (e.key === 'ArrowLeft') move(-1)
             }}
           >
-            <div className="h-[min(68dvh,42rem)] bg-muted *:size-full *:object-contain">{now.picture}</div>
+            <div className="aspect-4/3 bg-muted *:size-full *:object-contain sm:aspect-auto sm:h-[min(68dvh,42rem)]">
+              {now.large ?? now.picture}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 pl-5">
               <div aria-live="polite" className="min-w-0 flex-1 basis-60">
                 <DialogTitle className="text-base">{now.title}</DialogTitle>

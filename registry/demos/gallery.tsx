@@ -3,7 +3,17 @@ import { Gallery } from '@/components/blocks/gallery'
 const [W, H] = [30, 20]
 
 /** Draws a dungeon from a number, so these are real maps and not grey boxes. */
-function Dungeon({ seed, water, title }: { seed: number; water?: boolean; title: string }) {
+function Dungeon({
+  seed,
+  water,
+  title,
+  whole,
+}: {
+  seed: number
+  water?: boolean
+  title: string
+  whole?: boolean
+}) {
   let s = seed * 7919
   const roll = (n: number) => {
     s = (s * 48271) % 2147483647
@@ -52,7 +62,12 @@ function Dungeon({ seed, water, title }: { seed: number; water?: boolean; title:
   )
   const id = `rock-${seed}`
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={title}>
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      preserveAspectRatio={`xMidYMid ${whole ? 'meet' : 'slice'}`}
+      role="img"
+      aria-label={title}
+    >
       <defs>
         <pattern id={id} width="0.5" height="0.5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
           <path d="M0 0v0.5" className="stroke-border-strong" strokeWidth="0.09" />
@@ -100,6 +115,7 @@ export function Maps() {
     note,
     size,
     picture: <Dungeon seed={seed} water={water} title={title} />,
+    large: <Dungeon seed={seed} water={water} title={title} whole />,
   })
   return (
     <Gallery

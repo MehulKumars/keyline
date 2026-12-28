@@ -38,12 +38,12 @@ export function Newsletter({
 
   return (
     <section data-slot="newsletter" className={cn('mx-auto w-full max-w-6xl px-4 py-16 sm:px-6', className)}>
-      <div className="grid gap-x-16 gap-y-8 border-y py-12 md:grid-cols-2 md:py-14">
+      <div className="grid gap-x-16 gap-y-8 border-y py-12 md:py-14 lg:grid-cols-2">
         <div>
           <h2 className="font-semibold text-2xl">{title}</h2>
           <div className="mt-2 max-w-[48ch] text-muted-foreground">{children}</div>
         </div>
-        <div className="md:pt-1">
+        <div className="max-w-xl lg:pt-1">
           {state === 'done' ? (
             <p role="status" className="max-w-[42ch] text-lg">
               {done(sent)}
@@ -51,7 +51,6 @@ export function Newsletter({
           ) : (
             <Form
               className="gap-2.5"
-              errors={error ? { email: error } : undefined}
               onFormSubmit={async ({ email }) => {
                 setError('')
                 setState('sending')
@@ -71,6 +70,8 @@ export function Newsletter({
                   <Input
                     type="email"
                     required
+                    // Not Form's errors: those would block trying the same address again.
+                    aria-invalid={error ? true : undefined}
                     autoComplete="email"
                     inputMode="email"
                     onValueChange={() => error && setError('')}
