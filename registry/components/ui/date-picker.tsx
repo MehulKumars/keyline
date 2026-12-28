@@ -1,7 +1,7 @@
 import { Input } from '@base-ui/react/input'
 import { Popover } from '@base-ui/react/popover'
 import { CalendarBlankIcon } from '@phosphor-icons/react'
-import { type ComponentProps, useId, useState } from 'react'
+import { type ComponentProps, useId, useRef, useState } from 'react'
 import { Calendar, type CalendarProps } from '@/components/ui/calendar'
 import { controlClass } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
@@ -83,6 +83,7 @@ export function DatePicker({
   const [problem, setProblem] = useState('')
   const [open, setOpen] = useState(false)
   const problemId = useId()
+  const box = useRef<HTMLDivElement>(null)
 
   const set = (next: Date | null) => {
     setOwn(next)
@@ -105,6 +106,7 @@ export function DatePicker({
       className={cn('grid w-full min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5', className)}
     >
       <div
+        ref={box}
         className={cn(
           controlClass,
           'flex h-control-md items-center pr-[0.1875rem]',
@@ -144,7 +146,7 @@ export function DatePicker({
             <CalendarBlankIcon className="size-4" />
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Positioner className="z-50" sideOffset={8} align="end">
+            <Popover.Positioner anchor={box} className="z-50" sideOffset={6} align="start">
               <Popover.Popup
                 aria-label="Choose a date"
                 initialFocus={false}

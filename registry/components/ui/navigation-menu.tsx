@@ -19,6 +19,9 @@ export function NavigationMenu({
       <NavigationMenuPrimitive.Portal>
         <NavigationMenuPrimitive.Positioner
           sideOffset={8}
+          // The words in the panel start under the word that opened it.
+          align="start"
+          alignOffset={-6}
           collisionPadding={8}
           className="z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-base ease-out data-instant:transition-none before:absolute before:inset-x-0 before:-top-2 before:h-2"
         >
