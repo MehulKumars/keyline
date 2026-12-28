@@ -11,7 +11,7 @@ import {
   ColumnsIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Empty, EmptyActions, EmptyDescription, EmptyTitle } from '@/components/ui/empty'
@@ -97,6 +97,12 @@ export function DataTable<T>({
     for (const id of ids) on ? next.add(id) : next.delete(id)
     setSelected(next)
   }
+  const root = useRef<HTMLDivElement>(null)
+  /** The bar with the pressed button goes away, so focus needs somewhere to land. */
+  const clear = () => {
+    if (root.current?.contains(document.activeElement)) root.current.focus()
+    setSelected(new Set())
+  }
   const cycle = (id: string) => {
     setPage(0)
     setSort(sort?.id !== id ? { id, down: false } : sort.down ? null : { id, down: true })
@@ -112,13 +118,18 @@ export function DataTable<T>({
   const total = visible.length + (selectable ? 1 : 0)
 
   return (
-    <div data-slot="data-table" className={cn('grid w-full min-w-0 gap-3', className)}>
+    <div
+      ref={root}
+      tabIndex={-1}
+      data-slot="data-table"
+      className={cn('grid w-full min-w-0 gap-3 outline-none', className)}
+    >
       <div className="flex min-h-control-md flex-wrap items-center gap-2">
         {picked.length > 0 ? (
           <div role="toolbar" aria-label="Selected rows" className="flex flex-1 flex-wrap items-center gap-2">
             <span className="mr-1 font-medium text-sm tabular-nums">{picked.length} selected</span>
-            {bulkActions?.(picked, () => setSelected(new Set()))}
-            <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
+            {bulkActions?.(picked, clear)}
+            <Button variant="ghost" size="sm" onClick={clear}>
               Clear
             </Button>
           </div>
@@ -141,39 +152,41 @@ export function DataTable<T>({
             />
           </div>
         )}
-        <Menu.Root>
-          <Menu.Trigger render={<Button variant="outline" className="ml-auto" />}>
-            <ColumnsIcon /> Columns
-          </Menu.Trigger>
-          <Menu.Portal>
-            <Menu.Positioner sideOffset={6} align="end" className="z-50">
-              <Menu.Popup className={menuStyles.popup}>
-                {columns.slice(1).map(
-                  (c) =>
-                    c.hideable !== false && (
-                      <Menu.CheckboxItem
-                        key={c.id}
-                        checked={!hidden.has(c.id)}
-                        onCheckedChange={(on) => {
-                          const next = new Set(hidden)
-                          on ? next.delete(c.id) : next.add(c.id)
-                          setHidden(next)
-                        }}
-                        className={cn(menuStyles.item, menuStyles.checkable)}
-                      >
-                        <span className={menuStyles.indicator}>
-                          <Menu.CheckboxItemIndicator>
-                            <CheckIcon weight="bold" />
-                          </Menu.CheckboxItemIndicator>
-                        </span>
-                        {c.header}
-                      </Menu.CheckboxItem>
-                    ),
-                )}
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
+        {columns.slice(1).some((c) => c.hideable !== false) && (
+          <Menu.Root>
+            <Menu.Trigger render={<Button variant="outline" className="ml-auto" />}>
+              <ColumnsIcon /> Columns
+            </Menu.Trigger>
+            <Menu.Portal>
+              <Menu.Positioner sideOffset={6} align="end" className="z-50">
+                <Menu.Popup className={menuStyles.popup}>
+                  {columns.slice(1).map(
+                    (c) =>
+                      c.hideable !== false && (
+                        <Menu.CheckboxItem
+                          key={c.id}
+                          checked={!hidden.has(c.id)}
+                          onCheckedChange={(on) => {
+                            const next = new Set(hidden)
+                            on ? next.delete(c.id) : next.add(c.id)
+                            setHidden(next)
+                          }}
+                          className={cn(menuStyles.item, menuStyles.checkable)}
+                        >
+                          <span className={menuStyles.indicator}>
+                            <Menu.CheckboxItemIndicator>
+                              <CheckIcon weight="bold" />
+                            </Menu.CheckboxItemIndicator>
+                          </span>
+                          {c.header}
+                        </Menu.CheckboxItem>
+                      ),
+                  )}
+                </Menu.Popup>
+              </Menu.Positioner>
+            </Menu.Portal>
+          </Menu.Root>
+        )}
       </div>
 
       <div className="min-w-0 overflow-hidden rounded-lg border border-border">
@@ -316,6 +329,7 @@ export function DataTable<T>({
               size="icon-sm"
               aria-label="Previous page"
               disabled={current === 0}
+              focusableWhenDisabled
               onClick={() => setPage(current - 1)}
             >
               <CaretLeftIcon />
@@ -328,6 +342,7 @@ export function DataTable<T>({
               size="icon-sm"
               aria-label="Next page"
               disabled={current === pages - 1}
+              focusableWhenDisabled
               onClick={() => setPage(current + 1)}
             >
               <CaretRightIcon />

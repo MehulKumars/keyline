@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, useId, useState } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
@@ -25,6 +25,11 @@ export interface SourceListProps {
 export function SourceList({ sources, label = 'Sources', limit = 4, className }: SourceListProps) {
   const [all, setAll] = useState(false)
   const id = useId()
+  const list = useRef<HTMLOListElement>(null)
+  // "Show all" goes away when pressed, so focus moves on to the first source it revealed.
+  useEffect(() => {
+    if (all) list.current?.querySelectorAll('a')[limit]?.focus()
+  }, [all, limit])
   if (!sources.length) return null
   // One hidden source is not worth a click.
   const cut = !all && sources.length > limit + 1
@@ -34,7 +39,7 @@ export function SourceList({ sources, label = 'Sources', limit = 4, className }:
       <h3 id={id} className="pb-1.5 font-medium text-muted-foreground text-xs">
         {label}
       </h3>
-      <ol className="grid divide-y divide-border border-border border-y">
+      <ol ref={list} className="grid divide-y divide-border border-border border-y">
         {shown.map((source, i) => (
           <li
             key={`${source.href}-${i}`}

@@ -143,9 +143,15 @@ export function CommandDialog({
   useEffect(() => {
     if (!hotkey) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey)
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey
+      )
         return
-      if (event.key.toLowerCase() !== hotkey) return
+      if (event.key.toLowerCase() !== hotkey.toLowerCase()) return
       event.preventDefault()
       setInner(!open)
       onOpenChange?.(!open)

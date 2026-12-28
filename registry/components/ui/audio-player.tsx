@@ -71,7 +71,8 @@ export function AudioPlayer({ src, title, detail, peaks, length: known = 0, clas
 
   // The file can be known before React listens, when the page came from the server.
   useEffect(() => {
-    if (audio.current?.duration) setLength(audio.current.duration)
+    if (Number.isFinite(audio.current?.duration)) setLength(audio.current?.duration ?? 0)
+    if (audio.current?.error) setFailed(true)
   }, [])
 
   // timeupdate comes four times a second, too few for a line that moves smoothly.
@@ -111,7 +112,17 @@ export function AudioPlayer({ src, title, detail, peaks, length: known = 0, clas
         preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onLoadedMetadata={(event) => measured(event.currentTarget.duration)}
+        onLoadedMetadata={(event) => {
+          event.currentTarget.playbackRate = speed
+          measured(event.currentTarget.duration)
+        }}
+        // Another src stops the sound without a pause event.
+        onEmptied={() => {
+          setPlaying(false)
+          setFailed(false)
+          setTime(0)
+          setLength(known)
+        }}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
         onError={() => setFailed(true)}
       />
@@ -137,6 +148,13 @@ export function AudioPlayer({ src, title, detail, peaks, length: known = 0, clas
           </p>
         ) : (
           <SliderPrimitive.Root
+            // The steps are a tenth of a second for the pointer, far too small for a key.
+            onKeyDownCapture={(event) => {
+              const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key]
+              if (!by || event.shiftKey) return
+              event.preventDefault()
+              seek(Math.min(length, Math.max(0, time + by)))
+            }}
             min={0}
             max={Math.max(length, 0.1)}
             step={0.1}
