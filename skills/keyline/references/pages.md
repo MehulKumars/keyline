@@ -4,7 +4,7 @@ What to settle, what comes first and what goes wrong, for each kind of page. The
 
 ## Landing page
 Words: landing, home page, homepage, marketing, product site, launch, waitlist, coming soon, saas, startup
-Look for: hero, site header, feature, pricing, faq, closing action, footer
+Look for: hero demo, landing tool, landing app, landing launch, site header, feature story, how it works, comparison, pricing, questions, closing action, site footer
 
 Settle first:
 - Who arrives here, and from where: a search, a link from a friend, an ad?
@@ -26,7 +26,7 @@ Avoid:
 
 ## Dashboard
 Words: dashboard, overview, analytics, metrics, admin, monitor, reports, stats, console, tracker
-Look for: stat, chart, table, sidebar, filter, date range, tabs, empty state, skeleton
+Look for: dashboard page, monitor page, app shell, overview, page header, filter bar, data table, stat, line chart, bar chart, empty, skeleton
 
 Settle first:
 - What question does the person open this with every morning? The answer goes at the top.
@@ -47,7 +47,7 @@ Avoid:
 
 ## Settings
 Words: settings, preferences, account, billing, team members, notification settings
-Look for: field, switch, select, tabs, alert dialog, avatar, sidebar
+Look for: settings page, settings section, members, billing, danger zone, field, switch, select, alert dialog
 
 Settle first:
 - Which three settings do most people come for? Those are first.
@@ -66,7 +66,7 @@ Avoid:
 
 ## Sign in and sign up
 Words: auth, authentication, login, log in, sign in, signin, sign up, signup, register, password reset, onboarding
-Look for: input, password, one-time code, button, field, checkbox
+Look for: sign in page, sign in, sign up, verify code, reset password, onboarding steps
 
 Settle first:
 - What do they get right after this? Say it once.
@@ -86,7 +86,7 @@ Avoid:
 
 ## Docs and long reading
 Words: docs, documentation, guide, blog, article, post, tutorial, course, lesson, changelog, knowledge base, reading
-Look for: sidebar, breadcrumb, table of contents, code block, tabs, search, callout, pagination
+Look for: docs page, lesson page, article page, changelog page, docs layout, lesson layout, prose, table of contents, code block, exercise, command
 
 Settle first:
 - Does the reader learn from the start, or look one thing up?
@@ -106,7 +106,7 @@ Avoid:
 
 ## Portfolio
 Words: portfolio, personal site, personal website, resume, cv, about me, case study, freelancer
-Look for: gallery, image, link, timeline, compare, avatar
+Look for: portfolio page, case study page, resume page, person intro, project index, project grid, case section, experience list, contact panel, compare
 
 Settle first:
 - Who should write to this person: someone hiring, a client, other makers?
@@ -126,7 +126,7 @@ Avoid:
 
 ## Game site
 Words: game, steam, trailer, press kit, game studio, wishlist, film, movie, music, band
-Look for: hero, video, gallery, site header, button, dialog, footer
+Look for: game page, press kit page, game hero, media strip, platform links, release timeline, game menu, hud bars, dialogue box, article list, team, gallery
 
 Settle first:
 - What is the feeling in the first three seconds, and which picture or clip gives it?
@@ -147,7 +147,7 @@ Avoid:
 
 ## Phone app
 Words: phone, mobile, ios, android, react native, tablet, pwa
-Look for: bottom navigation, drawer, list, segmented control, toast, search, empty state
+Look for: phone app, drawer, toggle group, item, toast, empty, onboarding steps
 
 Settle first:
 - Where is the person: walking, on a sofa, holding something? One hand or two?
@@ -169,7 +169,7 @@ An app without CSS uses the raw values: `get_theme`, or `packages/tokens/dist/na
 
 ## Form or checkout
 Words: form, checkout, booking, order, application, survey, wizard, upload, payment, contact form
-Look for: field, input, select, radio group, date picker, file upload, stepper, button
+Look for: form, field, input, select, radio group, date picker, file drop, stepper, verify code, checkout
 
 Settle first:
 - Which fields are needed to go on? Leave the others out, or ask later.
@@ -189,7 +189,7 @@ Avoid:
 
 ## List and detail
 Words: list, search results, inbox, catalog, products, shop, directory, records, library, detail page, profile
-Look for: table, list, search, filter, pagination, empty state, badge, sheet, breadcrumb
+Look for: inbox page, split inbox, record detail, filter bar, item, data table, file browser, board, pagination, empty, sheet
 
 Settle first:
 - How does the person recognise the right row: a name, a picture, a date?

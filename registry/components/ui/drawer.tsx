@@ -66,8 +66,11 @@ export function DrawerBody({ className, ...props }: ComponentProps<'div'>) {
   return (
     <DrawerPrimitive.Content
       data-slot="drawer-body"
+      // Without a stop here, someone on a keyboard could not scroll a drawer that has only text.
+      tabIndex={0}
       className={cn(
         'min-h-0 flex-1 touch-auto overflow-y-auto overscroll-contain px-5 pb-[calc(var(--drawer-snap-point-offset,0px)+max(1.25rem,env(safe-area-inset-bottom)))]',
+        'focus-visible:outline-offset-[-2px]',
         className,
       )}
       {...props}

@@ -99,7 +99,7 @@ export function GameHero({
         {/* biome-ignore lint/a11y/useMediaCaption: wind and room tone, there are no words in it */}
         {sound && <audio ref={audio} src={sound} loop preload="none" />}
       </div>
-      <div className="grid items-end gap-x-14 gap-y-8 pt-[52svh] sm:pt-[38svh] lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid items-end gap-x-14 gap-y-8 pt-[34svh] sm:pt-[38svh] lg:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <h1 className={cn('type-display text-6xl', logo && 'sr-only')}>{title}</h1>
           {logo}

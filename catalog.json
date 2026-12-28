@@ -2607,6 +2607,9 @@
         "long press",
         "menu"
       ],
+      "rules": [
+        "Give the trigger tabIndex={0} when nothing inside it can be focused, so Shift+F10 opens the menu from the keyboard"
+      ],
       "source": "registry/components/ui/context-menu.tsx",
       "demo": "registry/demos/context-menu.tsx",
       "demos": [
@@ -5401,7 +5404,7 @@
       "exports": [
         "ArticleList"
       ],
-      "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime, readingTime?, topic?}[], action?",
+      "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?",
       "needs": [
         "cn"
       ],

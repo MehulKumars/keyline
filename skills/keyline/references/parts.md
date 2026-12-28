@@ -298,7 +298,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `article-header`: Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
   - ArticleHeader: title, summary?, author?: {name, href?, src?}, date, dateTime, updated?, readingTime?, topic?: {label, href}, media?, caption?
 - `article-list`: Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
-  - ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime, readingTime?, topic?}[], action?
+  - ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?
 - `changelog-entry`: One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
   - ChangelogEntry: version, date, dateTime, title, media?, changes?: {kind, items}[]
 - `docs-layout`: Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
