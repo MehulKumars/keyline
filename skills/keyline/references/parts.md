@@ -248,10 +248,32 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - FirstProjectArt: title?
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
   - NoResultsArt: title?
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
+  - NothingYetArt: title?
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
   - AllDoneArt: title?
+- `message-sent`: A letter with a stamp and a fresh postmark.
+  - MessageSentArt: title?
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+  - PaymentReceivedArt: title?
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+  - TrashEmptiedArt: title?
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+  - PatternTiles: pattern?, tone?, size?
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+  - GameShelfScene: title?
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+  - LectureDeskScene: title?
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+  - ShopFrontScene: title?
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
+  - WorkbenchScene: title?
 
 **System**
 - `locked`: A closed padlock.
@@ -260,10 +282,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - NotFoundArt: title?
 - `offline`: A plug and a socket that are not connected.
   - OfflineArt: title?
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
+  - ReadingFileArt: title?
 - `something-broke`: A pencil snapped in two.
   - SomethingBrokeArt: title?
 - `under-repair`: A striped barrier with two lamps.
   - UnderRepairArt: title?
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
+  - WaitingApprovalArt: title?
 
 ### Blocks (page sections)
 
@@ -536,6 +562,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
+  - Scene: title?, plate
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
 

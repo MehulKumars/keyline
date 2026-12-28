@@ -122,12 +122,23 @@
 - [Empty inbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/empty-inbox.tsx): A letter tray with nothing in it but a bird on top.
 - [First project](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/first-project.tsx): A sheet of paper with the first line on it and a pencil.
 - [No results](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/no-results.tsx): A magnifying glass next to a dashed outline of what is not there.
+- [Nothing yet](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/nothing-yet.tsx): A pot with a name tag in it, and nothing growing so far.
 - [All done](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/all-done.tsx): A finished list with a round stamp on it.
+- [Message sent](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/message-sent.tsx): A letter with a stamp and a fresh postmark.
+- [Payment received](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/payment-received.tsx): A card reader with a tick on it, and the receipt coming out.
+- [Trash emptied](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/trash-emptied.tsx): A bin turned over, and the last ball of paper that fell out.
+- [Pattern tiles](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/pattern-tiles.tsx): Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+- [Game shelf scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/game-shelf-scene.tsx): A shelf with cartridges, a boxed game and a handheld with a level left on.
+- [Lecture desk scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/lecture-desk-scene.tsx): A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- [Shop front scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/shop-front-scene.tsx): A small shop at evening. The window, the door and the street lamp are lit.
+- [Workbench scene](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/workbench-scene.tsx): A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 - [Locked](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/locked.tsx): A closed padlock.
 - [Not found](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/not-found.tsx): A signpost whose two signs are blank.
 - [Offline](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/offline.tsx): A plug and a socket that are not connected.
+- [Reading a file](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/reading-file.tsx): A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - [Something broke](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/something-broke.tsx): A pencil snapped in two.
 - [Under repair](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/under-repair.tsx): A striped barrier with two lamps.
+- [Waiting for approval](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/waiting-approval.tsx): A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ## Blocks (page sections)
 
@@ -255,6 +266,7 @@
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [money](https://github.com/MehulKumars/keyline/blob/main/registry/lib/money.ts): Writes a price the way its country does, without empty decimals.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- [Scene](https://github.com/MehulKumars/keyline/blob/main/registry/lib/scene.tsx): The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - [Theme script](https://github.com/MehulKumars/keyline/blob/main/registry/lib/theme-script.ts): One line of script for the head that sets light or dark before the first paint.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.

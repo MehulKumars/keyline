@@ -5368,6 +5368,25 @@
       ]
     },
     {
+      "name": "nothing-yet",
+      "type": "registry:component",
+      "title": "Nothing yet",
+      "description": "A pot with a name tag in it, and nothing growing so far.",
+      "categories": [
+        "empty"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/nothing-yet.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/nothing-yet.tsx"
+        }
+      ]
+    },
+    {
       "name": "all-done",
       "type": "registry:component",
       "title": "All done",
@@ -5383,6 +5402,158 @@
           "path": "registry/components/illustrations/all-done.tsx",
           "type": "registry:component",
           "target": "@components/illustrations/all-done.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-sent",
+      "type": "registry:component",
+      "title": "Message sent",
+      "description": "A letter with a stamp and a fresh postmark.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/message-sent.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/message-sent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-received",
+      "type": "registry:component",
+      "title": "Payment received",
+      "description": "A card reader with a tick on it, and the receipt coming out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/payment-received.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/payment-received.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trash-emptied",
+      "type": "registry:component",
+      "title": "Trash emptied",
+      "description": "A bin turned over, and the last ball of paper that fell out.",
+      "categories": [
+        "good-moments"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/trash-emptied.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/trash-emptied.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pattern-tiles",
+      "type": "registry:component",
+      "title": "Pattern tiles",
+      "description": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+      "categories": [
+        "patterns"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/pattern-tiles.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/pattern-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-shelf-scene",
+      "type": "registry:component",
+      "title": "Game shelf scene",
+      "description": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/game-shelf-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/game-shelf-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lecture-desk-scene",
+      "type": "registry:component",
+      "title": "Lecture desk scene",
+      "description": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/lecture-desk-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/lecture-desk-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-front-scene",
+      "type": "registry:component",
+      "title": "Shop front scene",
+      "description": "A small shop at evening. The window, the door and the street lamp are lit.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/shop-front-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/shop-front-scene.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workbench-scene",
+      "type": "registry:component",
+      "title": "Workbench scene",
+      "description": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+      "categories": [
+        "scenes"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/scene"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/workbench-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/workbench-scene.tsx"
         }
       ]
     },
@@ -5444,6 +5615,25 @@
       ]
     },
     {
+      "name": "reading-file",
+      "type": "registry:component",
+      "title": "Reading a file",
+      "description": "A sheet with a pair of glasses halfway down. The lines below them are not read yet.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/reading-file.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/reading-file.tsx"
+        }
+      ]
+    },
+    {
       "name": "something-broke",
       "type": "registry:component",
       "title": "Something broke",
@@ -5478,6 +5668,25 @@
           "path": "registry/components/illustrations/under-repair.tsx",
           "type": "registry:component",
           "target": "@components/illustrations/under-repair.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waiting-approval",
+      "type": "registry:component",
+      "title": "Waiting for approval",
+      "description": "A sheet with an open ring where the stamp will go, and the stamp beside it.",
+      "categories": [
+        "system"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/illustration"
+      ],
+      "files": [
+        {
+          "path": "registry/components/illustrations/waiting-approval.tsx",
+          "type": "registry:component",
+          "target": "@components/illustrations/waiting-approval.tsx"
         }
       ]
     },
@@ -8200,6 +8409,25 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib",
           "target": "@lib/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "type": "registry:lib",
+      "title": "Scene",
+      "description": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+      "categories": [
+        "helpers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/scene.tsx",
+          "type": "registry:lib",
+          "target": "@lib/scene.tsx"
         }
       ]
     },
