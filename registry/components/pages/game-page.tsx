@@ -1,3 +1,5 @@
+'use client'
+
 import { DropIcon, FireIcon } from '@phosphor-icons/react'
 import { useRef } from 'react'
 import { DialogueBox, type DialogueLine } from '@/components/blocks/dialogue-box'

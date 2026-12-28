@@ -1,3 +1,5 @@
+'use client'
+
 import { Pie, PieChart } from 'recharts'
 import { ChartContainer, ChartLegend, ChartTooltip, chartColor, formatValue } from '@/components/ui/chart'
 import { cn } from '@/lib/cn'

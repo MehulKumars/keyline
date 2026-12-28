@@ -1,3 +1,5 @@
+'use client'
+
 import { DotsThreeIcon, EnvelopeSimpleIcon, UserPlusIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Avatar } from '@/components/ui/avatar'

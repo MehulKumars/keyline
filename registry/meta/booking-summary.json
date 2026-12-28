@@ -1,0 +1,14 @@
+{
+  "name": "booking-summary",
+  "title": "Booking summary",
+  "kind": "block",
+  "group": "Booking",
+  "summary": "One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers \"what exactly am I agreeing to?\"",
+  "useWhen": [
+    "Beside a Slot picker, before confirming",
+    "The confirmation page or the details of a coming visit"
+  ],
+  "avoidWhen": ["Goods in a shop: use Basket or Order status", "A record in a tool: use Record detail"],
+  "rules": ["Say until when it can be moved or cancelled", "Write how to get in, not only the address"],
+  "keywords": ["reservation", "appointment", "confirmation", "ticket", "receipt"]
+}

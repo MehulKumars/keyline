@@ -1,7 +1,7 @@
 import { AnnouncementBar } from '@/components/blocks/announcement-bar'
 import { SiteHeader } from '@/components/blocks/site-header'
 import { ThemeToggle } from '@/components/motion/theme-toggle'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 
 const links = [
   { label: 'Rooms', href: '#rooms', current: true },

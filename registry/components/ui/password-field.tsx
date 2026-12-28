@@ -1,3 +1,5 @@
+'use client'
+
 import { Input } from '@base-ui/react/input'
 import { EyeIcon, EyeSlashIcon } from '@phosphor-icons/react'
 import { type ComponentProps, useId, useState } from 'react'

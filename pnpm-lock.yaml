@@ -136,6 +136,8 @@ importers:
 
   packages/check: {}
 
+  packages/email: {}
+
   packages/mcp: {}
 
   packages/setup: {}

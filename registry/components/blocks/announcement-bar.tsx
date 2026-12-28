@@ -1,6 +1,9 @@
+'use client'
+
 import { XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useLayoutEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface AnnouncementBarProps {
@@ -41,12 +44,12 @@ export function AnnouncementBar({ children, link, remember, className }: Announc
           {link && (
             <>
               {' '}
-              <a
+              <AppLink
                 href={link.href}
                 className="hit-area whitespace-nowrap rounded-xs font-medium underline decoration-brand-line underline-offset-4 transition-colors duration-quick hover:decoration-current"
               >
                 {link.label}
-              </a>
+              </AppLink>
             </>
           )}
         </p>
