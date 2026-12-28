@@ -5205,7 +5205,7 @@
       "exports": [
         "Members"
       ],
-      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?",
+      "props": "Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?",
       "needs": [
         "avatar",
         "badge",
@@ -5520,7 +5520,7 @@
       "exports": [
         "SplitInbox"
       ],
-      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?",
+      "props": "SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?",
       "needs": [
         "button",
         "cn",
@@ -5708,6 +5708,7 @@
       "needs": [
         "badge",
         "cn",
+        "money",
         "table"
       ],
       "packages": []
@@ -7025,6 +7026,7 @@
         "form",
         "input",
         "password-field",
+        "unwired",
         "verify-code"
       ],
       "packages": []
@@ -7071,7 +7073,8 @@
         "form",
         "input",
         "password-field",
-        "sign-in"
+        "sign-in",
+        "unwired"
       ],
       "packages": []
     },
@@ -8278,7 +8281,7 @@
         "dashboardContent",
         "DashboardPage"
       ],
-      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?",
+      "props": "DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?",
       "needs": [
         "alert",
         "app-shell",
@@ -8296,7 +8299,8 @@
         "sheet",
         "skeleton",
         "table",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -8342,7 +8346,7 @@
         "inboxContent",
         "InboxPage"
       ],
-      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?",
+      "props": "InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?",
       "needs": [
         "app-shell",
         "avatar",
@@ -8354,7 +8358,8 @@
         "split-inbox",
         "textarea",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -8520,7 +8525,7 @@
         "settingsContent",
         "SettingsPage"
       ],
-      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?",
+      "props": "SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?",
       "needs": [
         "alert",
         "app-shell",
@@ -8539,7 +8544,8 @@
         "switch",
         "tabs",
         "toast",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -8585,7 +8591,7 @@
       "exports": [
         "BookingPage"
       ],
-      "props": "",
+      "props": "BookingPage: onBook?",
       "needs": [
         "booking-summary",
         "button",
@@ -8593,7 +8599,8 @@
         "site-footer",
         "site-header",
         "slot-picker",
-        "toggle-group"
+        "toggle-group",
+        "unwired"
       ],
       "packages": []
     },
@@ -8691,7 +8698,8 @@
         "input",
         "link",
         "radio-group",
-        "textarea"
+        "textarea",
+        "unwired"
       ],
       "packages": []
     },
@@ -8932,7 +8940,8 @@
         "cn",
         "field",
         "form",
-        "input"
+        "input",
+        "unwired"
       ],
       "packages": []
     },
@@ -9344,8 +9353,8 @@
         "tabs"
       ],
       "packages": [
-        "@phosphor-icons/react",
-        "larder"
+        "@example/larder",
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -9436,18 +9445,20 @@
       "exports": [
         "ShopPage"
       ],
-      "props": "CoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
+      "props": "ShopPage: onCheckout?\nCoatHook: finish?: 'raw'|'painted'|'zinc', ground?\nCoatHookSide: height?",
       "needs": [
         "basket",
         "button",
         "cn",
         "description-list",
+        "money",
         "product-detail",
         "product-list",
         "sheet",
         "site-footer",
         "site-header",
-        "toast"
+        "toast",
+        "unwired"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9695,7 +9706,8 @@
       "needs": [
         "cn",
         "sign-in",
-        "skeleton"
+        "skeleton",
+        "unwired"
       ],
       "packages": []
     },
@@ -9966,9 +9978,10 @@
       "title": "money",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Writes a price the way its country does, without empty decimals.",
+      "summary": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
       "useWhen": [
-        "Any price, total or fee on a screen"
+        "Any price, total or fee on a screen",
+        "Adding prices, tax or quantities: addUp, or toMinor and fromMinor for more than a sum"
       ],
       "avoidWhen": [
         "Bookkeeping, where every amount needs its decimals to line up"
@@ -9977,12 +9990,20 @@
         "currency",
         "price",
         "format",
-        "intl"
+        "intl",
+        "rounding",
+        "cents",
+        "total",
+        "tax"
       ],
       "source": "registry/lib/money.ts",
       "demo": null,
       "demos": [],
       "exports": [
+        "toMinor",
+        "fromMinor",
+        "percentOf",
+        "addUp",
         "money"
       ],
       "props": "",
@@ -10086,6 +10107,35 @@
         "KEY",
         "DARK",
         "themeScript"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "unwired",
+      "title": "unwired",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+      "useWhen": [
+        "A page or block with an optional onSend, onSave or similar, before it is connected"
+      ],
+      "avoidWhen": [
+        "A real failure: say what happened and what to do next"
+      ],
+      "keywords": [
+        "handler",
+        "missing",
+        "development",
+        "callback",
+        "warning"
+      ],
+      "source": "registry/lib/unwired.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "unwired"
       ],
       "props": "",
       "needs": [],
