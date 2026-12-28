@@ -1,0 +1,166 @@
+{
+  "$description": "Lino. Soft, round and berry coloured, with panels that float.",
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.625,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 2.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 2.125,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 2.4375,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 3.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "unit": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 132,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 165,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 220,
+        "unit": "ms"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 286,
+        "unit": "ms"
+      }
+    },
+    "drawer": {
+      "$value": {
+        "value": 440,
+        "unit": "ms"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.77,
+        0,
+        0.175,
+        1
+      ]
+    },
+    "drawer": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Onest Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Onest Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Spline Sans Mono Variable",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  }
+}
