@@ -1,5 +1,5 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
@@ -85,6 +85,93 @@ function Found({ query, found }: { query: string; found: PartLine[] }) {
   )
 }
 
+const sorted = [...shelves].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))
+const several = (shelf: (typeof sorted)[number]) => shelf.groups.length > 1
+/** Every place the index can point at, in the order of the page. */
+const PLACES = sorted.flatMap((s) => (several(s) ? s.groups.map((g) => g.id) : [s.kind]))
+
+/** The shelf or group that is being read: the last one whose top has passed under the header. */
+function useReading(on: boolean) {
+  const [reading, setReading] = useState(PLACES[0])
+  useEffect(() => {
+    if (!on) return
+    let frame = 0
+    const look = () => {
+      frame = 0
+      const left = document.documentElement.scrollHeight - innerHeight - scrollY
+      // The last groups are too short to reach the top, so the line moves down to meet them.
+      const line = 120 + Math.max(0, 1 - left / innerHeight) * (innerHeight - 120)
+      setReading(
+        PLACES.findLast((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? 1e9) <= line) ??
+          PLACES[0],
+      )
+    }
+    const ask = () => {
+      frame ||= requestAnimationFrame(look)
+    }
+    look()
+    addEventListener('scroll', ask, { passive: true })
+    addEventListener('resize', ask)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', ask)
+      removeEventListener('resize', ask)
+    }
+  }, [on])
+  return reading
+}
+
+const jump =
+  'text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground'
+const count = 'font-normal text-muted-foreground text-xs tabular-nums'
+
+/** Shelves and groups with how many are in each. Marks the one on screen and keeps it in sight. */
+function Shelves() {
+  const reading = useReading(true)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const here = box.current?.querySelector<HTMLElement>('[aria-current]')
+    const list = here?.closest<HTMLElement>('[data-list]')
+    if (!here || !list) return
+    const [top, bottom] = [here.offsetTop - 48, here.offsetTop + here.offsetHeight + 48]
+    if (top < list.scrollTop) list.scrollTop = top
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight
+  }, [reading])
+  const link = (id: string, active: boolean) => ({
+    href: `#${id}`,
+    'data-part-link': true,
+    'aria-current': active ? ('location' as const) : undefined,
+    className: cn(
+      'flex min-h-8 items-center justify-between gap-3 rounded-sm px-2 text-sm',
+      active ? 'bg-brand-soft font-medium text-brand-text' : 'hover:bg-accent hover:text-foreground',
+    ),
+  })
+  return (
+    <div ref={box}>
+      {sorted.map((shelf) => (
+        <div key={shelf.kind} className="mt-5 first:mt-1">
+          <a {...link(shelf.kind, !several(shelf) && reading === shelf.kind)}>
+            <span className="font-semibold">{shelf.title}</span>
+            <span className={count}>{shelf.count}</span>
+          </a>
+          {several(shelf) && (
+            <ul className="text-muted-foreground">
+              {shelf.groups.map((g) => (
+                <li key={g.id}>
+                  <a {...link(g.id, reading === g.id)}>
+                    {g.group}
+                    <span className={count}>{g.parts.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** The search in the address. */
 const asked = () => new URLSearchParams(location.search).get('q') ?? ''
 
@@ -112,12 +199,15 @@ export default function PartsPage() {
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [key])
-  const settled = useDeferredValue(query.trim())
+  // Drawing the results may wait for a pause in typing. Going back to the whole list may not.
+  const later = useDeferredValue(query.trim())
+  const settled = query.trim() && later
   const found = useMemo(() => (settled ? search(settled) : null), [settled])
-  const sorted = [...shelves].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))
   return (
     <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <PartsColumn query={query} onQuery={setQuery} />
+      <PartsColumn query={query} onQuery={setQuery}>
+        <Shelves />
+      </PartsColumn>
       <main id="main" className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-10 pb-28 sm:px-8 sm:pt-14">
         <h1 className="type-display text-4xl" aria-live="polite">
           {found ? `${found.length} of ${parts.length} parts` : `${parts.length} parts`}
@@ -143,29 +233,61 @@ export default function PartsPage() {
           <>
             <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {sorted.map((s) => (
-                <a
-                  key={s.kind}
-                  href={`#${s.kind}`}
-                  className="text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground"
-                >
+                <a key={s.kind} href={`#${s.kind}`} className={jump}>
                   {s.title} <span className="tabular-nums">{s.count}</span>
                 </a>
               ))}
             </nav>
             {sorted.map((shelf) => (
               <section key={shelf.kind} id={shelf.kind} className="mt-20 scroll-mt-20 first-of-type:mt-14">
-                <h2 className="type-display text-3xl">{shelf.title}</h2>
-                {shelf.groups.map(({ group, parts }) => {
-                  const named = shelf.groups.length > 1 && group !== shelf.title
+                <h2 className="type-display flex items-baseline gap-3 text-3xl">
+                  {shelf.title}
+                  <span className="font-normal font-sans text-base text-muted-foreground tabular-nums">
+                    {shelf.count}
+                  </span>
+                </h2>
+                {several(shelf) && (
+                  <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm lg:hidden">
+                    {shelf.groups.map((g) => (
+                      <li key={g.id}>
+                        <a href={`#${g.id}`} className={jump}>
+                          {g.group} <span className="tabular-nums">{g.parts.length}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {shelf.groups.map(({ group, id, parts }) => {
+                  const named = several(shelf)
                   return PICTURED.has(shelf.kind) ? (
-                    <div key={group} className={named ? 'mt-10 first-of-type:mt-6' : 'mt-6'}>
-                      {named && <h3 className="mb-4 font-semibold">{group}</h3>}
+                    <div
+                      key={id}
+                      id={id}
+                      className={cn('scroll-mt-20', named ? 'mt-12 first-of-type:mt-7' : 'mt-6')}
+                    >
+                      {named && (
+                        <h3 className="mb-4 flex items-baseline gap-2 font-semibold">
+                          {group}
+                          <span className="font-normal text-muted-foreground tabular-nums">
+                            {parts.length}
+                          </span>
+                        </h3>
+                      )}
                       <Pictures parts={parts} large={shelf.kind === 'page'} />
                     </div>
                   ) : (
-                    <div key={group} className="mt-6 border-t pt-4 md:grid md:grid-cols-[9rem_1fr] md:gap-6">
+                    <div
+                      key={id}
+                      id={id}
+                      className="mt-6 scroll-mt-20 border-t pt-4 md:grid md:grid-cols-[9rem_1fr] md:gap-6"
+                    >
                       {named ? (
-                        <h3 className="pb-2 text-muted-foreground text-sm md:pt-2">{group}</h3>
+                        <h3 className="flex items-baseline gap-2 self-start pb-2 font-semibold text-sm md:sticky md:top-20 md:pt-2">
+                          {group}
+                          <span className="font-normal text-muted-foreground tabular-nums">
+                            {parts.length}
+                          </span>
+                        </h3>
                       ) : (
                         <span />
                       )}
