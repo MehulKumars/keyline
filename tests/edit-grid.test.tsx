@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { agendaOf } from '../registry/components/blocks/agenda.tsx'
 import {
   EditGrid,
+  type GridColumn,
   type GridRows,
   gridErrors,
   gridPaste,
@@ -18,7 +19,7 @@ import { hits, nearest } from '../registry/components/pages/search-page.tsx'
 
 afterEach(cleanup)
 
-const columns = [
+const columns: GridColumn[] = [
   { id: 'a', header: 'Loaf' },
   { id: 'b', header: 'Count', check: (v: string) => (/^\d+$/.test(v) ? undefined : 'Write a number') },
 ]

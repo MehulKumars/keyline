@@ -134,11 +134,15 @@ function Row({
         <h4 className="font-semibold">{item.name}</h4>
         <p className="max-w-[60ch] text-muted-foreground">{item.does}</p>
         {status !== 'off' && item.account && (
-          <p className="wrap-break-word flex flex-wrap items-center gap-x-1.5 pt-0.5">
+          <p className="flex items-start gap-1.5 pt-0.5">
             {status === 'on' && (
-              <CheckCircleIcon aria-hidden weight="fill" className="size-4 shrink-0 text-success-text" />
+              <CheckCircleIcon
+                aria-hidden
+                weight="fill"
+                className="mt-0.5 size-4 shrink-0 text-success-text"
+              />
             )}
-            <span>
+            <span className="wrap-break-word min-w-0">
               {status === 'on' ? 'Connected as' : 'Was connected as'}{' '}
               <span className="font-medium">{item.account}</span>
               {item.last && <span className="text-muted-foreground">. {item.last}</span>}

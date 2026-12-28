@@ -424,7 +424,7 @@ export function SearchPage({
           {state === 'error' && (
             <Alert variant="destructive" role="alert">
               <AlertTitle>Search is not answering</AlertTitle>
-              <AlertDescription>Boats, jobs and files still open from the menu on the left.</AlertDescription>
+              <AlertDescription>Boats, jobs and files still open from the menu.</AlertDescription>
               <AlertActions>
                 <Button size="sm" variant="outline" onClick={onRetry}>
                   Search again

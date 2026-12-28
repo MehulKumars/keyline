@@ -193,7 +193,7 @@ export function Agenda({
                     className={cn(
                       'grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 py-2.5 text-sm',
                       row.when === 'past' && 'text-muted-foreground',
-                      row.when === 'now' && '-mx-3 my-1.5 rounded-lg bg-brand-soft px-3 py-3.5',
+                      row.when === 'now' && 'my-1.5 rounded-lg sm:-mx-3 bg-brand-soft px-3 py-3.5',
                     )}
                   >
                     <time dateTime={row.event.start.toISOString()} className="tabular-nums">

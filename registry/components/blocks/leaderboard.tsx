@@ -156,11 +156,11 @@ export function Leaderboard({
       ) : all.length === 0 ? (
         <p className="border-y py-10 text-center text-muted-foreground text-sm">{empty}</p>
       ) : (
-        <div className="-mx-3">
+        <div className="sm:-mx-3">
           <ol>{all.slice(0, top).map(row)}</ol>
           {far && (
             <>
-              <p className="mx-3 my-1.5 border-y border-dashed py-1.5 text-center text-muted-foreground text-xs tabular-nums">
+              <p className="my-1.5 border-y sm:mx-3 border-dashed py-1.5 text-center text-muted-foreground text-xs tabular-nums">
                 {between > 0 ? `${between} ${between === 1 ? 'person' : 'people'} in between` : 'Then you'}
               </p>
               <ol>{near.map(row)}</ol>
