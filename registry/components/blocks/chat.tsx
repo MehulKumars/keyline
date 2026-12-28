@@ -71,7 +71,7 @@ function inline(text: string, sources: ChatSource[], open?: string) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*| ?\[\d+\])/g).map((part, i) => {
     if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
       return (
-        <code key={i} className="wrap-break-word rounded-xs bg-muted px-1 py-0.5 font-mono text-[0.9em]">
+        <code key={i} className="wrap-anywhere rounded-xs bg-muted px-1 py-0.5 font-mono text-[0.9em]">
           {part.slice(1, -1)}
         </code>
       )
@@ -105,7 +105,7 @@ function inline(text: string, sources: ChatSource[], open?: string) {
 function Answer({ text, sources = [], open }: { text: string; sources?: ChatSource[]; open?: string }) {
   // An odd number of fences means the last block is still arriving. It is drawn as code already.
   return (
-    <div className="grid min-w-0 gap-3.5">
+    <div className="wrap-anywhere grid min-w-0 gap-3.5">
       {text.split(/```/g).map((chunk, i) => {
         if (i % 2) {
           const [first = '', ...lines] = chunk.split('\n')
@@ -127,7 +127,7 @@ function Answer({ text, sources = [], open }: { text: string; sources?: ChatSour
                     ))}
                   </ul>
                 ) : (
-                  <p className="wrap-break-word">{inline(block, sources, open)}</p>
+                  <p className="wrap-anywhere">{inline(block, sources, open)}</p>
                 )}
               </Fragment>
             )
@@ -161,7 +161,7 @@ function Composer({
 
   useEffect(() => {
     if (!draft.at) return
-    setText(draft.text)
+    setText((now) => (now.trim() ? `${now.trimEnd()}\n${draft.text}` : draft.text))
     box.current?.focus()
   }, [draft])
 
@@ -245,6 +245,8 @@ function Composer({
           onKeyDown={(event) => {
             // Enter also confirms a word in Japanese, Chinese and Korean typing.
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            // A phone keyboard has no Shift Enter. There Enter starts a line and the button sends.
+            if (window.matchMedia('(pointer: coarse)').matches) return
             event.preventDefault()
             send()
           }}
@@ -371,7 +373,7 @@ export function Chat({
                         </div>
                       )}
                       {m.text && (
-                        <div className="wrap-break-word whitespace-pre-wrap rounded-xl rounded-br-xs bg-muted px-3.5 py-2">
+                        <div className="wrap-anywhere whitespace-pre-wrap rounded-xl rounded-br-xs bg-muted px-3.5 py-2">
                           {m.text}
                         </div>
                       )}
@@ -445,7 +447,7 @@ export function Chat({
           <Button
             variant="outline"
             size="sm"
-            className="-translate-x-1/2 absolute bottom-3 left-1/2 rounded-full shadow-md"
+            className="-translate-x-1/2 absolute bottom-3 left-1/2"
             onClick={() => toEnd('smooth')}
           >
             <ArrowDownIcon weight="bold" /> Newest

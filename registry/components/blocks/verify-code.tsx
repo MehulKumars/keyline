@@ -131,7 +131,8 @@ export function VerifyCode({
           verify(code)
         }}
       >
-        <Field invalid={problem?.reason === 'wrong'}>
+        {/* After a lost connection the code may still be right, and an invalid Field could not be sent again. */}
+        <Field invalid={problem?.reason === 'wrong' && problem.message !== UNREACHED}>
           <FieldLabel>Code</FieldLabel>
           <div ref={box}>
             <OTPField

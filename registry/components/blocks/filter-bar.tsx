@@ -212,19 +212,21 @@ export function FilterBar({
           )}
         </InputGroup>
 
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
-            <FunnelSimpleIcon /> Filter
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            {fields.map((field) => (
-              <DropdownMenuSub key={field.id}>
-                <DropdownMenuSubTrigger>{field.label}</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>{options(field)}</DropdownMenuSubContent>
-              </DropdownMenuSub>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {fields.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
+              <FunnelSimpleIcon /> Filter
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {fields.map((field) => (
+                <DropdownMenuSub key={field.id}>
+                  <DropdownMenuSubTrigger>{field.label}</DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent>{options(field)}</DropdownMenuSubContent>
+                </DropdownMenuSub>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
 
         {active.map((field) => {
           const names = field.options

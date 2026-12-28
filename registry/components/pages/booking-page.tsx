@@ -13,6 +13,7 @@ import { type Slot, SlotPicker } from '@/components/blocks/slot-picker'
 import { DarkroomBench } from '@/components/pages/booking-pictures'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { unwired } from '@/lib/unwired'
 
 /** Replace all of this with your own. */
 const content = {
@@ -68,11 +69,33 @@ function freeSlots(): Slot[] {
   }).flat()
 }
 
-export function BookingPage() {
+export interface BookingPageProps {
+  /** Books the time. Throw when it did not work. Without it the page says that nothing was booked. */
+  onBook?: (start: string, hours: number) => Promise<unknown>
+}
+
+export function BookingPage({ onBook }: BookingPageProps) {
   const [slots] = useState(freeSlots)
   const [start, setStart] = useState<string | null>(null)
   const [hours, setHours] = useState('3')
   const [booked, setBooked] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
+
+  async function book() {
+    if (!start) return
+    if (!onBook) return setProblem(unwired('BookingPage', 'onBook'))
+    setBusy(true)
+    setProblem('')
+    try {
+      await onBook(start, Number(hours))
+      setBooked(true)
+    } catch {
+      setProblem('Nothing is booked, because the server did not answer. Try again in a moment.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <div className="min-h-dvh bg-background">
@@ -149,9 +172,16 @@ export function BookingPage() {
             ]}
             change={booked ? 'Booked. The door code comes by text message an hour before.' : content.change}
             action={
-              <Button size="lg" disabled={!start || booked} onClick={() => setBooked(true)}>
-                {booked ? 'Booked' : 'Book this time'}
-              </Button>
+              <>
+                <Button size="lg" loading={busy} disabled={!start || booked} onClick={book}>
+                  {booked ? 'Booked' : 'Book this time'}
+                </Button>
+                {problem && (
+                  <p role="alert" className="mt-2 text-destructive-text text-sm">
+                    {problem}
+                  </p>
+                )}
+              </>
             }
           />
         </section>

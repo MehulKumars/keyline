@@ -42,14 +42,17 @@ export function CookieNotice({
   const [open, setOpen] = useState(place === 'page')
   const [picking, setPicking] = useState(false)
   const [picked, setPicked] = useState<CookieChoice>({})
+  const [kept, setKept] = useState<CookieChoice>()
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: asked once, when the page opens
   useEffect(() => {
-    if (place === 'page') return
     try {
       const saved = localStorage.getItem(storageKey)
-      if (saved) onChoice?.(JSON.parse(saved))
-      else setOpen(true)
+      if (!saved) return setOpen(true)
+      const choice: CookieChoice = JSON.parse(saved)
+      setKept(choice)
+      setPicked(choice)
+      if (place === 'corner') onChoice?.(choice)
     } catch {
       setOpen(true)
     }
@@ -62,6 +65,8 @@ export function CookieNotice({
       // Without storage the question comes again next time. That is better than guessing.
     }
     onChoice?.(choice)
+    setKept(choice)
+    setPicked(choice)
     if (place === 'corner') setOpen(false)
   }
   const all = (yes: boolean) => Object.fromEntries(purposes.map((p) => [p.id, yes]))
@@ -74,7 +79,7 @@ export function CookieNotice({
       className={cn(
         'w-full max-w-md text-sm',
         place === 'corner' &&
-          'fixed right-0 bottom-0 z-40 rounded-xl bg-popover p-5 text-popover-foreground shadow-lg max-sm:rounded-b-none sm:right-4 sm:bottom-4',
+          'fixed right-0 bottom-0 z-40 max-h-dvh overflow-y-auto rounded-xl bg-popover p-5 text-popover-foreground shadow-lg max-sm:rounded-b-none sm:right-4 sm:bottom-4',
         className,
       )}
       {...props}
@@ -118,6 +123,17 @@ export function CookieNotice({
         >
           {picking ? 'Save what is ticked' : 'What for, and choose one by one'}
         </Button>
+      )}
+      {place === 'page' && (
+        <p role="status" className="mt-3 empty:hidden">
+          {kept &&
+            `Saved. You said ${
+              purposes
+                .filter((p) => kept[p.id])
+                .map((p) => `yes to "${p.name}"`)
+                .join(' and ') || 'no'
+            }.`}
+        </p>
       )}
     </section>
   )

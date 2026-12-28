@@ -410,7 +410,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -896,7 +897,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -1391,7 +1393,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -1879,7 +1882,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -2365,7 +2369,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -2853,7 +2858,8 @@
         },
         "@utility type-display": {
           "font-family": "var(--font-display)",
-          "font-weight": "var(--font-weight-display)"
+          "font-weight": "var(--font-weight-display)",
+          "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
           "--tw-duration": "var(--duration-press)",
@@ -6381,6 +6387,7 @@
       "registryDependencies": [
         "MehulKumars/keyline/badge",
         "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/money",
         "MehulKumars/keyline/table"
       ],
       "files": [
@@ -7056,6 +7063,7 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/password-field",
+        "MehulKumars/keyline/unwired",
         "MehulKumars/keyline/verify-code"
       ],
       "files": [
@@ -7082,7 +7090,8 @@
         "MehulKumars/keyline/form",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/password-field",
-        "MehulKumars/keyline/sign-in"
+        "MehulKumars/keyline/sign-in",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7689,7 +7698,8 @@
         "MehulKumars/keyline/sheet",
         "MehulKumars/keyline/skeleton",
         "MehulKumars/keyline/table",
-        "MehulKumars/keyline/toast"
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7721,7 +7731,8 @@
         "MehulKumars/keyline/split-inbox",
         "MehulKumars/keyline/textarea",
         "MehulKumars/keyline/toast",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7819,7 +7830,8 @@
         "MehulKumars/keyline/switch",
         "MehulKumars/keyline/tabs",
         "MehulKumars/keyline/toast",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7844,7 +7856,8 @@
         "MehulKumars/keyline/site-footer",
         "MehulKumars/keyline/site-header",
         "MehulKumars/keyline/slot-picker",
-        "MehulKumars/keyline/toggle-group"
+        "MehulKumars/keyline/toggle-group",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -7895,7 +7908,8 @@
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/link",
         "MehulKumars/keyline/radio-group",
-        "MehulKumars/keyline/textarea"
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8012,7 +8026,8 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/field",
         "MehulKumars/keyline/form",
-        "MehulKumars/keyline/input"
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8428,8 +8443,8 @@
         "reading"
       ],
       "dependencies": [
-        "@phosphor-icons/react",
-        "larder"
+        "@example/larder",
+        "@phosphor-icons/react"
       ],
       "registryDependencies": [
         "MehulKumars/keyline/alert",
@@ -8490,12 +8505,14 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/money",
         "MehulKumars/keyline/product-detail",
         "MehulKumars/keyline/product-list",
         "MehulKumars/keyline/sheet",
         "MehulKumars/keyline/site-footer",
         "MehulKumars/keyline/site-header",
-        "MehulKumars/keyline/toast"
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8632,7 +8649,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/sign-in",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/unwired"
       ],
       "files": [
         {
@@ -8791,7 +8809,7 @@
       "name": "money",
       "type": "registry:lib",
       "title": "money",
-      "description": "Writes a price the way its country does, without empty decimals.",
+      "description": "Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.",
       "categories": [
         "helpers"
       ],
@@ -8873,6 +8891,22 @@
           "path": "registry/lib/theme-script.ts",
           "type": "registry:lib",
           "target": "@lib/theme-script.ts"
+        }
+      ]
+    },
+    {
+      "name": "unwired",
+      "type": "registry:lib",
+      "title": "unwired",
+      "description": "The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.",
+      "categories": [
+        "helpers"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/unwired.ts",
+          "type": "registry:lib",
+          "target": "@lib/unwired.ts"
         }
       ]
     },
