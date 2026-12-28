@@ -45,6 +45,7 @@ describe('docs/recipes', () => {
     ...data.parts.flatMap((p) => [p.name, ...p.exports]),
     ...rules.map((r) => r.id),
     ...other,
+    ...readdirSync(join(docs, '../starters')),
     ...status,
   ])
 
@@ -90,18 +91,18 @@ describe('plan_page', () => {
     ['phone app settings screen', 'Phone web app', 'lino', 'Settings'],
     ['settings of a phone app', 'Settings', 'lino', 'Phone web app'],
     ['restyle my landing page', 'Restyle an existing project', 'primer', 'Landing page'],
-    ['shop', 'Small shop', 'enamel', ''],
+    ['shop', 'Small shop', 'awning', ''],
     ['pricing page', 'Company page', 'primer', ''],
-    ['booking site', 'Booking site', 'lino', ''],
+    ['booking site', 'Booking site', 'awning', ''],
     ['landing page', 'Landing page', 'primer', ''],
     ['landing page for a developer tool', 'Landing page for a developer tool', 'primer', ''],
     ['restyle my dashboard', 'Restyle an existing project', 'chalkline', 'Dashboard'],
-    ['online store for ceramics', 'Small shop', 'enamel', ''],
-    ['appointment page for a barber', 'Booking site', 'lino', ''],
+    ['online store for ceramics', 'Small shop', 'awning', ''],
+    ['appointment page for a barber', 'Booking site', 'awning', ''],
     ['leetcode style learning site', 'Course platform', 'folio', ''],
     ['docs', 'Docs site', 'primer', ''],
     ['portfolio for my games', maker, 'nightshift', ''],
-    ['checkout for my shop', 'Form or checkout', 'enamel', 'Small shop'],
+    ['checkout for my shop', 'Form or checkout', 'awning', 'Small shop'],
   ])('%s', async (page, title, theme, also) => {
     const answer = await plan(page)
     expect({ title: answer.title, theme: answer.themes[0], also: answer.also }).toEqual({

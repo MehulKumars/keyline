@@ -11,22 +11,25 @@ For a product with accounts, a list of things and one page for each thing.
 
 ## Theme
 
-Primer for most products. Chalkline when people compare rows all day. Lino when it is for a household and not for work.
+Primer for most products. Chalkline when people compare rows all day. Assay when it is about money, health or law. Lino when it is for a household and not for work.
 
 ## Parts, screen by screen
 
+Nothing there yet? The starter [`web-app`](../starters.md) has sign-in, overview, list, one record and settings with their routes.
+
 | Screen | Parts |
 |---|---|
-| Come in | `sign-in-page` with `sign-in`, then `sign-up`, `verify-code`, `reset-password` |
-| First minutes | `onboarding-steps` for what must be answered, `setup-checklist` for what can wait |
+| Come in | `sign-in-page` with `sign-in`, then `sign-up`, `verify-code`, `reset-password`, `invite-accept` |
+| First minutes | `onboarding-steps` for what must be answered, `setup-checklist` for what can wait, `import-wizard` when people bring a list |
 | The frame | `app-shell` with `notifications`. One frame for all screens below |
-| Home | `page-header`, `overview` |
-| The list | `page-header`, `filter-bar`, `data-table` to compare or `item` to recognise |
-| One thing | `record-detail`, with `activity-feed` when several people work on it |
-| Settings | `settings-page`, which holds `settings-section`, `members`, `billing`, `danger-zone` |
+| Home | `page-header`, `overview`, `agenda` when the day has hours |
+| The list | `filter-bar` over `table` with `action-bar`. Or `data-table` alone, which has its own search. `edit-grid` when people type in it all day |
+| One thing | `record-detail`, with `activity-feed` and `share-dialog` when several people work on it |
+| Settings | `settings-page` with `members` and `danger-zone`, then `two-factor-setup` and `delete-account`. With plans: `billing`, `usage`, `plan-change` |
+| For teams and programs | `integrations`, `api-keys`, `webhooks`, `audit-log`, each only when somebody asks for it |
 | Trouble | `error-page`, `missing-page`, `offline-notice`, `toast`, `alert-dialog` |
 
-Build them in this order: the frame, the list, one thing, home, sign-in, settings. The list shows early if the data model is right. `settings-page` brings its own `app-shell`. Put its content into yours, so there is one frame.
+Build the frame first, then the list, which shows early if the data model is right. After it one thing, home, sign-in, settings. `settings-page` brings its own `app-shell`: put its content into yours, so there is one frame. `search-page` can wait until there is more than one kind of thing to find.
 
 ## Leave out
 
@@ -57,14 +60,15 @@ Build them in this order: the frame, the list, one thing, home, sign-in, setting
 
 ```text
 Build the screens of my web app with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/web-app.md there. Theme: [Primer, Chalkline or Lino].
+Follow docs/recipes/web-app.md there. Theme: [Primer, Chalkline, Assay or Lino].
 
 The app: [what people do with it]
 The thing it is about: [invoice, patient, build], with these fields: [...]
 Roles: [who may do what]. Ways to sign in: [...]
 
-Go in the order of the recipe: frame, list, one thing, home, sign-in, settings.
-Use one app-shell for all of them. Each screen needs its empty, loading and error state
-before you start the next one. Connect to [the real API, or typed example data in one file].
+In an empty folder begin with the web-app starter. Then go in this order: frame, list, one
+thing, home, sign-in, settings. Use one app-shell for all of them. Each screen needs its empty,
+loading and error state before you start the next one.
+Connect to [the real API, or typed example data in one file].
 Run the checker and take pictures after each screen. Report what you assumed.
 ```

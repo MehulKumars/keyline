@@ -11,11 +11,11 @@ For one game, before and around its release. Two pages: one for players, one for
 
 ## Theme
 
-Nightshift in dark mode, so the pictures give the light. Take Enamel for a loud, bright party game, or Lino for a soft one.
+Nightshift in dark mode, so the pictures give the light. Take Decal for a bright game that children play too, or Enamel for a loud party game.
 
 ## Parts, in page order
 
-The game: start from `game-page`.
+Nothing there yet? The starter [`game`](../starters.md) has the front page, press kit and devlog, always dark. Otherwise start from `game-page`.
 
 1. `game-hero`: the game fills the window, with its name, `platform-links` and a sound switch that starts off
 2. Two sentences on what you do in it, beside real footage in `loop-video`
@@ -28,7 +28,7 @@ The game: start from `game-page`.
 
 The press kit: `press-kit-page`, with facts, texts in three lengths, pictures to download, what is allowed, and who answers.
 
-For news between releases: `article-list` and `newsletter`. A game made for the browser can use `game-menu` too.
+For news between releases: `article-list` and `newsletter`. A game that runs in the browser finds its own screens here too: `game-menu`, `level-select`, `save-slots`, `game-settings`, `key-bindings`.
 
 ## Leave out
 
@@ -68,7 +68,8 @@ Links: [store pages that exist]
 Pictures and clips: [folder]
 What may be too much for some people: [...]
 
-Two pages: game-page and press-kit-page. Use my own pictures. Where one is missing, leave a
+In an empty folder begin with the game starter, otherwise with game-page and press-kit-page.
+Use my own pictures. Where one is missing, leave a
 clear placeholder and list it. No awards, quotes or dates that I did not give you.
 Sound never starts by itself. Run the checker, take the four pictures, and fix what you see.
 ```
