@@ -50,11 +50,13 @@
 - [Accordion](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/accordion.tsx): Headings that open to show their answer.
 - [Breadcrumb](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/breadcrumb.tsx): The path to this page, with the middle folded into a menu when it is long.
 - [Collapsible](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/collapsible.tsx): One block that can be shown or hidden.
+- [Command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/command.tsx): A search box over actions, inline or as a Ctrl K palette.
 - [Kbd](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/kbd.tsx): A keyboard key, drawn as a key.
 - [Link](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/link.tsx): A text link, inline or quiet, with an optional mark for leaving the site.
 - [Navigation menu](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/navigation-menu.tsx): A site header menu whose panel changes size as you move between items.
 - [Pagination](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/pagination.tsx): Page numbers with previous and next, shortened on phones.
 - [Scroll area](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/scroll-area.tsx): A scrolling box with a thin bar that appears when needed.
+- [Sidebar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/sidebar.tsx): App navigation down the side: groups, counts, icon-only mode and a sheet on phones.
 - [Tabs](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tabs.tsx): Switches between a few views of the same thing, with an indicator that slides.
 - [Toolbar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/toolbar.tsx): A row of controls for the thing you are working on, one stop for Tab.
 - [Alert dialog](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert-dialog.tsx): A confirmation that must be answered before anything is lost.

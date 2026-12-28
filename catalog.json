@@ -1818,6 +1818,47 @@
       ]
     },
     {
+      "name": "command",
+      "title": "Command",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "A search box over actions, inline or as a Ctrl K palette.",
+      "useWhen": [
+        "Apps with many actions or places, for people who use the keyboard"
+      ],
+      "avoidWhen": [
+        "Picking a form value: use Combobox",
+        "A handful of actions: use Dropdown menu",
+        "The only way to reach something: also show it in the interface"
+      ],
+      "rules": [
+        "One CommandDialog per app"
+      ],
+      "keywords": [
+        "command palette",
+        "search",
+        "cmdk",
+        "shortcut"
+      ],
+      "source": "registry/components/ui/command.tsx",
+      "demo": "registry/demos/command.tsx",
+      "demos": [
+        "Palette",
+        "Inline"
+      ],
+      "exports": [
+        "Command",
+        "CommandDialog"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "kbd",
       "title": "Kbd",
       "kind": "ui",
@@ -2000,6 +2041,57 @@
       ],
       "packages": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "App navigation down the side: groups, counts, icon-only mode and a sheet on phones.",
+      "useWhen": [
+        "Tools and dashboards with four or more sections used all day"
+      ],
+      "avoidWhen": [
+        "Marketing sites: use Navigation menu",
+        "Two or three views: use Tabs",
+        "A temporary side panel: use Sheet"
+      ],
+      "rules": [
+        "Wrap the whole layout in SidebarProvider",
+        "Put a SidebarTrigger in the page for phones"
+      ],
+      "keywords": [
+        "navigation",
+        "app shell",
+        "drawer",
+        "collapse"
+      ],
+      "source": "registry/components/ui/sidebar.tsx",
+      "demo": "registry/demos/sidebar.tsx",
+      "demos": [
+        "AppShell"
+      ],
+      "exports": [
+        "useSidebar",
+        "SidebarProvider",
+        "Sidebar",
+        "SidebarTrigger",
+        "SidebarHeader",
+        "SidebarContent",
+        "SidebarFooter",
+        "SidebarGroup",
+        "SidebarItem"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "sheet",
+        "tooltip"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
       ]
     },
     {
