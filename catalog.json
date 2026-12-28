@@ -3636,6 +3636,238 @@
       "packages": []
     },
     {
+      "name": "onboarding-steps",
+      "title": "Onboarding steps",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.",
+      "useWhen": [
+        "Two to four things the product cannot work without",
+        "The first minutes after signing up"
+      ],
+      "avoidWhen": [
+        "Tasks people do over days: use Setup checklist",
+        "One short form: use Form",
+        "Showing progress of a process they do not fill in: use Stepper"
+      ],
+      "rules": [
+        "Mark every step that can wait as optional",
+        "Nothing typed is lost when going back"
+      ],
+      "keywords": [
+        "wizard",
+        "setup",
+        "multi-step form",
+        "welcome",
+        "first run"
+      ],
+      "source": "registry/components/blocks/onboarding-steps.tsx",
+      "demo": "registry/demos/onboarding-steps.tsx",
+      "demos": [
+        "BakeryOrders"
+      ],
+      "exports": [
+        "OnboardingSteps"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "form"
+      ],
+      "packages": []
+    },
+    {
+      "name": "reset-password",
+      "title": "Reset password",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Two halves: asking for a link by email, and choosing the new password the link opens. Answers \"I cannot get in, what now?\"",
+      "useWhen": [
+        "Someone forgot their password",
+        "The page a reset link leads to, also when the link is too old"
+      ],
+      "avoidWhen": [
+        "Changing a known password inside settings: use Settings section with Password field"
+      ],
+      "rules": [
+        "Give the same answer for known and unknown addresses"
+      ],
+      "keywords": [
+        "forgot password",
+        "new password",
+        "recovery",
+        "link expired",
+        "auth"
+      ],
+      "source": "registry/components/blocks/reset-password.tsx",
+      "demo": "registry/demos/reset-password.tsx",
+      "demos": [
+        "AskForLink",
+        "LinkSent",
+        "ChooseNewOne",
+        "OldLink"
+      ],
+      "exports": [
+        "ResetPassword",
+        "NewPassword"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "label",
+        "password-field"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "sign-in",
+      "title": "Sign in",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Asks for the email first, then only for the password or the code that account needs. Answers \"how did I sign in here again?\"",
+      "useWhen": [
+        "People come back with different ways in: password, code or a provider",
+        "You can look up an address before asking for a password"
+      ],
+      "avoidWhen": [
+        "Creating an account: use Sign up",
+        "Confirming an address or a payment with a code: use Verify code",
+        "The whole page around it: use Sign-in page"
+      ],
+      "rules": [
+        "Every problem says what to do next",
+        "Do not say whether an address has an account if that is private in your product: always answer password"
+      ],
+      "keywords": [
+        "login",
+        "log in",
+        "password",
+        "oauth",
+        "sso",
+        "passkey",
+        "auth"
+      ],
+      "source": "registry/components/blocks/sign-in.tsx",
+      "demo": "registry/demos/sign-in.tsx",
+      "demos": [
+        "EmailFirst",
+        "PasswordStep",
+        "TooManyTries"
+      ],
+      "exports": [
+        "SignIn"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "password-field",
+        "verify-code"
+      ],
+      "packages": []
+    },
+    {
+      "name": "sign-up",
+      "title": "Sign up",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "An email and a password with its rule shown while typing. Answers \"how much do you want from me before I can start?\"",
+      "useWhen": [
+        "Creating an account in a product people can try at once"
+      ],
+      "avoidWhen": [
+        "Coming back: use Sign in",
+        "Asking about the team, role or preferences: do it after, with Onboarding steps"
+      ],
+      "rules": [
+        "Ask only what is needed in the first minute",
+        "When the address is taken, link to signing in"
+      ],
+      "keywords": [
+        "register",
+        "create account",
+        "join",
+        "password strength",
+        "auth"
+      ],
+      "source": "registry/components/blocks/sign-up.tsx",
+      "demo": "registry/demos/sign-up.tsx",
+      "demos": [
+        "BirdingLog",
+        "AlreadyRegistered"
+      ],
+      "exports": [
+        "SignUp"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input",
+        "password-field",
+        "sign-in"
+      ],
+      "packages": []
+    },
+    {
+      "name": "verify-code",
+      "title": "Verify code",
+      "kind": "block",
+      "group": "Sign in",
+      "summary": "Boxes for a one-time code that send themselves, with a countdown for a new one. Answers \"where is my code and what if it does not work?\"",
+      "useWhen": [
+        "Confirming an email or phone number",
+        "A second step after the password"
+      ],
+      "avoidWhen": [
+        "Only the boxes, inside your own form: use OTP field",
+        "Sending a link instead of a code: see Reset password"
+      ],
+      "rules": [
+        "Say where the code was sent and offer to correct it",
+        "A wrong code clears the boxes, an expired one changes the button"
+      ],
+      "keywords": [
+        "otp",
+        "2fa",
+        "two-factor",
+        "one-time code",
+        "sms",
+        "confirm"
+      ],
+      "source": "registry/components/blocks/verify-code.tsx",
+      "demo": "registry/demos/verify-code.tsx",
+      "demos": [
+        "ByEmail",
+        "WrongCode",
+        "ExpiredCode"
+      ],
+      "exports": [
+        "VerifyCode"
+      ],
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "field",
+        "form",
+        "otp-field"
+      ],
+      "packages": []
+    },
+    {
       "name": "announcement-bar",
       "title": "Announcement bar",
       "kind": "block",
@@ -3927,6 +4159,46 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "sign-in-page",
+      "title": "Sign-in page",
+      "kind": "page",
+      "group": "Sign in",
+      "summary": "The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.",
+      "useWhen": [
+        "A product with public information people check before signing in, such as opening hours or free slots"
+      ],
+      "avoidWhen": [
+        "Signing in inside a dialog: use Sign in alone",
+        "Nothing public to show: centre Sign in on an empty page"
+      ],
+      "rules": [
+        "The board must be true and live, or leave it out",
+        "The form never waits for the board"
+      ],
+      "keywords": [
+        "login page",
+        "auth page",
+        "landing"
+      ],
+      "source": "registry/components/pages/sign-in-page.tsx",
+      "demo": "registry/demos/sign-in-page.tsx",
+      "demos": [
+        "RehearsalRooms",
+        "BoardLoading",
+        "WrongPassword"
+      ],
+      "exports": [
+        "signInContent",
+        "SignInPage"
+      ],
+      "needs": [
+        "cn",
+        "sign-in",
+        "skeleton"
+      ],
+      "packages": []
     },
     {
       "name": "use-box",
