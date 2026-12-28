@@ -81,6 +81,8 @@ describe('the bundled server, through a real client', () => {
   it('list_themes and get_theme', async () => {
     const list = await call('list_themes', { product: 'website for a horror game with a trailer' })
     expect(list.text).toMatch(/^- nightshift/)
+    const stray = await call('list_themes', { product: 'turns lecture videos into PDFs' })
+    expect(stray.text).toMatch(/^- primer/)
     const dark = await call('get_theme', { theme: 'primer', mode: 'dark' })
     expect(dark.text).toMatch(/^background: #[0-9a-f]{6}$/m)
     expect((await call('get_theme', { theme: 'beige' })).text).toContain('primer')

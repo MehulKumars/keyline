@@ -97,13 +97,14 @@ export function findParts(parts: Part[], query: string, kind?: string): { matche
 /** Orders themes for a product, by what each says it is good and not good for. */
 export function rankThemes(themes: Theme[], about: string): Theme[] {
   const asked = words(about)
-  const hits = (text: string) => {
-    const w = words(text)
-    return asked.filter((a) => w.includes(a)).length
-  }
-  // The first theme is the safe start, so it wins a tie.
+  // What comes after "where" only describes the setting, so a word found there says less.
+  const hits = (text: string) =>
+    text
+      .split(/ where /)
+      .map(words)
+      .reduce((n, own, i) => n + asked.filter((a) => own.includes(a)).length * (i ? 1 : 2), 0)
   return themes
-    .map((theme, i) => ({ theme, score: hits(theme.goodFor) - hits(theme.notFor) + (i === 0 ? 0.5 : 0) }))
+    .map((theme, i) => ({ theme, score: hits(theme.goodFor) - hits(theme.notFor) + (i === 0 ? 1.5 : 0) }))
     .sort((a, b) => b.score - a.score)
     .map((t) => t.theme)
 }
