@@ -1,0 +1,11 @@
+{
+  "name": "illustration",
+  "title": "Illustration",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.",
+  "useWhen": ["Drawing another picture in the same style: read the comment at the top first"],
+  "avoidWhen": ["Using a picture from the set: each one already includes it"],
+  "rules": ["Keep to the units in the comment, then look at it at 96 and at 320 pixels"],
+  "keywords": ["svg", "drawing", "style", "spot illustration"]
+}

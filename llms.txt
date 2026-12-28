@@ -103,6 +103,19 @@
 - [Keylines](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/keylines.tsx): Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
 - [Relief](https://github.com/MehulKumars/keyline/blob/main/registry/components/backgrounds/relief.tsx): Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.
 
+## Illustrations
+
+- [Empty folder](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/empty-folder.tsx): An open folder, and a moth flying out of it.
+- [Empty inbox](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/empty-inbox.tsx): A letter tray with nothing in it but a bird on top.
+- [First project](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/first-project.tsx): A sheet of paper with the first line on it and a pencil.
+- [No results](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/no-results.tsx): A magnifying glass next to a dashed outline of what is not there.
+- [All done](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/all-done.tsx): A finished list with a round stamp on it.
+- [Locked](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/locked.tsx): A closed padlock.
+- [Not found](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/not-found.tsx): A signpost whose two signs are blank.
+- [Offline](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/offline.tsx): A plug and a socket that are not connected.
+- [Something broke](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/something-broke.tsx): A pencil snapped in two.
+- [Under repair](https://github.com/MehulKumars/keyline/blob/main/registry/components/illustrations/under-repair.tsx): A striped barrier with two lamps.
+
 ## Blocks (page sections)
 
 - [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
@@ -152,6 +165,7 @@
 ## Helpers
 
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
+- [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - [Motion presets](https://github.com/MehulKumars/keyline/blob/main/registry/lib/motion.ts): Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - [Surface](https://github.com/MehulKumars/keyline/blob/main/registry/lib/surface.ts): What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - [Menu styles](https://github.com/MehulKumars/keyline/blob/main/registry/lib/menu-styles.ts): Class names shared by the dropdown and context menus.
