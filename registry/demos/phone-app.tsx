@@ -5,7 +5,7 @@ export function ThreeScreens() {
   return <PhoneScreens />
 }
 
-/** The app itself. Open it at phone width. */
+/** The app itself. Its bar is at the bottom on a phone and at the side on a wide window. */
 export function OnAPhone() {
   return <PhoneApp />
 }

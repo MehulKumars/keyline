@@ -3,6 +3,7 @@
 import { type KeyboardEvent, type ReactNode, useState } from 'react'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/cn'
 
@@ -37,14 +38,22 @@ export interface ActivityFeedProps {
 export function ActivityFeed({ events, onComment, onOlder, you = 'You', className }: ActivityFeedProps) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
   const days = [...new Set(events.map((e) => e.day))]
 
   async function send() {
     if (!text.trim() || busy) return
     setBusy(true)
-    await onComment?.(text.trim())
-    setBusy(false)
-    setText('')
+    setFailed(false)
+    try {
+      await onComment?.(text.trim())
+      // Words typed while it was on its way stay in the box.
+      setText((now) => (now.startsWith(text) ? now.slice(text.length).trimStart() : now))
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -75,7 +84,7 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
                     <span className="my-1 w-px flex-1 bg-border group-last/event:hidden" />
                   </div>
                   <div className="grid min-w-0 content-start gap-2 pt-0.5 pb-4 group-last/event:pb-0">
-                    <p className="wrap-break-word">
+                    <p className="wrap-anywhere">
                       {e.who && <span className="font-medium">{e.who} </span>}
                       <span className="text-muted-foreground">
                         {e.what}{' '}
@@ -85,7 +94,7 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
                       </span>
                     </p>
                     {e.comment && (
-                      <div className="wrap-break-word w-fit max-w-[60ch] rounded-lg rounded-tl-xs bg-muted px-3 py-2">
+                      <div className="wrap-anywhere w-fit max-w-[60ch] rounded-lg rounded-tl-xs bg-muted px-3 py-2">
                         {e.comment}
                       </div>
                     )}
@@ -118,12 +127,20 @@ export function ActivityFeed({ events, onComment, onOlder, you = 'You', classNam
               }}
               className="min-h-control-md"
             />
+            {failed && (
+              <p role="alert" className="text-destructive-text">
+                Not sent. Your words are still here. Check the connection and try again.
+              </p>
+            )}
             {text.trim() && (
               <div className="flex items-center gap-3">
                 <Button type="submit" size="sm" loading={busy}>
                   Comment
                 </Button>
-                <span className="text-muted-foreground text-xs">or press Ctrl Enter</span>
+                <KbdGroup className="max-sm:hidden pointer-coarse:hidden">
+                  <Kbd>Ctrl</Kbd>
+                  <Kbd>Enter</Kbd>
+                </KbdGroup>
               </div>
             )}
           </div>

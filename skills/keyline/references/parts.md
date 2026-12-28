@@ -185,6 +185,29 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `tooltip`: A short label that appears on hover or keyboard focus.
   - TooltipContent: side, align, sideOffset, shortcut?
 
+**Phone**
+- `action-sheet`: Choices for one thing from the bottom of a phone, with the destructive one apart and a cancel button.
+  - ActionSheetContent: + DrawerContent props, title, description?, media?, cancel?
+  - ActionSheetItem: icon?, description?, destructive?
+- `fab`: The one main action of a phone screen, in reach of the thumb and never under the keyboard.
+  - Fab: + Button props, icon, label, scroller?, aboveTabBar?
+- `grouped-list`: Settings rows with a value, a switch or a chevron, in groups with a note that explains them.
+  - GroupedList: title?, note?, loading?
+  - GroupedListItem: icon?, description?, value?, render?, onClick?, chevron?, destructive?, pending?, disabled?
+  - GroupedListSwitch: icon?, description?, + Switch props
+- `pull-refresh`: A scrolling screen that fetches again when pulled down, and says so when that fails.
+  - PullRefresh: onRefresh, busy?, failed?, ref?
+- `safe-area`: Padding that keeps content clear of the notch and the home bar, and a phone frame for previews.
+  - SafeArea: edge?, min?
+  - PhoneFrame: time?
+- `screen-header`: A large screen title that shrinks into the bar as you scroll, with back and one action.
+  - ScreenHeader: title, description?, backLabel?, onBack?, action?
+- `swipe-row`: A list row that slides aside to show its actions, with the same actions in a menu.
+  - SwipeRow: label, actions: {label, icon, tone?: 'default'|'destructive', onSelect}[], defaultOpen?
+- `tab-bar`: The three to five places of a phone app at the bottom, with counts, that can step aside while reading.
+  - TabBar: value?, onValueChange?, onReselect?, scroller?
+  - TabBarItem: render?, value, icon, label, badge?, badgeLabel?
+
 ### Motion
 
 **Lists**
@@ -248,10 +271,32 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - FirstProjectArt: title?
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
   - NoResultsArt: title?
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
+  - NothingYetArt: title?
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
   - AllDoneArt: title?
+- `message-sent`: A letter with a stamp and a fresh postmark.
+  - MessageSentArt: title?
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+  - PaymentReceivedArt: title?
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+  - TrashEmptiedArt: title?
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+  - PatternTiles: pattern?, tone?, size?
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+  - GameShelfScene: title?
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+  - LectureDeskScene: title?
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+  - ShopFrontScene: title?
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
+  - WorkbenchScene: title?
 
 **System**
 - `locked`: A closed padlock.
@@ -260,10 +305,14 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - NotFoundArt: title?
 - `offline`: A plug and a socket that are not connected.
   - OfflineArt: title?
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
+  - ReadingFileArt: title?
 - `something-broke`: A pencil snapped in two.
   - SomethingBrokeArt: title?
 - `under-repair`: A striped barrier with two lamps.
   - UnderRepairArt: title?
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
+  - WaitingApprovalArt: title?
 
 ### Blocks (page sections)
 
@@ -277,7 +326,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
   - Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
-  - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?
+  - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
   - DangerZone: actions: {id, title, description, label, consequences?: string[], typeToConfirm?, onConfirm, blocked?}[], title?
 - `file-browser`: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
@@ -285,13 +334,15 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
   - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
-  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?
+  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
   - Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
   - Overview: attention: {id, tone, title, detail?, action?}[], attentionTitle?, clear?, lead, figures: {label, value, note?}[], figuresTitle?, loading?
 - `page-header`: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
   - PageHeader: title, badge?, meta?, primary?: {label, icon?, onClick?, destructive?, disabled?}, actions?: {label, icon?, onClick?, destructive?, disabled?}[], tabs?, as?: 'h1'|'h2'
+- `phone-stage`: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
+  - PhoneStage: screens: {label, render}[]
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
   - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
@@ -301,13 +352,13 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
   - SetupChecklist: tasks: {id, title, description?, action?, done}[], title?, finished?, onDismiss?
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
-  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
+  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?
 
 **Booking**
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
   - BookingSummary: what, start?, minutes, timeZone, where, prices: {label, amount}[], change, action?, media?, waiting?, currency?, locale?
 - `slot-picker`: A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
-  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?
+  - SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?
 - `week-view`: Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
   - WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?
 
@@ -319,7 +370,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `dialogue-box`: Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
   - DialogueBox: lines: {id, who?, text, portrait?, to?, choices?: {label, to}[]}[], start?, speed?, onEnd?, onChoice?
 - `game-hero`: The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?
-  - GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
+  - GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'
 - `game-menu`: A main or pause menu for a game, with values that left and right change. Works with keyboard, mouse and gamepad.
   - GameMenu: title, label, items: {label, hint?, disabled?}[], onClose?, autoFocus?
 - `hud-bars`: Health, stamina, supplies and counts over a game, driven by numbers. What was just lost stays visible for a moment.
@@ -327,7 +378,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HudCount: label, value, max?, spare?, icon?
   - Hud: lower?, lowerRight?, upper?, upperRight?
 - `media-strip`: Screenshots and clips in one row that runs off the edge, each opening large. Answers: what does it look like when I play?
-  - MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]
+  - MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]
+  - ArtToCome: label?, note?, seed?
 - `platform-links`: Where to get it, with the store's mark and what the press does. Answers: can I play this on what I have?
   - PlatformLinks: links: {label, href, icon, note?}[], layout?: 'row'|'list'
 - `release-timeline`: The way to release on one line: done, now, later. Answers: is this alive, and when can I have it?
@@ -344,9 +396,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?
 - `exercise`: One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
   - Exercise: question, onDone?, after?
-  - Quiz: title?, questions, after?
+  - Quiz: title?, questions, after?, onFinish?
 - `lesson-layout`: A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
-  - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?
+  - LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?
 - `table-of-contents`: The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
   - TableOfContents: items: {id, label, level?}[], title?, as?: 'auto'|'list'|'menu'
 
@@ -410,7 +462,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - HeroDemo: title, detail?, action
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
   - HeroMedia: media, title, action?, facts?: string[], calm?, tone?: 'page'|'dark'
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
   - HeroStatement: statement, action?
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
   - HowItWorks: title, steps: {title, body, picture}[]
@@ -451,19 +503,20 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
   - ChatPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultPassage?
 - `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
-  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?
+  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
-  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?
+  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
   - MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
   - PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'
   - PhoneScreens: content?
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
-  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
+  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?
 
 **Booking**
 - `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+  - BookingPage: onBook?
 
 **Company pages**
 - `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
@@ -488,6 +541,22 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - LandingLaunch: onSubscribe?
 - `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 
+**Phone pages**
+- `phone-camera`: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
+  - PhoneCamera: title, reason?, hint?, scene?, state?: 'ask'|'opening'|'live'|'taken'|'blocked'|'used', onUse?, onClose?
+- `phone-detail`: One thing with its picture, facts and a choice of days. The action and its price stay at the bottom, under the thumb.
+  - PhoneDetail: content?, days?: string[], sent?, onBack?, onAsk?
+- `phone-onboarding`: Three first steps in which the person does the real thing. What they pick appears in the picture at the top and stays there.
+  - PhoneOnboarding: content?, step?, plants?: string[], onDone?
+- `phone-paywall`: What is free, what is paid, and the days on which money moves. Closing and staying free are as easy as paying.
+  - PhonePaywall: content?, state?: 'offer'|'buying'|'declined'|'nothing-to-restore'|'bought', plan?, onBuy?, onRestore?, onClose?
+- `phone-profile`: One person: who they are, their year in one figure with its months, and the latest. Your own page can be edited, others followed.
+  - PhoneProfile: person: {name, place, about?, months: number[], sightings: {id, bird, place, when, first?}[], following?}, own?, onSave?, frame?
+- `phone-screenshots`: A gallery that finds pictures by the words in them, with groups, related words and choosing many. The search box sits where the thumb is.
+  - PhoneScreenshots: content?, state?: 'ready'|'loading'|'empty', search?, chosen?: string[], frame?
+- `phone-search`: Recent words, results from the first letter and filters in a drawer. When filters hide everything it names the one to remove.
+  - PhoneSearch: content?, search?, filters?, loading?, onBack?, onPick?, frame?
+
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
@@ -496,6 +565,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 
 **Shop**
 - `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+  - ShopPage: onCheckout?
   - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
   - CoatHookSide: height?
 
@@ -527,14 +597,19 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+  - LinkProvider: component?, navigate?
 - `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
+  - Scene: title?, plate
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

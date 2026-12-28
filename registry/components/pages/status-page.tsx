@@ -81,10 +81,7 @@ function sentence(services: Service[]) {
     : parts.join('. ')
 }
 
-export function StatusPage({
-  services = content.services,
-  checked = 'less than a minute ago',
-}: StatusPageProps) {
+export function StatusPage({ services = content.services, checked }: StatusPageProps) {
   const worst: State = services.some((s) => s.state === 'down')
     ? 'down'
     : services.some((s) => s.state === 'slow')
@@ -93,68 +90,71 @@ export function StatusPage({
   const look = LOOK[worst]
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className={cn('w-full', look.soft)}>
-        <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-14 sm:px-6 sm:pb-20">
-          <p className="flex justify-between gap-6 text-sm">
-            <a href="/" className="rounded-sm font-semibold">
-              {content.name}
-            </a>
-            <span className="text-foreground">Checked {checked}</span>
+      <main>
+        <header className={cn('w-full', look.soft)}>
+          <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-14 sm:px-6 sm:pb-20">
+            <p className="flex justify-between gap-6 text-sm">
+              <a href="/" className="rounded-sm font-semibold">
+                {content.name}
+              </a>
+              {checked && <span className="text-foreground">Checked {checked}</span>}
+            </p>
+            <look.icon
+              aria-hidden
+              weight="fill"
+              className={cn('mt-14 size-12 sm:mt-20 sm:size-14', look.text)}
+            />
+            <h1 className="type-display mt-4 max-w-[20ch] text-balance text-5xl sm:text-6xl">
+              {sentence(services)}
+            </h1>
+          </div>
+        </header>
+
+        <div className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
+          <h2 className="sr-only">Services</h2>
+          <ul className="pt-6">
+            {services.map((s) => {
+              const l = LOOK[s.state]
+              return (
+                <li key={s.name} className="flex items-baseline justify-between gap-6 border-b py-4">
+                  <div className="min-w-0">
+                    <h3 className="font-semibold">{s.name}</h3>
+                    <p className="text-muted-foreground text-sm">{s.does}</p>
+                    {s.now && <p className="mt-1.5 max-w-[52ch]">{s.now}</p>}
+                  </div>
+                  <span className={cn('flex shrink-0 items-center gap-1.5 font-medium text-sm', l.text)}>
+                    <l.icon aria-hidden weight="fill" className="size-4" />
+                    {l.word}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-5 text-muted-foreground text-sm">
+            Broken for you, but fine here? Write to{' '}
+            <Link href={`mailto:${content.contact}`}>{content.contact}</Link>. We may not know yet.
           </p>
-          <look.icon
-            aria-hidden
-            weight="fill"
-            className={cn('mt-14 size-12 sm:mt-20 sm:size-14', look.text)}
-          />
-          <h1 className="type-display mt-4 max-w-[20ch] text-balance text-5xl sm:text-6xl">
-            {sentence(services)}
-          </h1>
-        </div>
-      </header>
 
-      <main className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
-        <h2 className="sr-only">Services</h2>
-        <ul className="pt-6">
-          {services.map((s) => {
-            const l = LOOK[s.state]
-            return (
-              <li key={s.name} className="flex items-baseline justify-between gap-6 border-b py-4">
-                <div className="min-w-0">
-                  <h3 className="font-semibold">{s.name}</h3>
-                  <p className="text-muted-foreground text-sm">{s.does}</p>
-                  {s.now && <p className="mt-1.5 max-w-[52ch]">{s.now}</p>}
+          <h2 className="type-display mt-20 text-3xl">What went wrong before</h2>
+          <p className="mt-2 text-muted-foreground text-sm">Invented examples. Put in your own.</p>
+          <div className="mt-8 grid gap-12">
+            {content.incidents.map((i) => (
+              <article key={i.title} className="grid gap-x-10 gap-y-2 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                <div className="text-muted-foreground text-sm sm:pt-0.5">
+                  <p className="font-medium text-foreground">{i.date}</p>
+                  <p className="tabular-nums">{i.lasted}</p>
                 </div>
-                <span className={cn('flex shrink-0 items-center gap-1.5 font-medium text-sm', l.text)}>
-                  <l.icon aria-hidden weight="fill" className="size-4" />
-                  {l.word}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        <p className="mt-5 text-muted-foreground text-sm">
-          Broken for you, but fine here? Write to{' '}
-          <Link href={`mailto:${content.contact}`}>{content.contact}</Link>. We may not know yet.
-        </p>
-
-        <h2 className="type-display mt-20 text-3xl">What went wrong before</h2>
-        <div className="mt-8 grid gap-12">
-          {content.incidents.map((i) => (
-            <article key={i.title} className="grid gap-x-10 gap-y-2 sm:grid-cols-[8rem_minmax(0,1fr)]">
-              <div className="text-muted-foreground text-sm sm:pt-0.5">
-                <p className="font-medium text-foreground">{i.date}</p>
-                <p className="tabular-nums">{i.lasted}</p>
-              </div>
-              <div className="grid gap-3">
-                <h3 className="font-semibold text-lg">{i.title}</h3>
-                {i.story.map((p) => (
-                  <p key={p} className="max-w-[60ch]">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </article>
-          ))}
+                <div className="grid gap-3">
+                  <h3 className="font-semibold text-lg">{i.title}</h3>
+                  {i.story.map((p) => (
+                    <p key={p} className="max-w-[60ch]">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </main>
     </div>

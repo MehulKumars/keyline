@@ -36,16 +36,13 @@ export function Comparison({ title, intro, columns, rows, fair, className }: Com
   // Changing how a table is laid out can lose what it is for screen readers, so it is said again.
   const as = (role: string) => (pair ? { role } : {})
   return (
-    <section
-      data-slot="comparison"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
-    >
-      <h2 className="type-display max-w-[24ch] text-4xl">{title}</h2>
+    <section data-slot="comparison" className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6', className)}>
+      <h2 className="type-display max-w-[28ch] text-3xl">{title}</h2>
       {intro && <div className="mt-3 max-w-[60ch] text-lg text-muted-foreground">{intro}</div>}
       {/* A table that scrolls runs to the edge on phones, so it is clear that there is more. */}
       <Table
         {...as('table')}
-        containerClassName={cn('mt-10', !pair && 'max-sm:-mx-4 max-sm:w-auto')}
+        containerClassName={cn('mt-8', !pair && 'max-sm:-mx-4 max-sm:w-auto')}
         className={cn('text-base lg:table-fixed', pair && 'max-sm:block')}
       >
         <TableHeader {...as('rowgroup')} className={cn(pair && 'max-sm:block')}>

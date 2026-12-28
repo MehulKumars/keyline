@@ -14,6 +14,8 @@ node ../keyline/packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --t
 
 Then paste `public/head.html` into the `<head>` of the page and delete it from `public`. With `--head head.html` it is written somewhere else from the start.
 
+It never writes over an icon or manifest that is already there and looks different, unless you add `--replace`.
+
 To run it again later without typing it all, keep a `brand.json` in the project. It is read by itself, and anything on the command line wins over it.
 
 ```json

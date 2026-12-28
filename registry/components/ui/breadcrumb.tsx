@@ -8,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface Crumb {
@@ -47,7 +48,7 @@ export function Breadcrumb({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   {hidden.map((crumb) => (
-                    <DropdownMenuItem key={crumb.href} render={<a href={crumb.href} />}>
+                    <DropdownMenuItem key={crumb.href} render={<AppLink href={crumb.href} />}>
                       {crumb.label}
                     </DropdownMenuItem>
                   ))}
@@ -58,9 +59,9 @@ export function Breadcrumb({
                 {item.label}
               </span>
             ) : (
-              <a href={item.href} className={link}>
+              <AppLink href={item.href} className={link}>
                 {item.label}
-              </a>
+              </AppLink>
             )}
           </li>
         ))}

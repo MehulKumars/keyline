@@ -79,10 +79,12 @@ export function DialogueBox({
   const jump = useCallback(
     (to?: string) => {
       if (to === 'end' || !to) return onEnd?.()
+      // Emptied here and not in the effect, or the next line would flash up whole for one frame.
+      if (to !== id) setCount(0)
       setId(to)
       box.current?.focus({ preventScroll: true })
     },
-    [onEnd],
+    [id, onEnd],
   )
   const on = () => {
     if (!whole) setCount(text.length)
@@ -117,7 +119,8 @@ export function DialogueBox({
       onKeyDown={(e) => {
         if (e.key === 'ArrowDown') step(1)
         else if (e.key === 'ArrowUp') step(-1)
-        else if (e.target === e.currentTarget && (e.key === ' ' || e.key === 'Enter')) on()
+        else if (e.target === e.currentTarget && (e.key === ' ' || e.key === 'Enter'))
+          choices ? choose(pick) : on()
         else return
         e.preventDefault()
       }}
@@ -143,9 +146,15 @@ export function DialogueBox({
           {text.slice(0, count)}
           <span className="invisible">{text.slice(count)}</span>
         </p>
-        {choices && (
-          <ul className="mt-3 grid justify-items-start gap-1">
-            {choices.map((c, i) => (
+        {/* The answers have their room from the start, so the line being read never moves. */}
+        {line.choices && (
+          <ul
+            className={cn(
+              'mt-3 grid justify-items-start gap-1 transition-opacity duration-base ease-out',
+              !whole && 'invisible opacity-0',
+            )}
+          >
+            {line.choices.map((c, i) => (
               <li key={c.label}>
                 <Button
                   ref={(el: HTMLElement | null) => {

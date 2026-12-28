@@ -7,7 +7,7 @@ import { Empty, EmptyActions, EmptyDescription, EmptyTitle } from '@/components/
 import { NumberField } from '@/components/ui/number-field'
 import { toast } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
-import { money } from '@/lib/money'
+import { addUp, money } from '@/lib/money'
 
 export interface BasketLine {
   id: string
@@ -41,7 +41,11 @@ export interface BasketProps extends Omit<ComponentProps<'section'>, 'title'> {
   locale?: string
 }
 
-export const basketTotal = (lines: BasketLine[]) => lines.reduce((sum, l) => sum + l.price * l.quantity, 0)
+export const basketTotal = (lines: BasketLine[], currency?: string) =>
+  addUp(
+    lines.map((l) => l.price * l.quantity),
+    currency,
+  )
 
 /**
  * What is about to be bought. Goes to two columns when it has the room, so the same
@@ -66,7 +70,7 @@ export function Basket({
     latest.current = { lines, onLinesChange }
   })
   const show = (amount: number) => money(amount, currency, locale)
-  const goods = basketTotal(lines)
+  const goods = basketTotal(lines, currency)
   const Name = title ? 'h3' : 'p'
 
   const remove = (line: BasketLine, index: number) => {
@@ -98,7 +102,9 @@ export function Basket({
       {lines.length === 0 ? (
         <Empty className="border-y">
           <EmptyTitle as={Name === 'p' ? 'div' : 'h3'}>Your basket is empty</EmptyTitle>
-          <EmptyDescription>What you add stays here until you order or take it out.</EmptyDescription>
+          <EmptyDescription className="text-balance">
+            What you add stays here until you order or take it out.
+          </EmptyDescription>
           {emptyAction && <EmptyActions>{emptyAction}</EmptyActions>}
         </Empty>
       ) : (
@@ -138,8 +144,10 @@ export function Basket({
                       min={1}
                       max={line.max}
                       value={line.quantity}
+                      // Null is an emptied box, on the way to another number.
                       onValueChange={(n) =>
-                        onLinesChange(lines.map((l) => (l.id === line.id ? { ...l, quantity: n ?? 1 } : l)))
+                        n !== null &&
+                        onLinesChange(lines.map((l) => (l.id === line.id ? { ...l, quantity: n } : l)))
                       }
                       className="w-28 [&>div]:h-control-sm [&_button]:w-control-sm"
                     />
@@ -172,7 +180,7 @@ export function Basket({
               )}
               <dt className="pt-1 font-semibold text-lg">Total</dt>
               <dd aria-live="polite" className="pt-1 text-right font-semibold text-lg">
-                {show(goods + (delivery ?? 0))}
+                {show(addUp([goods, delivery ?? 0], currency))}
               </dd>
             </dl>
             <div className="grid *:w-full">{action}</div>

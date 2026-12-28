@@ -52,6 +52,11 @@ const isLink = (e: El) => /^(a|Link|NavLink)$/.test(e.name)
 const isHeading = (e: El) => /^h[1-6]$/.test(e.name)
 const isIcon = (e: El) => e.name === 'svg' || /Icon$/.test(e.name) || e.name === 'Icon'
 const isPanel = (e: El) => /^(Card|Panel)$/.test(e.name) || /(?<![\w:-])panel(?![\w-])/.test(classes(e))
+/** Icon packages have an `Image` too. That one is a drawing, not a picture. */
+const pictures = (c: Context) => {
+  const icon = /import\s*\{[^}]*\bImage\b(?!\s+as)[^}]*\}\s*from\s*['"][^'"]*(?:icon|lucide)/i.test(c.code)
+  return c.elements.filter((e) => e.name === 'img' || (e.name === 'Image' && !icon))
+}
 const isPopup = (e: El) =>
   /(Dialog|Sheet|Drawer|Popover|Menu|Tooltip|Portal|Popup|Toast|Select|HoverCard)\w*$/.test(e.name)
 
@@ -147,7 +152,24 @@ export const rules: Rule[] = [
     find: (c) => {
       const raw =
         /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])|(?<![\w-])(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(\s*[\d.]/gi
-      return every(c.code, raw, (m) => {
+      const named =
+        /(?<=[:\s,('"])(?:white|black|red|blue|green|purple|violet|indigo|orange|pink|yellow|teal|gr[ae]y)(?=['"\s;,)}!])/g
+      const says = 'is a raw colour, so it will not follow the theme or dark mode.'
+      // Only where it is sure to be a colour: a stylesheet or a style attribute. `color="green"` can be a variant.
+      const words = every(c.code, named, (m) => {
+        const before = c.code.slice(Math.max(0, m.index - 300), m.index)
+        const style = /style=(?:\{\{([^}]*)|"([^"]*))$/.exec(before)?.slice(1).join('')
+        const prop =
+          c.ext === 'css'
+            ? property(c.code, m.index)
+            : /(?:^|[;,{])\s*([\w-]+)\s*:[^;:]*$/.exec(style ?? '')?.[1]
+        return /^(?:color|background|fill|stroke|border|outline)(?![\w-]*(?:image|style|width))/i.test(
+          prop ?? '',
+        )
+          ? { pos: m.index, message: `${m[0]} ${says}` }
+          : null
+      })
+      const values = every(c.code, raw, (m) => {
         const pos = m.index
         const before = c.code.slice(Math.max(0, pos - 60), pos)
         const css = c.ext === 'css' || property(c.code, pos) !== ''
@@ -155,7 +177,11 @@ export const rules: Rule[] = [
         // A variable is where a raw colour belongs. A mask uses black only as "show this".
         if (prop.startsWith('--') || /mask/i.test(prop) || /mask-\[[^\]\s]*$/.test(before)) return null
         if (m[0][0] === '#') {
-          if (/(?:href|to|id|xlinkHref|xlink:href)=\{?["'`]?$|url\(["']?$/.test(before)) return null
+          const address =
+            /(?:(?:href|to|id|xlinkHref|xlink:href)=\{?|\b(?:href|id|hash)\s*:\s*|(?:querySelector(?:All)?|closest|matches)\(\s*)["'`]?$|url\(["']?$/
+          if (address.test(before)) return null
+          // In a stylesheet a colour follows a property. Without one this is a selector: #feed { ... }.
+          if (c.ext === 'css' && !prop) return null
           const colored =
             /(?:color|fill|stroke|background|border|shadow|gradient|outline)[\w-]*["']?\s*[=:({][^;\n]*$/i
           const inClass = /-\[[^\]\s]*$/.test(before)
@@ -167,8 +193,9 @@ export const rules: Rule[] = [
         const line = c.code.slice(c.code.lastIndexOf('\n', pos) + 1, pos)
         if (/theme-color|themeColor/.test(line)) return null
         const shown = m[0][0] === '#' ? m[0] : `${m[0].split('(')[0]}(...)`
-        return { pos, message: `${shown} is a raw colour, so it will not follow the theme or dark mode.` }
+        return { pos, message: `${shown} ${says}` }
       })
+      return [...values, ...words]
     },
   },
   {
@@ -181,7 +208,7 @@ export const rules: Rule[] = [
         new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, 'g'),
         (m) => ({
           pos: m.index,
-          message: `${m[0]} is from Tailwind's own palette, which is switched off here. It draws nothing.`,
+          message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Keyline switched that palette off, it draws nothing.`,
         }),
       ),
   },
@@ -190,10 +217,14 @@ export const rules: Rule[] = [
     level: 'error',
     fix: 'Use bg-background, bg-card or text-foreground, or the partner of the fill, such as text-primary-foreground.',
     find: (c) =>
-      every(c.code, new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])`, 'g'), (m) => ({
-        pos: m.index,
-        message: `${m[0]} stays the same in dark mode.`,
-      })),
+      every(
+        c.code,
+        new RegExp(`${EDGE}(?:(?:${COLOR_UTIL})-(?:white|black)(?![\\w/-])|text-(?:white|black)/\\d+)`, 'g'),
+        (m) => ({
+          pos: m.index,
+          message: `${m[0]} stays the same in dark mode.`,
+        }),
+      ),
   },
   {
     id: 'off-scale',
@@ -271,8 +302,8 @@ export const rules: Rule[] = [
     level: 'error',
     fix: 'Say what the picture shows in alt. Use alt="" when it is only decoration.',
     find: (c) =>
-      c.elements
-        .filter((e) => /^(img|Image)$/.test(e.name) && !e.spread && !has(e, 'alt', ':alt', '[alt]'))
+      pictures(c)
+        .filter((e) => !e.spread && !has(e, 'alt', ':alt', '[alt]'))
         .map((e) => ({ pos: e.pos, message: 'This picture has no alt text.' })),
   },
   {
@@ -280,16 +311,23 @@ export const rules: Rule[] = [
     level: 'error',
     fix: 'Give width and height, or a class such as aspect-video or size-10.',
     find: (c) =>
-      c.elements
-        .filter((e) => /^(img|Image)$/.test(e.name) && !e.spread && !has(e, 'fill', 'style', ':style'))
+      pictures(c)
+        .filter((e) => !e.spread && !has(e, 'fill', 'style', ':style'))
+        // An imported file brings its size along: <Image src={logo} />.
+        .filter((e) => {
+          const src = attr(e, 'src')
+          return !(e.name === 'Image' && src?.kind === 'code' && /^\s*\w+\s*$/.test(src.value))
+        })
         .filter((e) => !(has(e, 'width', ':width') && has(e, 'height', ':height')))
         .filter((e) => {
           const cl = classes(e)
           if (/(?<![\w-])(?:size|h|min-h|aspect|inset)-/.test(cl)) return false
           const p = e.parent
           const styled = p && /(?<![\w-])(?:size|h|aspect)-/.test(classes(p))
-          // In plain HTML a class can carry its size in a stylesheet we cannot see.
-          return !styled && !(c.ext === 'html' && has(e, 'class'))
+          // A class can carry its size in a stylesheet we cannot see, or in the <style> of the same file.
+          const elsewhere = (c.ext === 'html' || /<style\b/.test(c.code)) && has(e, 'class')
+          const module = /^\s*\w*styles?[.[]/i.test(attr(e, 'className')?.value ?? '')
+          return !styled && !elsewhere && !module
         })
         .map((e) => ({ pos: e.pos, message: 'This picture has no size, so the page jumps when it loads.' })),
   },
@@ -360,7 +398,7 @@ export const rules: Rule[] = [
     find: (c) =>
       every(
         c.code,
-        /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|\bAcme(?: Inc| Corp)?\b/gi,
+        /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|(?<![\w@./-])Acme(?: Inc| Corp)?\b(?![-/.]\w)/gi,
         (m) => ({
           pos: m.index,
           message: `${quote(m[0])} is filler text.`,
@@ -558,12 +596,16 @@ export const rules: Rule[] = [
           .map((t) => t.pos),
       )
       const titled = (pos: number) => /(document\.title\s*=|<title>)[^;\n<]*$/.test(c.code.slice(0, pos))
-      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))].filter((t) => !titled(t.pos))
-      return all
-        .filter(
-          (t) => /(?:^|\S\s?)[·•](?:\s?\S|$)/.test(t.text) && !/^[•·]{2,}$/.test(t.text.replace(/\s/g, '')),
-        )
-        .map((t) => ({ pos: t.pos, message: 'Bits of small text joined with dots.' }))
+      const all = [...texts, ...c.strings.filter((s) => !seen.has(s.pos))]
+      return (
+        all
+          .filter(
+            (t) => /(?:^|\S\s?)[·•](?:\s?\S|$)/.test(t.text) && !/^[•·]{2,}$/.test(t.text.replace(/\s/g, '')),
+          )
+          // Last, because it reads the file from the start.
+          .filter((t) => !titled(t.pos))
+          .map((t) => ({ pos: t.pos, message: 'Bits of small text joined with dots.' }))
+      )
     },
   },
   {

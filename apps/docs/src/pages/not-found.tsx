@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/cn'
 import { useTitle } from '../lib/hooks'
 
 export default function NotFound({ what = 'page' }: { what?: 'page' | 'part' }) {
@@ -10,9 +11,9 @@ export default function NotFound({ what = 'page' }: { what?: 'page' | 'part' }) 
       <p className="mt-4 max-w-[52ch] text-lg text-muted-foreground">
         The address may be old, or have a typing mistake in it. Every part is in the list.
       </p>
-      <Button size="lg" className="mt-8" nativeButton={false} render={<Link to="/parts" />}>
+      <Link to="/parts" className={cn(buttonVariants({ size: 'lg' }), 'mt-8')}>
         See all parts
-      </Button>
+      </Link>
     </main>
   )
 }

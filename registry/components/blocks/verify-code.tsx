@@ -32,6 +32,7 @@ export interface VerifyCodeProps {
   className?: string
 }
 
+const UNREACHED = 'The server did not answer. Check the connection and try again.'
 const SENTENCE = {
   wrong: 'That code is not right. Check that you are reading the newest message.',
   expired: 'This code has expired. Ask for a new one below.',
@@ -78,9 +79,16 @@ export function VerifyCode({
     }
     setBusy('verify')
     setNews('')
-    const answer = await onVerify(value)
-    setProblem(answer)
-    setBusy(null)
+    let answer: CodeProblem | undefined
+    try {
+      answer = await onVerify(value)
+      setProblem(answer)
+    } catch {
+      // The code may still be right, so it stays in the boxes.
+      setProblem({ reason: 'wrong', message: UNREACHED })
+    } finally {
+      setBusy(null)
+    }
     if (answer) {
       setCode('')
       // The boxes are off while checking, so wait until they can take focus again.
@@ -90,8 +98,13 @@ export function VerifyCode({
 
   async function resend() {
     setBusy('resend')
-    await onResend()
-    setBusy(null)
+    try {
+      await onResend()
+    } catch {
+      return setProblem({ reason: expired ? 'expired' : 'wrong', message: UNREACHED })
+    } finally {
+      setBusy(null)
+    }
     setProblem(undefined)
     setCode('')
     setLeft(resendAfter)
@@ -118,7 +131,8 @@ export function VerifyCode({
           verify(code)
         }}
       >
-        <Field invalid={problem?.reason === 'wrong'}>
+        {/* After a lost connection the code may still be right, and an invalid Field could not be sent again. */}
+        <Field invalid={problem?.reason === 'wrong' && problem.message !== UNREACHED}>
           <FieldLabel>Code</FieldLabel>
           <div ref={box}>
             <OTPField

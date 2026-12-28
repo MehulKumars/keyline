@@ -8,7 +8,9 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordField } from '@/components/ui/password-field'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 export interface SignInProvider {
   id: string
@@ -33,7 +35,8 @@ export interface SignInProps {
   /** Sends a code. Turns on "Email me a code instead" beside the password. */
   onSendCode?: (email: string) => Promise<unknown>
   providers?: SignInProvider[]
-  onProvider?: (id: string) => void
+  /** Return a promise to keep the spinner until it is settled. */
+  onProvider?: (id: string) => unknown
   /** Id of the provider this browser used last time. It gets a quiet note. */
   lastUsed?: string
   forgotHref?: string
@@ -86,11 +89,13 @@ export function SignIn({
     setStep(next)
   }
 
-  async function run<T>(name: string, work: () => Promise<T>) {
+  async function run<T>(name: string, work: () => Promise<T>): Promise<T | SignInProblem> {
     setBusy(name)
     setProblem(undefined)
     try {
       return await work()
+    } catch {
+      return { message: 'The server did not answer. Check the connection and try again.' }
     } finally {
       setBusy(null)
     }
@@ -108,7 +113,9 @@ export function SignIn({
       <div ref={root} className={cn('w-full max-w-sm', arrive, className)}>
         <VerifyCode
           sentTo={email}
-          onVerify={async (code) => onCode?.(email, code)}
+          onVerify={async (code) =>
+            onCode ? onCode(email, code) : { reason: 'wrong', message: unwired('SignIn', 'onCode') }
+          }
           onResend={async () => onSendCode?.(email)}
           onChangeAddress={() => go('email')}
         />
@@ -132,9 +139,10 @@ export function SignIn({
             }}
           >
             {general}
-            <Field name="email" invalid={Boolean(under('email')) || undefined}>
+            <Field name="email">
               <FieldLabel>Email</FieldLabel>
               <Input
+                aria-invalid={under('email') ? true : undefined}
                 required
                 type="email"
                 autoComplete="username webauthn"
@@ -171,9 +179,14 @@ export function SignIn({
                     variant="outline"
                     className="justify-start"
                     loading={busy === id}
-                    onClick={() => {
-                      setBusy(id)
-                      onProvider?.(id)
+                    onClick={async () => {
+                      if (!onProvider) return setProblem({ message: unwired('SignIn', 'onProvider') })
+                      setProblem(
+                        await run(id, async () => {
+                          await onProvider(id)
+                          return undefined
+                        }),
+                      )
                     }}
                   >
                     {icon}
@@ -220,22 +233,26 @@ export function SignIn({
             aria-hidden="true"
             className="sr-only"
           />
-          <Field name="password" invalid={Boolean(under('password')) || undefined}>
+          <Field name="password">
             <FieldLabel
               hint={
                 forgotHref && (
-                  <a
+                  <AppLink
                     href={forgotHref}
                     className="rounded-xs text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current"
                   >
                     Forgot it?
-                  </a>
+                  </AppLink>
                 )
               }
             >
               Password
             </FieldLabel>
-            <PasswordField required onChange={() => setProblem(undefined)} />
+            <PasswordField
+              required
+              aria-invalid={under('password') ? true : undefined}
+              onChange={() => setProblem(undefined)}
+            />
             {under('password') ? (
               <FieldError match>{under('password')}</FieldError>
             ) : (
@@ -250,8 +267,11 @@ export function SignIn({
               variant="ghost"
               loading={busy === 'code'}
               onClick={async () => {
-                await run('code', () => onSendCode(email))
-                go('code')
+                const failed = await run('code', async () => {
+                  await onSendCode(email)
+                })
+                if (failed) setProblem(failed)
+                else go('code')
               }}
             >
               Email me a code instead

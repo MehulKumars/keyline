@@ -2,6 +2,7 @@
 
 import { useRender } from '@base-ui/react/use-render'
 import { ArrowUpRightIcon } from '@phosphor-icons/react'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface LinkProps extends useRender.ComponentProps<'a'> {
@@ -14,8 +15,7 @@ export interface LinkProps extends useRender.ComponentProps<'a'> {
 /** Pass `render={<RouterLink to="/x" />}` to use it with a router. */
 export function Link({ className, external, variant = 'inline', render, children, ...props }: LinkProps) {
   return useRender({
-    defaultTagName: 'a',
-    render,
+    render: render ?? <AppLink />,
     props: {
       'data-slot': 'link',
       ...(external && { target: '_blank', rel: 'noreferrer' }),

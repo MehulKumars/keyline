@@ -84,6 +84,7 @@ export function load(root: string): Kit {
           .join('\n\n'),
       }
     }),
+    appLink: read('registry/lib/app-link.tsx'),
     tailwind: read(`${dist}/tailwind.css`),
     base,
     plainBase: `${withoutUtilities(base.slice(base.indexOf('@layer base')))

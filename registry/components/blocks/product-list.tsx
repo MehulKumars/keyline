@@ -114,7 +114,7 @@ export function ProductList({
                 <div className="mt-3 flex items-baseline justify-between gap-3">
                   <Name
                     className={cn(
-                      'min-w-0 font-semibold decoration-2 decoration-brand-line underline-offset-4 group-hover:underline',
+                      'wrap-anywhere min-w-0 font-semibold decoration-2 decoration-brand-line underline-offset-4 group-hover:underline',
                       large && 'text-xl',
                     )}
                   >
