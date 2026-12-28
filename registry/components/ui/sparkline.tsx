@@ -6,6 +6,8 @@ export interface SparklineProps extends Omit<ComponentProps<'span'>, 'children'>
   /** What the line measures, such as "Signups, last 14 days". */
   label: string
   format?: (value: number) => string
+  /** Fixed lowest and highest value. Without it the line fills the height, which makes small changes look big. */
+  range?: [low: number, high: number]
 }
 
 const number = new Intl.NumberFormat('en')
@@ -15,6 +17,7 @@ export function Sparkline({
   data,
   label,
   format = (v) => number.format(v),
+  range,
   className,
   ...props
 }: SparklineProps) {
@@ -22,7 +25,8 @@ export function Sparkline({
   const low = Math.min(...data)
   const high = Math.max(...data)
   const x = (i: number) => (data.length < 2 ? 50 : (i / (data.length - 1)) * 100)
-  const y = (v: number) => (high === low ? 50 : 92 - ((v - low) / (high - low)) * 84)
+  const [bottom, top] = range ?? [low, high]
+  const y = (v: number) => (top === bottom ? 50 : 92 - ((v - bottom) / (top - bottom)) * 84)
   const spoken = data.length
     ? `${label}: from ${format(data[0] as number)} to ${format(data.at(-1) as number)}, lowest ${format(low)}, highest ${format(high)}`
     : `${label}: no data`

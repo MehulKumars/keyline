@@ -5555,6 +5555,202 @@
       ]
     },
     {
+      "name": "chat-page",
+      "type": "registry:block",
+      "title": "Chat page",
+      "description": "An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/chat",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/sidebar",
+        "MehulKumars/keyline/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/chat-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/chat-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-page",
+      "type": "registry:block",
+      "title": "Dashboard page",
+      "description": "A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-shell",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/bar-chart",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/code-block",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/filter-bar",
+        "MehulKumars/keyline/overview",
+        "MehulKumars/keyline/page-header",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/table",
+        "MehulKumars/keyline/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/dashboard-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/dashboard-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox-page",
+      "type": "registry:block",
+      "title": "Inbox page",
+      "description": "Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/app-shell",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/badge",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/split-inbox",
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/inbox-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/inbox-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "monitor-page",
+      "type": "registry:block",
+      "title": "Monitor page",
+      "description": "A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/description-list",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/sparkline",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/monitor-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/monitor-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-app",
+      "type": "registry:block",
+      "title": "Phone app",
+      "description": "Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/drawer",
+        "MehulKumars/keyline/empty",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/label",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/phone-app.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/phone-app.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings page",
+      "description": "Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.",
+      "categories": [
+        "app-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/alert",
+        "MehulKumars/keyline/app-shell",
+        "MehulKumars/keyline/avatar",
+        "MehulKumars/keyline/billing",
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/danger-zone",
+        "MehulKumars/keyline/field",
+        "MehulKumars/keyline/input",
+        "MehulKumars/keyline/members",
+        "MehulKumars/keyline/number-field",
+        "MehulKumars/keyline/page-header",
+        "MehulKumars/keyline/select",
+        "MehulKumars/keyline/settings-section",
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/switch",
+        "MehulKumars/keyline/tabs",
+        "MehulKumars/keyline/toast",
+        "MehulKumars/keyline/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/components/pages/settings-page.tsx",
+          "type": "registry:component",
+          "target": "@components/pages/settings-page.tsx"
+        }
+      ]
+    },
+    {
       "name": "sign-in-page",
       "type": "registry:block",
       "title": "Sign-in page",

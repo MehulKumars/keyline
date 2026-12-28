@@ -134,6 +134,12 @@
 
 ## Pages (whole screens)
 
+- [Chat page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/chat-page.tsx): An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
+- [Dashboard page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/dashboard-page.tsx): A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
+- [Inbox page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/inbox-page.tsx): Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
+- [Monitor page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/monitor-page.tsx): A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
+- [Phone app](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/phone-app.tsx): Three connected screens of a small consumer app with a bottom bar and a drawer that follows the finger. Filled in for planning a shared dinner.
+- [Settings page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/settings-page.tsx): Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
 - [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
 ## Hooks

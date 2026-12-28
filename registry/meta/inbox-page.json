@@ -1,0 +1,14 @@
+{
+  "name": "inbox-page",
+  "title": "Inbox page",
+  "kind": "page",
+  "group": "App pages",
+  "summary": "Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.",
+  "useWhen": ["A team answers messages, reviews or reports one after the other"],
+  "avoidWhen": [
+    "A chat that is live on both sides: use Chat page",
+    "Notifications of the system: use Notifications"
+  ],
+  "rules": ["Finishing one opens the next one", "Everything that moves away can be undone"],
+  "keywords": ["support", "helpdesk", "mail", "tickets", "triage", "keyboard"]
+}
