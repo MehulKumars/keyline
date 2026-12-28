@@ -3721,6 +3721,394 @@
       "packages": []
     },
     {
+      "name": "empty-folder",
+      "title": "Empty folder",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "An open folder, and a moth flying out of it.",
+      "useWhen": [
+        "Files, documents, photos or a collection, and it is empty"
+      ],
+      "avoidWhen": [
+        "Things that are not files: use First project",
+        "Things others send: use Empty inbox",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Offer the upload right there"
+      ],
+      "keywords": [
+        "files",
+        "documents",
+        "upload",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/empty-folder.tsx",
+      "demo": "registry/demos/empty-folder.tsx",
+      "demos": [
+        "NewFolder"
+      ],
+      "exports": [
+        "EmptyFolderArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "empty-inbox",
+      "title": "Empty inbox",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A letter tray with nothing in it but a bird on top.",
+      "useWhen": [
+        "Messages, notifications, requests or tasks that come from others, and there are none right now"
+      ],
+      "avoidWhen": [
+        "The person has to add the first thing: use First project",
+        "A search found nothing: use No results",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "inbox zero",
+        "messages",
+        "notifications",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/empty-inbox.tsx",
+      "demo": "registry/demos/empty-inbox.tsx",
+      "demos": [
+        "QuietMorning",
+        "Sizes"
+      ],
+      "exports": [
+        "EmptyInboxArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "first-project",
+      "title": "First project",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A sheet of paper with the first line on it and a pencil.",
+      "useWhen": [
+        "A new account or a new space, where the person makes the first thing"
+      ],
+      "avoidWhen": [
+        "Files are only stored there: use Empty folder",
+        "There was something before and it is finished: use All done"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "One main button with the name of the thing: New floor plan, not Get started"
+      ],
+      "keywords": [
+        "get started",
+        "new",
+        "create",
+        "onboarding",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/first-project.tsx",
+      "demo": "registry/demos/first-project.tsx",
+      "demos": [
+        "FirstPlan"
+      ],
+      "exports": [
+        "FirstProjectArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "no-results",
+      "title": "No results",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A magnifying glass next to a dashed outline of what is not there.",
+      "useWhen": [
+        "A search or a filter that found nothing"
+      ],
+      "avoidWhen": [
+        "Nothing has been added yet: use First project or Empty folder",
+        "A page address that does not exist: use Not found",
+        "Small panels, menus and table cells: use an icon in EmptyMedia, or only text"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Repeat what was searched for, and offer a wider search"
+      ],
+      "keywords": [
+        "search",
+        "filter",
+        "empty state",
+        "magnifier"
+      ],
+      "source": "registry/components/illustrations/no-results.tsx",
+      "demo": "registry/demos/no-results.tsx",
+      "demos": [
+        "NoTrains"
+      ],
+      "exports": [
+        "NoResultsArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "all-done",
+      "title": "All done",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A finished list with a round stamp on it.",
+      "useWhen": [
+        "The end of a real piece of work: a checklist, a course, a review"
+      ],
+      "avoidWhen": [
+        "Saving or sending something small: use Toast",
+        "An empty list nobody worked on: use Empty inbox"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "success",
+        "complete",
+        "finished",
+        "checklist"
+      ],
+      "source": "registry/components/illustrations/all-done.tsx",
+      "demo": "registry/demos/all-done.tsx",
+      "demos": [
+        "RoundFinished"
+      ],
+      "exports": [
+        "AllDoneArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "locked",
+      "title": "Locked",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A closed padlock.",
+      "useWhen": [
+        "The person has no access to this page, and somebody can give it to them"
+      ],
+      "avoidWhen": [
+        "A feature that costs money: show the feature and its price",
+        "A sign-in page: the form is enough"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say who can open it"
+      ],
+      "keywords": [
+        "private",
+        "permission",
+        "403",
+        "no access",
+        "security"
+      ],
+      "source": "registry/components/illustrations/locked.tsx",
+      "demo": "registry/demos/locked.tsx",
+      "demos": [
+        "PrivateBoard"
+      ],
+      "exports": [
+        "LockedArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "not-found",
+      "title": "Not found",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A signpost whose two signs are blank.",
+      "useWhen": [
+        "A 404 page",
+        "A link to something that was deleted or moved"
+      ],
+      "avoidWhen": [
+        "A search without results: use No results",
+        "No permission: use Locked"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Offer a way on: search, home, or the nearest page"
+      ],
+      "keywords": [
+        "404",
+        "missing page",
+        "lost",
+        "signpost"
+      ],
+      "source": "registry/components/illustrations/not-found.tsx",
+      "demo": "registry/demos/not-found.tsx",
+      "demos": [
+        "PageMissing"
+      ],
+      "exports": [
+        "NotFoundArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "offline",
+      "title": "Offline",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A plug and a socket that are not connected.",
+      "useWhen": [
+        "The device has no connection and the screen cannot work without it",
+        "A device or a service is not connected yet"
+      ],
+      "avoidWhen": [
+        "The app still works from saved data: use a thin Alert",
+        "Our server failed: use Something broke"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen"
+      ],
+      "keywords": [
+        "no connection",
+        "disconnected",
+        "network",
+        "plug"
+      ],
+      "source": "registry/components/illustrations/offline.tsx",
+      "demo": "registry/demos/offline.tsx",
+      "demos": [
+        "NoConnection"
+      ],
+      "exports": [
+        "OfflineArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "something-broke",
+      "title": "Something broke",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A pencil snapped in two.",
+      "useWhen": [
+        "An action or a whole view failed and it is our fault: export, import, a crashed page"
+      ],
+      "avoidWhen": [
+        "One field or one row failed: use Alert or a field error",
+        "No internet: use Offline",
+        "Planned downtime: use Under repair"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say what is saved and what is not"
+      ],
+      "keywords": [
+        "error",
+        "crash",
+        "500",
+        "failed",
+        "broken"
+      ],
+      "source": "registry/components/illustrations/something-broke.tsx",
+      "demo": "registry/demos/something-broke.tsx",
+      "demos": [
+        "ExportFailed"
+      ],
+      "exports": [
+        "SomethingBrokeArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "under-repair",
+      "title": "Under repair",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A striped barrier with two lamps.",
+      "useWhen": [
+        "Planned maintenance, or a part of the site that is closed for a while"
+      ],
+      "avoidWhen": [
+        "Something failed without warning: use Something broke",
+        "A feature that does not exist yet: leave it out until it does"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say when it is back"
+      ],
+      "keywords": [
+        "maintenance",
+        "down",
+        "coming back",
+        "503",
+        "construction"
+      ],
+      "source": "registry/components/illustrations/under-repair.tsx",
+      "demo": "registry/demos/under-repair.tsx",
+      "demos": [
+        "Maintenance"
+      ],
+      "exports": [
+        "UnderRepairArt"
+      ],
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "activity-feed",
       "title": "Activity feed",
       "kind": "block",
@@ -5318,6 +5706,210 @@
       "packages": []
     },
     {
+      "name": "comparison",
+      "title": "Comparison",
+      "kind": "block",
+      "group": "Site",
+      "summary": "A table that sets your product against the way people do it today. The first column stays put on phones. Answers \"why would I change?\"",
+      "useWhen": [
+        "The real rival is a habit: paper, a spreadsheet, a group chat",
+        "Two or three alternatives and four to ten rows"
+      ],
+      "avoidWhen": [
+        "Comparing your own plans: use Pricing",
+        "Sorting or filtering data: use Data table"
+      ],
+      "rules": [
+        "Write what happens, not only yes and no",
+        "Keep at least one row where the other way wins",
+        "Name another product only with facts you can show"
+      ],
+      "keywords": [
+        "versus",
+        "alternatives",
+        "table",
+        "compare",
+        "why us"
+      ],
+      "source": "registry/components/blocks/comparison.tsx",
+      "demo": "registry/demos/comparison.tsx",
+      "demos": [
+        "AgainstPaper"
+      ],
+      "exports": [
+        "Comparison"
+      ],
+      "needs": [
+        "cn",
+        "table"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "feature-index",
+      "title": "Feature index",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Every feature as a dense list in groups, one line each. Answers \"does it have the thing I need?\"",
+      "useWhen": [
+        "Ten to forty features that people search for one of",
+        "Tools that are compared by what they can do"
+      ],
+      "avoidWhen": [
+        "You want to explain one feature: use Feature story",
+        "Facts with a value, such as sizes and limits: use Specs",
+        "Fewer than eight features: write them as prose or use Feature pair"
+      ],
+      "rules": [
+        "Names are the words people search for",
+        "Details say how it behaves, in under 15 words",
+        "Groups follow what people do, not how the code is built"
+      ],
+      "keywords": [
+        "features",
+        "list",
+        "grid",
+        "capabilities",
+        "all features"
+      ],
+      "source": "registry/components/blocks/feature-index.tsx",
+      "demo": "registry/demos/feature-index.tsx",
+      "demos": [
+        "MapEditor"
+      ],
+      "exports": [
+        "FeatureIndex"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "feature-pair",
+      "title": "Feature pair",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers \"what is the main thing, and what else comes with it?\"",
+      "useWhen": [
+        "One feature matters most and two support it",
+        "You were about to make three equal cards"
+      ],
+      "avoidWhen": [
+        "The features are equally important and many: use Feature index",
+        "One feature needs several moments to explain: use Feature story"
+      ],
+      "rules": [
+        "Only the main feature gets a large picture",
+        "Give one or both of the others something small and real, such as a number or a message, never an icon"
+      ],
+      "keywords": [
+        "features",
+        "bento",
+        "two columns",
+        "highlight"
+      ],
+      "source": "registry/components/blocks/feature-pair.tsx",
+      "demo": "registry/demos/feature-pair.tsx",
+      "demos": [
+        "BakeryOrderBook"
+      ],
+      "exports": [
+        "FeaturePair"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "feature-story",
+      "title": "Feature story",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers \"how would this go for me?\"",
+      "useWhen": [
+        "The feature that makes people choose you, told in the order it happens",
+        "The pictures show the same thing at different moments, so the change means something"
+      ],
+      "avoidWhen": [
+        "Many small features: use Feature index",
+        "Setting up in a few steps: use How it works",
+        "Pictures that have nothing to do with each other: use Feature pair"
+      ],
+      "rules": [
+        "Once per page",
+        "Three to five parts, one paragraph or two each",
+        "Give all pictures about the same height",
+        "The picture is a small working screen, not a screenshot in a fake window"
+      ],
+      "keywords": [
+        "scroll",
+        "sticky",
+        "feature",
+        "scrollytelling",
+        "walkthrough"
+      ],
+      "source": "registry/components/blocks/feature-story.tsx",
+      "demo": "registry/demos/feature-story.tsx",
+      "demos": [
+        "TidePlanner"
+      ],
+      "exports": [
+        "FeatureStory"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "gallery",
+      "title": "Gallery",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers \"what does it really look like?\"",
+      "useWhen": [
+        "Five to twelve pictures worth looking at: work, places, scenes from a game"
+      ],
+      "avoidWhen": [
+        "One strong picture: use Hero media",
+        "Before and after: use Compare",
+        "Files with names and dates: use Item or Data table"
+      ],
+      "rules": [
+        "One picture is large, and it is the best one",
+        "Every picture has a title that says what it shows",
+        "Give images width and height or an aspect class"
+      ],
+      "keywords": [
+        "images",
+        "photos",
+        "lightbox",
+        "portfolio",
+        "screenshots",
+        "grid"
+      ],
+      "source": "registry/components/blocks/gallery.tsx",
+      "demo": "registry/demos/gallery.tsx",
+      "demos": [
+        "Maps"
+      ],
+      "exports": [
+        "Gallery"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "dialog"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "hero-demo",
       "title": "Hero demo",
       "kind": "block",
@@ -5442,6 +6034,254 @@
       "packages": []
     },
     {
+      "name": "how-it-works",
+      "title": "How it works",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Real numbered steps on one line, each with a picture of what you see. Answers \"what do I have to do?\"",
+      "useWhen": [
+        "Setting up or using the thing takes two to five steps in a fixed order",
+        "People worry that starting is hard"
+      ],
+      "avoidWhen": [
+        "The points have no order: use Feature pair or Feature index",
+        "A task the person is doing right now: use Stepper",
+        "History or events in time: use Timeline"
+      ],
+      "rules": [
+        "Start each title with what the person does",
+        "Show the real command, screen or message in every picture"
+      ],
+      "keywords": [
+        "steps",
+        "process",
+        "setup",
+        "onboarding",
+        "numbered"
+      ],
+      "source": "registry/components/blocks/how-it-works.tsx",
+      "demo": "registry/demos/how-it-works.tsx",
+      "demos": [
+        "CronWatcher"
+      ],
+      "exports": [
+        "HowItWorks"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "logo-row",
+      "title": "Logo row",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Names or marks in one quiet, static row with a line that says what they have to do with you. Answers \"does it work with what I have?\"",
+      "useWhen": [
+        "File formats, platforms and services you really work with",
+        "Customers who agreed to be named"
+      ],
+      "avoidWhen": [
+        "You have no such names: leave the section out",
+        "Each name needs a sentence: use Feature index"
+      ],
+      "rules": [
+        "The label says the relation, such as \"Runs on\"",
+        "No scrolling band: people cannot read moving names",
+        "Marks are svg in currentColor, all the same height"
+      ],
+      "keywords": [
+        "logos",
+        "integrations",
+        "partners",
+        "customers",
+        "works with"
+      ],
+      "source": "registry/components/blocks/logo-row.tsx",
+      "demo": "registry/demos/logo-row.tsx",
+      "demos": [
+        "FileFormats"
+      ],
+      "exports": [
+        "LogoRow"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        ", "
+      ]
+    },
+    {
+      "name": "newsletter",
+      "title": "Newsletter",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers \"how do I hear more without signing up?\"",
+      "useWhen": [
+        "You really send something on a schedule",
+        "Something is not out yet and people want to know when"
+      ],
+      "avoidWhen": [
+        "Creating an account: use a sign-in page",
+        "Asking for more than an address: use Form"
+      ],
+      "rules": [
+        "Say how often and link to the last one",
+        "Ask only for the address",
+        "Say what happens next in done"
+      ],
+      "keywords": [
+        "email",
+        "subscribe",
+        "signup",
+        "waitlist",
+        "updates"
+      ],
+      "source": "registry/components/blocks/newsletter.tsx",
+      "demo": "registry/demos/newsletter.tsx",
+      "demos": [
+        "BirdLetter",
+        "Refused"
+      ],
+      "exports": [
+        "Newsletter"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "field",
+        "form",
+        "input"
+      ],
+      "packages": []
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers \"what will it cost me in the end?\"",
+      "useWhen": [
+        "One to four plans with prices you can publish"
+      ],
+      "avoidWhen": [
+        "Against other products: use Comparison",
+        "The price depends on use: put a slider and a sum on the page with Slider and Number field"
+      ],
+      "rules": [
+        "One plan has the primary button, the others outline",
+        "List every extra cost under Not included",
+        "No \"most popular\" mark unless it is true and you can show it",
+        "Leave yearly out when there is no yearly price"
+      ],
+      "keywords": [
+        "plans",
+        "price",
+        "subscription",
+        "tiers",
+        "billing"
+      ],
+      "source": "registry/components/blocks/pricing.tsx",
+      "demo": "registry/demos/pricing.tsx",
+      "demos": [
+        "ThreePlans",
+        "OnePlan"
+      ],
+      "exports": [
+        "Pricing"
+      ],
+      "needs": [
+        "cn",
+        "table",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "questions",
+      "title": "Questions",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Questions on the right, title and a way to ask the rest on the left. Answers \"what about my case?\"",
+      "useWhen": [
+        "Four to twelve real questions people send you",
+        "The last doubts before Closing action"
+      ],
+      "avoidWhen": [
+        "Two to five worries with one-line answers: use Closing action",
+        "Help articles: make them pages"
+      ],
+      "rules": [
+        "Write the question as people ask it, with \"I\" and \"my\"",
+        "Answer in the first sentence",
+        "Give an address that someone reads",
+        "Use open for five short answers or fewer"
+      ],
+      "keywords": [
+        "faq",
+        "help",
+        "accordion",
+        "support"
+      ],
+      "source": "registry/components/blocks/questions.tsx",
+      "demo": "registry/demos/questions.tsx",
+      "demos": [
+        "TidePlanner",
+        "AllOpen"
+      ],
+      "exports": [
+        "Questions"
+      ],
+      "needs": [
+        "accordion",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "quote",
+      "title": "Quote",
+      "kind": "block",
+      "group": "Site",
+      "summary": "One quote, set large, with who said it. Answers \"does someone like me use this?\"",
+      "useWhen": [
+        "You have a real sentence from a real person who agreed to it",
+        "One quote says something you cannot say yourself"
+      ],
+      "avoidWhen": [
+        "You have no real quote: leave the section out",
+        "Several short ones: pick the best one"
+      ],
+      "rules": [
+        "Never invent or tidy up a quote",
+        "Pick one with a detail in it, not praise",
+        "Under 40 words",
+        "Link to where it was said when it was public"
+      ],
+      "keywords": [
+        "testimonial",
+        "review",
+        "customer",
+        "blockquote"
+      ],
+      "source": "registry/components/blocks/quote.tsx",
+      "demo": "registry/demos/quote.tsx",
+      "demos": [
+        "WithPicture"
+      ],
+      "exports": [
+        "Quote"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "site-footer",
       "title": "Site footer",
       "kind": "block",
@@ -5525,6 +6365,83 @@
       "packages": [
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "specs",
+      "title": "Specs",
+      "kind": "block",
+      "group": "Site",
+      "summary": "Facts as a two-column table of names and values, under a drawing if there is one. Answers \"will it fit, and what does it need?\"",
+      "useWhen": [
+        "Hardware, formats, limits, system requirements: facts with a value",
+        "People who already want it and check the details"
+      ],
+      "avoidWhen": [
+        "Features that need words: use Feature index",
+        "A record inside an app: use Description list",
+        "Comparing with others: use Comparison"
+      ],
+      "rules": [
+        "Values with units, no adjectives",
+        "The facts that stop people from buying come first"
+      ],
+      "keywords": [
+        "specifications",
+        "technical",
+        "data sheet",
+        "requirements",
+        "dimensions"
+      ],
+      "source": "registry/components/blocks/specs.tsx",
+      "demo": "registry/demos/specs.tsx",
+      "demos": [
+        "NestBoxCamera"
+      ],
+      "exports": [
+        "Specs"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "team",
+      "title": "Team",
+      "kind": "block",
+      "group": "Site",
+      "summary": "A list of the people, with large names, what they do and what to ask them. Answers \"who will I be dealing with?\"",
+      "useWhen": [
+        "Studios, clinics, workshops and small companies where the people are the reason",
+        "Up to about ten people"
+      ],
+      "avoidWhen": [
+        "A large staff directory: use Data table",
+        "People in an app: use Item with Avatar"
+      ],
+      "rules": [
+        "Say what to ask each person, not where they studied",
+        "Use real photos in one style, or none for anyone"
+      ],
+      "keywords": [
+        "people",
+        "about",
+        "staff",
+        "members",
+        "crew"
+      ],
+      "source": "registry/components/blocks/team.tsx",
+      "demo": "registry/demos/team.tsx",
+      "demos": [
+        "BoatYard"
+      ],
+      "exports": [
+        "Team"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "article-page",
@@ -6019,6 +6936,38 @@
         "clsx",
         "tailwind-merge"
       ]
+    },
+    {
+      "name": "illustration",
+      "title": "Illustration",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.",
+      "useWhen": [
+        "Drawing another picture in the same style: read the comment at the top first"
+      ],
+      "avoidWhen": [
+        "Using a picture from the set: each one already includes it"
+      ],
+      "rules": [
+        "Keep to the units in the comment, then look at it at 96 and at 320 pixels"
+      ],
+      "keywords": [
+        "svg",
+        "drawing",
+        "style",
+        "spot illustration"
+      ],
+      "source": "registry/lib/illustration.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "Illustration"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "motion",
