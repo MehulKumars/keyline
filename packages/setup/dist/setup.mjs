@@ -2,7 +2,7 @@
 // Keyline setup. Built from packages/setup by `pnpm generate`. MIT, Mehul Kumar.
 // packages/setup/src/main.ts
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname as dirname2, join as join3, resolve } from "node:path";
+import { dirname as dirname3, join as join4, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 // packages/setup/src/detect.ts
@@ -54,7 +54,166 @@ function detect(dir) {
 // packages/setup/src/plan.ts
 import { createHash } from "node:crypto";
 import { existsSync as existsSync2, readFileSync as readFileSync2, realpathSync } from "node:fs";
-import { basename, dirname, join as join2, relative } from "node:path";
+import { basename, dirname as dirname2, join as join3, relative as relative2 } from "node:path";
+
+// packages/setup/src/next.ts
+import { dirname, join as join2, relative } from "node:path/posix";
+var GUIDE = "https://github.com/MehulKumars/keyline/blob/main/docs/nextjs.md";
+function tag(text, name) {
+  const start = text.search(new RegExp(`<${name}(?=[\\s>])`));
+  if (start < 0) return null;
+  let depth = 0;
+  let quote = "";
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === quote) quote = "";
+    } else if (depth === 0 && (c === '"' || c === "'")) quote = c;
+    else if (c === "{") depth++;
+    else if (c === "}") depth--;
+    else if (c === ">" && depth === 0) return { start, end: i + 1 };
+  }
+  return null;
+}
+var within = (text, at, change) => text.slice(0, at.start) + change(text.slice(at.start, at.end)) + text.slice(at.end);
+function isolate(open) {
+  if (/\bisolate\b/.test(open)) return open;
+  if (/\sclassName="/.test(open)) return open.replace(/(\sclassName=")/, "$1isolate ");
+  if (/\sclassName=\{`/.test(open)) return open.replace(/(\sclassName=\{`)/, "$1isolate ");
+  const from2 = open.indexOf("className={");
+  if (from2 < 0) return open.replace(/^<body/, '<body className="isolate"');
+  let depth = 0;
+  let i = from2 + "className=".length;
+  for (; i < open.length; i++) {
+    if (open[i] === "{") depth++;
+    else if (open[i] === "}" && --depth === 0) break;
+  }
+  const value = open.slice(from2 + "className={".length, i).trim();
+  return `${open.slice(0, from2)}className={\`isolate \${${value}}\`}${open.slice(i + 1)}`;
+}
+var indentAt = (text, at) => /^[ \t]*/.exec(text.slice(text.lastIndexOf("\n", at - 1) + 1))?.[0] ?? "";
+function next(p, kit, home, { has, read, write, notes, todo }) {
+  const layout = ["app", "src/app"].flatMap((d) => ["tsx", "jsx", "js"].map((e) => `${d}/layout.${e}`)).find(has);
+  if (!layout) {
+    todo.push(`There is no app/layout file, so the theme script and the links were not set up. See ${GUIDE}`);
+    return;
+  }
+  let text = read(layout);
+  const html = tag(text, "html");
+  if (!html || !tag(text, "body") || !text.includes("</body>")) {
+    todo.push(`${layout} has no <html> and <body> of its own, so it was left alone. See ${GUIDE}`);
+    return;
+  }
+  const app = dirname(layout);
+  const typed = layout.endsWith(".tsx");
+  const imports = [];
+  const path = (file) => {
+    const r = relative(app, file).replace(/\.\w+$/, "");
+    return r.startsWith(".") ? r : `./${r}`;
+  };
+  text = within(
+    text,
+    html,
+    (t) => t.includes("suppressHydrationWarning") ? t : t.replace(/\s*>$/, " suppressHydrationWarning>")
+  );
+  text = within(text, tag(text, "body"), isolate);
+  const deps = { ...p.pkg?.dependencies, ...p.pkg?.devDependencies };
+  if ("next-themes" in deps)
+    notes.push(
+      'This project has next-themes, so the theme script was left out. Give its ThemeProvider attribute="class".'
+    );
+  else if (!/themeScript|keyline-theme/.test(text)) {
+    const file = `${home}/theme-script.${typed ? "ts" : "js"}`;
+    write(
+      file,
+      `// From Keyline. Sets light or dark before the page is drawn. Setup writes this file again.
+export const themeScript =
+  ${JSON.stringify(kit.themeScript)}
+`
+    );
+    imports.push(`import { themeScript } from '${path(file)}'`);
+    const script = "<script dangerouslySetInnerHTML={{ __html: themeScript }} />";
+    const head = tag(text, "head");
+    if (head && !text.slice(head.start, head.end).endsWith("/>")) {
+      const pad = `${indentAt(text, head.start)}  `;
+      text = `${text.slice(0, head.end)}
+${pad}${script}${text.slice(head.end)}`;
+    } else {
+      text = text.replace(/[ \t]*<head\s*\/>\n?/, "");
+      const { start, end } = tag(text, "html");
+      const pad = `${indentAt(text, start)}  `;
+      text = `${text.slice(0, end)}
+${pad}<head>
+${pad}  ${script}
+${pad}</head>${text.slice(end)}`;
+    }
+  }
+  if (p.react && p.css && !text.includes("KeylineProvider")) {
+    const config = has("components.json") || read("components.json") ? JSON.parse(read("components.json")) : {};
+    const lib = config.aliases?.lib ?? "@/lib";
+    const root = /"@\/\*"\s*:\s*\[\s*"([^"*]*)\*"/.exec(read("tsconfig.json"))?.[1] ?? (layout.startsWith("src/") ? "./src/" : "./");
+    if (!typed || !lib.startsWith("@/"))
+      todo.push(
+        `Links in the parts reload the page until you add a LinkProvider: ${typed ? `the lib alias "${lib}" is not below @/` : "this project has no TypeScript"}, so do it by hand. See ${GUIDE}#links`
+      );
+    else {
+      const link = join2(root, lib.slice(2), "app-link.tsx");
+      const provider = `${app}/keyline-provider.tsx`;
+      if (!has(link)) write(link, kit.appLink);
+      if (!has(provider))
+        write(
+          provider,
+          `'use client'
+
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import type { ReactNode } from 'react'
+import { LinkProvider } from '${path(link)}'
+
+/** Lets the links inside Keyline's parts change the page without a reload. */
+export function KeylineProvider({ children }: { children: ReactNode }) {
+  const router = useRouter()
+  return (
+    <LinkProvider component={Link} navigate={(href) => router.push(href)}>
+      {children}
+    </LinkProvider>
+  )
+}
+`
+        );
+      imports.push(`import { KeylineProvider } from '${path(provider)}'`);
+      const open = tag(text, "body");
+      const close = text.lastIndexOf("</body>");
+      const pad = indentAt(text, open.start);
+      const inner = text.slice(open.end, close).trim();
+      const body = inner.includes("`") ? inner : inner.replaceAll("\n", "\n  ");
+      text = `${text.slice(0, open.end)}
+${pad}  <KeylineProvider>${inner.includes("\n") ? `
+${pad}    ${body}
+${pad}  ` : inner}</KeylineProvider>
+${pad}${text.slice(close)}`;
+    }
+  }
+  if (imports.length) {
+    const first = text.search(/^import\b/m);
+    const at = first >= 0 ? first : /^\s*['"]use \w+['"];?\n/.exec(text)?.[0].length ?? 0;
+    text = `${text.slice(0, at)}${imports.join("\n")}
+${text.slice(at)}`;
+  }
+  write(layout, text);
+  if (p.css) {
+    const own = read(p.css).replace(/\/\* keyline:start \*\/[\s\S]*?\/\* keyline:end \*\//, "");
+    const sets = ["--background", "--foreground", "--font-sans", "font-family"].filter(
+      (n) => new RegExp(`(?:^|[\\s{;])${n}\\s*:`).test(own)
+    );
+    if (sets.length)
+      todo.push(
+        `${p.css} sets ${sets.join(", ")} after Keyline, so the theme does not show there. Remove those lines if they came with the starter.`
+      );
+  }
+}
+
+// packages/setup/src/plan.ts
 var SOURCE = "MehulKumars/keyline";
 var REGISTRY = "https://mehulkumars.github.io/keyline/r/{name}.json";
 function between(text, start, end, body, insert) {
@@ -74,16 +233,16 @@ var untouched = (text) => {
   return m !== null && hash(text.slice(m[0].length)) === m[1];
 };
 var from = (file, to) => {
-  const r = relative(dirname(file), to).replaceAll("\\", "/");
+  const r = relative2(dirname2(file), to).replaceAll("\\", "/");
   return r.startsWith(".") ? r : `./${r}`;
 };
 function themeInUse(dir) {
-  const file = join2(dir, "AGENTS.md");
+  const file = join3(dir, "AGENTS.md");
   return existsSync2(file) ? /<!-- keyline:start -->[\s\S]*?theme `([\w-]+)`/.exec(readFileSync2(file, "utf8"))?.[1] : void 0;
 }
 var fontFiles = (css) => {
   const files2 = [...css.matchAll(/url\(\.\/(fonts\/[^)]+)\)/g)].map((m) => m[1]);
-  return [.../* @__PURE__ */ new Set([...files2, ...files2.map((f) => `${dirname(f)}/LICENSE`)])];
+  return [.../* @__PURE__ */ new Set([...files2, ...files2.map((f) => `${dirname2(f)}/LICENSE`)])];
 };
 function plan(p, kit, themeId, replace = false, fonts) {
   const theme = kit.themes.find((t) => t.id === themeId);
@@ -91,10 +250,10 @@ function plan(p, kit, themeId, replace = false, fonts) {
   const changes = [];
   const notes = [];
   const todo = [];
-  const has = (path) => existsSync2(join2(p.dir, path));
-  const read = (path) => changes.find((c) => c.path === path)?.content.toString() ?? (has(path) ? readFileSync2(join2(p.dir, path), "utf8") : "");
+  const has = (path) => existsSync2(join3(p.dir, path));
+  const read = (path) => changes.find((c) => c.path === path)?.content.toString() ?? (has(path) ? readFileSync2(join3(p.dir, path), "utf8") : "");
   const write = (path, content) => {
-    const old = has(path) ? readFileSync2(join2(p.dir, path), "utf8") : null;
+    const old = has(path) ? readFileSync2(join3(p.dir, path), "utf8") : null;
     const change = { path, content, how: old === null ? "new" : old === content ? "same" : "changed" };
     const at = changes.findIndex((c) => c.path === path);
     if (at < 0) changes.push(change);
@@ -103,9 +262,9 @@ function plan(p, kit, themeId, replace = false, fonts) {
   const remove = (path) => changes.push({ path, content: "", how: "removed" });
   const tailwind = p.css !== null;
   const plainHome = p.kind === "next" ? `${p.src ? "src/" : ""}app/keyline` : p.src ? "src/keyline" : "keyline";
-  const home = tailwind ? join2(dirname(p.css), "keyline") : plainHome;
+  const home = tailwind ? join3(dirname2(p.css), "keyline") : plainHome;
   const faces = theme.fontFaces;
-  const ownFonts = !tailwind && fonts !== void 0 && existsSync2(join2(fonts, "..", fontFiles(faces)[0] ?? "-"));
+  const ownFonts = !tailwind && fonts !== void 0 && existsSync2(join3(fonts, "..", fontFiles(faces)[0] ?? "-"));
   const styles = tailwind ? [
     ["theme.css", theme.css],
     ["tailwind.css", kit.tailwind],
@@ -127,8 +286,8 @@ function plan(p, kit, themeId, replace = false, fonts) {
   if (ownFonts)
     for (const file of fontFiles(faces)) {
       const path = `${home}/${file}`;
-      const content = readFileSync2(join2(fonts, "..", file));
-      if (!has(path) || !readFileSync2(join2(p.dir, path)).equals(content))
+      const content = readFileSync2(join3(fonts, "..", file));
+      if (!has(path) || !readFileSync2(join3(p.dir, path)).equals(content))
         changes.push({ path, content, how: has(path) ? "changed" : "new" });
     }
   const shells = p.kind === "astro" ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f))) : [];
@@ -137,7 +296,7 @@ function plan(p, kit, themeId, replace = false, fonts) {
       const text = read(file);
       if (text.includes("keyline-theme") && !text.includes("<!-- keyline-theme:start -->")) continue;
       const script = `<script${p.kind === "astro" ? " is:inline" : ""}>${kit.themeScript}</script>`;
-      const next = between(
+      const next2 = between(
         text,
         "<!-- keyline-theme:start -->",
         "<!-- keyline-theme:end -->",
@@ -152,29 +311,29 @@ function plan(p, kit, themeId, replace = false, fonts) {
 ${text.slice(at)}` : text;
         }
       );
-      if (!next.includes("keyline-theme"))
+      if (!next2.includes("keyline-theme"))
         todo.push(
           `Paste this at the top of <head>, so light or dark is right from the start:
      ${script}`
         );
-      if (next !== text) write(file, next);
+      if (next2 !== text) write(file, next2);
     }
   const list = styles.map(([n]) => `${home}/${n}`).join(", ");
   const linkIn = (file) => {
     const links = styles.map(([n]) => `<link rel="stylesheet" href="${from(file, `${home}/${n}`)}">`).join("\n");
     const text = read(file);
-    const next = between(text, "<!-- keyline:start -->", "<!-- keyline:end -->", links, (block) => {
+    const next2 = between(text, "<!-- keyline:start -->", "<!-- keyline:end -->", links, (block) => {
       const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<\/head>)/i.exec(text);
       return spot ? `${text.slice(0, spot.index)}${block}
 ${text.slice(spot.index)}` : text;
     });
-    if (next.includes("<!-- keyline:start -->")) write(file, next);
+    if (next2.includes("<!-- keyline:start -->")) write(file, next2);
     else notes.push(`${file} has no <head>, so it was left alone.`);
   };
   const importIn = (file) => {
     const lines = styles.map(([n]) => `import '${from(file, `${home}/${n}`)}'`).join("\n");
     const text = read(file);
-    const next = between(text, "// keyline:start", "// keyline:end", lines, (block) => {
+    const next2 = between(text, "// keyline:start", "// keyline:end", lines, (block) => {
       if (!file.endsWith(".astro")) {
         const directive = /^\s*['"]use \w+['"];?\n/.exec(text)?.[0] ?? "";
         return `${directive}${block}
@@ -187,15 +346,15 @@ ${block}
 ---
 ${text}`;
     });
-    write(file, next);
+    write(file, next2);
   };
   if (tailwind) {
     const css = p.css;
     const pages = files(p.dir, /\.(html|astro)$|^layout\.[jt]sx?$/);
     for (const file of pages) {
       const text2 = read(file);
-      const next = text2.replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\n?/, "").replace(/\/\/ keyline:start\n[\s\S]*?\/\/ keyline:end\n?/, "");
-      if (next !== text2) write(file, next);
+      const next2 = text2.replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\n?/, "").replace(/\/\/ keyline:start\n[\s\S]*?\/\/ keyline:end\n?/, "");
+      if (next2 !== text2) write(file, next2);
     }
     const old = ["theme.css", "base.css", "classes.css", "fonts.css"].map((n) => `${plainHome}/${n}`);
     for (const file of old) {
@@ -310,6 +469,7 @@ ${fontNames.map(
     notes.push(
       p.oldTailwind ? "This project has Tailwind 3. The parts need Tailwind 4, so only the plain theme was added. Upgrade (npx @tailwindcss/upgrade) and run setup again." : tailwind ? "The parts are React components. This project has no React, so build from the tokens." : `The parts need ${p.react ? "" : "React and "}Tailwind 4, so only the plain theme was added. Run setup again after adding ${p.react ? "it" : "them"}.`
     );
+  if (p.kind === "next") next(p, kit, home, { has, read, write, notes, todo });
   write(".keyline/check.mjs", kit.check);
   write(".keyline/DESIGN.md", kit.design);
   const parts = p.react && tailwind;
@@ -348,7 +508,7 @@ ${block}
   );
   const claude = has("CLAUDE.md") || !has(".claude/CLAUDE.md") ? "CLAUDE.md" : ".claude/CLAUDE.md";
   const line = claude === "CLAUDE.md" ? "@AGENTS.md" : "@../AGENTS.md";
-  const linked = has(claude) && has("AGENTS.md") && realpathSync(join2(p.dir, claude)) === realpathSync(join2(p.dir, "AGENTS.md"));
+  const linked = has(claude) && has("AGENTS.md") && realpathSync(join3(p.dir, claude)) === realpathSync(join3(p.dir, "AGENTS.md"));
   if (!linked) {
     const text = read(claude);
     const imports = /^\s*(?:[-*]\s+)?@(?:\.\.?\/)*AGENTS\.md\s*$/m.test(text);
@@ -419,12 +579,12 @@ ${help(kit)}`
   if (!dry)
     for (const c of changes) {
       if (c.how === "same") continue;
-      const path = join3(dir, c.path);
+      const path = join4(dir, c.path);
       if (c.how === "removed") {
         rmSync(path);
         continue;
       }
-      mkdirSync(dirname2(path), { recursive: true });
+      mkdirSync(dirname3(path), { recursive: true });
       writeFileSync(path, c.content);
     }
   const out = [
@@ -453,6 +613,7 @@ const kit = {
     {"id":"lino","title":"Lino","goodFor":"Phone apps and friendly consumer products.","css":"/* Generated by packages/tokens/build.ts. Change themes.ts instead of this file. */\n/* Lino: Soft, round and berry coloured, with panels that float. */\n:root {\n  color-scheme: light;\n  --radius: 1rem;\n  --radius-xs: 0.3125rem;\n  --radius-sm: 0.75rem;\n  --radius-md: 1rem;\n  --radius-lg: 1.25rem;\n  --radius-xl: 1.625rem;\n  --radius-2xl: 2.25rem;\n  --spacing: 0.25rem;\n  --control-xs: 2.125rem;\n  --control-sm: 2.4375rem;\n  --control-md: 2.75rem;\n  --control-lg: 3.25rem;\n  --font-sans: \"Onest Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-display: \"Onest Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: \"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace;\n  --font-weight-display: 680;\n  --text-xs: 0.8125rem;\n  --text-xs--line-height: 1.55;\n  --text-xs--letter-spacing: 0.008em;\n  --text-sm: 0.9063rem;\n  --text-sm--line-height: 1.55;\n  --text-sm--letter-spacing: 0.004em;\n  --text-base: 1rem;\n  --text-base--line-height: 1.55;\n  --text-base--letter-spacing: 0em;\n  --text-lg: 1.125rem;\n  --text-lg--line-height: 1.462;\n  --text-lg--letter-spacing: -0.0042em;\n  --text-xl: 1.4063rem;\n  --text-xl--line-height: 1.382;\n  --text-xl--letter-spacing: -0.0085em;\n  --text-2xl: 1.75rem;\n  --text-2xl--line-height: 1.314;\n  --text-2xl--letter-spacing: -0.0124em;\n  --text-3xl: 2.1875rem;\n  --text-3xl--line-height: 1.246;\n  --text-3xl--letter-spacing: -0.0164em;\n  --text-4xl: clamp(2.2rem, 1.9848rem + 0.957vw, 2.75rem);\n  --text-4xl--line-height: 1.176;\n  --text-4xl--letter-spacing: -0.0205em;\n  --text-5xl: clamp(2.3375rem, 1.9071rem + 1.913vw, 3.4375rem);\n  --text-5xl--line-height: 1.101;\n  --text-5xl--letter-spacing: -0.025em;\n  --text-6xl: clamp(2.4831rem, 1.7795rem + 3.127vw, 4.2813rem);\n  --text-6xl--line-height: 1.02;\n  --text-6xl--letter-spacing: -0.03em;\n  --duration-press: 132ms;\n  --duration-quick: 165ms;\n  --duration-base: 220ms;\n  --duration-panel: 286ms;\n  --duration-drawer: 440ms;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);\n  --spring-bounce: 0.25;\n  --background: oklch(0.978 0.004 345);\n  --foreground: oklch(0.2 0.0144 345);\n  --sunken: oklch(0.962 0.0056 345);\n  --card: oklch(1 0 345);\n  --card-foreground: oklch(0.2 0.0144 345);\n  --popover: oklch(1 0 345);\n  --popover-foreground: oklch(0.2 0.0144 345);\n  --primary: oklch(0.55 0.2 2);\n  --primary-hover: oklch(0.505 0.2 2);\n  --primary-foreground: oklch(0.995 0 0);\n  --secondary: oklch(0.962 0.0056 345);\n  --secondary-hover: oklch(0.94 0.0072 345);\n  --secondary-foreground: oklch(0.2 0.0144 345);\n  --muted: oklch(0.962 0.0056 345);\n  --muted-foreground: oklch(0.5063 0.016 345);\n  --accent: oklch(0.94 0.0072 345);\n  --accent-foreground: oklch(0.2 0.0144 345);\n  --border: oklch(0.905 0.008 345);\n  --border-strong: oklch(0.84 0.0096 345);\n  --input: oklch(0.6372 0.012 345);\n  --ring: oklch(0.5225 0.184 2);\n  --selection: oklch(0.955 0.0238 2);\n  --overlay: oklch(0.2 0.0144 345 / 40%);\n  --brand: oklch(0.55 0.2 2);\n  --brand-hover: oklch(0.505 0.2 2);\n  --brand-foreground: oklch(0.995 0 0);\n  --brand-text: oklch(0.5225 0.184 2);\n  --brand-soft: oklch(0.955 0.0238 2);\n  --brand-soft-hover: oklch(0.925 0.0238 2);\n  --brand-line: oklch(0.8335 0.0767 2);\n  --active: oklch(0.55 0.2 2);\n  --active-foreground: oklch(0.995 0 0);\n  --success: oklch(0.5452 0.13 150);\n  --success-hover: oklch(0.5002 0.13 150);\n  --success-foreground: oklch(0.995 0 0);\n  --success-text: oklch(0.4899 0.1196 150);\n  --success-soft: oklch(0.955 0.0286 150);\n  --success-line: oklch(0.8321 0.059 150);\n  --warning: oklch(0.79 0.155 75);\n  --warning-hover: oklch(0.825 0.1533 75);\n  --warning-foreground: oklch(0.18 0.03 75);\n  --warning-text: oklch(0.5043 0.107 75);\n  --warning-soft: oklch(0.955 0.0341 75);\n  --warning-line: oklch(0.9055 0.0704 75);\n  --destructive: oklch(0.55 0.2 27);\n  --destructive-hover: oklch(0.505 0.2 27);\n  --destructive-foreground: oklch(0.995 0 0);\n  --destructive-text: oklch(0.5204 0.184 27);\n  --destructive-soft: oklch(0.955 0.0224 27);\n  --destructive-line: oklch(0.8335 0.0757 27);\n  --info: oklch(0.55 0.1264 240);\n  --info-hover: oklch(0.505 0.1162 240);\n  --info-foreground: oklch(0.995 0 0);\n  --info-text: oklch(0.4982 0.1147 240);\n  --info-soft: oklch(0.955 0.024 240);\n  --info-line: oklch(0.8335 0.0547 240);\n  --chart-1: oklch(0.562 0.17 2);\n  --chart-2: oklch(0.552 0.162 255.5);\n  --chart-3: oklch(0.646 0.1337 81.3);\n  --chart-4: oklch(0.611 0.1057 209.3);\n  --chart-5: oklch(0.501 0.1119 66.3);\n  --sidebar: oklch(0.962 0.0056 345);\n  --sidebar-foreground: oklch(0.2 0.0144 345);\n  --sidebar-primary: oklch(0.55 0.2 2);\n  --sidebar-primary-foreground: oklch(0.995 0 0);\n  --sidebar-accent: oklch(0.94 0.0072 345);\n  --sidebar-accent-foreground: oklch(0.2 0.0144 345);\n  --sidebar-border: oklch(0.905 0.008 345);\n  --sidebar-ring: oklch(0.5225 0.184 2);\n  --elevation-xs: 0 1px 2px 0 oklch(0.22 0.016 345 / 6%);\n  --elevation-sm: 0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 1px 2px -1px oklch(0.22 0.016 345 / 7%), 0 2px 4px 0 oklch(0.22 0.016 345 / 4%);\n  --elevation-md: 0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 2px 4px -2px oklch(0.22 0.016 345 / 7%), 0 6px 16px -4px oklch(0.22 0.016 345 / 9%);\n  --elevation-lg: 0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 4px 8px -4px oklch(0.22 0.016 345 / 8%), 0 18px 40px -12px oklch(0.22 0.016 345 / 17%);\n  --elevation-panel: 0 0 0 1px oklch(0.22 0.016 345 / 7%), 0 1px 2px -1px oklch(0.22 0.016 345 / 7%), 0 2px 4px 0 oklch(0.22 0.016 345 / 4%);\n  --panel: oklch(1 0 345);\n}\n\n.dark {\n  color-scheme: dark;\n  --background: oklch(0.175 0.0112 345);\n  --foreground: oklch(0.96 0.0048 345);\n  --sunken: oklch(0.145 0.0112 345);\n  --card: oklch(0.205 0.0112 345);\n  --card-foreground: oklch(0.96 0.0048 345);\n  --popover: oklch(0.23 0.0112 345);\n  --popover-foreground: oklch(0.96 0.0048 345);\n  --primary: oklch(0.5851 0.2 2);\n  --primary-hover: oklch(0.5401 0.2 2);\n  --primary-foreground: oklch(0.995 0 0);\n  --secondary: oklch(0.25 0.0128 345);\n  --secondary-hover: oklch(0.28 0.0136 345);\n  --secondary-foreground: oklch(0.96 0.0048 345);\n  --muted: oklch(0.25 0.0128 345);\n  --muted-foreground: oklch(0.705 0.0144 345);\n  --accent: oklch(0.28 0.0136 345);\n  --accent-foreground: oklch(0.96 0.0048 345);\n  --border: oklch(0.3 0.0136 345);\n  --border-strong: oklch(0.385 0.0152 345);\n  --input: oklch(0.5309 0.016 345);\n  --ring: oklch(0.7108 0.184 2);\n  --selection: oklch(0.31 0.05 2);\n  --overlay: oklch(0 0 0 / 60%);\n  --brand: oklch(0.5851 0.2 2);\n  --brand-hover: oklch(0.5401 0.2 2);\n  --brand-foreground: oklch(0.995 0 0);\n  --brand-text: oklch(0.7108 0.184 2);\n  --brand-soft: oklch(0.275 0.05 2);\n  --brand-soft-hover: oklch(0.31 0.05 2);\n  --brand-line: oklch(0.399 0.11 2);\n  --active: oklch(0.5851 0.2 2);\n  --active-foreground: oklch(0.995 0 0);\n  --success: oklch(0.5452 0.13 150);\n  --success-hover: oklch(0.5002 0.13 150);\n  --success-foreground: oklch(0.995 0 0);\n  --success-text: oklch(0.6852 0.1196 150);\n  --success-soft: oklch(0.275 0.0455 150);\n  --success-line: oklch(0.3831 0.0793 150);\n  --warning: oklch(0.79 0.155 75);\n  --warning-hover: oklch(0.825 0.1533 75);\n  --warning-foreground: oklch(0.18 0.03 75);\n  --warning-text: oklch(0.697 0.1426 75);\n  --warning-soft: oklch(0.275 0.05 75);\n  --warning-line: oklch(0.481 0.092 75);\n  --destructive: oklch(0.5829 0.2 27);\n  --destructive-hover: oklch(0.5379 0.2 27);\n  --destructive-foreground: oklch(0.995 0 0);\n  --destructive-text: oklch(0.7091 0.1835 27);\n  --destructive-soft: oklch(0.275 0.05 27);\n  --destructive-line: oklch(0.3982 0.11 27);\n  --info: oklch(0.5542 0.1274 240);\n  --info-hover: oklch(0.5092 0.1171 240);\n  --info-foreground: oklch(0.995 0 0);\n  --info-text: oklch(0.6904 0.1196 240);\n  --info-soft: oklch(0.275 0.0455 240);\n  --info-line: oklch(0.3867 0.0793 240);\n  --chart-1: oklch(0.657 0.17 2);\n  --chart-2: oklch(0.67 0.162 255.5);\n  --chart-3: oklch(0.561 0.1163 81.3);\n  --chart-4: oklch(0.605 0.1047 209.3);\n  --chart-5: oklch(0.683 0.1521 66.3);\n  --sidebar: oklch(0.145 0.0112 345);\n  --sidebar-foreground: oklch(0.96 0.0048 345);\n  --sidebar-primary: oklch(0.5851 0.2 2);\n  --sidebar-primary-foreground: oklch(0.995 0 0);\n  --sidebar-accent: oklch(0.28 0.0136 345);\n  --sidebar-accent-foreground: oklch(0.96 0.0048 345);\n  --sidebar-border: oklch(0.3 0.0136 345);\n  --sidebar-ring: oklch(0.7108 0.184 2);\n  --elevation-xs: 0 1px 2px 0 oklch(0 0 0 / 25%);\n  --elevation-sm: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%);\n  --elevation-md: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%);\n  --elevation-lg: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%);\n  --elevation-panel: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%);\n  --panel: oklch(0.205 0.0112 345);\n}\n","fonts":{"@fontsource-variable/onest":"^6.0.1","@fontsource-variable/spline-sans-mono":"^6.0.1"},"fontImports":["@fontsource-variable/onest","@fontsource-variable/spline-sans-mono"],"fontFaces":"@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-cyrillic-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-cyrillic-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+A0, U+492-49D, U+4A0-4A5, U+4AA-4AB, U+4AE-4AF, U+4B2-4B3, U+4B6-4BB, U+4C0-4C2, U+4CF-4D9, U+4DC-4DF, U+4E2-4EB, U+4EE-4F5, U+20B4;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-math-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20-7E, U+A0, U+A7, U+B1, U+D7, U+F7, U+302-303, U+307-308, U+312, U+326-327, U+2117, U+2190-2193, U+2196-2199, U+21A9, U+21B6-21B7, U+21BA-21BB, U+2212, U+2248, U+2260, U+2264-2265, U+27F5-27F6;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-symbols-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+23, U+2A, U+30-39, U+41-5A, U+61-7A, U+A0, U+2022, U+2153-215E, U+2190-2193, U+2196-2199, U+2713;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-vietnamese-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+329, U+1EA0-1EF9;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-latin-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;\n}\n\n@font-face {\n  font-family: 'Onest Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/onest/onest-extra-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+2D8-2D9, U+2DB, U+30A-30C, U+328, U+331, U+202F-2030;\n}\n\n@font-face {\n  font-family: 'Spline Sans Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 300 700;\n  src: url(./fonts/spline-sans-mono/spline-sans-mono-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148, U+14A-151, U+154-15B, U+15E-17E, U+18F, U+1E6-1E7, U+1F4-1F5, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020;\n}\n\n@font-face {\n  font-family: 'Spline Sans Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 300 700;\n  src: url(./fonts/spline-sans-mono/spline-sans-mono-latin-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;\n}\n\n@font-face {\n  font-family: 'Spline Sans Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 300 700;\n  src: url(./fonts/spline-sans-mono/spline-sans-mono-extra-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30B-30C, U+312, U+326-328, U+32D, U+331, U+1ECA-1ECD, U+1EE4-1EE5, U+2021, U+2070, U+2074-2079, U+2080-2089, U+212E, U+221E, U+2248, U+FB01-FB02;\n}"},
     {"id":"nightshift","title":"Nightshift","goodFor":"Games, films, music and media sites where pictures and video do the talking.","css":"/* Generated by packages/tokens/build.ts. Change themes.ts instead of this file. */\n/* Nightshift: Cold slate in the dark with one pale ice light. Tall, narrow headlines. */\n:root {\n  color-scheme: light;\n  --radius: 0.1875rem;\n  --radius-xs: 0.125rem;\n  --radius-sm: 0.1406rem;\n  --radius-md: 0.1875rem;\n  --radius-lg: 0.2344rem;\n  --radius-xl: 0.3047rem;\n  --radius-2xl: 0.4219rem;\n  --spacing: 0.25rem;\n  --control-xs: 1.75rem;\n  --control-sm: 2.0625rem;\n  --control-md: 2.375rem;\n  --control-lg: 2.875rem;\n  --font-sans: \"Hanken Grotesk Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-display: \"Big Shoulders Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: \"Martian Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace;\n  --font-weight-display: 700;\n  --text-xs: 0.8125rem;\n  --text-xs--line-height: 1.55;\n  --text-xs--letter-spacing: 0.008em;\n  --text-sm: 0.9063rem;\n  --text-sm--line-height: 1.55;\n  --text-sm--letter-spacing: 0.004em;\n  --text-base: 1rem;\n  --text-base--line-height: 1.55;\n  --text-base--letter-spacing: 0em;\n  --text-lg: 1.125rem;\n  --text-lg--line-height: 1.488;\n  --text-lg--letter-spacing: -0.0008em;\n  --text-xl: 1.5313rem;\n  --text-xl--line-height: 1.412;\n  --text-xl--letter-spacing: -0.0018em;\n  --text-2xl: 2.0938rem;\n  --text-2xl--line-height: 1.346;\n  --text-2xl--letter-spacing: -0.0028em;\n  --text-3xl: 2.8438rem;\n  --text-3xl--line-height: 1.277;\n  --text-3xl--letter-spacing: -0.0039em;\n  --text-4xl: clamp(3.075rem, 2.7742rem + 1.337vw, 3.8438rem);\n  --text-4xl--line-height: 1.202;\n  --text-4xl--letter-spacing: -0.0051em;\n  --text-5xl: clamp(3.5488rem, 2.8953rem + 2.904vw, 5.2188rem);\n  --text-5xl--line-height: 1.117;\n  --text-5xl--letter-spacing: -0.0064em;\n  --text-6xl: clamp(4.1325rem, 2.9615rem + 5.204vw, 7.125rem);\n  --text-6xl--line-height: 1.02;\n  --text-6xl--letter-spacing: -0.008em;\n  --duration-press: 138ms;\n  --duration-quick: 173ms;\n  --duration-base: 230ms;\n  --duration-panel: 299ms;\n  --duration-drawer: 460ms;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);\n  --spring-bounce: 0;\n  --background: oklch(1 0 235);\n  --foreground: oklch(0.2 0.0252 235);\n  --sunken: oklch(0.978 0.007 235);\n  --card: oklch(1 0 235);\n  --card-foreground: oklch(0.2 0.0252 235);\n  --popover: oklch(1 0 235);\n  --popover-foreground: oklch(0.2 0.0252 235);\n  --primary: oklch(0.84 0.075 205);\n  --primary-hover: oklch(0.875 0.075 205);\n  --primary-foreground: oklch(0.18 0.03 205);\n  --secondary: oklch(0.962 0.0098 235);\n  --secondary-hover: oklch(0.94 0.0126 235);\n  --secondary-foreground: oklch(0.2 0.0252 235);\n  --muted: oklch(0.962 0.0098 235);\n  --muted-foreground: oklch(0.5047 0.028 235);\n  --accent: oklch(0.94 0.0126 235);\n  --accent-foreground: oklch(0.2 0.0252 235);\n  --border: oklch(0.905 0.014 235);\n  --border-strong: oklch(0.84 0.0168 235);\n  --input: oklch(0.6366 0.021 235);\n  --ring: oklch(0.2 0.0252 235);\n  --selection: oklch(0.955 0.0165 205);\n  --overlay: oklch(0.2 0.0252 235 / 40%);\n  --brand: oklch(0.84 0.075 205);\n  --brand-hover: oklch(0.875 0.075 205);\n  --brand-foreground: oklch(0.18 0.03 205);\n  --brand-text: oklch(0.4952 0.069 205);\n  --brand-soft: oklch(0.955 0.0165 205);\n  --brand-soft-hover: oklch(0.925 0.0165 205);\n  --brand-line: oklch(0.9205 0.0341 205);\n  --active: oklch(0.2 0.0252 235);\n  --active-foreground: oklch(1 0 235);\n  --success: oklch(0.5452 0.13 150);\n  --success-hover: oklch(0.5002 0.13 150);\n  --success-foreground: oklch(0.995 0 0);\n  --success-text: oklch(0.4899 0.1196 150);\n  --success-soft: oklch(0.955 0.0286 150);\n  --success-line: oklch(0.8321 0.059 150);\n  --warning: oklch(0.79 0.155 75);\n  --warning-hover: oklch(0.825 0.1533 75);\n  --warning-foreground: oklch(0.18 0.03 75);\n  --warning-text: oklch(0.5043 0.107 75);\n  --warning-soft: oklch(0.955 0.0341 75);\n  --warning-line: oklch(0.9055 0.0704 75);\n  --destructive: oklch(0.55 0.2 27);\n  --destructive-hover: oklch(0.505 0.2 27);\n  --destructive-foreground: oklch(0.995 0 0);\n  --destructive-text: oklch(0.5204 0.184 27);\n  --destructive-soft: oklch(0.955 0.0224 27);\n  --destructive-line: oklch(0.8335 0.0757 27);\n  --info: oklch(0.55 0.1264 240);\n  --info-hover: oklch(0.505 0.1162 240);\n  --info-foreground: oklch(0.995 0 0);\n  --info-text: oklch(0.4982 0.1147 240);\n  --info-soft: oklch(0.955 0.024 240);\n  --info-line: oklch(0.8335 0.0547 240);\n  --chart-1: oklch(0.612 0.1048 205);\n  --chart-2: oklch(0.552 0.1147 98.5);\n  --chart-3: oklch(0.646 0.162 284.3);\n  --chart-4: oklch(0.461 0.119 52.3);\n  --chart-5: oklch(0.501 0.162 269.3);\n  --sidebar: oklch(0.978 0.007 235);\n  --sidebar-foreground: oklch(0.2 0.0252 235);\n  --sidebar-primary: oklch(0.84 0.075 205);\n  --sidebar-primary-foreground: oklch(0.18 0.03 205);\n  --sidebar-accent: oklch(0.94 0.0126 235);\n  --sidebar-accent-foreground: oklch(0.2 0.0252 235);\n  --sidebar-border: oklch(0.905 0.014 235);\n  --sidebar-ring: oklch(0.2 0.0252 235);\n  --elevation-xs: 0 1px 2px 0 oklch(0.22 0.028 235 / 6%);\n  --elevation-sm: 0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 1px 2px -1px oklch(0.22 0.028 235 / 7%), 0 2px 4px 0 oklch(0.22 0.028 235 / 4%);\n  --elevation-md: 0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 2px 4px -2px oklch(0.22 0.028 235 / 7%), 0 6px 16px -4px oklch(0.22 0.028 235 / 9%);\n  --elevation-lg: 0 0 0 1px oklch(0.22 0.028 235 / 7%), 0 4px 8px -4px oklch(0.22 0.028 235 / 8%), 0 18px 40px -12px oklch(0.22 0.028 235 / 17%);\n  --elevation-panel: 0 0 0 0 transparent;\n  --panel: oklch(0.962 0.0098 235);\n}\n\n.dark {\n  color-scheme: dark;\n  --background: oklch(0.155 0.0196 235);\n  --foreground: oklch(0.96 0.0084 235);\n  --sunken: oklch(0.125 0.0196 235);\n  --card: oklch(0.185 0.0196 235);\n  --card-foreground: oklch(0.96 0.0084 235);\n  --popover: oklch(0.21 0.0196 235);\n  --popover-foreground: oklch(0.96 0.0084 235);\n  --primary: oklch(0.84 0.075 205);\n  --primary-hover: oklch(0.875 0.075 205);\n  --primary-foreground: oklch(0.18 0.03 205);\n  --secondary: oklch(0.23 0.0224 235);\n  --secondary-hover: oklch(0.26 0.0238 235);\n  --secondary-foreground: oklch(0.96 0.0084 235);\n  --muted: oklch(0.23 0.0224 235);\n  --muted-foreground: oklch(0.6843 0.0252 235);\n  --accent: oklch(0.26 0.0238 235);\n  --accent-foreground: oklch(0.96 0.0084 235);\n  --border: oklch(0.28 0.0238 235);\n  --border-strong: oklch(0.365 0.0266 235);\n  --input: oklch(0.5187 0.028 235);\n  --ring: oklch(0.669 0.069 205);\n  --selection: oklch(0.29 0.0262 205);\n  --overlay: oklch(0 0 0 / 60%);\n  --brand: oklch(0.84 0.075 205);\n  --brand-hover: oklch(0.875 0.075 205);\n  --brand-foreground: oklch(0.18 0.03 205);\n  --brand-text: oklch(0.669 0.069 205);\n  --brand-soft: oklch(0.255 0.0262 205);\n  --brand-soft-hover: oklch(0.29 0.0262 205);\n  --brand-line: oklch(0.489 0.0458 205);\n  --active: oklch(0.84 0.075 205);\n  --active-foreground: oklch(0.18 0.03 205);\n  --success: oklch(0.5452 0.13 150);\n  --success-hover: oklch(0.5002 0.13 150);\n  --success-foreground: oklch(0.995 0 0);\n  --success-text: oklch(0.6663 0.1196 150);\n  --success-soft: oklch(0.255 0.0455 150);\n  --success-line: oklch(0.3711 0.0793 150);\n  --warning: oklch(0.79 0.155 75);\n  --warning-hover: oklch(0.825 0.1533 75);\n  --warning-foreground: oklch(0.18 0.03 75);\n  --warning-text: oklch(0.6777 0.1426 75);\n  --warning-soft: oklch(0.255 0.05 75);\n  --warning-line: oklch(0.469 0.092 75);\n  --destructive: oklch(0.5829 0.2 27);\n  --destructive-hover: oklch(0.5379 0.2 27);\n  --destructive-foreground: oklch(0.995 0 0);\n  --destructive-text: oklch(0.6915 0.184 27);\n  --destructive-soft: oklch(0.255 0.05 27);\n  --destructive-line: oklch(0.3862 0.11 27);\n  --info: oklch(0.5542 0.1274 240);\n  --info-hover: oklch(0.5092 0.1171 240);\n  --info-foreground: oklch(0.995 0 0);\n  --info-text: oklch(0.6713 0.1196 240);\n  --info-soft: oklch(0.255 0.0455 240);\n  --info-line: oklch(0.3747 0.0793 240);\n  --chart-1: oklch(0.657 0.1124 205);\n  --chart-2: oklch(0.67 0.139 98.5);\n  --chart-3: oklch(0.561 0.162 284.3);\n  --chart-4: oklch(0.585 0.1504 52.3);\n  --chart-5: oklch(0.683 0.162 269.3);\n  --sidebar: oklch(0.125 0.0196 235);\n  --sidebar-foreground: oklch(0.96 0.0084 235);\n  --sidebar-primary: oklch(0.84 0.075 205);\n  --sidebar-primary-foreground: oklch(0.18 0.03 205);\n  --sidebar-accent: oklch(0.26 0.0238 235);\n  --sidebar-accent-foreground: oklch(0.96 0.0084 235);\n  --sidebar-border: oklch(0.28 0.0238 235);\n  --sidebar-ring: oklch(0.669 0.069 205);\n  --elevation-xs: 0 1px 2px 0 oklch(0 0 0 / 25%);\n  --elevation-sm: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 1px 2px -1px oklch(0 0 0 / 29%), 0 2px 4px 0 oklch(0 0 0 / 17%);\n  --elevation-md: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 2px 4px -2px oklch(0 0 0 / 29%), 0 6px 16px -4px oklch(0 0 0 / 38%);\n  --elevation-lg: inset 0 1px 0 0 oklch(1 0 0 / 5%), 0 0 0 1px oklch(1 0 0 / 8%), 0 4px 8px -4px oklch(0 0 0 / 34%), 0 18px 40px -12px oklch(0 0 0 / 71%);\n  --elevation-panel: inset 0 1px 0 0 oklch(1 0 0 / 4%);\n  --panel: oklch(0.185 0.0196 235);\n}\n","fonts":{"@fontsource-variable/hanken-grotesk":"^6.0.1","@fontsource-variable/big-shoulders":"^6.0.1","@fontsource-variable/martian-mono":"^6.0.1"},"fontImports":["@fontsource-variable/hanken-grotesk","@fontsource-variable/big-shoulders","@fontsource-variable/martian-mono"],"fontFaces":"@font-face {\n  font-family: 'Hanken Grotesk Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/hanken-grotesk/hanken-grotesk-cyrillic-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+20B4;\n}\n\n@font-face {\n  font-family: 'Hanken Grotesk Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/hanken-grotesk/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1CD-1D4, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2C7, U+2DD, U+2F5-2F6, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E44-1E45, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB, U+20B1, U+20B3-20B4, U+20B8, U+20BD;\n}\n\n@font-face {\n  font-family: 'Hanken Grotesk Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/hanken-grotesk/hanken-grotesk-vietnamese-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;\n}\n\n@font-face {\n  font-family: 'Hanken Grotesk Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;\n}\n\n@font-face {\n  font-family: 'Hanken Grotesk Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/hanken-grotesk/hanken-grotesk-extra-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+312, U+326-328, U+335-338, U+374-375, U+37E, U+384-385, U+387, U+394, U+3A9, U+3BC, U+3C0, U+2015, U+2021, U+2023, U+2025, U+2030-2031, U+2074, U+2116, U+2126, U+215B-215E, U+2190, U+2192, U+2202, U+2205-2206, U+220F, U+2211, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+FB01-FB02;\n}\n\n@font-face {\n  font-family: 'Big Shoulders Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/big-shoulders/big-shoulders-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18E-18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DD, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;\n}\n\n@font-face {\n  font-family: 'Big Shoulders Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/big-shoulders/big-shoulders-vietnamese-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;\n}\n\n@font-face {\n  font-family: 'Big Shoulders Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/big-shoulders/big-shoulders-latin-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;\n}\n\n@font-face {\n  font-family: 'Big Shoulders Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 900;\n  src: url(./fonts/big-shoulders/big-shoulders-extra-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+2D8-2D9, U+2DB, U+307, U+30B-30C, U+30F, U+311-312, U+324, U+326, U+328, U+32E, U+331, U+335, U+3C0, U+2007-2008, U+200A, U+2010, U+2012, U+2015, U+2021, U+2030, U+2052, U+2070, U+2074-2079, U+2080-2089, U+2116, U+2126, U+212E, U+2153-2154, U+215B-215E, U+2190, U+2192, U+2194-2199, U+2202, U+2205-2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25A0-25A1, U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BC-25BD, U+25C0-25C1, U+25C6-25C7, U+25CA, U+2736, U+27E8-27E9, U+FB01-FB02;\n}\n\n@font-face {\n  font-family: 'Martian Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 800;\n  src: url(./fonts/martian-mono/martian-mono-cyrillic-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+301, U+401, U+404, U+406-407, U+40E, U+410-44F, U+451, U+454, U+456-457, U+45E, U+490-491, U+2116;\n}\n\n@font-face {\n  font-family: 'Martian Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 800;\n  src: url(./fonts/martian-mono/martian-mono-cyrillic-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+4AA-4AB, U+4D0-4D1, U+4D6-4D7, U+4F2-4F3, U+20B4;\n}\n\n@font-face {\n  font-family: 'Martian Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 800;\n  src: url(./fonts/martian-mono/martian-mono-latin-ext-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-148, U+14A-14D, U+150-151, U+154-15B, U+15E-17E, U+18F, U+192, U+19D, U+1CD-1CE, U+1E6-1E7, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+323, U+1E0C-1E0D, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20B4, U+20BD, U+A78B-A78C;\n}\n\n@font-face {\n  font-family: 'Martian Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 800;\n  src: url(./fonts/martian-mono/martian-mono-latin-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+2002, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;\n}\n\n@font-face {\n  font-family: 'Martian Mono Variable';\n  font-style: normal;\n  font-display: swap;\n  font-weight: 100 800;\n  src: url(./fonts/martian-mono/martian-mono-extra-wght-normal.woff2) format('woff2-variations');\n  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30B-30C, U+312, U+326-328, U+1EBC-1EBD, U+1ECA-1ECD, U+1EE4-1EE5, U+2003, U+2011, U+2021, U+2030, U+2070, U+2074-2079, U+2080-2089, U+2190, U+2192, U+2248, U+2260;\n}"},
   ],
+  appLink: "'use client'\n\nimport { type ComponentProps, createContext, type ElementType, type ReactNode, use } from 'react'\n\ninterface Links {\n  /** Takes `href` like `a` does. */\n  component: ElementType\n  navigate: (href: string) => void\n}\n\nconst LinkContext = createContext<Links>({ component: 'a', navigate: (href) => location.assign(href) })\n\n/** Put this once around the app, so that every part opens pages with the router and does not reload. */\nexport function LinkProvider({\n  component = 'a',\n  navigate = (href) => location.assign(href),\n  children,\n}: {\n  /** The router's link, such as `next/link`. */\n  component?: ElementType\n  /** For places that are not links, such as a search result. In Next: `router.push`. */\n  navigate?: (href: string) => void\n  children: ReactNode\n}) {\n  return <LinkContext value={{ component, navigate }}>{children}</LinkContext>\n}\n\nexport const useLinks = () => use(LinkContext)\n\n/** Other sites, mail and phone addresses, and places on this page are the browser's job. */\nconst BROWSER = /^(?:[a-z][a-z\\d+.-]*:|\\/\\/|#)/i\n\n/** An `a` that goes through the router when a LinkProvider names one. */\nexport function AppLink(props: ComponentProps<'a'>) {\n  const { component: RouterLink } = useLinks()\n  const plain = !props.href || props.download !== undefined || BROWSER.test(props.href)\n  return plain ? <a {...props} /> : <RouterLink {...props} />\n}\n",
   tailwind: "/* Generated by packages/tokens/build.ts. Change themes.ts instead of this file. */\n@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));\n\n@theme static {\n  --color-*: initial;\n  --color-black: #000;\n  --color-white: #fff;\n  --color-transparent: transparent;\n  --color-current: currentColor;\n  --radius-xs: 0.25rem;\n  --radius-sm: 0.375rem;\n  --radius-md: 0.5rem;\n  --radius-lg: 0.625rem;\n  --radius-xl: 0.8125rem;\n  --radius-2xl: 1.125rem;\n  --spacing: 0.25rem;\n  --font-sans: \"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-display: \"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif;\n  --font-mono: \"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace;\n  --font-weight-display: 620;\n  --text-xs: 0.75rem;\n  --text-xs--line-height: 1.55;\n  --text-xs--letter-spacing: 0.008em;\n  --text-sm: 0.8438rem;\n  --text-sm--line-height: 1.55;\n  --text-sm--letter-spacing: 0.004em;\n  --text-base: 0.9375rem;\n  --text-base--line-height: 1.55;\n  --text-base--letter-spacing: 0em;\n  --text-lg: 1.0625rem;\n  --text-lg--line-height: 1.459;\n  --text-lg--letter-spacing: -0.0047em;\n  --text-xl: 1.3125rem;\n  --text-xl--line-height: 1.379;\n  --text-xl--letter-spacing: -0.0093em;\n  --text-2xl: 1.625rem;\n  --text-2xl--line-height: 1.31;\n  --text-2xl--letter-spacing: -0.0135em;\n  --text-3xl: 2rem;\n  --text-3xl--line-height: 1.243;\n  --text-3xl--letter-spacing: -0.0176em;\n  --text-4xl: clamp(2rem, 1.8043rem + 0.870vw, 2.5rem);\n  --text-4xl--line-height: 1.173;\n  --text-4xl--letter-spacing: -0.022em;\n  --text-5xl: clamp(2.1038rem, 1.7164rem + 1.722vw, 3.0938rem);\n  --text-5xl--line-height: 1.1;\n  --text-5xl--letter-spacing: -0.0268em;\n  --text-6xl: clamp(2.2294rem, 1.5977rem + 2.808vw, 3.8438rem);\n  --text-6xl--line-height: 1.02;\n  --text-6xl--letter-spacing: -0.032em;\n  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);\n  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);\n}\n\n/* Inline, so a theme set on any element reaches everything inside it. */\n@theme inline {\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-sunken: var(--sunken);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-primary: var(--primary);\n  --color-primary-hover: var(--primary-hover);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-hover: var(--secondary-hover);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-border: var(--border);\n  --color-border-strong: var(--border-strong);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n  --color-selection: var(--selection);\n  --color-brand: var(--brand);\n  --color-brand-hover: var(--brand-hover);\n  --color-brand-foreground: var(--brand-foreground);\n  --color-brand-text: var(--brand-text);\n  --color-brand-soft: var(--brand-soft);\n  --color-brand-soft-hover: var(--brand-soft-hover);\n  --color-brand-line: var(--brand-line);\n  --color-active: var(--active);\n  --color-active-foreground: var(--active-foreground);\n  --color-success: var(--success);\n  --color-success-hover: var(--success-hover);\n  --color-success-foreground: var(--success-foreground);\n  --color-success-text: var(--success-text);\n  --color-success-soft: var(--success-soft);\n  --color-success-line: var(--success-line);\n  --color-warning: var(--warning);\n  --color-warning-hover: var(--warning-hover);\n  --color-warning-foreground: var(--warning-foreground);\n  --color-warning-text: var(--warning-text);\n  --color-warning-soft: var(--warning-soft);\n  --color-warning-line: var(--warning-line);\n  --color-destructive: var(--destructive);\n  --color-destructive-hover: var(--destructive-hover);\n  --color-destructive-foreground: var(--destructive-foreground);\n  --color-destructive-text: var(--destructive-text);\n  --color-destructive-soft: var(--destructive-soft);\n  --color-destructive-line: var(--destructive-line);\n  --color-info: var(--info);\n  --color-info-hover: var(--info-hover);\n  --color-info-foreground: var(--info-foreground);\n  --color-info-text: var(--info-text);\n  --color-info-soft: var(--info-soft);\n  --color-info-line: var(--info-line);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-sidebar: var(--sidebar);\n  --color-sidebar-foreground: var(--sidebar-foreground);\n  --color-sidebar-primary: var(--sidebar-primary);\n  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);\n  --color-sidebar-accent: var(--sidebar-accent);\n  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);\n  --color-sidebar-border: var(--sidebar-border);\n  --color-sidebar-ring: var(--sidebar-ring);\n  --color-panel: var(--panel);\n  --color-overlay: var(--overlay);\n  --shadow-xs: var(--elevation-xs);\n  --shadow-sm: var(--elevation-sm);\n  --shadow-md: var(--elevation-md);\n  --shadow-lg: var(--elevation-lg);\n  --shadow-panel: var(--elevation-panel);\n  --spacing-control-xs: var(--control-xs);\n  --spacing-control-sm: var(--control-sm);\n  --spacing-control-md: var(--control-md);\n  --spacing-control-lg: var(--control-lg);\n}\n",
   base: "/*\n * Keyline base layer. Import after Tailwind and a theme:\n *\n *   @import \"tailwindcss\";\n *   @import \"./keyline/theme.css\";\n *   @import \"./keyline/tailwind.css\";\n *   @import \"./keyline/base.css\";\n */\n\n@layer base {\n  *,\n  ::before,\n  ::after {\n    border-color: var(--border);\n  }\n\n  html {\n    -webkit-text-size-adjust: 100%;\n    -webkit-tap-highlight-color: transparent;\n  }\n\n  body {\n    background: var(--background);\n    color: var(--foreground);\n    font-family: var(--font-sans);\n    font-size: var(--text-base);\n    line-height: var(--text-base--line-height);\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n    font-synthesis: none;\n  }\n\n  /* Popups must sit above page content without z-index fights. */\n  #root,\n  [data-app-root] {\n    isolation: isolate;\n  }\n\n  h1,\n  h2,\n  h3,\n  h4 {\n    text-wrap: balance;\n  }\n\n  p,\n  li,\n  figcaption {\n    text-wrap: pretty;\n  }\n\n  ::selection {\n    background: var(--selection);\n    color: var(--foreground);\n  }\n\n  :focus-visible {\n    outline: 2px solid var(--ring);\n    outline-offset: 2px;\n  }\n\n  button,\n  [role=\"button\"],\n  summary,\n  label[for] {\n    cursor: pointer;\n  }\n\n  :disabled,\n  [data-disabled] {\n    cursor: not-allowed;\n  }\n\n  /* iOS zooms into inputs under 16px. */\n  @media (pointer: coarse) {\n    input,\n    select,\n    textarea {\n      font-size: max(1rem, 16px);\n    }\n  }\n}\n\n/* Large headlines. Use with text-3xl and up. */\n@utility type-display {\n  font-family: var(--font-display);\n  font-weight: var(--font-weight-display);\n}\n\n/* Durations. Named by what moves, so pace can change per theme. */\n@utility duration-press {\n  --tw-duration: var(--duration-press);\n  transition-duration: var(--duration-press);\n}\n@utility duration-quick {\n  --tw-duration: var(--duration-quick);\n  transition-duration: var(--duration-quick);\n}\n@utility duration-base {\n  --tw-duration: var(--duration-base);\n  transition-duration: var(--duration-base);\n}\n@utility duration-panel {\n  --tw-duration: var(--duration-panel);\n  transition-duration: var(--duration-panel);\n}\n@utility duration-drawer {\n  --tw-duration: var(--duration-drawer);\n  transition-duration: var(--duration-drawer);\n}\n\n/*\n * Anything clickable gives way slightly when pressed.\n * Media queries only set variables here, because the shadcn CLI moves nested rules around on install.\n */\n@utility pressable {\n  --press-scale: 0.97;\n  transition-property: scale, background-color, border-color, color, box-shadow, opacity;\n  transition-duration: var(--duration-press);\n  transition-timing-function: var(--ease-out);\n  @media (prefers-reduced-motion: reduce) {\n    --press-scale: 1;\n  }\n  &:active:not(:disabled, [data-disabled], [aria-busy=\"true\"]) {\n    scale: var(--press-scale);\n  }\n}\n\n/* Grows the touch area to 44px without changing how the control looks. */\n@utility hit-area {\n  --hit-min: 0px;\n  position: relative;\n  @media (pointer: coarse) {\n    --hit-min: 44px;\n  }\n  &::after {\n    content: \"\";\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    width: 100%;\n    height: 100%;\n    min-width: var(--hit-min);\n    min-height: var(--hit-min);\n    translate: -50% -50%;\n  }\n}\n\n/* A faint inner edge so pictures never melt into the page. */\n@utility image-edge {\n  outline: 1px solid oklch(0 0 0 / 0.1); /* design-ok: must show on any picture */\n  outline-offset: -1px;\n  &:where(.dark, .dark *) {\n    outline-color: oklch(1 0 0 / 0.1); /* design-ok: same, on dark */\n  }\n}\n\n/* Inner corners that stay parallel to the outer ones: rounded-inner-2 inside p-2. */\n@utility rounded-inner-* {\n  border-radius: max(2px, calc(var(--outer-radius, var(--radius-xl)) - var(--spacing) * --value(number)));\n}\n\n/* A panel drawn the way the theme draws panels: line, lift or fill. */\n@utility panel {\n  background: var(--panel);\n  color: var(--card-foreground);\n  box-shadow: var(--elevation-panel);\n  border-radius: var(--radius-xl);\n}\n\n@utility no-scrollbar {\n  scrollbar-width: none;\n  &::-webkit-scrollbar {\n    display: none;\n  }\n}\n\n/* Content fades where it can still scroll. */\n@utility fade-x {\n  mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);\n}\n@utility fade-y {\n  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);\n}\n\n/* Theme switches should snap. Add this class to <html> for one frame while changing theme. */\n.theme-switching,\n.theme-switching *,\n.theme-switching *::before,\n.theme-switching *::after {\n  transition: none !important;\n}\n",
   plainBase: "@layer base {\n  *,\n  ::before,\n  ::after {\n    border-color: var(--border);\n  }\n\n  html {\n    -webkit-text-size-adjust: 100%;\n    -webkit-tap-highlight-color: transparent;\n  }\n\n  body {\n    background: var(--background);\n    color: var(--foreground);\n    font-family: var(--font-sans);\n    font-size: var(--text-base);\n    line-height: var(--text-base--line-height);\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n    font-synthesis: none;\n  }\n\n  /* Popups must sit above page content without z-index fights. */\n  #root,\n  [data-app-root] {\n    isolation: isolate;\n  }\n\n  h1,\n  h2,\n  h3,\n  h4 {\n    text-wrap: balance;\n  }\n\n  p,\n  li,\n  figcaption {\n    text-wrap: pretty;\n  }\n\n  ::selection {\n    background: var(--selection);\n    color: var(--foreground);\n  }\n\n  :focus-visible {\n    outline: 2px solid var(--ring);\n    outline-offset: 2px;\n  }\n\n  button,\n  [role=\"button\"],\n  summary,\n  label[for] {\n    cursor: pointer;\n  }\n\n  :disabled,\n  [data-disabled] {\n    cursor: not-allowed;\n  }\n\n  /* iOS zooms into inputs under 16px. */\n  @media (pointer: coarse) {\n    input,\n    select,\n    textarea {\n      font-size: max(1rem, 16px);\n    }\n  }\n}\n\n/* Theme switches should snap. Add this class to <html> for one frame while changing theme. */\n.theme-switching,\n.theme-switching *,\n.theme-switching *::before,\n.theme-switching *::after {\n  transition: none !important;\n}\n",
