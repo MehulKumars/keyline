@@ -29,7 +29,7 @@ export function BarChart({ stacked, ...props }: XyChartProps & { stacked?: boole
             stackId={stacked ? 'all' : undefined}
             fill={chartColor(i)}
             // A line of background keeps stacked pieces apart.
-            stroke={stacked ? 'var(--background)' : undefined}
+            stroke={stacked ? 'var(--surface)' : undefined}
             strokeWidth={stacked ? 1 : 0}
             radius={!stacked || i === series.length - 1 ? [4, 4, 0, 0] : 0}
             maxBarSize={36}

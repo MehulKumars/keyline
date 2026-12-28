@@ -25,7 +25,7 @@ export function TabsList({
           'no-scrollbar relative isolate flex max-w-full overflow-x-auto',
           variant === 'underline'
             ? 'gap-1 shadow-[inset_0_-1px_0_var(--border)]'
-            : 'h-control-md w-fit gap-0.5 rounded-md bg-muted p-[0.1875rem] pointer-coarse:h-auto',
+            : 'h-control-md w-fit gap-0.5 rounded-md bg-accent p-[0.1875rem] dark:bg-muted pointer-coarse:h-auto',
           className,
         )}
         {...props}

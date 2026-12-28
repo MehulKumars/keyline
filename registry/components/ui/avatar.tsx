@@ -92,7 +92,7 @@ export function AvatarGroup({
         {rest > 0 && (
           <span
             className={cn(
-              'inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground tabular-nums',
+              'inline-flex shrink-0 items-center justify-center rounded-full bg-accent font-medium text-muted-foreground tabular-nums',
               SIZE[size],
               'w-auto min-w-8 px-1.5',
               size === 'xs' && 'min-w-6',

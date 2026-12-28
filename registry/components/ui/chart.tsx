@@ -145,7 +145,13 @@ export function ChartContainer({
 }: ChartContainerProps) {
   const empty = table.rows.length === 0
   return (
-    <figure data-slot="chart" aria-label={label} className={cn('grid w-full min-w-0 gap-3', className)}>
+    <figure data-slot="chart" aria-label={label} className={cn(
+        'grid w-full min-w-0 gap-3',
+        // Lines that keep shapes apart are drawn in the colour of what the chart lies on.
+        '[--surface:var(--background)] in-[.panel]:[--surface:var(--panel)] in-[.bg-popover]:[--surface:var(--popover)]',
+        className,
+      )}
+    >
       {empty ? (
         <div
           style={{ height }}

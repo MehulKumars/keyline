@@ -15,7 +15,8 @@ export function Table({
       data-slot="table-container"
       className={cn(
         // The sticky header hides rows under it, so it needs the colour of what the table lies on.
-        'relative w-full min-w-0 overflow-auto in-[.panel]:[--table-surface:var(--panel)]',
+        'relative w-full min-w-0 overflow-auto',
+        '[--surface:var(--background)] in-[.panel]:[--surface:var(--panel)] in-[.bg-popover]:[--surface:var(--popover)]',
         containerClassName,
       )}
     >
@@ -83,7 +84,7 @@ export function TableHead({ className, numeric, scope = 'col', ...props }: Compo
       scope={scope}
       className={cn(
         'h-10 whitespace-nowrap border-border border-b px-3 text-left align-middle font-medium text-muted-foreground',
-        scope === 'col' && 'sticky top-0 z-10 bg-(--table-surface,var(--background))',
+        scope === 'col' && 'sticky top-0 z-10 bg-(--surface)',
         numeric && 'text-right tabular-nums',
         className,
       )}

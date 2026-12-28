@@ -19,7 +19,7 @@ const show = new Intl.DateTimeFormat('en-GB', {
 })
 const number = new Intl.NumberFormat('en')
 /* One hue from faint to full: more means darker (lighter in dark mode). */
-const LEVEL = ['bg-muted', 'bg-chart-1/30', 'bg-chart-1/55', 'bg-chart-1/80', 'bg-chart-1']
+const LEVEL = ['bg-secondary-hover', 'bg-chart-1/30', 'bg-chart-1/55', 'bg-chart-1/80', 'bg-chart-1']
 
 /** Activity by day, laid out as weeks, starting on Monday. */
 export function Heatmap({ label, data, unit, className }: HeatmapProps) {

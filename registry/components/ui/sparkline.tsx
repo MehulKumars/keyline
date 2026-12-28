@@ -36,7 +36,11 @@ export function Sparkline({
       data-slot="sparkline"
       role="img"
       aria-label={spoken}
-      className={cn('relative block h-8 w-28 text-chart-1', className)}
+      className={cn(
+        'relative block h-8 w-28 text-chart-1',
+        '[--surface:var(--background)] in-[.panel]:[--surface:var(--panel)] in-[.bg-popover]:[--surface:var(--popover)]',
+        className,
+      )}
       onPointerMove={(e) => {
         const box = e.currentTarget.getBoundingClientRect()
         const i = Math.round(((e.clientX - box.left) / (box.width || 1)) * (data.length - 1))
@@ -66,7 +70,7 @@ export function Sparkline({
         <>
           <span
             aria-hidden
-            className="absolute size-2 -translate-1/2 rounded-full bg-current ring-2 ring-background"
+            className="absolute size-2 -translate-1/2 rounded-full bg-current ring-(color:--surface) ring-2"
             style={{ left: `${x(at)}%`, top: `${y(point)}%` }}
           />
           <span

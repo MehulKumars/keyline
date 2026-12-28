@@ -101,9 +101,9 @@ export function DataTable<T>({
   }
 
   // On a phone the checkbox and first column stay put while the rest scrolls under them.
-  const pinBox = 'max-sm:sticky max-sm:left-0 max-sm:z-[11] bg-(--table-surface,var(--background))'
+  const pinBox = 'max-sm:sticky max-sm:left-0 max-sm:z-[11] bg-(--surface)'
   const pinFirst = cn(
-    'max-sm:sticky max-sm:z-[11] max-sm:min-w-36 max-sm:max-w-44 max-sm:border-r bg-(--table-surface,var(--background))',
+    'max-sm:sticky max-sm:z-[11] max-sm:min-w-36 max-sm:max-w-44 max-sm:border-r bg-(--surface)',
     selectable ? 'max-sm:left-11' : 'max-sm:left-0',
   )
   const total = visible.length + (selectable ? 1 : 0)
