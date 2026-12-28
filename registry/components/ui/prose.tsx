@@ -27,7 +27,7 @@ const HEADINGS = [
 const LISTS = [
   '[&>:is(ul,ol)>li+li]:mt-(--q) [&_li_li+li]:mt-(--q)',
   '[&>ul]:list-disc [&>ol]:list-decimal [&>:is(ul,ol)]:pl-[1.5em] [&_li>ul]:list-disc [&_li>ol]:list-[lower-alpha] [&_li>:is(ul,ol)]:mt-(--q) [&_li>:is(ul,ol)]:pl-[1.4em]',
-  '[&>:is(ul,ol)>li]:pl-[0.25em] [&_li]:marker:text-muted-foreground [&_li>p+p]:mt-[calc(var(--q)*2)]',
+  '[&>:is(ul,ol)>li]:pl-[0.25em] [&_li]:marker:text-muted-foreground [&_li]:marker:[font-variant-numeric:normal] [&_li>p+p]:mt-[calc(var(--q)*2)]',
   '[&>.contains-task-list]:list-none [&>.contains-task-list]:pl-0 [&_.task-list-item>input]:mr-[0.6em] [&_.task-list-item>input]:accent-(--brand)',
   '[&>dl>dt]:font-semibold [&>dl>dd+dt]:mt-[calc(var(--q)*2)] [&>dl>dd]:text-muted-foreground',
 ]
@@ -43,7 +43,7 @@ const INLINE = [
 const BLOCKS = [
   // Quoting a source: held by a line, at body size. A quote in a <figure> is a pull quote and gets the headline face.
   '[&>blockquote]:border-brand-line [&>blockquote]:border-l-2 [&>blockquote]:pl-[1.1em] [&>blockquote>*+*]:mt-[calc(var(--q)*2)]',
-  '[&>figure>blockquote]:type-display [&>figure>blockquote]:text-(length:--h2) [&>figure>blockquote]:leading-[round(up,1.2em,var(--q))]',
+  '[&>figure>blockquote]:type-display [&>figure>blockquote]:text-balance [&>figure>blockquote]:text-brand-text [&>figure>blockquote]:text-(length:--h2) [&>figure>blockquote]:leading-[round(up,1.2em,var(--q))]',
   '[&>pre]:overflow-x-auto [&>pre]:rounded-lg [&>pre]:border [&>pre]:border-border [&>pre]:bg-sunken [&>pre]:px-4 [&>pre]:py-[calc(var(--q)*2)] [&>pre]:font-mono [&>pre]:text-sm [&>pre]:leading-[round(up,1.5em,calc(var(--line)/8))]',
   '[&>figure>:is(img,video,picture)]:w-full [&>figure>:is(img,video)]:rounded-lg [&>figure>:is(img,video)]:image-edge [&>p>img]:rounded-lg',
   '[&>figure:not([data-slot])>figcaption]:mt-[calc(var(--q)*2)] [&>figure:not([data-slot])>figcaption]:text-muted-foreground [&>figure:not([data-slot])>figcaption]:text-sm [&>figure:not([data-slot])>figcaption]:leading-[calc(var(--q)*3)]',

@@ -47,7 +47,7 @@ export function ArticleHeader({
     <header data-slot="article-header" className={cn('grid gap-10 lg:gap-14', className)} {...props}>
       <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end">
         <div>
-          <h1 className="wrap-break-word type-display max-w-[18ch] text-5xl">{title}</h1>
+          <h1 className="wrap-break-word type-display max-w-[20ch] text-5xl">{title}</h1>
           {summary && <p className="mt-5 max-w-[46ch] text-muted-foreground text-xl">{summary}</p>}
         </div>
         <div className="text-sm">

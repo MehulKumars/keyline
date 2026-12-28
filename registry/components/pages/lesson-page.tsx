@@ -50,14 +50,14 @@ const questions: ExerciseQuestion[] = [
   {
     id: 'same',
     kind: 'choice',
-    question: '“plum” and “fig” both land on shelf 3. You ask for “fig”. What happens?',
+    question: '“plum” and “fig” both land on shelf 6. You ask for “fig”. What happens?',
     options: [
       {
         id: 'lost',
         label: 'You get plum, because it was there first',
         why: 'The shelf keeps the whole word next to its value, so it can tell them apart.',
       },
-      { id: 'walk', label: 'It goes to shelf 3 and compares the words there' },
+      { id: 'walk', label: 'It goes to shelf 6 and compares the words there' },
       {
         id: 'all',
         label: 'It looks through all eight shelves',
@@ -118,16 +118,16 @@ function Shelves() {
           <FieldLabel>A word to store</FieldLabel>
           <Input value={word} maxLength={14} onChange={(e) => setWord(e.target.value)} autoComplete="off" />
         </Field>
-        <Button type="submit" variant="secondary" disabled={!clean || known}>
+        <Button type="submit" variant="outline" disabled={!clean || known}>
           Put it on its shelf
         </Button>
       </form>
-      <ol className="mt-5 grid gap-1 text-sm" start={0}>
+      <ol className="mt-5 divide-y border-t text-sm" start={0}>
         {Array.from({ length: SHELVES }, (_, n) => (
           <li
             key={n}
             className={cn(
-              'flex min-h-9 items-center gap-3 rounded-sm bg-muted px-3 transition-colors duration-quick',
+              'flex min-h-9 items-center gap-3 px-3 transition-colors duration-quick',
               n === target && 'bg-brand-soft',
             )}
           >
