@@ -719,6 +719,9 @@
     top: 0;
     background: var(--background);
   }
+  :where(.k-panel .k-table thead th) {
+    background: var(--panel);
+  }
   :where(.k-table tbody tr:last-child > *) {
     border-bottom-width: 0;
   }
@@ -905,6 +908,10 @@
     position: absolute;
     top: calc(var(--spacing) * 4);
     right: calc(var(--spacing) * 4);
+  }
+  /* The form around it takes no row of its own. */
+  :where(.k-dialog > form:has(> [data-close]:only-child)) {
+    display: contents;
   }
   :where(.k-dialog [data-close]:hover) {
     --k-ink: var(--foreground);
