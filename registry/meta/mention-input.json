@@ -1,0 +1,17 @@
+{
+  "name": "mention-input",
+  "title": "Mention input",
+  "kind": "ui",
+  "group": "Writing",
+  "summary": "A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.",
+  "useWhen": [
+    "Comments, chat and task text where someone should be told",
+    "Linking to an issue, order or file while typing"
+  ],
+  "avoidWhen": ["Choosing from a list is the whole job: use Combobox", "Nobody is named: use Textarea"],
+  "rules": [
+    "Give it an aria-label or a Label",
+    "Send the ids from the second argument of onValueChange, not names read from the text"
+  ],
+  "keywords": ["mention", "tag people", "at", "hash", "autocomplete", "suggest", "typeahead"]
+}

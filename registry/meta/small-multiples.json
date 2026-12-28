@@ -1,0 +1,10 @@
+{
+  "name": "small-multiples",
+  "title": "Small multiples",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "The same little line for many names on one scale, with one in colour.",
+  "useWhen": ["More than five series", "Showing how one differs from the rest"],
+  "avoidWhen": ["Up to five lines that do not tangle: use Line chart", "Exact values: use Table"],
+  "keywords": ["trellis", "facets", "panels", "grid of charts", "compare"]
+}

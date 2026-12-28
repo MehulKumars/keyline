@@ -1,0 +1,23 @@
+{
+  "name": "resizable-panels",
+  "title": "Resizable panels",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.",
+  "useWhen": [
+    "Tools people keep open for hours: an editor beside a preview, a list beside its detail",
+    "Output below code, as a vertical split"
+  ],
+  "avoidWhen": [
+    "A page to read or a form: give it one good width",
+    "Phones: show one panel at a time",
+    "The navigation of an app: use Sidebar"
+  ],
+  "rules": [
+    "The parent needs a height",
+    "Name what the handle changes in label",
+    "Give storageKey, or people set the size again every day"
+  ],
+  "keywords": ["split", "splitter", "resize", "pane", "divider", "gutter", "layout"],
+  "looks": { "*": "primer dark" }
+}

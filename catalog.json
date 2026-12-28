@@ -478,6 +478,47 @@
       ]
     },
     {
+      "name": "bar-list",
+      "title": "Bar list",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Names ranked by an amount, with the rest added up in one row.",
+      "useWhen": [
+        "Top pages, sources, products or places",
+        "Long names that would not fit under a column"
+      ],
+      "avoidWhen": [
+        "Change over time: use Line chart",
+        "Parts of one whole: use Donut chart"
+      ],
+      "rules": [
+        "Set limit when the tail is long, so the total stays honest"
+      ],
+      "keywords": [
+        "ranking",
+        "top",
+        "leaderboard",
+        "horizontal bar",
+        "sources"
+      ],
+      "source": "registry/components/ui/bar-list.tsx",
+      "demo": "registry/demos/bar-list.tsx",
+      "demos": [
+        "BakerySales",
+        "PagesAsLinks",
+        "NothingYet"
+      ],
+      "exports": [
+        "BarList"
+      ],
+      "props": "BarList: label, items: {name, value, href?}[], unit, limit?, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "kind": "ui",
@@ -527,6 +568,84 @@
       ]
     },
     {
+      "name": "chart-card",
+      "title": "Chart card",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "A chart with the sentence it proves, a legend and a switch to the plain numbers.",
+      "useWhen": [
+        "Any chart on a report or dashboard that others will read"
+      ],
+      "avoidWhen": [
+        "A single figure: use Stat",
+        "A chart inside a card already: use the chart alone"
+      ],
+      "rules": [
+        "The title says the finding, the description says what is measured"
+      ],
+      "keywords": [
+        "report",
+        "figure",
+        "panel",
+        "table view",
+        "dashboard"
+      ],
+      "source": "registry/components/ui/chart-card.tsx",
+      "demo": "registry/demos/chart-card.tsx",
+      "demos": [
+        "WaterUse",
+        "LoadingNewNumbers"
+      ],
+      "exports": [
+        "ChartCard"
+      ],
+      "props": "ChartCard: title, description, table: {head: string[], rows}, legend?: {name, color}[], source?, loading?, as?: 'h2'|'h3'|'h4'",
+      "needs": [
+        "card",
+        "cn",
+        "table",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "cohort-table",
+      "title": "Cohort table",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Who came back, by when they joined, coloured by share.",
+      "useWhen": [
+        "Retention of customers or readers over months"
+      ],
+      "avoidWhen": [
+        "One group only: use Line chart",
+        "Activity per day: use Heatmap"
+      ],
+      "rules": [
+        "Leave out periods that are not over yet"
+      ],
+      "keywords": [
+        "retention",
+        "churn",
+        "triangle",
+        "returning"
+      ],
+      "source": "registry/components/ui/cohort-table.tsx",
+      "demo": "registry/demos/cohort-table.tsx",
+      "demos": [
+        "VegetableBoxes"
+      ],
+      "exports": [
+        "CohortTable"
+      ],
+      "props": "CohortTable: label, cohorts: {name, size, kept: number[]}[], period, unit",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "donut-chart",
       "title": "Donut chart",
       "kind": "ui",
@@ -561,6 +680,45 @@
       "packages": [
         "recharts"
       ]
+    },
+    {
+      "name": "funnel",
+      "title": "Funnel",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Steps people go through, with the loss between them said in words.",
+      "useWhen": [
+        "Checkout, sign-up or hiring, where people drop out"
+      ],
+      "avoidWhen": [
+        "Steps that can be done in any order: use Bar list",
+        "Progress of one person: use Stepper"
+      ],
+      "rules": [
+        "Say why people stopped in lost when it is known"
+      ],
+      "keywords": [
+        "conversion",
+        "drop-off",
+        "steps",
+        "checkout",
+        "signup"
+      ],
+      "source": "registry/components/ui/funnel.tsx",
+      "demo": "registry/demos/funnel.tsx",
+      "demos": [
+        "BikeRental",
+        "NothingYet"
+      ],
+      "exports": [
+        "Funnel"
+      ],
+      "props": "Funnel: label, steps: {name, value, lost?, reached?}[], unit, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "heatmap",
@@ -632,6 +790,158 @@
       ]
     },
     {
+      "name": "range-chart",
+      "title": "Range chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "The usual range as a band, with today's line on top.",
+      "useWhen": [
+        "Is today normal: load, sales, sleep, power use"
+      ],
+      "avoidWhen": [
+        "No history to build a range from: use Line chart",
+        "One figure with a limit: use Meter"
+      ],
+      "rules": [
+        "Say on the page how the usual range is worked out"
+      ],
+      "keywords": [
+        "band",
+        "typical",
+        "baseline",
+        "anomaly",
+        "confidence",
+        "percentile"
+      ],
+      "source": "registry/components/ui/range-chart.tsx",
+      "demo": "registry/demos/range-chart.tsx",
+      "demos": [
+        "CanteenQueue",
+        "WeekOfSleep"
+      ],
+      "exports": [
+        "RangeChart"
+      ],
+      "props": "RangeChart: label, data: {x, low, high, value?}[], current?, usual?, format?, height?",
+      "needs": [
+        "chart-base"
+      ],
+      "packages": []
+    },
+    {
+      "name": "ring",
+      "title": "Ring",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "One share of one whole, with the figure inside.",
+      "useWhen": [
+        "One goal or stock where the share is the news"
+      ],
+      "avoidWhen": [
+        "Three or more parts: use Donut chart",
+        "In a row or a list: use Meter",
+        "A task that is running: use Progress"
+      ],
+      "keywords": [
+        "circle",
+        "gauge",
+        "percent",
+        "goal",
+        "radial"
+      ],
+      "source": "registry/components/ui/ring.tsx",
+      "demo": "registry/demos/ring.tsx",
+      "demos": [
+        "SeatsSold",
+        "AlmostThere"
+      ],
+      "exports": [
+        "Ring"
+      ],
+      "props": "Ring: label, value, total, name, restName, format?, size?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "scatter-chart",
+      "title": "Scatter chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "One dot per thing on two measures, with the few that matter named.",
+      "useWhen": [
+        "Whether two numbers go together",
+        "Finding the ones that do not follow the rest"
+      ],
+      "avoidWhen": [
+        "One of the two is time: use Line chart",
+        "Fewer than about eight points: use Table"
+      ],
+      "rules": [
+        "Three groups at most",
+        "Name two or three points, never all"
+      ],
+      "keywords": [
+        "correlation",
+        "dots",
+        "outlier",
+        "xy",
+        "bubble"
+      ],
+      "source": "registry/components/ui/scatter-chart.tsx",
+      "demo": "registry/demos/scatter-chart.tsx",
+      "demos": [
+        "CoffeePrices"
+      ],
+      "exports": [
+        "ScatterChart"
+      ],
+      "props": "ScatterChart: label, points: {name, x, y, group?}[], xLabel, yLabel, named?: string[], formatX?, formatY?, height?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "small-multiples",
+      "title": "Small multiples",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "The same little line for many names on one scale, with one in colour.",
+      "useWhen": [
+        "More than five series",
+        "Showing how one differs from the rest"
+      ],
+      "avoidWhen": [
+        "Up to five lines that do not tangle: use Line chart",
+        "Exact values: use Table"
+      ],
+      "keywords": [
+        "trellis",
+        "facets",
+        "panels",
+        "grid of charts",
+        "compare"
+      ],
+      "source": "registry/components/ui/small-multiples.tsx",
+      "demo": "registry/demos/small-multiples.tsx",
+      "demos": [
+        "CoffeeCarts"
+      ],
+      "exports": [
+        "SmallMultiples"
+      ],
+      "props": "SmallMultiples: label, x: string[], series: {name, data: number[]}[], highlight?, format?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "sparkline",
       "title": "Sparkline",
       "kind": "ui",
@@ -660,6 +970,49 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "timeline-chart",
+      "title": "Timeline chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Spans on lanes, with zoom, for jobs that overlap and projects over weeks.",
+      "useWhen": [
+        "Which job blocked which",
+        "A plan with several people or teams"
+      ],
+      "avoidWhen": [
+        "Events without a length: use Timeline",
+        "Only totals matter: use Bar list"
+      ],
+      "keywords": [
+        "gantt",
+        "schedule",
+        "lanes",
+        "trace",
+        "jobs",
+        "roadmap",
+        "project plan"
+      ],
+      "source": "registry/components/ui/timeline-chart.tsx",
+      "demo": "registry/demos/timeline-chart.tsx",
+      "demos": [
+        "KitchenRefit",
+        "BuildJobs"
+      ],
+      "exports": [
+        "TimelineChart"
+      ],
+      "props": "TimelineChart: label, spans: {name, lane, start, end, state?: 'done'|'planned'|'failed'}[], formatTime, formatLength, tick, now?: {at, name}",
+      "needs": [
+        "button",
+        "chart-base",
+        "cn",
+        "use-box"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "data-table",
@@ -949,6 +1302,420 @@
       "props": "Tree: items: {id, name}[], label, defaultExpanded?: string[], selected?, defaultSelected?, onSelect?",
       "needs": [
         "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "build-steps",
+      "title": "Build steps",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "The steps of one run with their times and folded output. The step that failed is open and can be retried.",
+      "useWhen": [
+        "A build, deploy, import or any job that runs in a known order",
+        "Finding out which step failed and what it printed"
+      ],
+      "avoidWhen": [
+        "Steps a person fills in: use Stepper",
+        "One long output: use Log viewer",
+        "One task with a share done: use Progress"
+      ],
+      "rules": [
+        "Say in note what failed in one sentence, the output is the proof",
+        "Offer retry only where running it again is safe"
+      ],
+      "keywords": [
+        "ci",
+        "pipeline",
+        "deploy",
+        "job",
+        "workflow",
+        "run",
+        "retry",
+        "actions"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "StillRunning": "chalkline"
+      },
+      "source": "registry/components/ui/build-steps.tsx",
+      "demo": "registry/demos/build-steps.tsx",
+      "demos": [
+        "OneFailed",
+        "StillRunning"
+      ],
+      "exports": [
+        "duration",
+        "BuildSteps"
+      ],
+      "props": "BuildSteps: steps: {id, name, state: 'waiting'|'running'|'done'|'failed'|'skipped', seconds?, output?, note?}[], onRetry?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "file-tree-diff",
+      "title": "Changed files",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "The files a change touches, in their folders, with lines added and removed and which ones were viewed.",
+      "useWhen": [
+        "Beside a diff in a code review",
+        "Showing what a generator or an assistant changed before it is accepted"
+      ],
+      "avoidWhen": [
+        "Browsing a whole project: use Tree",
+        "Choosing files to move or delete: use File browser"
+      ],
+      "rules": [
+        "Give paths from the root of the project, the folders are worked out",
+        "Count real lines, both numbers can be zero for a file that only moved"
+      ],
+      "keywords": [
+        "diff",
+        "pull request",
+        "review",
+        "git",
+        "commit",
+        "patch",
+        "changes"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "SmallChange": "chalkline"
+      },
+      "source": "registry/components/ui/file-tree-diff.tsx",
+      "demo": "registry/demos/file-tree-diff.tsx",
+      "demos": [
+        "PullRequest",
+        "SmallChange",
+        "NothingChanged"
+      ],
+      "exports": [
+        "FileTreeDiff"
+      ],
+      "props": "FileTreeDiff: files: {path, change: 'added'|'changed'|'removed'|'moved', added, removed, from?, viewed?}[], value?, defaultValue?, onValueChange?, label?",
+      "needs": [
+        "cn",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "install-command",
+      "title": "Install command",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.",
+      "useWhen": [
+        "The way to install a package, on its site or in its docs",
+        "The same step for several systems, such as Homebrew, apt and Docker"
+      ],
+      "avoidWhen": [
+        "Several commands with what they print: use Terminal",
+        "Source in several languages: use Code block in Tabs"
+      ],
+      "rules": [
+        "Test every command you list before you publish it",
+        "Use another storageKey for tabs that are not package managers"
+      ],
+      "keywords": [
+        "npm",
+        "pnpm",
+        "yarn",
+        "bun",
+        "package manager",
+        "install",
+        "copy",
+        "homebrew"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "Systems": "primer dark"
+      },
+      "source": "registry/components/ui/install-command.tsx",
+      "demo": "registry/demos/install-command.tsx",
+      "demos": [
+        "Package",
+        "Systems",
+        "OneTool"
+      ],
+      "exports": [
+        "InstallCommand"
+      ],
+      "props": "InstallCommand: package?, dev?, commands?, storageKey?",
+      "needs": [
+        "cn",
+        "copy-button",
+        "tabs"
+      ],
+      "packages": []
+    },
+    {
+      "name": "json-view",
+      "title": "JSON view",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.",
+      "useWhen": [
+        "Looking into an API answer, a webhook or a saved state",
+        "Data whose shape is not known before"
+      ],
+      "avoidWhen": [
+        "Data the person should edit: use a real editor",
+        "A few known facts: use Description list",
+        "A short example in docs: use Code block"
+      ],
+      "rules": [
+        "Give name what a developer would call the variable, copied paths start with it",
+        "Leave out secrets before you pass the value"
+      ],
+      "keywords": [
+        "json",
+        "object",
+        "inspector",
+        "payload",
+        "webhook",
+        "tree",
+        "response"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "LargeAnswer": "chalkline"
+      },
+      "source": "registry/components/ui/json-view.tsx",
+      "demo": "registry/demos/json-view.tsx",
+      "demos": [
+        "Webhook",
+        "LargeAnswer",
+        "Small"
+      ],
+      "exports": [
+        "jsonPath",
+        "JsonView"
+      ],
+      "props": "JsonView: value, name?, defaultDepth?, searchable?",
+      "needs": [
+        "cn",
+        "copy-button",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "key-values",
+      "title": "Key values",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.",
+      "useWhen": [
+        "Environment variables and secrets of a service",
+        "Headers or query parameters of a request"
+      ],
+      "avoidWhen": [
+        "Showing facts nobody edits: use Description list",
+        "Known settings: give each its own Field"
+      ],
+      "rules": [
+        "Run checkKeyValues before saving and keep the save button near the list",
+        "Secrets that were saved before should come back as an empty value with a word about it, not in full"
+      ],
+      "keywords": [
+        "env",
+        "environment variables",
+        "secrets",
+        "headers",
+        "dotenv",
+        "pairs",
+        "config"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "Problems": "chalkline"
+      },
+      "source": "registry/components/ui/key-values.tsx",
+      "demo": "registry/demos/key-values.tsx",
+      "demos": [
+        "Production",
+        "Problems",
+        "NothingYet"
+      ],
+      "exports": [
+        "parseEnv",
+        "checkKeyValues",
+        "KeyValues"
+      ],
+      "props": "KeyValues: label, value: {id, name, value}[], onValueChange, disabled?",
+      "needs": [
+        "button",
+        "cn",
+        "input",
+        "input-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "title": "Log viewer",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.",
+      "useWhen": [
+        "The output of a server, a job or a device, still running or finished",
+        "Finding the one error in a long file"
+      ],
+      "avoidWhen": [
+        "A few lines from one command: use Terminal",
+        "Records to sort and compare by column: use Data table",
+        "What people did: use Activity feed"
+      ],
+      "rules": [
+        "Give the time as text in the time zone the reader works in",
+        "Append to the array, never cut it from the start while someone reads"
+      ],
+      "keywords": [
+        "logs",
+        "console",
+        "output",
+        "tail",
+        "stream",
+        "virtual list",
+        "windowing"
+      ],
+      "looks": {
+        "*": "primer dark",
+        "Finished": "chalkline"
+      },
+      "source": "registry/components/ui/log-viewer.tsx",
+      "demo": "registry/demos/log-viewer.tsx",
+      "demos": [
+        "Live",
+        "Finished",
+        "NothingYet"
+      ],
+      "exports": [
+        "visibleRows",
+        "LogViewer"
+      ],
+      "props": "LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, defaultWrap?, empty?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button",
+        "input-group",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "title": "Resizable panels",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.",
+      "useWhen": [
+        "Tools people keep open for hours: an editor beside a preview, a list beside its detail",
+        "Output below code, as a vertical split"
+      ],
+      "avoidWhen": [
+        "A page to read or a form: give it one good width",
+        "Phones: show one panel at a time",
+        "The navigation of an app: use Sidebar"
+      ],
+      "rules": [
+        "The parent needs a height",
+        "Name what the handle changes in label",
+        "Give storageKey, or people set the size again every day"
+      ],
+      "keywords": [
+        "split",
+        "splitter",
+        "resize",
+        "pane",
+        "divider",
+        "gutter",
+        "layout"
+      ],
+      "looks": {
+        "*": "primer dark"
+      },
+      "source": "registry/components/ui/resizable-panels.tsx",
+      "demo": "registry/demos/resizable-panels.tsx",
+      "demos": [
+        "QueryTool"
+      ],
+      "exports": [
+        "ResizablePanels"
+      ],
+      "props": "ResizablePanels: label, orientation?: 'horizontal'|'vertical', defaultSize?, min?, max?, collapsible?, storageKey?, onSizeChange?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "terminal",
+      "title": "Terminal",
+      "kind": "ui",
+      "group": "Developer",
+      "summary": "A recorded session as text: prompt, command and output, where copy takes only the commands.",
+      "useWhen": [
+        "Showing what a command line tool prints, in docs or on its site",
+        "A short walk through several commands with their results"
+      ],
+      "avoidWhen": [
+        "One install command: use Install command",
+        "Source code: use Code block",
+        "Live output that keeps growing: use Log viewer"
+      ],
+      "rules": [
+        "Paste real output. Do not invent numbers the tool never printed",
+        "Replay only once per page, where the session is the loud thing"
+      ],
+      "keywords": [
+        "shell",
+        "console",
+        "bash",
+        "cli",
+        "session",
+        "command line",
+        "asciinema"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "WhatWentWrong": "primer dark"
+      },
+      "source": "registry/components/ui/terminal.tsx",
+      "demo": "registry/demos/terminal.tsx",
+      "demos": [
+        "Replay",
+        "WhatWentWrong",
+        "OneLine"
+      ],
+      "exports": [
+        "Terminal"
+      ],
+      "props": "Terminal: steps: {command?, output?, tone?: 'default'|'success'|'warning'|'error', prompt?}[], title?, prompt?, replay?",
+      "needs": [
+        "button",
+        "cn",
+        "copy-button"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -4046,6 +4813,332 @@
       ]
     },
     {
+      "name": "annotation",
+      "title": "Annotation",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "Notes in the margin, level with the words they are about. Pointing at or focusing one lights up the other and draws a line between them. On a phone the notes follow the text.",
+      "useWhen": [
+        "Explaining a contract, poem, law or piece of code in words",
+        "Remarks of an editor on a text"
+      ],
+      "avoidWhen": [
+        "People should answer each other: use Comment thread",
+        "A short meaning of one word: use Tooltip or Preview card"
+      ],
+      "rules": [
+        "Mark the few words that matter, not whole paragraphs",
+        "Keep a note under about 40 words"
+      ],
+      "keywords": [
+        "margin note",
+        "sidenote",
+        "footnote",
+        "highlight",
+        "comment",
+        "explain"
+      ],
+      "source": "registry/components/ui/annotation.tsx",
+      "demo": "registry/demos/annotation.tsx",
+      "demos": [
+        "LeaseInPlainWords",
+        "FromAnEditor"
+      ],
+      "exports": [
+        "Annotated",
+        "AnnotationMark"
+      ],
+      "props": "Annotated: notes: {id, author?, body}[], label?\nAnnotationMark: note",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "markdown",
+      "title": "Markdown",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "Shows Markdown that people or models wrote: headings, lists, tasks, tables, code and callouts. HTML in the text is shown as text and never run.",
+      "useWhen": [
+        "Comments, notes, release notes and answers from a model",
+        "Text that is stored as Markdown"
+      ],
+      "avoidWhen": [
+        "MDX or HTML you already turned into elements: use Prose",
+        "Someone has to write it: use Markdown editor"
+      ],
+      "rules": [
+        "Turn images off for text from strangers",
+        "Pass onSourceChange to let people tick tasks",
+        "Footnotes, reference links and HTML tags are not supported"
+      ],
+      "keywords": [
+        "md",
+        "gfm",
+        "rich text",
+        "render",
+        "safe",
+        "sanitize",
+        "callout",
+        "task list"
+      ],
+      "source": "registry/components/ui/markdown.tsx",
+      "demo": "registry/demos/markdown.tsx",
+      "demos": [
+        "StudioHandover",
+        "FromAStranger"
+      ],
+      "exports": [
+        "safeUrl",
+        "parseMarkdown",
+        "Markdown"
+      ],
+      "props": "Markdown: size?, face?: 'sans'|'display', source, topHeading?, idPrefix?, onSourceChange?, renderCode?, images?",
+      "needs": [
+        "alert",
+        "cn",
+        "code-block",
+        "prose"
+      ],
+      "packages": []
+    },
+    {
+      "name": "markdown-editor",
+      "title": "Markdown editor",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A text field for Markdown with a toolbar, shortcuts and a live preview. Side by side when there is room, one at a time on a phone. Undo works for every button.",
+      "useWhen": [
+        "Release notes, issue text, docs and lesson text",
+        "People who know some Markdown, next to people who do not"
+      ],
+      "avoidWhen": [
+        "One or two lines: use Textarea",
+        "Only showing the text: use Markdown"
+      ],
+      "rules": [
+        "Pass a label or put it inside a Field",
+        "Put SaveStatus or the send button in the footer"
+      ],
+      "keywords": [
+        "rich text",
+        "wysiwyg",
+        "write",
+        "preview",
+        "toolbar",
+        "md",
+        "text editor"
+      ],
+      "source": "registry/components/ui/markdown-editor.tsx",
+      "demo": "registry/demos/markdown-editor.tsx",
+      "demos": [
+        "ReleaseNotes",
+        "Empty"
+      ],
+      "exports": [
+        "MarkdownEditor"
+      ],
+      "props": "MarkdownEditor: value, onValueChange, label?, placeholder?, disabled?, emptyPreview?, footer?, preview?",
+      "needs": [
+        "cn",
+        "markdown",
+        "textarea",
+        "toggle-group",
+        "toolbar"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "mention-input",
+      "title": "Mention input",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A growing text field where @ names a person and # names a thing. The list opens at the caret and is worked with the arrow keys. The value stays plain text.",
+      "useWhen": [
+        "Comments, chat and task text where someone should be told",
+        "Linking to an issue, order or file while typing"
+      ],
+      "avoidWhen": [
+        "Choosing from a list is the whole job: use Combobox",
+        "Nobody is named: use Textarea"
+      ],
+      "rules": [
+        "Give it an aria-label or a Label",
+        "Send the ids from the second argument of onValueChange, not names read from the text"
+      ],
+      "keywords": [
+        "mention",
+        "tag people",
+        "at",
+        "hash",
+        "autocomplete",
+        "suggest",
+        "typeahead"
+      ],
+      "source": "registry/components/ui/mention-input.tsx",
+      "demo": "registry/demos/mention-input.tsx",
+      "demos": [
+        "OrderNote"
+      ],
+      "exports": [
+        "findMentions",
+        "MentionInput"
+      ],
+      "props": "MentionInput: ref?, value, onValueChange, sources: {trigger: '@'|'#'|'/'|':', name, items: {id, label, detail?, icon?, keywords?}[]}[], most?",
+      "needs": [
+        "cn",
+        "input",
+        "menu-styles"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "reactions",
+      "title": "Reactions",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "A few short answers under a message, counted, with who gave them. Choosing the same one again takes it back.",
+      "useWhen": [
+        "Comments and posts where a short yes is enough",
+        "Asking a small group without a poll"
+      ],
+      "avoidWhen": [
+        "The answer has to be explained: use Comment thread",
+        "Rating with a scale: use Radio group"
+      ],
+      "rules": [
+        "Offer four to six kinds, each with a word",
+        "Icons, not emoji, so they fit every theme"
+      ],
+      "keywords": [
+        "like",
+        "emoji",
+        "vote",
+        "thumbs up",
+        "feedback"
+      ],
+      "source": "registry/components/ui/reactions.tsx",
+      "demo": "registry/demos/reactions.tsx",
+      "demos": [
+        "UnderAPost",
+        "NoneYet"
+      ],
+      "exports": [
+        "Reactions"
+      ],
+      "props": "Reactions: kinds: {id, label, icon}[], reactions: {kind, people: string[], mine?}[], onToggle, disabled?",
+      "needs": [
+        "button",
+        "cn",
+        "popover",
+        "toggle",
+        "tooltip"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "save-status",
+      "title": "Save status",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "One line that says whether the work is safe: saved, saving, offline, changed by someone else, or not saved. Quick saves do not make it blink.",
+      "useWhen": [
+        "Documents, notes and settings that save by themselves"
+      ],
+      "avoidWhen": [
+        "There is a Save button: say it with Toast",
+        "The whole app is offline: use Offline notice"
+      ],
+      "rules": [
+        "Keep it in one fixed place near the title or below the text",
+        "Conflict and error always come with an action"
+      ],
+      "keywords": [
+        "autosave",
+        "sync",
+        "saving",
+        "saved",
+        "offline",
+        "conflict",
+        "draft"
+      ],
+      "source": "registry/components/ui/save-status.tsx",
+      "demo": "registry/demos/save-status.tsx",
+      "demos": [
+        "WhileTyping",
+        "WhenItGoesWrong"
+      ],
+      "exports": [
+        "SaveStatus"
+      ],
+      "props": "SaveStatus: state: 'saved'|'saving'|'offline'|'conflict'|'error', action?: {label, onClick}",
+      "needs": [
+        "button",
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "version-history",
+      "title": "Version history",
+      "kind": "ui",
+      "group": "Writing",
+      "summary": "The saved versions of a text by day, with who and when. Shows what each one changed, compares any two, and brings an old one back.",
+      "useWhen": [
+        "Documents, pages, prompts and settings files that more than one person changes"
+      ],
+      "avoidWhen": [
+        "A log of events without text: use Activity feed",
+        "One comparison without a list: use Diff view",
+        "Releases for the public: use Release timeline"
+      ],
+      "rules": [
+        "Restoring saves the old text as a new version, so it never needs a warning",
+        "Let people name the versions that matter"
+      ],
+      "keywords": [
+        "revisions",
+        "history",
+        "restore",
+        "compare",
+        "diff",
+        "undo",
+        "backup"
+      ],
+      "source": "registry/components/ui/version-history.tsx",
+      "demo": "registry/demos/version-history.tsx",
+      "demos": [
+        "Recipe",
+        "OnlyOne"
+      ],
+      "exports": [
+        "diffText",
+        "VersionHistory"
+      ],
+      "props": "VersionHistory: versions: {id, at, author, text, name?}[], onRestore?, now?, loading?, empty?",
+      "needs": [
+        "button",
+        "cn",
+        "diff-view",
+        "select",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "expand-card",
       "title": "Expand card",
       "kind": "motion",
@@ -6504,6 +7597,582 @@
       ]
     },
     {
+      "name": "api-keys",
+      "title": "API keys",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers \"what has access, and is it still needed?\"",
+      "useWhen": [
+        "A product with an API that other programs call"
+      ],
+      "avoidWhen": [
+        "Signing people in: use Sign in",
+        "A list of people and roles: use Members"
+      ],
+      "rules": [
+        "Store a hash and the last four characters, never the key",
+        "Say for each scope what a stranger could do with it",
+        "Offer an end date by default"
+      ],
+      "keywords": [
+        "token",
+        "secret",
+        "developer",
+        "scopes",
+        "revoke",
+        "credentials"
+      ],
+      "source": "registry/components/blocks/api-keys.tsx",
+      "demo": "registry/demos/api-keys.tsx",
+      "demos": [
+        "GreenhouseKeys",
+        "MakeAKey",
+        "NoKeysYet"
+      ],
+      "exports": [
+        "maskKey",
+        "keyState",
+        "ApiKeys"
+      ],
+      "props": "ApiKeys: keys: {id, name, hint, scopes: string[], created, lastUsed?, expires?, by?}[], scopes: {value, label, about, writes?}[], onCreate, onRevoke, now?, title?, note?, loading?, defaultOpen?",
+      "needs": [
+        "alert",
+        "alert-dialog",
+        "badge",
+        "button",
+        "checkbox",
+        "cn",
+        "copy-button",
+        "dialog",
+        "empty",
+        "field",
+        "input",
+        "select",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "audit-log",
+      "title": "Audit log",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Who did what, when and from where across a whole workspace, by day, with search, filters, what it was before, and an export. Answers \"who changed this?\"",
+      "useWhen": [
+        "Workspaces where people must be able to prove who did something"
+      ],
+      "avoidWhen": [
+        "The history of one thing with comments: use Activity feed"
+      ],
+      "rules": [
+        "Write what was done as a sentence, and keep before and after",
+        "Include keys and the system itself, not only people",
+        "Export what the filters show"
+      ],
+      "keywords": [
+        "audit",
+        "history",
+        "compliance",
+        "security log",
+        "events",
+        "who changed"
+      ],
+      "source": "registry/components/blocks/audit-log.tsx",
+      "demo": "registry/demos/audit-log.tsx",
+      "demos": [
+        "VetClinic",
+        "NothingMatches"
+      ],
+      "exports": [
+        "groupByDay",
+        "auditCsv",
+        "AuditLog"
+      ],
+      "props": "AuditLog: entries: {id, at, who: {name, kind?: 'person'|'key'|'system'}, action, did, changes?: {field, before?, after?}[], from?}[], actions: {value, label}[], title?, kept?, timeZone?, onExport?, loading?, defaultFilter?: {query, filters, sort}",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "collapsible",
+        "csv",
+        "empty",
+        "filter-bar",
+        "skeleton"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "delete-account",
+      "title": "Delete account",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Leaving for good: a copy first, what goes and what stays, a typed confirmation and days to change your mind. Answers \"what do I lose, and can I still come back?\"",
+      "useWhen": [
+        "The page where a person closes their own account"
+      ],
+      "avoidWhen": [
+        "Deleting one project or workspace: use Danger zone",
+        "Asking people why they leave before they may go: put that after, and make it optional"
+      ],
+      "rules": [
+        "Count what is lost from the real account",
+        "Say what you keep and why",
+        "Name the last day as a date, not only as a number of days",
+        "Never hide the button behind a phone call"
+      ],
+      "keywords": [
+        "close account",
+        "gdpr",
+        "erase",
+        "grace period",
+        "export data",
+        "leave"
+      ],
+      "source": "registry/components/blocks/delete-account.tsx",
+      "demo": "registry/demos/delete-account.tsx",
+      "demos": [
+        "LeaveTheRunningApp",
+        "OnlyOwnerOfAClub",
+        "StillTimeToKeepIt"
+      ],
+      "exports": [
+        "deletionDay",
+        "sameAccount",
+        "DeleteAccount"
+      ],
+      "props": "DeleteAccount: account, lost: string[], stays?: string[], blockers?: {id, title, action}[], graceDays?, today, onExport, onDelete, onKeep, scheduledFor?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "export-dialog",
+      "title": "Export dialog",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Which rows, which columns and which kind of file, with the size before you press. Large files come by email. Answers \"what exactly will be in this file?\"",
+      "useWhen": [
+        "A table or list whose rows people take into another program"
+      ],
+      "avoidWhen": [
+        "One fixed file, such as an invoice: use a plain download button",
+        "Everything a person has: use the copy in Delete account"
+      ],
+      "rules": [
+        "Show the count for each choice, so nobody exports the wrong one",
+        "Leave columns about people unticked and say why"
+      ],
+      "keywords": [
+        "download",
+        "csv",
+        "json",
+        "columns",
+        "report",
+        "spreadsheet"
+      ],
+      "source": "registry/components/blocks/export-dialog.tsx",
+      "demo": "registry/demos/export-dialog.tsx",
+      "demos": [
+        "RidesOfAWeek",
+        "TooLargeToWaitFor"
+      ],
+      "exports": [
+        "exportPlan",
+        "ExportDialog"
+      ],
+      "props": "ExportDialog: noun, scopes: {value, label, rows}[], columns: {key, label, width?, sensitive?}[], formats: {value, label, about, weight?}[], email, most?, onExport, trigger?, defaultOpen?",
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "dialog",
+        "field",
+        "file-drop",
+        "radio-group",
+        "select"
+      ],
+      "packages": []
+    },
+    {
+      "name": "import-wizard",
+      "title": "Import wizard",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "A CSV file becomes rows: columns are matched by guess, bad rows are fixed in place, and the result says what was skipped and why. Answers \"how do I bring my list with me?\"",
+      "useWhen": [
+        "People arrive with a spreadsheet of customers, guests, products or contacts"
+      ],
+      "avoidWhen": [
+        "Attaching a file as it is: use File drop",
+        "Fewer than about ten rows: let people type or paste them"
+      ],
+      "rules": [
+        "Give each field the other names it goes by, so the first guess is mostly right",
+        "A check returns how to fix the value, not only that it is wrong",
+        "Return rows the server refused, so the result is complete"
+      ],
+      "keywords": [
+        "csv",
+        "upload",
+        "spreadsheet",
+        "mapping",
+        "columns",
+        "bulk",
+        "excel",
+        "migrate"
+      ],
+      "source": "registry/components/blocks/import-wizard.tsx",
+      "demo": "registry/demos/import-wizard.tsx",
+      "demos": [
+        "FixRows",
+        "MatchColumns",
+        "ChooseFile"
+      ],
+      "exports": [
+        "guessColumns",
+        "readRows",
+        "checkRow",
+        "sortRows",
+        "ImportWizard"
+      ],
+      "props": "ImportWizard: fields: {key, label, required?, aliases?: string[], check?}[], noun, onImport, after?, title?, defaultFile?: {name, text}, defaultStep?: 'columns'|'rows'",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "csv",
+        "field",
+        "file-drop",
+        "input",
+        "select",
+        "stepper"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "invite-accept",
+      "title": "Invite accept",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers \"what am I joining, and as whom?\"",
+      "useWhen": [
+        "Someone opens the link in an invitation email"
+      ],
+      "avoidWhen": [
+        "Sending invitations: use Members or Share dialog"
+      ],
+      "rules": [
+        "Name the person who asked, not only the workspace",
+        "Show both addresses when the account is the wrong one",
+        "Never accept by opening the link alone, because mail programs open links too"
+      ],
+      "keywords": [
+        "invitation",
+        "join",
+        "team",
+        "workspace",
+        "expired link",
+        "wrong account"
+      ],
+      "source": "registry/components/blocks/invite-accept.tsx",
+      "demo": "registry/demos/invite-accept.tsx",
+      "demos": [
+        "RightAccount",
+        "WrongAccount",
+        "RunOut",
+        "NotSignedIn"
+      ],
+      "exports": [
+        "inviteState",
+        "InviteAccept"
+      ],
+      "props": "InviteAccept: invite: {place, mark?, from, email, role, about?, expires, state?: 'open'|'used'|'withdrawn'}, account?, now?, onAccept, onDecline, onSignIn, onAskAgain, enter?",
+      "needs": [
+        "alert",
+        "avatar",
+        "button",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "passkey-setup",
+      "title": "Passkey setup",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers \"how do I stop typing a password, and what if I lose this phone?\"",
+      "useWhen": [
+        "The security page of an account, or right after someone signed in with a password"
+      ],
+      "avoidWhen": [
+        "Codes from an app: use Two-factor setup",
+        "The sign-in page itself: use Sign in"
+      ],
+      "rules": [
+        "Closing the browser's window is not an error, so say nothing",
+        "Never let the last way in be removed",
+        "Name a new passkey after the device it was made on"
+      ],
+      "keywords": [
+        "passkey",
+        "webauthn",
+        "biometrics",
+        "face id",
+        "fingerprint",
+        "passwordless",
+        "security key"
+      ],
+      "source": "registry/components/blocks/passkey-setup.tsx",
+      "demo": "registry/demos/passkey-setup.tsx",
+      "demos": [
+        "LibraryAccount",
+        "FirstPasskey",
+        "OnlyWayIn",
+        "OldBrowser"
+      ],
+      "exports": [
+        "passkeyProblem",
+        "isLastWayIn",
+        "PasskeySetup"
+      ],
+      "props": "PasskeySetup: passkeys: {id, name, added, used?, synced?}[], onCreate, onRename, onRemove, otherWays?, supported?",
+      "needs": [
+        "alert",
+        "alert-dialog",
+        "badge",
+        "button",
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "plan-change",
+      "title": "Plan change",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Moving to another plan: what is paid today, what it costs later, and what goes away on a smaller one. Answers \"what happens to my money and my things if I press this?\"",
+      "useWhen": [
+        "Someone who already pays wants a larger or smaller plan"
+      ],
+      "avoidWhen": [
+        "Choosing a plan for the first time: use Pricing",
+        "Showing the plan and invoices: use Billing"
+      ],
+      "rules": [
+        "The amount shown is an estimate until the server says the same, so ask the server for the quote before charging",
+        "Say what happens to things over the limit with real numbers",
+        "A smaller plan starts when the paid time is over"
+      ],
+      "keywords": [
+        "upgrade",
+        "downgrade",
+        "proration",
+        "subscription",
+        "switch plan",
+        "billing"
+      ],
+      "source": "registry/components/blocks/plan-change.tsx",
+      "demo": "registry/demos/plan-change.tsx",
+      "demos": [
+        "ToALargerPlan",
+        "ToASmallerPlan",
+        "CardRefused"
+      ],
+      "exports": [
+        "planQuote",
+        "planDifference",
+        "PlanChange"
+      ],
+      "props": "PlanChange: plans: {id, name, price, about, includes: string[], limits?}[], current, period: {start, end}, today, usage?: {key, used, over}[], currency?, locale?, every?, paysWith?, onChange, defaultPlan?, defaultProblem?, title?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "radio-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "share-dialog",
+      "title": "Share dialog",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "One thing shared with people by email and role, and with a link that has limits and an end. Answers \"who can open this right now?\"",
+      "useWhen": [
+        "Sharing one document, file, board or recording"
+      ],
+      "avoidWhen": [
+        "Everyone in a workspace and their roles: use Members",
+        "Handing a page to other apps on a phone: use the system share sheet"
+      ],
+      "rules": [
+        "The link starts off, and starts with the smallest right",
+        "Changes apply at once, so there is no Save button",
+        "Say in words who can open it now"
+      ],
+      "keywords": [
+        "share",
+        "invite",
+        "permissions",
+        "link",
+        "access",
+        "collaborate"
+      ],
+      "source": "registry/components/blocks/share-dialog.tsx",
+      "demo": "registry/demos/share-dialog.tsx",
+      "demos": [
+        "RoughMix",
+        "PeopleOnly",
+        "LinksNotAllowed"
+      ],
+      "exports": [
+        "sortAddresses",
+        "shareSummary",
+        "ShareDialog"
+      ],
+      "props": "ShareDialog: subject, people: {id, name?, email, avatar?, role, pending?}[], roles: {value, label}[], url, link: {on, role, days}, onLink, onInvite, onRole, onRemove, linkLocked?, trigger?, defaultOpen?",
+      "needs": [
+        "avatar",
+        "badge",
+        "button",
+        "copy-button",
+        "dialog",
+        "field",
+        "input",
+        "select",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "two-factor-setup",
+      "title": "Two-factor setup",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Turning on codes from a phone: scan, type one code to prove it works, keep the recovery codes. Later it shows how many are left and turns off with a last code. Answers \"how do I lock my account without locking myself out?\"",
+      "useWhen": [
+        "The security page of an account"
+      ],
+      "avoidWhen": [
+        "Asking for the code at sign-in: use Verify code"
+      ],
+      "rules": [
+        "Turn it on only after one code was right",
+        "Draw the QR code on your own server, because it holds the secret",
+        "Ask for a code or the password before turning it off"
+      ],
+      "keywords": [
+        "2fa",
+        "mfa",
+        "totp",
+        "authenticator",
+        "security",
+        "recovery codes",
+        "otp"
+      ],
+      "source": "registry/components/blocks/two-factor-setup.tsx",
+      "demo": "registry/demos/two-factor-setup.tsx",
+      "demos": [
+        "ScanTheCode",
+        "KeepTheCodes",
+        "AlreadyOn",
+        "StillOff"
+      ],
+      "exports": [
+        "groupKey",
+        "recoveryText",
+        "TwoFactorSetup"
+      ],
+      "props": "TwoFactorSetup: product, account, onStart, onConfirm, onStop, onNewCodes, active?: {codesLeft}, defaultStep?: 'off'|'scan'|'codes'|'on'|'stop', defaultSecret?: {qr, key}, defaultCodes?: string[]",
+      "needs": [
+        "alert",
+        "button",
+        "checkbox",
+        "cn",
+        "copy-button",
+        "csv",
+        "field",
+        "otp-field"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "webhooks",
+      "title": "Webhooks",
+      "kind": "block",
+      "group": "App flows",
+      "summary": "Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers \"why did my server not hear about it?\"",
+      "useWhen": [
+        "Developers connect their own server to your product"
+      ],
+      "avoidWhen": [
+        "Messages to people: use Notifications",
+        "Keys that call your API: use API keys"
+      ],
+      "rules": [
+        "Say what a status means and where to look, not only the number",
+        "Sign every message and let the secret be changed",
+        "Show when the next try is"
+      ],
+      "keywords": [
+        "webhook",
+        "endpoint",
+        "delivery",
+        "retry",
+        "integration",
+        "developer",
+        "events"
+      ],
+      "source": "registry/components/blocks/webhooks.tsx",
+      "demo": "registry/demos/webhooks.tsx",
+      "demos": [
+        "ParcelLockers",
+        "NoAddressYet"
+      ],
+      "exports": [
+        "arrived",
+        "hookHealth",
+        "explainStatus",
+        "Webhooks"
+      ],
+      "props": "Webhooks: hooks: {id, url, events: string[], on, attempts: {id, event, at, status, took?, body?, answer?, test?, retry?}[]}[], onTest, onResend, onToggle, add?, defaultOpen?, title?, loading?",
+      "needs": [
+        "alert",
+        "button",
+        "cn",
+        "code-block",
+        "collapsible",
+        "empty",
+        "select",
+        "skeleton",
+        "switch"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "booking-summary",
       "title": "Booking summary",
       "kind": "block",
@@ -6687,6 +8356,107 @@
       "packages": []
     },
     {
+      "name": "api-reference",
+      "title": "API reference",
+      "kind": "block",
+      "group": "Developer",
+      "summary": "One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers \"what do I send, and what comes back?\"",
+      "useWhen": [
+        "Reference pages of an HTTP API",
+        "Showing the one request people start with"
+      ],
+      "avoidWhen": [
+        "Options of a function or a component: use Table",
+        "Reading a real answer: use JSON view"
+      ],
+      "rules": [
+        "Name it by what it does, not by its path",
+        "Show the errors people will meet, with the body they get",
+        "Use the same example values in the request and the answer"
+      ],
+      "keywords": [
+        "endpoint",
+        "rest",
+        "http",
+        "openapi",
+        "docs",
+        "curl",
+        "parameters",
+        "swagger"
+      ],
+      "looks": {
+        "*": "chalkline",
+        "Delete": "primer dark"
+      },
+      "source": "registry/components/blocks/api-reference.tsx",
+      "demo": "registry/demos/api-reference.tsx",
+      "demos": [
+        "BookBerth",
+        "Delete"
+      ],
+      "exports": [
+        "ApiReference"
+      ],
+      "props": "ApiReference: title, description?, method: 'GET'|'POST'|'PUT'|'PATCH'|'DELETE', path, baseUrl?, parameters?: {name, type, in: 'path'|'query'|'header'|'body', required?, description, default?, options?: string[]}[], requests, responses: {status, title, body?}[], headingLevel?",
+      "needs": [
+        "badge",
+        "cn",
+        "copy-button",
+        "tabs"
+      ],
+      "packages": []
+    },
+    {
+      "name": "comment-thread",
+      "title": "Comment thread",
+      "kind": "block",
+      "group": "Discussion",
+      "summary": "One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.",
+      "useWhen": [
+        "Reviewing a design, a text or a record together",
+        "Questions beside a task"
+      ],
+      "avoidWhen": [
+        "Live talk between people: use Chat",
+        "A log of what happened: use Activity feed"
+      ],
+      "rules": [
+        "onDelete runs after the time to undo, so delete for real there",
+        "Let onReply reject when sending fails; the text stays in the field"
+      ],
+      "keywords": [
+        "comments",
+        "replies",
+        "review",
+        "discussion",
+        "resolve",
+        "feedback"
+      ],
+      "source": "registry/components/blocks/comment-thread.tsx",
+      "demo": "registry/demos/comment-thread.tsx",
+      "demos": [
+        "DrawingReview",
+        "Settled",
+        "FirstComment"
+      ],
+      "exports": [
+        "CommentThread"
+      ],
+      "props": "CommentThread: comments: {id, author: {name, src?}, body, at, edited?, mine?, after?}[], about?, resolved?, onResolvedChange?, onReply?, onEdit?, onDelete?, undoFor?, now?, loading?",
+      "needs": [
+        "avatar",
+        "button",
+        "cn",
+        "dropdown-menu",
+        "markdown",
+        "skeleton",
+        "textarea"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "dialogue-box",
       "title": "Dialogue box",
       "kind": "block",
@@ -6833,6 +8603,50 @@
       "packages": []
     },
     {
+      "name": "game-settings",
+      "title": "Game settings",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Picture, sound, controls and accessibility of a game in two steps beside a live preview. Works with a gamepad alone.",
+      "useWhen": [
+        "The settings of a game, from the main menu or the pause menu"
+      ],
+      "avoidWhen": [
+        "Two or three settings: put them in Game menu",
+        "Settings of an app: use Settings section"
+      ],
+      "rules": [
+        "Changes apply at once. Never ask to save them",
+        "Put accessibility first, and offer it before the first scene",
+        "Say what a setting costs or changes, not only its name"
+      ],
+      "keywords": [
+        "options",
+        "graphics",
+        "audio",
+        "accessibility",
+        "controls",
+        "gamepad"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/game-settings.tsx",
+      "demo": "registry/demos/game-settings.tsx",
+      "demos": [
+        "InAHorrorGame"
+      ],
+      "exports": [
+        "GameSettings"
+      ],
+      "props": "GameSettings: sections: {id, label, hint?, settings: {id, label, hint?}[]}[], values, onChange, defaults, preview?, onClose?, title?, autoFocus?",
+      "needs": [
+        "cn",
+        "game-menu"
+      ],
+      "packages": []
+    },
+    {
       "name": "hud-bars",
       "title": "HUD bars",
       "kind": "block",
@@ -6875,6 +8689,201 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "inventory-grid",
+      "title": "Inventory grid",
+      "kind": "block",
+      "group": "Game",
+      "summary": "What the player carries, in places that can be rearranged by dragging, with keys, a gamepad or a tap. The chosen thing is explained beside it.",
+      "useWhen": [
+        "Bags, chests and sheds where the player decides what goes where"
+      ],
+      "avoidWhen": [
+        "Files: use File browser",
+        "A list in one order: use Reorder list"
+      ],
+      "rules": [
+        "Pictures must differ in shape, not only in colour",
+        "Say in about what a thing is good for, with its numbers",
+        "Ask before something is destroyed. Leaving it on the floor needs no question"
+      ],
+      "keywords": [
+        "items",
+        "bag",
+        "backpack",
+        "chest",
+        "loot",
+        "drag and drop"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "TheShed": "enamel"
+      },
+      "source": "registry/components/blocks/inventory-grid.tsx",
+      "demo": "registry/demos/inventory-grid.tsx",
+      "demos": [
+        "TheBag",
+        "TheShed"
+      ],
+      "exports": [
+        "InventoryGrid"
+      ],
+      "props": "InventoryGrid: items, onChange, columns?, label?, actions?, onClose?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "key-bindings",
+      "title": "Key bindings",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Every action of a game with up to two keys. Listens for the new key, asks when it is taken, and resets one or all.",
+      "useWhen": [
+        "Games played with keyboard and mouse",
+        "Tools with shortcuts people may change"
+      ],
+      "avoidWhen": [
+        "Only showing shortcuts: use Kbd in a table"
+      ],
+      "rules": [
+        "Save codes, not letters, so the keys stay in place on every keyboard",
+        "Write actions as the player says them: \"Open, pick up\", not \"Interact\"",
+        "Do not let the player leave with an action that has no key without telling them"
+      ],
+      "keywords": [
+        "controls",
+        "remap",
+        "shortcuts",
+        "keyboard",
+        "rebind"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/key-bindings.tsx",
+      "demo": "registry/demos/key-bindings.tsx",
+      "demos": [
+        "ChangeAKey",
+        "OneWithoutAKey"
+      ],
+      "exports": [
+        "keyName",
+        "KeyBindings"
+      ],
+      "props": "KeyBindings: actions: {id, label, group?}[], value, onChange, defaults",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "level-select",
+      "title": "Level select",
+      "kind": "block",
+      "group": "Game",
+      "summary": "All levels as a winding path for a phone or a list with pictures: stars, best times, the next one, and what opens the locked ones.",
+      "useWhen": [
+        "Games with levels, nights, streets or chapters that open one after another"
+      ],
+      "avoidWhen": [
+        "Lessons of a course: use Lesson layout",
+        "Saved games: use Save slots"
+      ],
+      "rules": [
+        "Every lock says what opens it, with the number still missing",
+        "Do not lock a level behind waiting or paying",
+        "Use the path up to about forty levels, then split it into places"
+      ],
+      "keywords": [
+        "map",
+        "world",
+        "stages",
+        "chapters",
+        "stars",
+        "unlock"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "StreetsOnAPhone": "enamel"
+      },
+      "source": "registry/components/blocks/level-select.tsx",
+      "demo": "registry/demos/level-select.tsx",
+      "demos": [
+        "StreetsOnAPhone",
+        "Nights"
+      ],
+      "exports": [
+        "LevelStars",
+        "LevelSelect"
+      ],
+      "props": "LevelStars: stars\nLevelSelect: levels: {id, name, line?, done?, stars?, best?, needs?, picture?}[], onPlay, layout?: 'path'|'list', label?, autoFocus?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "loading-screen",
+      "title": "Loading screen",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Covers the wait for a level with where you are going, progress counted from real jobs, tips you turn yourself, and a start that waits for you.",
+      "useWhen": [
+        "A level or a whole game that takes more than two seconds to load"
+      ],
+      "avoidWhen": [
+        "Waits inside an app: use Skeleton or Progress",
+        "Loads under two seconds: keep the last picture"
+      ],
+      "rules": [
+        "Never invent progress. Use useLoading with real jobs, or pass null",
+        "Give each job its size as weight, so the bar moves evenly",
+        "Tips tell something that helps in the place ahead"
+      ],
+      "keywords": [
+        "progress",
+        "level",
+        "tips",
+        "preloader",
+        "splash"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/loading-screen.tsx",
+      "demo": "registry/demos/loading-screen.tsx",
+      "demos": [
+        "BeforeALevel",
+        "SomethingIsMissing"
+      ],
+      "exports": [
+        "useLoading",
+        "LoadingScreen"
+      ],
+      "props": "LoadingScreen: title, line?, value, step?, ready?, onStart?, failed?, help?, onRetry?, tips?: string[], media?",
+      "needs": [
+        "button",
+        "cn",
+        "progress",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "media-strip",
@@ -6923,6 +8932,52 @@
         "cn",
         "dialog",
         "surface"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "objective-tracker",
+      "title": "Objective tracker",
+      "kind": "block",
+      "group": "Game",
+      "summary": "What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.",
+      "useWhen": [
+        "Games where the player can lose the thread",
+        "A tutorial inside a playable demo"
+      ],
+      "avoidWhen": [
+        "First days in an app: use Setup checklist",
+        "Steps of a form: use Stepper"
+      ],
+      "rules": [
+        "Begin each step with what to do: find, light, open",
+        "At most five steps at once. New ones come when the old ones close",
+        "Switch to brief in quiet scenes"
+      ],
+      "keywords": [
+        "quest",
+        "mission",
+        "goals",
+        "hud",
+        "tasks"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/objective-tracker.tsx",
+      "demo": "registry/demos/objective-tracker.tsx",
+      "demos": [
+        "InTheCorner",
+        "OnlyTheNext"
+      ],
+      "exports": [
+        "ObjectiveTracker"
+      ],
+      "props": "ObjectiveTracker: title, steps: {id, label, done?, count?, optional?, away?}[], brief?",
+      "needs": [
+        "cn"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -7014,6 +9069,534 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "result-screen",
+      "title": "Result screen",
+      "kind": "block",
+      "group": "Game",
+      "summary": "The end of a round, won or lost: what happened, one number to compare, and the next step one press away.",
+      "useWhen": [
+        "The end of a level, a match or a run",
+        "The end of a quiz played like a game"
+      ],
+      "avoidWhen": [
+        "A saved form or a finished payment: use Toast or a page with Empty"
+      ],
+      "rules": [
+        "After a loss, say what did it and what to try. The first action is the retry",
+        "One number large, the rest as facts",
+        "Never put an advert or a price between a loss and the retry"
+      ],
+      "keywords": [
+        "game over",
+        "victory",
+        "win",
+        "lose",
+        "score",
+        "share"
+      ],
+      "looks": {
+        "*": "nightshift dark",
+        "PuzzleSolved": "enamel"
+      },
+      "source": "registry/components/blocks/result-screen.tsx",
+      "demo": "registry/demos/result-screen.tsx",
+      "demos": [
+        "TheLampWentDark",
+        "TheNightIsOver",
+        "PuzzleSolved"
+      ],
+      "exports": [
+        "ResultScreen"
+      ],
+      "props": "ResultScreen: outcome: 'won'|'lost', title, line?, score?: {label, value, compared?}, facts?: {label, value}[], actions, share?: {text, url?}, autoFocus?",
+      "needs": [
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "save-slots",
+      "title": "Save slots",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Saved games as rows with a picture, the place, time played and date. Asks before it writes over or deletes one.",
+      "useWhen": [
+        "Games with more than one save",
+        "Several players on one device"
+      ],
+      "avoidWhen": [
+        "Versions of a document: use Timeline",
+        "Files: use File browser"
+      ],
+      "rules": [
+        "Name the place, not the slot number. People remember where they were",
+        "The game's own save is first and cannot be overwritten by hand",
+        "Say why a save cannot be opened, and what to do"
+      ],
+      "keywords": [
+        "load",
+        "save",
+        "continue",
+        "profile",
+        "autosave"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/save-slots.tsx",
+      "demo": "registry/demos/save-slots.tsx",
+      "demos": [
+        "SaveTheGame",
+        "LoadAGame"
+      ],
+      "exports": [
+        "SaveSlots"
+      ],
+      "props": "SaveSlots: slots: {id, save?: {place, picture?, played, when, auto?, broken?}}[], mode: 'save'|'load', onPick, onDelete?, onClose?, title?, note?",
+      "needs": [
+        "alert-dialog",
+        "button",
+        "cn",
+        "use-gamepad"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "subtitles",
+      "title": "Subtitles",
+      "kind": "block",
+      "group": "Game",
+      "summary": "Speech and described noises over a game, with four sizes, three backgrounds, speaker names and the side a noise comes from.",
+      "useWhen": [
+        "Any game with voices, or with noises that matter",
+        "The preview in a game's settings"
+      ],
+      "avoidWhen": [
+        "Talk the player reads and answers: use Dialogue box",
+        "Captions in a video file: use a text track"
+      ],
+      "rules": [
+        "On from the first start, medium size, soft background",
+        "Describe the noise and not the mood: \"A door closes upstairs\", not \"Scary sound\"",
+        "Give a side only when the source is off the screen"
+      ],
+      "keywords": [
+        "captions",
+        "accessibility",
+        "closed captions",
+        "deaf",
+        "speech"
+      ],
+      "looks": {
+        "*": "nightshift dark"
+      },
+      "source": "registry/components/blocks/subtitles.tsx",
+      "demo": "registry/demos/subtitles.tsx",
+      "demos": [
+        "AsThePlayerLikes",
+        "ThreeAtOnce"
+      ],
+      "exports": [
+        "Subtitles"
+      ],
+      "props": "Subtitles: cues: {id, who?, text, sound?, from?: 'left'|'right'}[], size?, background?, names?, sounds?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "algorithm-view",
+      "title": "Algorithm view",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A row of values with named pointers that moves exactly as the algorithm does, one step at a time. Answers: why does this work?",
+      "useWhen": [
+        "Searching, sorting, two pointers and sliding windows",
+        "Next to a problem, as a way to see the idea"
+      ],
+      "avoidWhen": [
+        "Following source code line by line: use Step through",
+        "Showing data: use a chart"
+      ],
+      "rules": [
+        "Give every value a fixed id, so a swap is seen as two things changing places",
+        "Leave out steps in which nothing changes and nothing is decided",
+        "Name the pointers as the code names them"
+      ],
+      "keywords": [
+        "array",
+        "pointer",
+        "sorting",
+        "binary search",
+        "visualization",
+        "leetcode",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/algorithm-view.tsx",
+      "demo": "registry/demos/algorithm-view.tsx",
+      "demos": [
+        "FindingANumber",
+        "SortingBySwaps"
+      ],
+      "exports": [
+        "AlgorithmView"
+      ],
+      "props": "AlgorithmView: title, steps: {say, items: {id, value}[], pointers?, look?: number[], settled?: number[], out?: number[]}[], every?, start?",
+      "needs": [
+        "cn",
+        "motion",
+        "step-through"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "certificate",
+      "title": "Certificate",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A certificate that says what the person did and can do, with a number to check it. Prints on one sheet of A4, across. Answers: is this real, and what does it stand for?",
+      "useWhen": [
+        "The end of a course with work that was checked"
+      ],
+      "avoidWhen": [
+        "Ending a single lesson: use Progress card",
+        "Legal or state diplomas"
+      ],
+      "rules": [
+        "List what was built or shown, not hours spent",
+        "Give an address where anyone can check the number",
+        "Name only people who really stand behind it"
+      ],
+      "keywords": [
+        "diploma",
+        "print",
+        "award",
+        "course",
+        "completion",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/certificate.tsx",
+      "demo": "registry/demos/certificate.tsx",
+      "demos": [
+        "PythonCourse"
+      ],
+      "exports": [
+        "Certificate"
+      ],
+      "props": "Certificate: issuer, person, course, shown: string[], date, locale?, check: {id, url}, signed?: {name, role, signature?}, actions?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "code-exercise",
+      "title": "Code exercise",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "A task, an editor to write the answer in, and checks that report back in sentences. Hints come one at a time, the solution after trying. Answers: did I get it, and if not, where do I look?",
+      "useWhen": [
+        "Practice inside a lesson or a problem list",
+        "Any task where code can be run and checked"
+      ],
+      "avoidWhen": [
+        "Picking an answer or a short text: use Exercise",
+        "Editing whole projects: use a real code editor"
+      ],
+      "rules": [
+        "Write each check as a sentence about the result, such as: an empty basket costs 0",
+        "Order hints from a question to nearly the answer",
+        "Run other people's code in a worker or a sandboxed frame, never on the page itself"
+      ],
+      "keywords": [
+        "editor",
+        "practice",
+        "tests",
+        "coding",
+        "hints",
+        "solution",
+        "leetcode",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/code-exercise.tsx",
+      "demo": "registry/demos/code-exercise.tsx",
+      "demos": [
+        "BasketTotal",
+        "StoppedOnALine"
+      ],
+      "exports": [
+        "CodeEditor",
+        "CodeExercise"
+      ],
+      "props": "CodeEditor: value, onValueChange, onRun?, badLine?, indent?\nCodeExercise: title, task, starter, defaultCode?, onCodeChange?, run, hints?, solution?, explanation?, solutionAfter?, filename?, indent?, onSolved?, after?",
+      "needs": [
+        "button",
+        "cn",
+        "code-block"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "course-map",
+      "title": "Course map",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "The topics of a course drawn as a path, with lines that show which topic opens which. On a phone it is a list that says the same in words. Answers: where am I, and what does this lead to?",
+      "useWhen": [
+        "A course with more than one way through",
+        "Showing why a topic is still closed"
+      ],
+      "avoidWhen": [
+        "Lessons in one straight order: use Lesson layout",
+        "Three to five steps of a task: use Stepper"
+      ],
+      "rules": [
+        "Six to sixteen topics. Beyond that, draw one map per part of the course",
+        "Name only the direct need of a topic, not everything before it"
+      ],
+      "keywords": [
+        "roadmap",
+        "skill tree",
+        "path",
+        "prerequisites",
+        "curriculum",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/course-map.tsx",
+      "demo": "registry/demos/course-map.tsx",
+      "demos": [
+        "PythonFromZero"
+      ],
+      "exports": [
+        "CourseMap"
+      ],
+      "props": "CourseMap: topics: {id, title, href, state: 'done'|'current'|'open'|'locked', needs?: string[], length?}[], label?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "flash-cards",
+      "title": "Flash cards",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "One question at a time, answered from memory, then graded by the person, with the day it comes back on each button. Answers: do I still know this?",
+      "useWhen": [
+        "Reviewing words, rules or syntax over days and weeks",
+        "The first two minutes of a learning session"
+      ],
+      "avoidWhen": [
+        "First contact with something new: use a lesson",
+        "Checking answers for the person: use Exercise"
+      ],
+      "rules": [
+        "One fact per card. Two facts are two cards",
+        "Ask before the answer shows. Never show both at once",
+        "Keep the grades honest: forgetting is information, not failure"
+      ],
+      "keywords": [
+        "spaced repetition",
+        "anki",
+        "recall",
+        "memory",
+        "review",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/flash-cards.tsx",
+      "demo": "registry/demos/flash-cards.tsx",
+      "demos": [
+        "MorningReview",
+        "NothingDue"
+      ],
+      "exports": [
+        "FlashCards"
+      ],
+      "props": "FlashCards: title, cards: {id, front, back, source?: {title, href}}[], comesBack, onGrade?, after?",
+      "needs": [
+        "button",
+        "cn",
+        "kbd"
+      ],
+      "packages": []
+    },
+    {
+      "name": "progress-card",
+      "title": "Progress card",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "What someone can do now, in sentences, with the work that proves it and what comes next. Answers: am I getting anywhere?",
+      "useWhen": [
+        "The start screen of a learning product",
+        "The end of a chapter"
+      ],
+      "avoidWhen": [
+        "Tasks of a set-up: use Setup checklist",
+        "Exact figures over time: use Overview"
+      ],
+      "rules": [
+        "Each line starts with a verb and is something a stranger could check",
+        "Link the work that shows it. Leave out points, streaks and levels"
+      ],
+      "keywords": [
+        "skills",
+        "achievement",
+        "progress",
+        "learning",
+        "milestone",
+        "portfolio"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/progress-card.tsx",
+      "demo": "registry/demos/progress-card.tsx",
+      "demos": [
+        "FiveWeeksIn",
+        "FirstDay"
+      ],
+      "exports": [
+        "ProgressCard"
+      ],
+      "props": "ProgressCard: skills: {can, proof?: {title, href}, when?}[], next?: {will, left?, title, href}, show?, allHref?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "quiz-result",
+      "title": "Quiz result",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "What a finished quiz says about each topic: what to read again, with the answer given and the right one, and what already sits. Answers: what do I do with this result?",
+      "useWhen": [
+        "After a quiz or a check at the end of a chapter",
+        "A placement test that decides where to start"
+      ],
+      "avoidWhen": [
+        "Two or three questions in a lesson: Quiz ends by itself",
+        "Official grades: use a table"
+      ],
+      "rules": [
+        "Name the topic and link the lesson, not only the question",
+        "The score is a small line, never the headline"
+      ],
+      "keywords": [
+        "score",
+        "feedback",
+        "test",
+        "review",
+        "assessment",
+        "learning"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/quiz-result.tsx",
+      "demo": "registry/demos/quiz-result.tsx",
+      "demos": [
+        "EndOfChapter",
+        "NothingMissed"
+      ],
+      "exports": [
+        "QuizResult"
+      ],
+      "props": "QuizResult: quiz, topics: {title, lesson: {title, href, length?}, asked, missed: {question, yours, right, why?}[]}[], next?: {title, href}, onRetry?",
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "step-through",
+      "title": "Step through",
+      "kind": "block",
+      "group": "Learning",
+      "summary": "Walks through code one line at a time, with a sentence, the value of every variable and a drawing beside it. Play, back, forward and arrow keys. Answers: what does the computer do here?",
+      "useWhen": [
+        "Showing someone new to code what a loop or a function really does",
+        "Explaining a bug by the moment a value goes wrong"
+      ],
+      "avoidWhen": [
+        "Code to copy: use Code block",
+        "Moves inside one list: use Algorithm view"
+      ],
+      "rules": [
+        "One step is one thing that happens, not one line of the file",
+        "Say what happened and why, in one sentence without new terms",
+        "Give draw a picture when the value is a list or a place, not for a single number"
+      ],
+      "keywords": [
+        "debugger",
+        "trace",
+        "visualize",
+        "code",
+        "variables",
+        "learning",
+        "loop",
+        "execution"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/blocks/step-through.tsx",
+      "demo": "registry/demos/step-through.tsx",
+      "demos": [
+        "AddingPrices",
+        "TradingPlaces"
+      ],
+      "exports": [
+        "useSteps",
+        "StepControls",
+        "StepThrough"
+      ],
+      "props": "StepControls: steps\nStepThrough: title, code, steps: {line, say, values?, output?}[], draw?, every?, start?",
+      "needs": [
+        "button",
+        "cn",
+        "slider"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "article-header",
@@ -8497,7 +11080,7 @@
       "title": "Hero statement",
       "kind": "block",
       "group": "Site",
-      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers \"is this for me?\"",
+      "summary": "An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action under a line. One thing from the sentence can stand on that line: a drawing, an object, a live value. Answers \"is this for me?\"",
       "useWhen": [
         "The thing is easy to say and hard to picture: a service, a library, a studio, an app",
         "There is nothing to show yet, not even a small example"
@@ -8509,6 +11092,8 @@
       "rules": [
         "A full sentence with a verb, 12 to 25 words, about this product only",
         "Do not colour single words",
+        "Give `standing` whenever the sentence names something that can be drawn, shown or counted. It must be in the sentence: a bird for a bird log, the time left for something that leaves at a time",
+        "One thing only, and it touches the line. No pattern, no abstract shape",
         "Put price, platforms and limits under the line, in one or two short paragraphs"
       ],
       "keywords": [
@@ -8523,12 +11108,14 @@
       "demo": "registry/demos/hero-statement.tsx",
       "demos": [
         "BirdingLog",
+        "BoatRepair",
+        "NightBoat",
         "OnlyTheSentence"
       ],
       "exports": [
         "HeroStatement"
       ],
-      "props": "HeroStatement: statement, action?",
+      "props": "HeroStatement: statement, action?, standing?",
       "needs": [
         "cn"
       ],
@@ -10196,6 +12783,108 @@
       ]
     },
     {
+      "name": "course-page",
+      "title": "Course page",
+      "kind": "page",
+      "group": "Learning pages",
+      "summary": "The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.",
+      "useWhen": [
+        "A course people decide about before they begin",
+        "A free course with the first lesson readable without an account"
+      ],
+      "avoidWhen": [
+        "The lesson itself: use Lesson page",
+        "Selling software: use a site page"
+      ],
+      "rules": [
+        "Drawn for the Folio theme",
+        "Show the thing people will build, working if you can",
+        "Say what is needed beforehand, also when it is nothing"
+      ],
+      "keywords": [
+        "course",
+        "syllabus",
+        "curriculum",
+        "education",
+        "learning platform",
+        "outline"
+      ],
+      "looks": {
+        "*": "folio"
+      },
+      "source": "registry/components/pages/course-page.tsx",
+      "demo": "registry/demos/course-page.tsx",
+      "demos": [
+        "PythonFromZeroPage"
+      ],
+      "exports": [
+        "CoursePage"
+      ],
+      "props": "",
+      "needs": [
+        "button",
+        "cn",
+        "course-map",
+        "exercise",
+        "prose",
+        "step-through",
+        "toggle-group"
+      ],
+      "packages": []
+    },
+    {
+      "name": "practice-page",
+      "title": "Practice page",
+      "kind": "page",
+      "group": "Learning pages",
+      "summary": "A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.",
+      "useWhen": [
+        "A problem collection for a programming course",
+        "Practice between lessons"
+      ],
+      "avoidWhen": [
+        "One exercise in a lesson: use Code exercise in Lesson layout"
+      ],
+      "rules": [
+        "Drawn for the Primer theme",
+        "Name problems by what they do, not by a pun",
+        "Say what a problem trains, so people can pick on purpose"
+      ],
+      "keywords": [
+        "leetcode",
+        "problems",
+        "practice",
+        "coding",
+        "editor",
+        "learning platform"
+      ],
+      "looks": {
+        "*": "primer"
+      },
+      "source": "registry/components/pages/practice-page.tsx",
+      "demo": "registry/demos/practice-page.tsx",
+      "demos": [
+        "ProblemCollection"
+      ],
+      "exports": [
+        "PracticePage"
+      ],
+      "props": "",
+      "needs": [
+        "algorithm-view",
+        "button",
+        "cn",
+        "code-exercise",
+        "input-group",
+        "run-code",
+        "select",
+        "toggle-group"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "phone-camera",
       "title": "Phone camera",
       "kind": "page",
@@ -11214,6 +13903,37 @@
       "packages": []
     },
     {
+      "name": "csv",
+      "title": "CSV",
+      "kind": "lib",
+      "group": "App flows",
+      "summary": "Reads and writes CSV text, and hands the person a text file.",
+      "useWhen": [
+        "Importing or exporting rows in the browser"
+      ],
+      "avoidWhen": [
+        "Files over about 50 MB: read them on the server"
+      ],
+      "keywords": [
+        "csv",
+        "parse",
+        "export",
+        "download",
+        "spreadsheet"
+      ],
+      "source": "registry/lib/csv.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "parseCsv",
+        "toCsv",
+        "downloadText"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
       "name": "app-link",
       "title": "App link",
       "kind": "lib",
@@ -11280,6 +14000,46 @@
       "packages": [
         "class-variance-authority"
       ]
+    },
+    {
+      "name": "chart-base",
+      "title": "Chart base",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.",
+      "useWhen": [
+        "Drawing a chart type the ready parts do not cover, in your own SVG"
+      ],
+      "avoidWhen": [
+        "A recharts chart: use Chart"
+      ],
+      "keywords": [
+        "svg",
+        "axis",
+        "tooltip",
+        "keyboard"
+      ],
+      "source": "registry/lib/chart-base.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "plainNumber",
+        "clamp",
+        "ChartFigure",
+        "ChartPlot",
+        "pointerShare",
+        "niceTicks",
+        "ChartAxes",
+        "ChartReadout",
+        "ChartDot",
+        "linePath"
+      ],
+      "props": "ChartFigure: label, table?: {head: string[], rows}, empty?\nChartPlot: label, count, at, onAt, say, start?\nChartAxes: xTicks: {at, text}[], yTicks: {at, text}[], height\nChartReadout: x, y, title, rows: {name, value, color?}[], note?\nChartDot: x, y, color?",
+      "needs": [
+        "cn",
+        "empty"
+      ],
+      "packages": []
     },
     {
       "name": "cn",
@@ -11414,6 +14174,41 @@
       "packages": [
         "motion"
       ]
+    },
+    {
+      "name": "run-code",
+      "title": "Run code",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.",
+      "useWhen": [
+        "Checking an answer in Code exercise"
+      ],
+      "avoidWhen": [
+        "Running code by other people: use a sandboxed frame or a server",
+        "Other languages: use their own runner and return the same shape"
+      ],
+      "rules": [
+        "Results are compared as JSON, so ask for numbers, text, lists and plain objects",
+        "Write each case as a sentence a beginner understands"
+      ],
+      "keywords": [
+        "worker",
+        "eval",
+        "tests",
+        "javascript",
+        "sandbox",
+        "learning"
+      ],
+      "source": "registry/lib/run-code.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "runCode"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
     },
     {
       "name": "scene",

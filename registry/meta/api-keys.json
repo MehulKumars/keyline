@@ -1,0 +1,15 @@
+{
+  "name": "api-keys",
+  "title": "API keys",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Keys for programs: made with a name, limits and an end date, shown whole once, then listed with last use and a way to stop them. Answers \"what has access, and is it still needed?\"",
+  "useWhen": ["A product with an API that other programs call"],
+  "avoidWhen": ["Signing people in: use Sign in", "A list of people and roles: use Members"],
+  "rules": [
+    "Store a hash and the last four characters, never the key",
+    "Say for each scope what a stranger could do with it",
+    "Offer an end date by default"
+  ],
+  "keywords": ["token", "secret", "developer", "scopes", "revoke", "credentials"]
+}

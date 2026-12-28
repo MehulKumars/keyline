@@ -1,0 +1,10 @@
+{
+  "name": "csv",
+  "title": "CSV",
+  "kind": "lib",
+  "group": "App flows",
+  "summary": "Reads and writes CSV text, and hands the person a text file.",
+  "useWhen": ["Importing or exporting rows in the browser"],
+  "avoidWhen": ["Files over about 50 MB: read them on the server"],
+  "keywords": ["csv", "parse", "export", "download", "spreadsheet"]
+}

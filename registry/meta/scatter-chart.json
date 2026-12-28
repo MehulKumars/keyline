@@ -1,0 +1,11 @@
+{
+  "name": "scatter-chart",
+  "title": "Scatter chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "One dot per thing on two measures, with the few that matter named.",
+  "useWhen": ["Whether two numbers go together", "Finding the ones that do not follow the rest"],
+  "avoidWhen": ["One of the two is time: use Line chart", "Fewer than about eight points: use Table"],
+  "rules": ["Three groups at most", "Name two or three points, never all"],
+  "keywords": ["correlation", "dots", "outlier", "xy", "bubble"]
+}

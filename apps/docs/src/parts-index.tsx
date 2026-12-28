@@ -1,5 +1,5 @@
 import { MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Kbd } from '@/components/ui/kbd'
@@ -36,10 +36,12 @@ interface PartsIndexProps {
   /** Pass both when something beside the list follows the same search. */
   query?: string
   onQuery?: (query: string) => void
+  /** What to show while nothing is searched, instead of the name of every part. */
+  children?: ReactNode
 }
 
 /** The list of every part. `/` jumps to the filter, arrows walk the list, Enter opens the first match. */
-export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIndexProps) {
+export function PartsIndex({ className, hotkey, query: given, onQuery, children }: PartsIndexProps) {
   const [own, setOwn] = useState(hotkey ? remembered : '')
   const query = given ?? own
   const setQuery = onQuery ?? setOwn
@@ -129,6 +131,7 @@ export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIn
             </p>
           )
         ) : (
+          (children ??
           shelves.map((shelf) => (
             <section key={shelf.kind} className="mt-6 first:mt-1">
               <h2 className="flex items-baseline justify-between px-2 pb-1 font-semibold text-sm">
@@ -146,7 +149,7 @@ export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIn
                 </div>
               ))}
             </section>
-          ))
+          )))
         )}
       </nav>
     </div>
@@ -154,7 +157,7 @@ export function PartsIndex({ className, hotkey, query: given, onQuery }: PartsIn
 }
 
 /** The fixed column beside the parts pages on wide screens. */
-export function PartsColumn(props: Pick<PartsIndexProps, 'query' | 'onQuery'>) {
+export function PartsColumn(props: Pick<PartsIndexProps, 'query' | 'onQuery' | 'children'>) {
   return (
     <aside className="sticky top-14 hidden h-[calc(100dvh-var(--spacing)*14)] border-r lg:block">
       <PartsIndex hotkey className="h-full" {...props} />

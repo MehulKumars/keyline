@@ -1,0 +1,14 @@
+{
+  "name": "comment-thread",
+  "title": "Comment thread",
+  "kind": "block",
+  "group": "Discussion",
+  "summary": "One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.",
+  "useWhen": ["Reviewing a design, a text or a record together", "Questions beside a task"],
+  "avoidWhen": ["Live talk between people: use Chat", "A log of what happened: use Activity feed"],
+  "rules": [
+    "onDelete runs after the time to undo, so delete for real there",
+    "Let onReply reject when sending fails; the text stays in the field"
+  ],
+  "keywords": ["comments", "replies", "review", "discussion", "resolve", "feedback"]
+}

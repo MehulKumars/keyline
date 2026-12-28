@@ -1,0 +1,15 @@
+{
+  "name": "invite-accept",
+  "title": "Invite accept",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "The page behind an invitation link: who asks, where and as what, with an answer for the wrong account, no account, and a link that ran out or was used. Answers \"what am I joining, and as whom?\"",
+  "useWhen": ["Someone opens the link in an invitation email"],
+  "avoidWhen": ["Sending invitations: use Members or Share dialog"],
+  "rules": [
+    "Name the person who asked, not only the workspace",
+    "Show both addresses when the account is the wrong one",
+    "Never accept by opening the link alone, because mail programs open links too"
+  ],
+  "keywords": ["invitation", "join", "team", "workspace", "expired link", "wrong account"]
+}
