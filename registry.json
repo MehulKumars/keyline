@@ -2914,6 +2914,181 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A tiny line of a series with a hover readout, drawn without a chart library.",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "A table with sort, filter, selection with bulk actions, column choice, pages, loading and empty states.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/button",
+        "MehulKumars/millwork/checkbox",
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/empty",
+        "MehulKumars/millwork/input",
+        "MehulKumars/millwork/skeleton",
+        "MehulKumars/millwork/table"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A list row with media, title, description, meta and actions.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One figure with its label, what changed and an optional sparkline.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/sparkline"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Where the person is in a short series of steps, across or down.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Semantic table parts with a sticky header and right aligned numbers.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order, with time, icon and detail.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A file tree with full keyboard support.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/tree.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tree.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -3212,6 +3387,30 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A searchable list for one choice or several shown as chips.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -3300,6 +3499,77 @@
       ]
     },
     {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "An exact number with step buttons and a label you can drag.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP field",
+      "description": "Separate boxes for a one-time code, filled by typing or pasting.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/otp-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "A password box with show and hide, and an optional length and variety hint.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/password-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -3318,6 +3588,52 @@
           "path": "registry/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Pick one from a short known list that opens on click.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/input"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Drag to set a rough number or a range.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
         }
       ]
     },
@@ -3363,6 +3679,53 @@
           "path": "registry/components/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "A segmented control with a sliding pill, or a row of toggles.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/millwork/cn",
+        "MehulKumars/millwork/motion",
+        "MehulKumars/millwork/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
         }
       ]
     },

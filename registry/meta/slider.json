@@ -1,0 +1,10 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Drag to set a rough number or a range.",
+  "useWhen": ["Volume, brightness, price filters"],
+  "avoidWhen": ["An exact number: use Number field", "Progress of a task: use Progress"],
+  "keywords": ["range", "drag", "filter"]
+}

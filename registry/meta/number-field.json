@@ -1,0 +1,14 @@
+{
+  "name": "number-field",
+  "title": "Number field",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "An exact number with step buttons and a label you can drag.",
+  "useWhen": ["Quantities, guests, money amounts"],
+  "avoidWhen": [
+    "A rough value on a scale: use Slider",
+    "Phone numbers, PIN codes, card numbers: use Input with inputMode numeric",
+    "One-time codes: use OTP field"
+  ],
+  "keywords": ["stepper", "quantity", "counter"]
+}
