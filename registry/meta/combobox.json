@@ -1,0 +1,10 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A searchable list for one choice or several shown as chips.",
+  "useWhen": ["Long lists such as cities, people or tags", "Picking several items (multiple)"],
+  "avoidWhen": ["A short fixed list: use Select", "Free text with no list: use Input"],
+  "keywords": ["autocomplete", "search select", "multi select", "chips", "tags"]
+}

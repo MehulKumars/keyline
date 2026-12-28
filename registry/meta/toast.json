@@ -1,0 +1,18 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "kind": "ui",
+  "group": "Overlays",
+  "summary": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+  "useWhen": [
+    "Confirming something that just happened, with Undo if it can be reversed",
+    "Following a task from loading to done"
+  ],
+  "avoidWhen": [
+    "Errors in a form: show them at the field",
+    "Anything that must be read or answered: use Alert dialog",
+    "Lasting page status: use an inline alert"
+  ],
+  "rules": ["Render one Toaster near the root", "The message keeps the name of the action"],
+  "keywords": ["notification", "snackbar", "undo", "status"]
+}

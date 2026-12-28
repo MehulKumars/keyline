@@ -948,6 +948,45 @@
       ]
     },
     {
+      "name": "combobox",
+      "title": "Combobox",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A searchable list for one choice or several shown as chips.",
+      "useWhen": [
+        "Long lists such as cities, people or tags",
+        "Picking several items (multiple)"
+      ],
+      "avoidWhen": [
+        "A short fixed list: use Select",
+        "Free text with no list: use Input"
+      ],
+      "keywords": [
+        "autocomplete",
+        "search select",
+        "multi select",
+        "chips",
+        "tags"
+      ],
+      "source": "registry/components/ui/combobox.tsx",
+      "demo": "registry/demos/combobox.tsx",
+      "demos": [
+        "City",
+        "Diet"
+      ],
+      "exports": [
+        "Combobox"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "field",
       "title": "Field",
       "kind": "ui",
@@ -1111,6 +1150,117 @@
       "packages": []
     },
     {
+      "name": "number-field",
+      "title": "Number field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "An exact number with step buttons and a label you can drag.",
+      "useWhen": [
+        "Quantities, guests, money amounts"
+      ],
+      "avoidWhen": [
+        "A rough value on a scale: use Slider",
+        "Phone numbers, PIN codes, card numbers: use Input with inputMode numeric",
+        "One-time codes: use OTP field"
+      ],
+      "keywords": [
+        "stepper",
+        "quantity",
+        "counter"
+      ],
+      "source": "registry/components/ui/number-field.tsx",
+      "demo": "registry/demos/number-field.tsx",
+      "demos": [
+        "Booking",
+        "Disabled"
+      ],
+      "exports": [
+        "NumberField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "otp-field",
+      "title": "OTP field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Separate boxes for a one-time code, filled by typing or pasting.",
+      "useWhen": [
+        "Sign-in and verification codes of known length"
+      ],
+      "avoidWhen": [
+        "Passwords: use Password field",
+        "Numbers of unknown length: use Input"
+      ],
+      "keywords": [
+        "otp",
+        "verification code",
+        "pin",
+        "2fa"
+      ],
+      "source": "registry/components/ui/otp-field.tsx",
+      "demo": "registry/demos/otp-field.tsx",
+      "demos": [
+        "SignInCode",
+        "Partly"
+      ],
+      "exports": [
+        "OTPField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "password-field",
+      "title": "Password field",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A password box with show and hide, and an optional length and variety hint.",
+      "useWhen": [
+        "Sign in, sign up and change password"
+      ],
+      "avoidWhen": [
+        "One-time codes: use OTP field",
+        "Other text: use Input"
+      ],
+      "keywords": [
+        "password",
+        "secret",
+        "strength",
+        "show hide"
+      ],
+      "source": "registry/components/ui/password-field.tsx",
+      "demo": "registry/demos/password-field.tsx",
+      "demos": [
+        "NewPassword",
+        "SignIn"
+      ],
+      "exports": [
+        "passwordStrength",
+        "PasswordField"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "radio-group",
       "title": "Radio group",
       "kind": "ui",
@@ -1141,6 +1291,84 @@
         "RadioGroup",
         "RadioGroupItem",
         "RadioCard"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Pick one from a short known list that opens on click.",
+      "useWhen": [
+        "About five to fifteen fixed options",
+        "Options that need icons or groups"
+      ],
+      "avoidWhen": [
+        "Two to four options worth seeing at once: use Radio group or Toggle group",
+        "A long list people search: use Combobox",
+        "Actions rather than values: use Dropdown menu"
+      ],
+      "keywords": [
+        "dropdown",
+        "picker",
+        "options"
+      ],
+      "source": "registry/components/ui/select.tsx",
+      "demo": "registry/demos/select.tsx",
+      "demos": [
+        "InARow",
+        "IconsAndGroups"
+      ],
+      "exports": [
+        "Select",
+        "SelectTrigger",
+        "SelectContent",
+        "SelectItem",
+        "SelectGroup",
+        "SelectGroupLabel",
+        "SelectSeparator"
+      ],
+      "needs": [
+        "cn",
+        "input"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Drag to set a rough number or a range.",
+      "useWhen": [
+        "Volume, brightness, price filters"
+      ],
+      "avoidWhen": [
+        "An exact number: use Number field",
+        "Progress of a task: use Progress"
+      ],
+      "keywords": [
+        "range",
+        "drag",
+        "filter"
+      ],
+      "source": "registry/components/ui/slider.tsx",
+      "demo": "registry/demos/slider.tsx",
+      "demos": [
+        "PriceRange",
+        "Single"
+      ],
+      "exports": [
+        "Slider"
       ],
       "needs": [
         "cn"
@@ -1218,6 +1446,172 @@
       ]
     },
     {
+      "name": "toggle",
+      "title": "Toggle",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A button that stays pressed.",
+      "useWhen": [
+        "Bold, pin, mute and other on or off actions in a toolbar"
+      ],
+      "avoidWhen": [
+        "A setting with a description: use Switch",
+        "Several related options: use Toggle group"
+      ],
+      "keywords": [
+        "pressed",
+        "toolbar button"
+      ],
+      "source": "registry/components/ui/toggle.tsx",
+      "demo": "registry/demos/toggle.tsx",
+      "demos": [
+        "Actions"
+      ],
+      "exports": [
+        "toggleClass",
+        "Toggle"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "A segmented control with a sliding pill, or a row of toggles.",
+      "useWhen": [
+        "Switching between two to five views or ranges",
+        "Text formatting (plain, multiple)"
+      ],
+      "avoidWhen": [
+        "Switching whole panels of content: use Tabs",
+        "A form answer with descriptions: use Radio group",
+        "More than five options: use Select"
+      ],
+      "keywords": [
+        "segmented control",
+        "segment",
+        "view switcher"
+      ],
+      "source": "registry/components/ui/toggle-group.tsx",
+      "demo": "registry/demos/toggle-group.tsx",
+      "demos": [
+        "View",
+        "Formatting"
+      ],
+      "exports": [
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ],
+      "needs": [
+        "cn",
+        "motion",
+        "toggle"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "motion"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert dialog",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A confirmation that must be answered before anything is lost.",
+      "useWhen": [
+        "Deleting or revoking something that cannot be undone"
+      ],
+      "avoidWhen": [
+        "It can be undone: do it at once and offer Undo in a toast",
+        "A form or a choice with no risk: use Dialog"
+      ],
+      "rules": [
+        "The title names the thing",
+        "The safe button comes first and the red one repeats the verb"
+      ],
+      "keywords": [
+        "confirm",
+        "delete",
+        "destructive",
+        "warning"
+      ],
+      "source": "registry/components/ui/alert-dialog.tsx",
+      "demo": "registry/demos/alert-dialog.tsx",
+      "demos": [
+        "DeleteInvoice",
+        "TypeTheName"
+      ],
+      "exports": [
+        "AlertDialog",
+        "AlertDialogTrigger",
+        "AlertDialogClose",
+        "AlertDialogContent",
+        "AlertDialogHeader",
+        "AlertDialogTitle",
+        "AlertDialogDescription",
+        "AlertDialogFooter"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context menu",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "The right-click or long-press menu of an object.",
+      "useWhen": [
+        "A shortcut to actions on files, rows or canvas objects"
+      ],
+      "avoidWhen": [
+        "The only way to reach an action: also give a Dropdown menu button"
+      ],
+      "keywords": [
+        "right click",
+        "long press",
+        "menu"
+      ],
+      "source": "registry/components/ui/context-menu.tsx",
+      "demo": "registry/demos/context-menu.tsx",
+      "demos": [
+        "OnAFile"
+      ],
+      "exports": [
+        "ContextMenu",
+        "ContextMenuTrigger",
+        "ContextMenuGroup",
+        "ContextMenuRadioGroup",
+        "ContextMenuSub",
+        "ContextMenuContent",
+        "ContextMenuItem",
+        "ContextMenuCheckboxItem",
+        "ContextMenuRadioItem",
+        "ContextMenuLabel",
+        "ContextMenuSeparator",
+        "ContextMenuShortcut",
+        "ContextMenuSubTrigger",
+        "ContextMenuSubContent"
+      ],
+      "needs": [
+        "cn",
+        "menu-styles"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "dialog",
       "title": "Dialog",
       "kind": "ui",
@@ -1265,6 +1659,317 @@
       "packages": [
         "@base-ui/react",
         "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A bottom sheet for phones with a handle, drag to dismiss and snap points.",
+      "useWhen": [
+        "Actions or choices on a phone, within reach of the thumb",
+        "A list that rests half open over a map or page"
+      ],
+      "avoidWhen": [
+        "Desktop side panels: use Sheet",
+        "A short list of actions on desktop: use Dropdown menu"
+      ],
+      "rules": [
+        "Use full together with snapPoints"
+      ],
+      "keywords": [
+        "bottom sheet",
+        "mobile",
+        "swipe",
+        "snap"
+      ],
+      "source": "registry/components/ui/drawer.tsx",
+      "demo": "registry/demos/drawer.tsx",
+      "demos": [
+        "ShareRide",
+        "SnapPoints"
+      ],
+      "exports": [
+        "Drawer",
+        "DrawerTrigger",
+        "DrawerClose",
+        "DrawerContent",
+        "DrawerHeader",
+        "DrawerBody",
+        "DrawerFooter",
+        "DrawerTitle",
+        "DrawerDescription"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown menu",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A list of actions or view settings under a button, with shortcuts, ticks and submenus.",
+      "useWhen": [
+        "Secondary actions for a row, card or page",
+        "View settings such as sort and visibility"
+      ],
+      "avoidWhen": [
+        "Picking a form value: use Select",
+        "Site navigation: use Navigation menu",
+        "Actions on right click: use Context menu as well as a visible button"
+      ],
+      "rules": [
+        "Destructive items go last, after a separator"
+      ],
+      "keywords": [
+        "menu",
+        "actions",
+        "overflow",
+        "more"
+      ],
+      "source": "registry/components/ui/dropdown-menu.tsx",
+      "demo": "registry/demos/dropdown-menu.tsx",
+      "demos": [
+        "FileActions",
+        "ViewOptions"
+      ],
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuTrigger",
+        "DropdownMenuGroup",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuSub",
+        "DropdownMenuContent",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioItem",
+        "DropdownMenuLabel",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubContent"
+      ],
+      "needs": [
+        "cn",
+        "menu-styles"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A small floating panel tied to the button that opened it.",
+      "useWhen": [
+        "A few controls or a short form that belong to one button"
+      ],
+      "avoidWhen": [
+        "A plain list of actions: use Dropdown menu",
+        "A label for an icon button: use Tooltip",
+        "A blocking question: use Dialog"
+      ],
+      "keywords": [
+        "floating",
+        "panel",
+        "popup"
+      ],
+      "source": "registry/components/ui/popover.tsx",
+      "demo": "registry/demos/popover.tsx",
+      "demos": [
+        "RenameBoard"
+      ],
+      "exports": [
+        "Popover",
+        "PopoverTrigger",
+        "PopoverClose",
+        "PopoverContent",
+        "PopoverTitle",
+        "PopoverDescription"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "preview-card",
+      "title": "Preview card",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A peek at where a link goes, shown on hover.",
+      "useWhen": [
+        "Links in text to people, documents or articles"
+      ],
+      "avoidWhen": [
+        "Information that exists only in the card: put it on the page",
+        "Labels for buttons: use Tooltip",
+        "Content opened by click: use Popover"
+      ],
+      "keywords": [
+        "hover card",
+        "link preview"
+      ],
+      "source": "registry/components/ui/preview-card.tsx",
+      "demo": "registry/demos/preview-card.tsx",
+      "demos": [
+        "LinkInText"
+      ],
+      "exports": [
+        "PreviewCard",
+        "PreviewCardTrigger",
+        "PreviewCardContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A panel from the edge of the screen for details or a longer form beside the page.",
+      "useWhen": [
+        "Looking at or editing one item without losing the list behind it",
+        "Filters or settings with more content than a dialog holds"
+      ],
+      "avoidWhen": [
+        "A short question: use Dialog",
+        "A phone action list that should be dragged away: use Drawer",
+        "Permanent navigation: use Sidebar"
+      ],
+      "rules": [
+        "Only SheetBody scrolls"
+      ],
+      "keywords": [
+        "panel",
+        "side",
+        "offcanvas",
+        "slide"
+      ],
+      "source": "registry/components/ui/sheet.tsx",
+      "demo": "registry/demos/sheet.tsx",
+      "demos": [
+        "OrderDetails",
+        "Sides"
+      ],
+      "exports": [
+        "Sheet",
+        "SheetTrigger",
+        "SheetClose",
+        "SheetContent",
+        "SheetHeader",
+        "SheetBody",
+        "SheetFooter",
+        "SheetTitle",
+        "SheetDescription"
+      ],
+      "needs": [
+        "button",
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "Short messages in the corner: saved, failed, undo, or waiting on a task.",
+      "useWhen": [
+        "Confirming something that just happened, with Undo if it can be reversed",
+        "Following a task from loading to done"
+      ],
+      "avoidWhen": [
+        "Errors in a form: show them at the field",
+        "Anything that must be read or answered: use Alert dialog",
+        "Lasting page status: use an inline alert"
+      ],
+      "rules": [
+        "Render one Toaster near the root",
+        "The message keeps the name of the action"
+      ],
+      "keywords": [
+        "notification",
+        "snackbar",
+        "undo",
+        "status"
+      ],
+      "source": "registry/components/ui/toast.tsx",
+      "demo": "registry/demos/toast.tsx",
+      "demos": [
+        "ArchiveWithUndo"
+      ],
+      "exports": [
+        "toast",
+        "Toaster"
+      ],
+      "needs": [
+        "button",
+        "cn",
+        "spinner"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "kind": "ui",
+      "group": "Overlays",
+      "summary": "A short label that appears on hover or keyboard focus.",
+      "useWhen": [
+        "Naming an icon-only button, with its keyboard shortcut"
+      ],
+      "avoidWhen": [
+        "Anything a touch user needs: show it on the page",
+        "Buttons or links inside: use Popover",
+        "A preview of a link: use Preview card"
+      ],
+      "rules": [
+        "Wrap the app in one TooltipProvider",
+        "The trigger still needs its own aria-label"
+      ],
+      "keywords": [
+        "hint",
+        "label",
+        "hover"
+      ],
+      "source": "registry/components/ui/tooltip.tsx",
+      "demo": "registry/demos/tooltip.tsx",
+      "demos": [
+        "EditorTools"
+      ],
+      "exports": [
+        "TooltipProvider",
+        "Tooltip",
+        "TooltipTrigger",
+        "TooltipContent"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react"
       ]
     },
     {
@@ -1328,6 +2033,31 @@
       "packages": [
         "motion"
       ]
+    },
+    {
+      "name": "menu-styles",
+      "title": "Menu styles",
+      "kind": "lib",
+      "group": "Overlays",
+      "summary": "Class names shared by the dropdown and context menus.",
+      "useWhen": [
+        "Building another menu-like list that should match"
+      ],
+      "avoidWhen": [
+        "Using a menu: use Dropdown menu or Context menu"
+      ],
+      "keywords": [
+        "menu",
+        "classes"
+      ],
+      "source": "registry/lib/menu-styles.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "menuStyles"
+      ],
+      "needs": [],
+      "packages": []
     }
   ]
 }
