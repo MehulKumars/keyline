@@ -2,6 +2,7 @@ import { Slider as Base } from '@base-ui/react/slider'
 import { fitGamut, fromHex, type Oklch, toCss, toHex } from '@tokens/color'
 import { type ThemeSpec, themes } from '@tokens/themes'
 import { type ReactNode, useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
@@ -231,14 +232,14 @@ export function Controls({
         <ul className="grid grid-cols-3 gap-x-2 gap-y-3">
           {themes.map((t) => (
             <li key={t.id}>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
                 onClick={() => change({ ...starter(t), id: spec.id, title: spec.title }, 'start')}
-                className="pressable grid w-full gap-1.5 rounded-sm text-left text-muted-foreground text-sm hover:text-foreground"
+                className="grid h-auto w-full justify-stretch gap-1.5 rounded-sm p-0 text-left font-normal text-muted-foreground hover:bg-transparent hover:text-foreground"
               >
                 <ThemeChip theme={t.id} className="h-7 w-full" />
                 {t.title}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

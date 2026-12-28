@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
+import { Kbd } from '@/components/ui/kbd'
 import { cn } from '@/lib/cn'
 import { Code, Command } from '../code'
 import { Footer } from '../footer'
@@ -147,9 +148,14 @@ export default function Home() {
           </div>
           <p className="mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2 text-muted-foreground text-sm">
             <span>{spec.look}</span>
-            <button type="button" onClick={toggleKeylines} className="rounded-sm hover:text-foreground">
-              Press <kbd className="font-mono text-foreground">K</kbd> to see what lines up
-            </button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleKeylines}
+              className="-my-1 -ml-2.5 gap-1.5 font-normal text-muted-foreground sm:-mr-2.5 sm:ml-0"
+            >
+              Press <Kbd>K</Kbd> to see what lines up
+            </Button>
           </p>
           <div className="mt-14">
             <Kiln />
@@ -188,20 +194,20 @@ export default function Home() {
           <div className="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-[1.1fr_1fr]">
             <ol className="grid gap-8 *:min-w-0">
               <li>
-                <h3 className="font-semibold">Start from React with Tailwind 4</h3>
+                <p className="font-semibold">Start from React with Tailwind 4</p>
                 <Command className="mt-3">npx shadcn@latest init</Command>
               </li>
               <li>
-                <h3 className="font-semibold">Add a theme</h3>
+                <p className="font-semibold">Add a theme</p>
                 <Command className="mt-3">{themeCommand(spec.id)}</Command>
               </li>
               <li>
-                <h3 className="font-semibold">Add the parts you need</h3>
+                <p className="font-semibold">Add the parts you need</p>
                 <Command className="mt-3">npx shadcn@latest add MehulKumars/keyline/button</Command>
               </li>
             </ol>
             <div className="min-w-0">
-              <h3 className="font-semibold">Use them like your own files</h3>
+              <p className="font-semibold">Use them like your own files</p>
               <Code code={USE} name="save-bar.tsx" className="mt-3" />
               <p className="mt-5 text-muted-foreground">
                 More in <Go to="/guides/getting-started">Getting started</Go>.
