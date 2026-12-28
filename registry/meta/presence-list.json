@@ -1,0 +1,22 @@
+{
+  "name": "presence-list",
+  "title": "Presence list",
+  "kind": "motion",
+  "group": "Lists",
+  "summary": "A list where items arrive, leave and close the gap, so a change is easy to follow.",
+  "useWhen": [
+    "Short lists the person edits: tags, guests, attachments, a basket",
+    "Items that arrive one at a time and stay"
+  ],
+  "avoidWhen": [
+    "Filtering or searching: results should be there at once, with no animation",
+    "More than about 50 rows",
+    "The order can be changed by hand: use ReorderList"
+  ],
+  "rules": [
+    "Every item needs a stable key, never the index",
+    "After removing an item, move focus to its neighbour",
+    "Offer Undo in a toast when removing loses work"
+  ],
+  "keywords": ["animate list", "add remove", "enter exit", "animatepresence"]
+}

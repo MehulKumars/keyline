@@ -1,0 +1,17 @@
+{
+  "name": "reorder-list",
+  "title": "Reorder list",
+  "kind": "motion",
+  "group": "Lists",
+  "summary": "A list sorted by dragging a handle or with the arrow keys, and it says where the item went.",
+  "useWhen": [
+    "The order means something and only the person knows it: priorities, a set list, stops on a route"
+  ],
+  "avoidWhen": [
+    "The order can be worked out: sort it, or offer a sort menu",
+    "More than about 20 items: add Move to top and Move to position in a menu",
+    "Moving between columns: this part handles one list"
+  ],
+  "rules": ["Save in onSettle, not in onReorder", "getLabel must give the name people know the item by"],
+  "keywords": ["drag and drop", "sortable", "dnd", "sort", "rank"]
+}

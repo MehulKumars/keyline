@@ -1,0 +1,15 @@
+{
+  "name": "tilt-frame",
+  "title": "Tilt frame",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.",
+  "useWhen": ["One object shown for its own sake: a poster, a cover, a ticket, a card you just earned"],
+  "avoidWhen": [
+    "Cards in a grid, or anything with text to read or controls to click",
+    "More than one per page",
+    "A screenshot of your product: people want to read it"
+  ],
+  "rules": ["Leave the angle under 4 degrees"],
+  "keywords": ["3d card", "hover", "parallax", "perspective"]
+}
