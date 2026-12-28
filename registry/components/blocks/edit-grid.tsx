@@ -393,6 +393,7 @@ export function EditGrid({
                         )}
                       >
                         {isActive && draft !== null ? (
+                          // design-ok: it fills the cell, which already draws the outline and the padding
                           <input
                             // biome-ignore lint/a11y/noAutofocus: the person just asked to type here
                             autoFocus

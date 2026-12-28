@@ -232,8 +232,11 @@ export function Survey({
                       value={typeof value === 'string' ? [value] : []}
                       onValueChange={([next]) => next !== undefined && set(q.id, next)}
                       className={cn(
-                        'grid gap-1.5',
-                        q.to - q.from > 6 ? 'grid-cols-6 @lg:grid-cols-11' : 'grid-flow-col auto-cols-fr',
+                        'grid auto-cols-fr grid-flow-col',
+                        // A long scale is one ruler, so that all of it stays in one row on a phone.
+                        q.to - q.from > 6
+                          ? 'gap-0 *:not-first:-ml-px *:rounded-none *:first:rounded-l-md *:last:rounded-r-md'
+                          : 'gap-1.5',
                       )}
                     >
                       {Array.from({ length: q.to - q.from + 1 }, (_, i) => String(q.from + i)).map(
@@ -244,7 +247,7 @@ export function Survey({
                             aria-label={
                               i === 0 ? `${n}, ${q.low}` : i === all.length - 1 ? `${n}, ${q.high}` : n
                             }
-                            className="h-12 w-full border border-border-strong tabular-nums data-pressed:border-active"
+                            className="h-12 w-full min-w-0 border border-border-strong bg-background px-0 tabular-nums after:hidden focus-visible:z-1 data-pressed:z-1 data-pressed:border-active"
                           >
                             {n}
                           </ToggleGroupItem>
