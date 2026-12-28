@@ -26,6 +26,7 @@
 - [Code block](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/code-block.tsx): Source with a filename, copy, wrap toggle and marked lines.
 - [Copy button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/copy-button.tsx): Copies a value, turns into a tick and tells screen readers.
 - [Description list](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/description-list.tsx): Names and values of one record, as rows or a grid.
+- [Prose](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/prose.tsx): Article typography for plain tags: headings, lists, tables, code, figures, quotes and footnotes on one steady rhythm.
 - [Separator](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/separator.tsx): A hairline between groups, across or down.
 - [Alert](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/alert.tsx): A callout in the page for information, success, warnings and errors, with actions.
 - [Empty](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/empty.tsx): The state of a list or screen with nothing in it: what will be here and the first step.
@@ -103,26 +104,33 @@
 
 ## Blocks (page sections)
 
+- [Article header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-header.tsx): Title, summary and the facts of an article, with an optional wide picture. Answers: is this worth my next ten minutes?
+- [Article list](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/article-list.tsx): Posts by date in one straight column, with one post put forward. Answers: what is new, and where do I start?
+- [Changelog entry](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/changelog-entry.tsx): One release: version and date stay on the left, what changed for people on the right. Answers: what is different since last time?
+- [Docs layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/docs-layout.tsx): Docs screen with all pages on the left, one page of text, its sections on the right and search on top.
+- [Exercise](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/exercise.tsx): One question with an answer to pick or write, a hint, and a reason when it is wrong. Quiz runs several in a row.
+- [Lesson layout](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/lesson-layout.tsx): A whole screen for one lesson: course outline and progress on the left, the text, and an exercise or notes on the right.
+- [Table of contents](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/table-of-contents.tsx): The sections of a page, with the one being read marked. A side list on wide screens, a sticky menu bar on phones.
+- [Onboarding steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/onboarding-steps.tsx): A short set-up, one question at a time, with progress, back and skip. Shows what the answers are making.
+- [Reset password](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/reset-password.tsx): Two halves: asking for a link by email, and choosing the new password the link opens. Answers "I cannot get in, what now?"
+- [Sign in](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-in.tsx): Asks for the email first, then only for the password or the code that account needs. Answers "how did I sign in here again?"
+- [Sign up](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/sign-up.tsx): An email and a password with its rule shown while typing. Answers "how much do you want from me before I can start?"
+- [Verify code](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/verify-code.tsx): Boxes for a one-time code that send themselves, with a countdown for a new one. Answers "where is my code and what if it does not work?"
 - [Announcement bar](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/announcement-bar.tsx): One sentence of news above the header, with a link and a way to close it that is remembered. Answers "did something change that matters to me?"
 - [Closing action](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/closing-action.tsx): The last section before the footer: the one action again, what happens after the click, and a line for each reason people wait. Answers "what am I getting myself into?"
-- [Comparison](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/comparison.tsx): A table that sets your product against the way people do it today. The first column stays put on phones. Answers "why would I change?"
-- [Feature index](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/feature-index.tsx): Every feature as a dense list in groups, one line each. Answers "does it have the thing I need?"
-- [Feature pair](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/feature-pair.tsx): One feature with two thirds of the width and a picture, and two smaller ones beside it. Answers "what is the main thing, and what else comes with it?"
-- [Feature story](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/feature-story.tsx): One feature told in three to five moments, with a picture that stays in place and changes with the paragraph in view. Answers "how would this go for me?"
-- [Gallery](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/gallery.tsx): Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - [Hero demo](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-demo.tsx): An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - [Hero media](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-media.tsx): An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
 - [Hero statement](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/hero-statement.tsx): An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
-- [How it works](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/how-it-works.tsx): Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
-- [Logo row](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/logo-row.tsx): Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
-- [Newsletter](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/newsletter.tsx): One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
-- [Pricing](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/pricing.tsx): Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
-- [Questions](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/questions.tsx): Questions on the right, title and a way to ask the rest on the left. Answers "what about my case?"
-- [Quote](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/quote.tsx): One quote, set large, with who said it. Answers "does someone like me use this?"
 - [Site footer](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-footer.tsx): The end of a website: one large quiet closing line or your mark, and only the links there really are. Answers "is there anything else, and who is behind this?"
 - [Site header](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/site-header.tsx): The bar at the top of a website: logo, a few links and one action, with a menu sheet on phones. Answers "where am I and where can I go?"
-- [Specs](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/specs.tsx): Facts as a two-column table of names and values, under a drawing if there is one. Answers "will it fit, and what does it need?"
-- [Team](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/team.tsx): A list of the people, with large names, what they do and what to ask them. Answers "who will I be dealing with?"
+
+## Pages (whole screens)
+
+- [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
+- [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
+- [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
+- [Lesson page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/lesson-page.tsx): One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
+- [Sign-in page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/sign-in-page.tsx): The form beside one plain sentence, with something useful to read without an account underneath. Filled in for a rehearsal room booker.
 
 ## Hooks
 
