@@ -248,6 +248,7 @@
 
 ## Helpers
 
+- [App link](https://github.com/MehulKumars/keyline/blob/main/registry/lib/app-link.tsx): Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - [Button variants](https://github.com/MehulKumars/keyline/blob/main/registry/lib/button-variants.ts): The class names of Button, for links that look like buttons in server files and in Astro.
 - [cn](https://github.com/MehulKumars/keyline/blob/main/registry/lib/cn.ts): Joins class names, later ones win. Knows Keyline's own utilities.
 - [Illustration](https://github.com/MehulKumars/keyline/blob/main/registry/lib/illustration.tsx): The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.

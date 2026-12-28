@@ -44,7 +44,9 @@ export function ToggleGroup({
         }}
         className={cn(
           'inline-flex max-w-full items-center',
-          segmented ? 'h-control-md gap-0.5 rounded-md bg-muted p-[0.1875rem]' : 'flex-wrap gap-1',
+          segmented
+            ? 'h-control-md gap-0.5 rounded-md bg-accent p-[0.1875rem] dark:bg-muted'
+            : 'flex-wrap gap-1',
           className,
         )}
         {...props}

@@ -671,6 +671,7 @@
         "cn",
         "empty",
         "input",
+        "menu-styles",
         "skeleton",
         "table"
       ],
@@ -2656,6 +2657,7 @@
       ],
       "props": "Breadcrumb: items: {label, href}[], max?",
       "needs": [
+        "app-link",
         "cn",
         "dropdown-menu"
       ],
@@ -2803,6 +2805,7 @@
       ],
       "props": "Link: render?, external?, variant?: 'inline'|'quiet'",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": [
@@ -2933,6 +2936,7 @@
       ],
       "props": "Pagination: page, count, onPageChange?, hrefFor?",
       "needs": [
+        "app-link",
         "button-variants",
         "cn"
       ],
@@ -3019,6 +3023,7 @@
       ],
       "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet",
@@ -4865,6 +4870,7 @@
       ],
       "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
+        "app-link",
         "breadcrumb",
         "button",
         "cn",
@@ -5249,6 +5255,7 @@
       ],
       "props": "Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "popover",
@@ -5598,12 +5605,13 @@
       "exports": [
         "SlotPicker"
       ],
-      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, currency?, locale?",
+      "props": "SlotPicker: title?, slots: {start, note?, price?}[], value?, onValueChange, timeZone, place, length?, loading?, currency?, locale?",
       "needs": [
         "button",
         "calendar",
         "cn",
-        "money"
+        "money",
+        "skeleton"
       ],
       "packages": [
         "@base-ui/react"
@@ -5765,7 +5773,9 @@
       "rules": [
         "Sound never starts by itself",
         "The first platform link is the one that counts, usually the wishlist",
-        "Say what is hard to take in plain words"
+        "Say what is hard to take in plain words",
+        "No key art yet: leave media out and a marked stand-in is drawn. Never ship it",
+        "With trailer, media is the poster and the film opens large from a button"
       ],
       "keywords": [
         "game",
@@ -5780,15 +5790,19 @@
       "source": "registry/components/blocks/game-hero.tsx",
       "demo": "registry/demos/game-hero.tsx",
       "demos": [
-        "HerringRun"
+        "HerringRun",
+        "BeforeTheArt",
+        "WithTrailer"
       ],
       "exports": [
         "GameHero"
       ],
-      "props": "GameHero: title, logo?, line, media, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
+      "props": "GameHero: title, logo?, line, media?, trailer?: {video, length?}, platforms: {label, href, icon, note?}[], release?, maker?, warning?, sound?, onSound?, tone?: 'dark'|'page'",
       "needs": [
         "button",
         "cn",
+        "dialog",
+        "media-strip",
         "platform-links"
       ],
       "packages": [
@@ -5901,7 +5915,9 @@
       ],
       "rules": [
         "Set --edge to the page's side padding, so the first picture lines up with the text",
-        "Labels say what is happening, not Screenshot 3"
+        "Labels say what is happening, not Screenshot 3",
+        "A picture that is still to be made: give only its label and a marked stand-in is drawn",
+        "A trailer is a clip with its poster as media, the film as large and a length"
       ],
       "keywords": [
         "gallery",
@@ -5910,22 +5926,27 @@
         "carousel",
         "trailer"
       ],
+      "files": [
+        "components/blocks/art-to-come.tsx"
+      ],
       "looks": {
         "*": "nightshift dark"
       },
       "source": "registry/components/blocks/media-strip.tsx",
       "demo": "registry/demos/media-strip.tsx",
       "demos": [
-        "PicturesAndAClip"
+        "PicturesAndAClip",
+        "TrailerAndEmptyFrames"
       ],
       "exports": [
         "MediaStrip"
       ],
-      "props": "MediaStrip: title, items: {label, media, large?, kind?: 'picture'|'clip'}[]",
+      "props": "MediaStrip: title, items: {label, media?, large?, kind?: 'picture'|'clip', length?}[]\nArtToCome: label?, note?, seed?",
       "needs": [
         "button",
         "cn",
-        "dialog"
+        "dialog",
+        "surface"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -6104,6 +6125,7 @@
       ],
       "props": "ArticleList: title, titleAs?: 'h1'|'h2', description?, featured?, posts: {title, href, summary?, date, dateTime?, readingTime?, topic?}[], action?",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6184,6 +6206,7 @@
       ],
       "props": "DocsLayout: brand, nav: {title, pages: {title, href}[]}[], current, title, description?, toc?: {id, label, level?}[], onSearch?, actions?, previous?: {title, href}, next?: {title, href}, editHref?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "kbd",
@@ -6236,7 +6259,7 @@
         "Exercise",
         "Quiz"
       ],
-      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?",
+      "props": "Exercise: question, onDone?, after?\nQuiz: title?, questions, after?, onFinish?",
       "needs": [
         "button",
         "cn",
@@ -6284,8 +6307,9 @@
       "exports": [
         "LessonLayout"
       ],
-      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, previous?: {title, href}, next?: {title, href}, actions?",
+      "props": "LessonLayout: course: {title, href}, outline: {title, lessons: {title, href, state: 'done'|'current'|'open'|'locked', length?}[]}[], title, goal?, aside?, asideLabel?, complete?, previous?: {title, href}, next?: {title, href}, actions?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "progress",
@@ -6693,6 +6717,7 @@
       ],
       "props": "ExperienceList: title, items: {period, role, place, href?, summary?, points?}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6773,6 +6798,7 @@
       ],
       "props": "ProjectGrid: title?, projects: {name, href, line?, media, size?: 'full'|'wide'|'half'|'third'}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6850,6 +6876,7 @@
       ],
       "props": "ProjectIndex: title, projects: {name, href, line, note?, media}[]",
       "needs": [
+        "app-link",
         "cn"
       ],
       "packages": []
@@ -6934,6 +6961,7 @@
       "props": "ResetPassword: onSend, defaultEmail?, validFor?, signInHref?, defaultSent?\nNewPassword: onSave, email, expired?, onRequestLink?, onDone?, minLength?",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "checkbox",
         "cn",
@@ -6988,6 +7016,7 @@
       "props": "SignIn: onEmail, onPassword, onCode?, onSendCode?, providers?: {id, label, icon?}[], onProvider?, lastUsed?, forgotHref?, title?, description?, footer?, defaultEmail?, defaultStep?: 'email'|'password'|'code', defaultProblem?: {message, field?: 'email'|'password'}",
       "needs": [
         "alert",
+        "app-link",
         "button",
         "cn",
         "field",
@@ -7129,6 +7158,7 @@
       ],
       "props": "AnnouncementBar: link?: {label, href}, remember?",
       "needs": [
+        "app-link",
         "button",
         "cn"
       ],
@@ -7863,6 +7893,7 @@
       ],
       "props": "SiteHeader: logo, home?, homeLabel, links: {label, href, current?}[], action?, extra?, sticky?",
       "needs": [
+        "app-link",
         "button",
         "cn",
         "sheet"
@@ -9802,6 +9833,44 @@
       "needs": [
         "theme-script"
       ],
+      "packages": []
+    },
+    {
+      "name": "app-link",
+      "title": "App link",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.",
+      "useWhen": [
+        "Next, React Router or another router: put LinkProvider once around the app",
+        "Writing your own part that links to pages of the app: use AppLink in place of a"
+      ],
+      "avoidWhen": [
+        "A site of plain pages without a router",
+        "Styled links in text: use Link, which already includes it"
+      ],
+      "rules": [
+        "The router's link must take href. Wrap one that takes to",
+        "Pass navigate as well, for places that open a page without a link, such as the search in AppShell"
+      ],
+      "keywords": [
+        "router",
+        "next",
+        "navigation",
+        "href",
+        "provider",
+        "spa"
+      ],
+      "source": "registry/lib/app-link.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "LinkProvider",
+        "useLinks",
+        "AppLink"
+      ],
+      "props": "LinkProvider: component?, navigate?",
+      "needs": [],
       "packages": []
     },
     {

@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/cn'
+import { menuStyles } from '@/lib/menu-styles'
 
 export interface Column<T> {
   id: string
@@ -102,9 +103,9 @@ export function DataTable<T>({
   }
 
   // On a phone the checkbox and first column stay put while the rest scrolls under them.
-  const pinBox = 'max-sm:sticky max-sm:left-0 max-sm:z-[11] bg-background'
+  const pinBox = 'max-sm:sticky max-sm:left-0 max-sm:z-[11] bg-(--surface)'
   const pinFirst = cn(
-    'max-sm:sticky max-sm:z-[11] max-sm:min-w-36 max-sm:max-w-44 max-sm:border-r bg-background',
+    'max-sm:sticky max-sm:z-[11] max-sm:min-w-36 max-sm:max-w-44 max-sm:border-r bg-(--surface)',
     selectable ? 'max-sm:left-11' : 'max-sm:left-0',
   )
   const total = visible.length + (selectable ? 1 : 0)
@@ -145,7 +146,7 @@ export function DataTable<T>({
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Positioner sideOffset={6} align="end" className="z-50">
-              <Menu.Popup className="min-w-44 origin-(--transform-origin) rounded-lg bg-popover p-1 text-popover-foreground text-sm shadow-md outline-none transition-[opacity,scale] duration-base ease-out data-ending-style:scale-[0.97] data-starting-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-press">
+              <Menu.Popup className={menuStyles.popup}>
                 {columns.slice(1).map(
                   (c) =>
                     c.hideable !== false && (
@@ -157,9 +158,9 @@ export function DataTable<T>({
                           on ? next.delete(c.id) : next.add(c.id)
                           setHidden(next)
                         }}
-                        className="flex h-control-sm cursor-default select-none items-center gap-2 rounded-sm px-2 outline-none data-highlighted:bg-accent"
+                        className={cn(menuStyles.item, menuStyles.checkable)}
                       >
-                        <span className="grid size-4 place-items-center">
+                        <span className={menuStyles.indicator}>
                           <Menu.CheckboxItemIndicator>
                             <CheckIcon weight="bold" />
                           </Menu.CheckboxItemIndicator>
