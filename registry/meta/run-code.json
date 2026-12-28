@@ -1,0 +1,17 @@
+{
+  "name": "run-code",
+  "title": "Run code",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "Runs JavaScript a person typed against example cases, in a worker with a time limit, and answers in sentences.",
+  "useWhen": ["Checking an answer in Code exercise"],
+  "avoidWhen": [
+    "Running code by other people: use a sandboxed frame or a server",
+    "Other languages: use their own runner and return the same shape"
+  ],
+  "rules": [
+    "Results are compared as JSON, so ask for numbers, text, lists and plain objects",
+    "Write each case as a sentence a beginner understands"
+  ],
+  "keywords": ["worker", "eval", "tests", "javascript", "sandbox", "learning"]
+}

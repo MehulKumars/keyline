@@ -1,0 +1,11 @@
+{
+  "name": "range-chart",
+  "title": "Range chart",
+  "kind": "ui",
+  "group": "Charts",
+  "summary": "The usual range as a band, with today's line on top.",
+  "useWhen": ["Is today normal: load, sales, sleep, power use"],
+  "avoidWhen": ["No history to build a range from: use Line chart", "One figure with a limit: use Meter"],
+  "rules": ["Say on the page how the usual range is worked out"],
+  "keywords": ["band", "typical", "baseline", "anomaly", "confidence", "percentile"]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "key-values",
+  "title": "Key values",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.",
+  "useWhen": ["Environment variables and secrets of a service", "Headers or query parameters of a request"],
+  "avoidWhen": [
+    "Showing facts nobody edits: use Description list",
+    "Known settings: give each its own Field"
+  ],
+  "rules": [
+    "Run checkKeyValues before saving and keep the save button near the list",
+    "Secrets that were saved before should come back as an empty value with a word about it, not in full"
+  ],
+  "keywords": ["env", "environment variables", "secrets", "headers", "dotenv", "pairs", "config"],
+  "looks": { "*": "primer dark", "Problems": "chalkline" }
+}

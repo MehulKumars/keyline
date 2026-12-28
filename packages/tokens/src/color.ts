@@ -90,6 +90,12 @@ export function contrast(a: Oklch, b: Oklch): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
+/** How far apart two colours look. 0.02 is about the smallest step people notice (CSS Color 4). */
+export function difference(a: Oklch, b: Oklch): number {
+  const turn = ((a.h - b.h) * Math.PI) / 180
+  return Math.hypot(a.l - b.l, a.c - b.c * Math.cos(turn), b.c * Math.sin(turn))
+}
+
 /**
  * Finds the lightness closest to `against` that still reaches `target` contrast.
  * `direction` says which way to go: darker on light surfaces, lighter on dark ones.

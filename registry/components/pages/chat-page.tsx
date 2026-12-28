@@ -1,3 +1,5 @@
+'use client'
+
 import { ChatCircleIcon, FileTextIcon, NotePencilIcon, XIcon } from '@phosphor-icons/react'
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { Chat, type ChatMessage, type ChatProps } from '@/components/blocks/chat'
@@ -80,10 +82,10 @@ export const chatContent = {
         {
           id: '2',
           role: 'assistant',
-          text: 'The lift is replaced from **2 March 2026** and will be out of use for about five weeks [2].\n\nThe decision itself is older: the general meeting of May 2024 voted for it, 31 to 4, and raised the reserve by 9 euros per flat [1].\n\n- Residents on the upper floors get a letter first\n- The minutes do not say who to call with questions',
+          text: 'The lift is replaced from **2 March 2026** and will be out of use for about five weeks [1].\n\nThe decision itself is older: the general meeting of May 2024 voted for it, 31 to 4, and raised the reserve by 9 euros per flat [2].\n\n- Residents on the upper floors get a letter first\n- The minutes do not say who to call with questions',
           sources: [
-            source('p1', 'General meeting, 14 May 2024', 'Item 6'),
             source('p2', 'Board meeting, 3 October 2025', 'Item 2'),
+            source('p1', 'General meeting, 14 May 2024', 'Item 6'),
           ],
         },
       ],
@@ -115,6 +117,9 @@ export const chatContent = {
       ],
     },
   ] as Talk[],
+  waiting: 'Reading the minutes',
+  placeholder: 'Ask about a decision',
+  footer: 'Check the passage before you rely on an answer.',
   /** What the stand-in answers to anything new. */
   reply:
     'I could not find a decision about that in the minutes. The nearest thing is the lift, which is replaced from 2 March 2026 [1].\n\nTry a year or the name of a room, or ask the board to put it on the list for the next meeting.',
@@ -150,9 +155,12 @@ export function ChatPage({
     state === 'empty' ? null : (content.talks[0]?.id ?? null),
   )
   const [status, setStatus] = useState<ChatProps['status']>('idle')
+  // Counts visits, so the chat is rebuilt when another one is opened, but not by the first question.
+  const [visit, setVisit] = useState(0)
   const [passage, setPassage] = useState(content.passages.find((p) => p.id === defaultPassage))
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
+  const main = useRef<HTMLElement>(null)
   const talk = talks.find((t) => t.id === current)
   const days = [...new Set(talks.map((t) => t.day))]
 
@@ -198,7 +206,10 @@ export function ChatPage({
   function open(id: string | null) {
     stop()
     setPassage(undefined)
+    setVisit((n) => n + 1)
     setCurrent(id)
+    // A new question starts with typing.
+    if (id === null) requestAnimationFrame(() => main.current?.querySelector('textarea')?.focus())
   }
 
   const cite = (event: MouseEvent) => {
@@ -261,19 +272,27 @@ export function ChatPage({
         </SidebarFooter>
       </Sidebar>
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main ref={main} className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 md:px-5">
           <SidebarTrigger className="md:hidden" aria-label="Open conversations" />
-          <h1 className="min-w-0 truncate font-medium text-sm">{talk?.title ?? 'New question'}</h1>
+          {state === 'loading' ? (
+            <Skeleton shape="text" className="w-32" />
+          ) : (
+            <h1 className="min-w-0 truncate font-medium text-sm">{talk?.title ?? 'New question'}</h1>
+          )}
         </header>
         {state === 'error' && (
           <div className="px-4 pt-4">
-            <Alert variant="warning" role="alert" className="mx-auto max-w-2xl items-center py-2.5">
+            <Alert
+              variant="warning"
+              role="alert"
+              className="mx-auto max-w-2xl items-center py-2.5 sm:[&>div]:flex sm:[&>div]:items-center sm:[&>div]:justify-between sm:[&>div]:gap-4"
+            >
               <AlertTitle className="font-normal">
                 Answers are not available right now. You can still read earlier ones.
               </AlertTitle>
-              <AlertActions className="mt-0">
-                <Button size="sm" variant="outline">
+              <AlertActions className="mt-0 shrink-0">
+                <Button size="sm" variant="outline" onClick={() => location.reload()}>
                   Try again
                 </Button>
               </AlertActions>
@@ -281,16 +300,23 @@ export function ChatPage({
           </div>
         )}
         {/* biome-ignore lint/a11y: only catches clicks on the links inside, which have their own keys */}
-        <div className="flex min-h-0 flex-1" onClick={cite}>
+        <div
+          className="flex min-h-0 flex-1"
+          onClick={cite}
+          onKeyDown={(event) => event.key === 'Escape' && setPassage(undefined)}
+        >
           {state === 'loading' ? (
-            <div aria-busy="true" className="mx-auto grid w-full max-w-2xl content-start gap-8 px-4 pt-6">
-              <span className="sr-only">Loading the conversation</span>
-              <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl" />
-              <Skeleton shape="text" lines={5} />
+            <div aria-busy="true" className="flex w-full flex-col px-4 pt-6 pb-12">
+              <div className="mx-auto grid w-full max-w-2xl gap-8">
+                <span className="sr-only">Loading the conversation</span>
+                <Skeleton className="h-10 w-3/5 justify-self-end rounded-xl rounded-br-xs" />
+                <Skeleton shape="text" lines={5} />
+              </div>
+              <Skeleton className="mx-auto mt-auto h-13 max-w-2xl rounded-xl" />
             </div>
           ) : (
             <Chat
-              key={current ?? 'new'}
+              key={visit}
               messages={talk?.messages ?? []}
               status={status}
               onSend={send}
@@ -306,8 +332,8 @@ export function ChatPage({
                     ),
                   ))
               }
-              waitingLabel="Looking through 148 minutes"
-              placeholder="Ask about a decision"
+              waitingLabel={content.waiting}
+              placeholder={content.placeholder}
               empty={
                 <div className="grid gap-1.5">
                   <h2 className="type-display text-3xl">{content.greeting}</h2>
@@ -315,12 +341,14 @@ export function ChatPage({
                 </div>
               }
               suggestions={content.suggestions}
-              footer="Check the passage before you rely on an answer."
+              footer={content.footer}
+              openSource={passage && `#passage-${passage.id}`}
             />
           )}
           {passage && (
             <aside
               aria-label="Passage"
+              onKeyDown={(event) => event.key === 'Escape' && setPassage(undefined)}
               className="flex w-full max-w-88 shrink-0 flex-col border-l bg-sunken transition-[opacity,translate] duration-base ease-out max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-40 max-lg:bg-background max-lg:shadow-lg starting:translate-x-2 starting:opacity-0 motion-reduce:starting:translate-x-0"
             >
               <header className="flex items-start gap-3 p-4 pb-3">
@@ -333,6 +361,8 @@ export function ChatPage({
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Close the passage"
+                  // It covers what was pressed on a small screen, so the keyboard has to come along.
+                  autoFocus
                   className="-mt-1 -mr-1"
                   onClick={() => setPassage(undefined)}
                 >
@@ -341,7 +371,7 @@ export function ChatPage({
               </header>
               <div key={passage.id} className="grid gap-3 overflow-y-auto px-4 pb-6 text-sm">
                 <p className="text-muted-foreground">{passage.before}</p>
-                <blockquote className="border-brand border-l-2 bg-brand-soft py-2 pr-3 pl-3.5 text-base">
+                <blockquote className="-mx-2 rounded-sm bg-brand-soft px-2 py-1.5 text-base">
                   {passage.quote}
                 </blockquote>
                 <p className="text-muted-foreground">{passage.after}</p>

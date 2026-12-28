@@ -1,3 +1,5 @@
+'use client'
+
 import { Input as InputPrimitive } from '@base-ui/react/input'
 import type { ComponentProps } from 'react'
 import { Button, type ButtonProps } from '@/components/ui/button'
@@ -68,7 +70,7 @@ export function InputGroupButton({ className, variant = 'ghost', size = 'sm', ..
       size={size}
       className={cn(
         'h-[calc(100%-0.375rem)] shrink-0 rounded-sm first:ml-[0.1875rem] last:mr-[0.1875rem]',
-        size === 'icon-sm' && 'w-control-sm',
+        size === 'icon-sm' && 'aspect-square w-auto',
         className,
       )}
       {...props}

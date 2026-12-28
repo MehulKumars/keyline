@@ -1,0 +1,15 @@
+{
+  "name": "webhooks",
+  "title": "Webhooks",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Addresses that hear about events: how each is doing, a test message, and the last attempts with what was sent and what came back. Answers \"why did my server not hear about it?\"",
+  "useWhen": ["Developers connect their own server to your product"],
+  "avoidWhen": ["Messages to people: use Notifications", "Keys that call your API: use API keys"],
+  "rules": [
+    "Say what a status means and where to look, not only the number",
+    "Sign every message and let the secret be changed",
+    "Show when the next try is"
+  ],
+  "keywords": ["webhook", "endpoint", "delivery", "retry", "integration", "developer", "events"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "passkey-setup",
+  "title": "Passkey setup",
+  "kind": "block",
+  "group": "App flows",
+  "summary": "Making a passkey and looking after the ones there are: names, last use, removal, and a guard for the only way in. Answers \"how do I stop typing a password, and what if I lose this phone?\"",
+  "useWhen": ["The security page of an account, or right after someone signed in with a password"],
+  "avoidWhen": ["Codes from an app: use Two-factor setup", "The sign-in page itself: use Sign in"],
+  "rules": [
+    "Closing the browser's window is not an error, so say nothing",
+    "Never let the last way in be removed",
+    "Name a new passkey after the device it was made on"
+  ],
+  "keywords": ["passkey", "webauthn", "biometrics", "face id", "fingerprint", "passwordless", "security key"]
+}

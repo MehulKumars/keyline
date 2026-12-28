@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface Experience {
@@ -35,12 +36,12 @@ export function ExperienceList({ title, items, className, ...props }: Experience
                 <span className="font-normal text-muted-foreground">
                   {', '}
                   {x.href ? (
-                    <a
+                    <AppLink
                       href={x.href}
                       className="rounded-sm underline decoration-border-strong underline-offset-4 hover:text-foreground"
                     >
                       {x.place}
-                    </a>
+                    </AppLink>
                   ) : (
                     x.place
                   )}

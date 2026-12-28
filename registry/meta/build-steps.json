@@ -1,0 +1,22 @@
+{
+  "name": "build-steps",
+  "title": "Build steps",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "The steps of one run with their times and folded output. The step that failed is open and can be retried.",
+  "useWhen": [
+    "A build, deploy, import or any job that runs in a known order",
+    "Finding out which step failed and what it printed"
+  ],
+  "avoidWhen": [
+    "Steps a person fills in: use Stepper",
+    "One long output: use Log viewer",
+    "One task with a share done: use Progress"
+  ],
+  "rules": [
+    "Say in note what failed in one sentence, the output is the proof",
+    "Offer retry only where running it again is safe"
+  ],
+  "keywords": ["ci", "pipeline", "deploy", "job", "workflow", "run", "retry", "actions"],
+  "looks": { "*": "primer dark", "StillRunning": "chalkline" }
+}

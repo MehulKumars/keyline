@@ -1,3 +1,5 @@
+'use client'
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer'
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'

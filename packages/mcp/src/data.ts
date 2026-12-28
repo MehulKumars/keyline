@@ -44,9 +44,24 @@ export interface Recipe {
   body: string
 }
 
+/** A whole project, from docs/recipes: what to settle, parts in page order, what gets forgotten. */
+export interface Project {
+  title: string
+  words: string[]
+  /** Theme id, or empty when it depends on the project. */
+  theme: string
+  /** The part to start from, or empty when there is a project already. */
+  start: string
+  /** Every part the recipe tells you to use, in the order it names them. */
+  parts: string[]
+  body: string
+}
+
 export interface Data {
   themes: Theme[]
   parts: Part[]
+  projects: Project[]
+  /** Single screens, from the skill. */
   recipes: Recipe[]
   design: string
   /** Part and demo sources, by path. */

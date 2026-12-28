@@ -1,3 +1,5 @@
+'use client'
+
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { cn } from '@/lib/cn'
 
@@ -17,7 +19,13 @@ export function PopoverContent({
   Pick<PopoverPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'>) {
   return (
     <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Positioner className="z-50" side={side} align={align} sideOffset={sideOffset}>
+      <PopoverPrimitive.Positioner
+        className="z-50"
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={8}
+      >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(

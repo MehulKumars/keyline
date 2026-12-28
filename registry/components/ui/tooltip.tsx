@@ -1,3 +1,5 @@
+'use client'
+
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
@@ -16,7 +18,7 @@ export function TooltipContent({
   shortcut,
   side = 'top',
   align = 'center',
-  sideOffset = 6,
+  sideOffset = 8,
   ...props
 }: Omit<TooltipPrimitive.Popup.Props, 'className'> &
   Pick<TooltipPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset'> & {

@@ -1,3 +1,5 @@
+'use client'
+
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
@@ -49,6 +51,7 @@ export function OnboardingSteps({
   const [reached, setReached] = useState(defaultStep)
   const [values, setValues] = useState<OnboardingValues>({})
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const moved = useRef(false)
 
@@ -70,8 +73,14 @@ export function OnboardingSteps({
     onStep?.(step.id, answer)
     if (at < steps.length - 1) return go(at + 1)
     setBusy(true)
-    await onFinish(all)
-    setBusy(false)
+    setFailed(false)
+    try {
+      await onFinish(all)
+    } catch {
+      setFailed(true)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -130,6 +139,11 @@ export function OnboardingSteps({
                 )}
               </div>
               <div className="grid gap-4">{step.content}</div>
+              {failed && last && (
+                <p role="alert" className="text-destructive-text text-sm">
+                  The server did not answer. Your answers are still here. Check the connection and try again.
+                </p>
+              )}
               <div className="flex flex-wrap items-center gap-2 border-t pt-5">
                 {i > 0 && (
                   <Button variant="ghost" className="-ml-3.5" disabled={busy} onClick={() => go(i - 1)}>

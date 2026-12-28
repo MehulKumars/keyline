@@ -1,0 +1,16 @@
+{
+  "name": "objective-tracker",
+  "title": "Objective tracker",
+  "kind": "block",
+  "group": "Game",
+  "summary": "What to do now, in the corner of a game: one aim, its steps, counts and distance, with changes read out.",
+  "useWhen": ["Games where the player can lose the thread", "A tutorial inside a playable demo"],
+  "avoidWhen": ["First days in an app: use Setup checklist", "Steps of a form: use Stepper"],
+  "rules": [
+    "Begin each step with what to do: find, light, open",
+    "At most five steps at once. New ones come when the old ones close",
+    "Switch to brief in quiet scenes"
+  ],
+  "keywords": ["quest", "mission", "goals", "hud", "tasks"],
+  "looks": { "*": "nightshift dark" }
+}

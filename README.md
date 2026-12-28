@@ -11,7 +11,7 @@ A design system, a React parts library, and the instructions that let an AI agen
 
 [![Nine of the pages in Keyline, each in its own theme](docs/images/readme.webp)](https://mehulkumars.github.io/keyline/parts)
 
-A keyline is the guide line designers align things to. Here it is six themes, one set of variables, and parts that line up whatever you do with them.
+A keyline is the guide line designers align things to. Here it is ten themes, one set of variables, and parts that line up whatever you do with them.
 
 ## Use it
 
@@ -46,7 +46,7 @@ The agent gets an index of every part, the design rules, a way to look parts up,
 
 | | |
 |---|---|
-| **Themes** | Primer, Chalkline, Folio, Enamel, Lino and Nightshift, in light and dark. Each comes from about 20 decisions. The rest is worked out, with readable contrast tested in every pair |
+| **Themes** | Primer, Chalkline, Folio, Enamel, Lino, Nightshift, Assay, Awning, Decal and Plumb, in light and dark. Each comes from about 20 decisions. The rest is worked out, with readable contrast tested in every pair |
 | **Pages** | Landing pages, dashboard, inbox, chat, settings, sign-in, docs, lesson, article, portfolio, case study, résumé, game site, phone app |
 | **Sections** | Heroes, pricing, comparison, questions, app shell, board, filters, billing, onboarding, game menus and more |
 | **Components** | Built on Base UI, so keyboard and screen reader behaviour comes with them |
@@ -57,7 +57,7 @@ The agent gets an index of every part, the design rules, a way to look parts up,
 
 ## Read more
 
-[Getting started](docs/getting-started.md), [theming](docs/theming.md), [design rules](DESIGN.md), [building parts](docs/building-parts.md), [the plan](docs/plan.md).
+[Getting started](docs/getting-started.md), [recipes for twelve kinds of project](docs/recipes.md), [without React](docs/without-react.md), [theming](docs/theming.md), [design rules](DESIGN.md), [building parts](docs/building-parts.md), [the plan](docs/plan.md).
 
 ## Work on it
 

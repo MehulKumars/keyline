@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowsOutIcon, BellRingingIcon, SnowflakeIcon, WarningCircleIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -231,7 +233,9 @@ function useReadings(first: Tank[], live: boolean) {
       () =>
         setTanks((now) =>
           now.map((t) => {
-            const pull = t.mode === 'cooling' ? -0.05 : t.mode === 'alarm' ? 0.04 : 0
+            const off = t.temperature - t.target
+            // Stops near the goal, so a wall that stays on does not freeze or boil.
+            const pull = t.mode === 'cooling' && off > 0 ? -0.05 : t.mode === 'alarm' && off < 8 ? 0.04 : 0
             const next = t.temperature + pull + (Math.random() - 0.5) * 0.08
             return { ...t, temperature: next, history: [...t.history.slice(1), next] }
           }),
@@ -270,7 +274,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
   const [show, setShow] = useState('all')
   const [open, setOpen] = useState<string | null>(null)
   const [events, setEvents] = useState(content.events)
-  const root = useRef<HTMLDivElement>(null)
   const wall = useRef<HTMLUListElement>(null)
   const rows = state === 'empty' || state === 'loading' ? [] : tanks
   const alarms = rows.filter((t) => t.mode === 'alarm')
@@ -314,7 +317,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
 
   return (
     <div
-      ref={root}
       className={cn(
         'flex min-h-dvh flex-col bg-background text-foreground lg:h-dvh lg:overflow-hidden',
         className,
@@ -326,10 +328,10 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
           <span
             className={cn(
               'flex items-center gap-1.5',
-              alarms.length && 'font-semibold text-destructive-text',
+              alarms.length ? 'font-semibold text-destructive-text' : 'text-muted-foreground',
             )}
           >
-            <WarningCircleIcon aria-hidden weight="fill" className="size-4" />
+            {alarms.length > 0 && <WarningCircleIcon aria-hidden weight="fill" className="size-4" />}
             {alarms.length} {alarms.length === 1 ? 'alarm' : 'alarms'}
           </span>
           <span className={cn('text-muted-foreground', watch.length && 'text-warning-text')}>
@@ -355,7 +357,8 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
             variant="ghost"
             aria-label="Fill the screen"
             className="max-sm:hidden"
-            onClick={() => root.current?.requestFullscreen?.()}
+            // The whole document, because the sheet with the details is drawn in the body.
+            onClick={() => document.documentElement.requestFullscreen?.()}
           >
             <ArrowsOutIcon />
           </Button>
@@ -377,10 +380,13 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_15rem]">
         <main className="min-h-0 overflow-y-auto p-px">
           {state === 'loading' ? (
-            <div aria-busy="true" className="grid grid-cols-2 gap-px sm:grid-cols-3 xl:grid-cols-4">
+            <div
+              aria-busy="true"
+              className="grid min-h-full auto-rows-[minmax(8.5rem,1fr)] grid-cols-2 gap-px sm:grid-cols-3 xl:grid-cols-5"
+            >
               <span className="sr-only">Loading tanks</span>
-              {Array.from({ length: 16 }, (_, i) => (
-                <div key={i} className="grid h-36 content-between p-3 outline outline-border">
+              {Array.from({ length: 15 }, (_, i) => (
+                <div key={i} className="grid content-between p-3 outline outline-border">
                   <Skeleton shape="text" className="w-20" />
                   <Skeleton className="h-9 w-24" />
                 </div>
@@ -485,6 +491,11 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
           aria-label="What happened"
           className="min-h-0 overflow-y-auto border-t p-4 lg:border-t-0 lg:border-l"
         >
+          {loud.length > 0 && state !== 'loading' && (
+            <Button className="mb-5 w-full" onClick={() => loud[0] && acknowledge(loud[0].id)}>
+              Take the {loud[0]?.id} alarm
+            </Button>
+          )}
           <h2 className="pb-2 font-semibold text-sm">Today</h2>
           {state === 'loading' ? (
             <Skeleton shape="text" lines={6} />
@@ -499,16 +510,6 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
                 </li>
               ))}
             </ol>
-          )}
-          {loud.length > 0 && state !== 'loading' && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="mt-5 w-full"
-              onClick={() => loud[0] && acknowledge(loud[0].id)}
-            >
-              Take the {loud[0]?.id} alarm
-            </Button>
           )}
         </aside>
       </div>
@@ -544,7 +545,7 @@ export function MonitorPage({ content = monitorContent, state = 'ready', classNa
             {tank.mode === 'alarm' && (
               <SheetFooter>
                 <Button disabled={tank.acknowledged} onClick={() => acknowledge(tank.id)}>
-                  {tank.acknowledged ? 'You have it' : 'I am on it'}
+                  {tank.acknowledged ? 'Alarm taken' : 'Take the alarm'}
                 </Button>
               </SheetFooter>
             )}

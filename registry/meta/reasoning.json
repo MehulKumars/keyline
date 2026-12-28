@@ -1,0 +1,18 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning",
+  "kind": "ui",
+  "group": "Assistant",
+  "summary": "What an assistant thought before its answer, folded to one quiet line with the time it took.",
+  "useWhen": [
+    "A model gives its thinking apart from its answer",
+    "Waiting is long enough that people wonder if it still works"
+  ],
+  "avoidWhen": [
+    "Steps with an input and a result: use Tool call",
+    "Text everyone should read: put it in the answer",
+    "Folding ordinary page content: use Collapsible or Accordion"
+  ],
+  "rules": ["Leave it folded by default", "Put it above the answer, never after"],
+  "keywords": ["thinking", "chain of thought", "ai", "assistant", "llm", "thought"]
+}
