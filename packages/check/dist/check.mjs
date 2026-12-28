@@ -106,6 +106,7 @@ function readTags(s, from, to, elements, outer, host) {
           start = -1;
           codeFrom = i + 1;
           f.expr = "";
+          f.exprAt = i;
         }
       } else if (s[i] === "}" && f.depth > 0 && --f.depth === 0) {
         const code = s.slice(codeFrom, i);
@@ -150,7 +151,8 @@ function readTags(s, from, to, elements, outer, host) {
       texts: [],
       order: [],
       dynamic: false,
-      repeated: false
+      repeated: false,
+      side: null
     };
     const nested = [];
     let j = i + m[0].length;
@@ -209,6 +211,7 @@ function readTags(s, from, to, elements, outer, host) {
     const f = stack.at(-1);
     if (f) {
       el.repeated = f.depth > 0 && /\.map\(/.test(f.expr);
+      if (f.depth > 0) el.side = { at: f.exprAt, n: f.expr.match(/[\s)]:\s/g)?.length ?? 0 };
       f.el.children.push(el);
       f.el.order.push(el);
     }
@@ -216,7 +219,7 @@ function readTags(s, from, to, elements, outer, host) {
     for (const [a, b] of nested) readTags(s, a, b, elements, el, el);
     last = j;
     i = j - 1;
-    if (!selfClosed && !VOID.has(name)) stack.push({ el, depth: 0, expr: "" });
+    if (!selfClosed && !VOID.has(name)) stack.push({ el, depth: 0, expr: "", exprAt: 0 });
   }
   flush(to);
 }
@@ -242,6 +245,16 @@ var within = (el, test) => {
   for (let p = el.parent; p; p = p.parent) if (test(p)) return p;
   return null;
 };
+function apart(a, b) {
+  const path = (e) => {
+    const up = [e];
+    for (let p = e.parent; p; p = p.parent) up.push(p);
+    return up;
+  };
+  const [pa, pb] = [path(a), path(b)];
+  if (pa.at(-1) !== pb.at(-1)) return true;
+  return pa.some((x) => pb.some((y) => x.side && y.side && x.side.at === y.side.at && x.side.n !== y.side.n));
+}
 
 // packages/check/src/rules.ts
 var PALETTE = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
@@ -454,6 +467,8 @@ var rules = [
       return hs.flatMap((h, i) => {
         const prev = hs[i - 1];
         if (!prev) return [];
+        const titled = (e) => /^[A-Z]/.test(e.name) && has(e, "title", "heading");
+        if (els.some((e) => titled(e) && e.pos > prev.pos && e.pos < h.pos)) return [];
         const [a, b] = [Number(prev.name[1]), Number(h.name[1])];
         return b > a + 1 ? [{ pos: h.pos, message: `The heading level jumps from h${a} to h${b}.` }] : [];
       });
@@ -710,16 +725,16 @@ var rules = [
     find: (c) => {
       if (!/^[jt]sx$|^astro$/.test(c.ext) || isPart(c) || isShowcase(c)) return [];
       return views(c).flatMap((els) => {
-        const labels = /* @__PURE__ */ new Set();
+        const seen = [];
         const out = [];
         for (const e of els) {
           if (e.name !== "Button" || e.spread || e.repeated || e.host || within(e, isPopup)) continue;
           const v = attr(e, "variant");
           if (v && !/^['"]?(?:primary|default)['"]?$/.test(v.value)) continue;
           const label = textOf(e);
-          if (labels.has(label)) continue;
-          labels.add(label);
-          if (labels.size > 1)
+          const before = seen.filter((s) => !apart(s, e));
+          seen.push(e);
+          if (before.length && !before.some((s) => textOf(s) === label))
             out.push({
               pos: e.pos,
               message: `${quote(label || "This button")} is another primary button in the same view.`
@@ -822,11 +837,20 @@ function walk(path, found) {
   } else if (EXTENSIONS.includes(extname(path).slice(1)) && !/\.(gen|min|test|spec)\./.test(basename(path)))
     found.push(path);
 }
+function chosen(dir) {
+  try {
+    const { ui } = JSON.parse(readFileSync(join(dir, "components.json"), "utf8")).aliases;
+    const path = String(ui).replace(/^[@~]\//, "");
+    return [join(dir, "src", path), join(dir, path)];
+  } catch {
+    return [];
+  }
+}
 var known = /* @__PURE__ */ new Map();
 function partsNear(dir) {
   const hit = known.get(dir);
   if (hit) return hit;
-  const ui = UI.map((p) => join(dir, p)).find(existsSync);
+  const ui = [...chosen(dir), ...UI.map((p) => join(dir, p))].find(existsSync);
   const up = dirname(dir);
   const parts = ui ? readdirSync(ui).map((f) => f.replace(/\.\w+$/, "")) : up === dir || existsSync(join(dir, ".git")) ? [] : partsNear(up);
   known.set(dir, parts);

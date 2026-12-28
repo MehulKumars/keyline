@@ -4,7 +4,7 @@ What to settle, what comes first and what goes wrong, for each kind of page. The
 
 ## Landing page
 Words: landing, home page, homepage, marketing, product site, launch, waitlist, coming soon, saas, startup
-Look for: hero, navbar, features, pricing, frequently asked questions, footer, call to action
+Look for: hero, site header, feature, pricing, faq, closing action, footer
 
 Settle first:
 - Who arrives here, and from where: a search, a link from a friend, an ad?
@@ -126,7 +126,7 @@ Avoid:
 
 ## Game site
 Words: game, steam, trailer, press kit, game studio, wishlist, film, movie, music, band
-Look for: video, gallery, hero, background, carousel, button, dialog
+Look for: hero, video, gallery, site header, button, dialog, footer
 
 Settle first:
 - What is the feeling in the first three seconds, and which picture or clip gives it?

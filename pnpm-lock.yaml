@@ -138,6 +138,8 @@ importers:
 
   packages/mcp: {}
 
+  packages/setup: {}
+
   packages/tokens: {}
 
 packages:
