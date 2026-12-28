@@ -1,0 +1,13 @@
+{
+  "name": "scene",
+  "title": "Scene",
+  "kind": "lib",
+  "group": "Helpers",
+  "summary": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+  "useWhen": [
+    "Drawing another wide picture in the same style: read the comments here and in Illustration first"
+  ],
+  "avoidWhen": ["Using a picture from the set: each one already includes it"],
+  "rules": ["Keep to the units in the comment, then look at it at 288 and at 960 pixels"],
+  "keywords": ["svg", "drawing", "style", "hero", "wide"]
+}

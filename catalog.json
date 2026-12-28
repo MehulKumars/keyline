@@ -4547,6 +4547,48 @@
       "packages": []
     },
     {
+      "name": "nothing-yet",
+      "title": "Nothing yet",
+      "kind": "illustration",
+      "group": "Empty",
+      "summary": "A pot with a name tag in it, and nothing growing so far.",
+      "useWhen": [
+        "Something is set up and will fill by itself with time: numbers, sales, answers, a history"
+      ],
+      "avoidWhen": [
+        "The person has to make the first thing: use First project",
+        "Files: use Empty folder",
+        "Messages from others: use Empty inbox",
+        "A search or a filter found nothing: use No results"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say when the first thing will show up"
+      ],
+      "keywords": [
+        "empty state",
+        "waiting for data",
+        "no data yet",
+        "plant",
+        "collecting"
+      ],
+      "source": "registry/components/illustrations/nothing-yet.tsx",
+      "demo": "registry/demos/nothing-yet.tsx",
+      "demos": [
+        "FirstReadings"
+      ],
+      "exports": [
+        "NothingYetArt"
+      ],
+      "props": "NothingYetArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "all-done",
       "title": "All done",
       "kind": "illustration",
@@ -4581,6 +4623,346 @@
       "props": "AllDoneArt: title?",
       "needs": [
         "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "message-sent",
+      "title": "Message sent",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A letter with a stamp and a fresh postmark.",
+      "useWhen": [
+        "A contact form, an application or an invitation is on its way, and the page has nothing else left to show"
+      ],
+      "avoidWhen": [
+        "A message in a chat: the message itself is the proof",
+        "Small things that were sent or saved: use Toast"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say where the answer will come and how long it usually takes"
+      ],
+      "keywords": [
+        "mail",
+        "letter",
+        "contact form",
+        "success",
+        "delivered",
+        "postmark"
+      ],
+      "source": "registry/components/illustrations/message-sent.tsx",
+      "demo": "registry/demos/message-sent.tsx",
+      "demos": [
+        "QuestionSent"
+      ],
+      "exports": [
+        "MessageSentArt"
+      ],
+      "props": "MessageSentArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "payment-received",
+      "title": "Payment received",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A card reader with a tick on it, and the receipt coming out.",
+      "useWhen": [
+        "A payment went through, on the last page of a checkout",
+        "An invoice was paid, for the person who sent it"
+      ],
+      "avoidWhen": [
+        "The payment is still being checked: use Waiting for approval",
+        "It failed: use an Alert beside the form, so the card can be changed"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Name the amount, what it was for, and where the receipt is"
+      ],
+      "keywords": [
+        "checkout",
+        "receipt",
+        "paid",
+        "success",
+        "card reader",
+        "invoice"
+      ],
+      "source": "registry/components/illustrations/payment-received.tsx",
+      "demo": "registry/demos/payment-received.tsx",
+      "demos": [
+        "OrderPaid"
+      ],
+      "exports": [
+        "PaymentReceivedArt"
+      ],
+      "props": "PaymentReceivedArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "trash-emptied",
+      "title": "Trash emptied",
+      "kind": "illustration",
+      "group": "Good moments",
+      "summary": "A bin turned over, and the last ball of paper that fell out.",
+      "useWhen": [
+        "The trash or an archive has just been emptied for good",
+        "The trash was opened and there is nothing in it"
+      ],
+      "avoidWhen": [
+        "Before it happens: ask in an Alert dialog, without a drawing",
+        "One thing was deleted: use Toast with Undo"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say how much was removed, and that it cannot be brought back"
+      ],
+      "keywords": [
+        "bin",
+        "delete",
+        "clean up",
+        "recycle",
+        "empty state"
+      ],
+      "source": "registry/components/illustrations/trash-emptied.tsx",
+      "demo": "registry/demos/trash-emptied.tsx",
+      "demos": [
+        "BinEmptied"
+      ],
+      "exports": [
+        "TrashEmptiedArt"
+      ],
+      "props": "TrashEmptiedArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "pattern-tiles",
+      "title": "Pattern tiles",
+      "kind": "illustration",
+      "group": "Patterns",
+      "summary": "Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.",
+      "useWhen": [
+        "Covers of courses, notebooks, playlists or projects that have no picture of their own",
+        "Telling things in a list apart when colour alone is not enough"
+      ],
+      "avoidWhen": [
+        "There is a real picture: use it",
+        "Behind reading text or a whole page: use a Background",
+        "Marking something as unavailable: use Hatching"
+      ],
+      "rules": [
+        "The parent needs relative and isolate, and overflow-clip when it has round corners",
+        "Text goes beside the pattern or on a plain field of its own, never straight on it",
+        "Keep one pattern per thing, so people learn it. Take it from the id, not from chance",
+        "Quiet for many covers, soft for a few, brand for one"
+      ],
+      "keywords": [
+        "cover",
+        "pattern",
+        "repeat",
+        "tile",
+        "thumbnail",
+        "texture",
+        "placeholder"
+      ],
+      "source": "registry/components/illustrations/pattern-tiles.tsx",
+      "demo": "registry/demos/pattern-tiles.tsx",
+      "demos": [
+        "Notebooks",
+        "Booklet",
+        "Soft"
+      ],
+      "exports": [
+        "patterns",
+        "PatternTiles"
+      ],
+      "props": "PatternTiles: pattern?, tone?, size?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "game-shelf-scene",
+      "title": "Game shelf scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A shelf with cartridges, a boxed game and a handheld with a level left on.",
+      "useWhen": [
+        "The head of a games collection, a wish list or a small studio’s page"
+      ],
+      "avoidWhen": [
+        "The page of one game: show the game",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Put the collection right under it"
+      ],
+      "keywords": [
+        "games",
+        "cartridge",
+        "handheld",
+        "console",
+        "collection",
+        "retro",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/game-shelf-scene.tsx",
+      "demo": "registry/demos/game-shelf-scene.tsx",
+      "demos": [
+        "Collection"
+      ],
+      "exports": [
+        "GameShelfScene"
+      ],
+      "props": "GameShelfScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "lecture-desk-scene",
+      "title": "Lecture desk scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.",
+      "useWhen": [
+        "The head of a course, a study tool or a page of notes"
+      ],
+      "avoidWhen": [
+        "Inside a lesson: the lesson is the picture",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Name the course or the subject beside it"
+      ],
+      "keywords": [
+        "study",
+        "notes",
+        "course",
+        "lecture",
+        "learning",
+        "notebook",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/lecture-desk-scene.tsx",
+      "demo": "registry/demos/lecture-desk-scene.tsx",
+      "demos": [
+        "CourseNotes"
+      ],
+      "exports": [
+        "LectureDeskScene"
+      ],
+      "props": "LectureDeskScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "shop-front-scene",
+      "title": "Shop front scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A small shop at evening. The window, the door and the street lamp are lit.",
+      "useWhen": [
+        "The head of a page for a small shop, a market or a tool for shopkeepers",
+        "Opening hours, or a shop that is closed right now"
+      ],
+      "avoidWhen": [
+        "The shop is real and has a front: use a photo of it",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Say when it is open"
+      ],
+      "keywords": [
+        "store",
+        "retail",
+        "evening",
+        "opening hours",
+        "street",
+        "bicycle",
+        "hero"
+      ],
+      "source": "registry/components/illustrations/shop-front-scene.tsx",
+      "demo": "registry/demos/shop-front-scene.tsx",
+      "demos": [
+        "OpeningHours"
+      ],
+      "exports": [
+        "ShopFrontScene"
+      ],
+      "props": "ShopFrontScene: title?",
+      "needs": [
+        "scene"
+      ],
+      "packages": []
+    },
+    {
+      "name": "workbench-scene",
+      "title": "Workbench scene",
+      "kind": "illustration",
+      "group": "Scenes",
+      "summary": "A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.",
+      "useWhen": [
+        "The head of a page about tools, making or repair",
+        "Setup, maintenance or a changelog, where something is being worked on"
+      ],
+      "avoidWhen": [
+        "The site is down: use Under repair, which is smaller and says it faster",
+        "There is a real photo or a real screen to show: that is always better"
+      ],
+      "rules": [
+        "Between 288 and 960 pixels wide. Narrower than that, use one of the small drawings",
+        "One per page, at the head of it",
+        "Leave the space around it empty: no panel, no border",
+        "Say what is being made in the headline"
+      ],
+      "keywords": [
+        "tools",
+        "workshop",
+        "carpentry",
+        "maintenance",
+        "hero",
+        "banner"
+      ],
+      "source": "registry/components/illustrations/workbench-scene.tsx",
+      "demo": "registry/demos/workbench-scene.tsx",
+      "demos": [
+        "ToolLibrary"
+      ],
+      "exports": [
+        "WorkbenchScene"
+      ],
+      "props": "WorkbenchScene: title?",
+      "needs": [
+        "scene"
       ],
       "packages": []
     },
@@ -4704,6 +5086,48 @@
       "packages": []
     },
     {
+      "name": "reading-file",
+      "title": "Reading a file",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A sheet with a pair of glasses halfway down. The lines below them are not read yet.",
+      "useWhen": [
+        "A file is being read, checked or turned into something, and it takes more than ten seconds"
+      ],
+      "avoidWhen": [
+        "Shorter waits: use Spinner or Skeleton",
+        "The upload itself: use File drop, which shows how far it is",
+        "A search: use No results when it is over"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Put a Progress bar or a count under it, because the drawing does not move"
+      ],
+      "keywords": [
+        "processing",
+        "scanning",
+        "parsing",
+        "import",
+        "document",
+        "glasses"
+      ],
+      "source": "registry/components/illustrations/reading-file.tsx",
+      "demo": "registry/demos/reading-file.tsx",
+      "demos": [
+        "ReadingStatement"
+      ],
+      "exports": [
+        "ReadingFileArt"
+      ],
+      "props": "ReadingFileArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
       "name": "something-broke",
       "title": "Something broke",
       "kind": "illustration",
@@ -4779,6 +5203,48 @@
         "UnderRepairArt"
       ],
       "props": "UnderRepairArt: title?",
+      "needs": [
+        "illustration"
+      ],
+      "packages": []
+    },
+    {
+      "name": "waiting-approval",
+      "title": "Waiting for approval",
+      "kind": "illustration",
+      "group": "System",
+      "summary": "A sheet with an open ring where the stamp will go, and the stamp beside it.",
+      "useWhen": [
+        "The person has done their part and somebody else has to decide",
+        "A request, a sign-up or a post that a person checks before it counts"
+      ],
+      "avoidWhen": [
+        "A computer is working on it: use Progress or Reading a file",
+        "The person may not see the page at all: use Locked",
+        "One line in a list: use a Badge with the word"
+      ],
+      "rules": [
+        "Between 96 and 320 pixels wide, set with a width class such as w-24",
+        "Put it straight into Empty, not into EmptyMedia, which is for icons",
+        "One illustration per screen",
+        "Say who decides, by when, and what can be done until then"
+      ],
+      "keywords": [
+        "pending",
+        "review",
+        "approval",
+        "request",
+        "stamp"
+      ],
+      "source": "registry/components/illustrations/waiting-approval.tsx",
+      "demo": "registry/demos/waiting-approval.tsx",
+      "demos": [
+        "LeaveRequest"
+      ],
+      "exports": [
+        "WaitingApprovalArt"
+      ],
+      "props": "WaitingApprovalArt: title?",
       "needs": [
         "illustration"
       ],
@@ -9921,6 +10387,40 @@
       "packages": [
         "motion"
       ]
+    },
+    {
+      "name": "scene",
+      "title": "Scene",
+      "kind": "lib",
+      "group": "Helpers",
+      "summary": "The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.",
+      "useWhen": [
+        "Drawing another wide picture in the same style: read the comments here and in Illustration first"
+      ],
+      "avoidWhen": [
+        "Using a picture from the set: each one already includes it"
+      ],
+      "rules": [
+        "Keep to the units in the comment, then look at it at 288 and at 960 pixels"
+      ],
+      "keywords": [
+        "svg",
+        "drawing",
+        "style",
+        "hero",
+        "wide"
+      ],
+      "source": "registry/lib/scene.tsx",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "Scene"
+      ],
+      "props": "Scene: title?, plate",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "surface",

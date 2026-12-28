@@ -214,16 +214,31 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
 - `first-project`: A sheet of paper with the first line on it and a pencil.
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+- `message-sent`: A letter with a stamp and a fresh postmark.
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 
 **System**
 - `locked`: A closed padlock.
 - `not-found`: A signpost whose two signs are blank.
 - `offline`: A plug and a socket that are not connected.
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - `something-broke`: A pencil snapped in two.
 - `under-repair`: A striped barrier with two lamps.
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ### Blocks (page sections)
 
@@ -389,6 +404,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 
 **Overlays**
