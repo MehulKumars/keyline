@@ -96,6 +96,53 @@
       ]
     },
     {
+      "name": "logo",
+      "title": "Logo",
+      "kind": "ui",
+      "group": "Brand",
+      "summary": "A mark and a name on one line, lined up and spaced the same way at every size.",
+      "useWhen": [
+        "The product's own name in a header, sidebar, footer or on a sign-in page",
+        "Only the mark fits, such as a collapsed sidebar: pass markOnly, the name stays for screen readers"
+      ],
+      "avoidWhen": [
+        "Outside a web page, such as a README, email or PDF: use lockup-light.svg from the brand kit",
+        "A person or a workspace picture: use Avatar",
+        "Icons beside labels in menus and buttons: use a Phosphor icon"
+      ],
+      "rules": [
+        "The mark is an inline SVG that draws with currentColor and has no empty space in its viewBox",
+        "On a coloured surface use tone=\"plain\"",
+        "In a header, wrap it in the link to the home page",
+        "Once per screen, twice if the footer repeats it"
+      ],
+      "keywords": [
+        "brand",
+        "mark",
+        "wordmark",
+        "lockup",
+        "header",
+        "name"
+      ],
+      "source": "registry/components/ui/logo.tsx",
+      "demo": "registry/demos/logo.tsx",
+      "demos": [
+        "Names",
+        "InHeader",
+        "Sizes",
+        "OnColor"
+      ],
+      "exports": [
+        "Logo"
+      ],
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
       "name": "area-chart",
       "title": "Area chart",
       "kind": "ui",

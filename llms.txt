@@ -5,6 +5,7 @@
 ## Components
 
 - [Button](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/button.tsx): Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- [Logo](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/logo.tsx): A mark and a name on one line, lined up and spaced the same way at every size.
 - [Area chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/area-chart.tsx): A total over time, optionally stacked into what it is made of.
 - [Bar chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/bar-chart.tsx): Amounts across categories or periods, side by side or stacked.
 - [Chart](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/chart.tsx): Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
