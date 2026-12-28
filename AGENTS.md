@@ -96,6 +96,16 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `timeline`: Events in order, with time, icon and detail.
 - `tree`: A file tree with full keyboard support.
 
+**Developer**
+- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- `file-tree-diff`: The files a change touches, in their folders, with lines added and removed and which ones were viewed.
+- `install-command`: One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
+- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
+
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
 - `badge`: A short label for a state or a count, quiet by default, in six tones.
@@ -288,6 +298,9 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+
+**Developer**
+- `api-reference`: One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
 
 **Discussion**
 - `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.

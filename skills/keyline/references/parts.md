@@ -62,6 +62,24 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `tree`: A file tree with full keyboard support.
   - Tree: items: {id, name}[], label, defaultExpanded?: string[], selected?, defaultSelected?, onSelect?
 
+**Developer**
+- `build-steps`: The steps of one run with their times and folded output. The step that failed is open and can be retried.
+  - BuildSteps: steps: {id, name, state: 'waiting'|'running'|'done'|'failed'|'skipped', seconds?, output?, note?}[], onRetry?
+- `file-tree-diff`: The files a change touches, in their folders, with lines added and removed and which ones were viewed.
+  - FileTreeDiff: files: {path, change: 'added'|'changed'|'removed'|'moved', added, removed, from?, viewed?}[], value?, defaultValue?, onValueChange?, label?
+- `install-command`: One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
+  - InstallCommand: package?, dev?, commands?, storageKey?
+- `json-view`: Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+  - JsonView: value, name?, defaultDepth?, searchable?
+- `key-values`: Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+  - KeyValues: label, value: {id, name, value}[], onValueChange, disabled?
+- `log-viewer`: Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+  - LogViewer: lines: {text, time?, level?: 'debug'|'info'|'warn'|'error'}[], label, live?, defaultWrap?, empty?
+- `resizable-panels`: Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+  - ResizablePanels: label, orientation?: 'horizontal'|'vertical', defaultSize?, min?, max?, collapsible?, storageKey?, onSizeChange?
+- `terminal`: A recorded session as text: prompt, command and output, where copy takes only the commands.
+  - Terminal: steps: {command?, output?, tone?: 'default'|'success'|'warning'|'error', prompt?}[], title?, prompt?, replay?
+
 **Display**
 - `avatar`: A person or team as a picture or initials, alone or in a group with an overflow count.
   - Avatar: name, src?, size?
@@ -382,6 +400,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Company**
 - `invoice`: One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
   - Invoice: number, from: {name, address: string[], taxId?}, to: {name, address: string[], taxId?}, issued, due, paid?, lines: {what, detail?, quantity, price, tax}[], currency?, locale?, taxName?, payTo?: {label, value}[], actions?, overdue?, note?
+
+**Developer**
+- `api-reference`: One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
+  - ApiReference: title, description?, method: 'GET'|'POST'|'PUT'|'PATCH'|'DELETE', path, baseUrl?, parameters?: {name, type, in: 'path'|'query'|'header'|'body', required?, description, default?, options?: string[]}[], requests, responses: {status, title, body?}[], headingLevel?
 
 **Discussion**
 - `comment-thread`: One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.

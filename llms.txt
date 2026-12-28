@@ -25,6 +25,14 @@
 - [Table](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/table.tsx): Semantic table parts with a sticky header and right aligned numbers.
 - [Timeline](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/timeline.tsx): Events in order, with time, icon and detail.
 - [Tree](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/tree.tsx): A file tree with full keyboard support.
+- [Build steps](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/build-steps.tsx): The steps of one run with their times and folded output. The step that failed is open and can be retried.
+- [Changed files](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/file-tree-diff.tsx): The files a change touches, in their folders, with lines added and removed and which ones were viewed.
+- [Install command](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/install-command.tsx): One command in tabs for npm, pnpm, yarn and bun, or your own tools. The choice is remembered for every other command.
+- [JSON view](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/json-view.tsx): Data as a tree that folds, with search over keys and values, paths to copy, and long lists and texts cut short.
+- [Key values](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/key-values.tsx): Edits names with hidden values, takes a pasted .env file, and says which name is double or not allowed.
+- [Log viewer](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/log-viewer.tsx): Thousands of log lines with levels, search from hit to hit, wrapping, line ranges to copy and following the end.
+- [Resizable panels](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/resizable-panels.tsx): Two panels with a line between them to drag or move with the arrow keys. It can fold and remembers its size.
+- [Terminal](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/terminal.tsx): A recorded session as text: prompt, command and output, where copy takes only the commands.
 - [Avatar](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/avatar.tsx): A person or team as a picture or initials, alone or in a group with an overflow count.
 - [Badge](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/badge.tsx): A short label for a state or a count, quiet by default, in six tones.
 - [Card](https://github.com/MehulKumars/keyline/blob/main/registry/components/ui/card.tsx): A panel with header, action, content and footer for one thing that stands on its own.
@@ -178,6 +186,7 @@
 - [Slot picker](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/slot-picker.tsx): A day, then a time from what is still free, always with whose clock it is. Answers "when can I come?"
 - [Week view](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/week-view.tsx): Seven days side by side with a line for now. Arrow keys move between events and days, and on a phone it is a list by day. Answers "what is on this week, and where is a gap?"
 - [Invoice](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/invoice.tsx): One invoice with tax worked out per rate, open, paid or overdue. It prints on A4 without buttons and in dark on white from every theme.
+- [API reference](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/api-reference.tsx): One endpoint: method, path and parameters beside the request in several languages and every answer it can give. Answers "what do I send, and what comes back?"
 - [Comment thread](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/comment-thread.tsx): One conversation about one thing: replies, editing, delete with undo, and resolve. A resolved thread folds to its first comment.
 - [Dialogue box](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/dialogue-box.tsx): Talk in a game: typed letter by letter, finished with a press, with answers to choose from.
 - [Game hero](https://github.com/MehulKumars/keyline/blob/main/registry/components/blocks/game-hero.tsx): The game fills the window, with title, where to get it, a plain content warning and a sound switch that starts off. Answers: do I want to be in this place?

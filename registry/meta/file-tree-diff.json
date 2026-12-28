@@ -1,0 +1,18 @@
+{
+  "name": "file-tree-diff",
+  "title": "Changed files",
+  "kind": "ui",
+  "group": "Developer",
+  "summary": "The files a change touches, in their folders, with lines added and removed and which ones were viewed.",
+  "useWhen": [
+    "Beside a diff in a code review",
+    "Showing what a generator or an assistant changed before it is accepted"
+  ],
+  "avoidWhen": ["Browsing a whole project: use Tree", "Choosing files to move or delete: use File browser"],
+  "rules": [
+    "Give paths from the root of the project, the folders are worked out",
+    "Count real lines, both numbers can be zero for a file that only moved"
+  ],
+  "keywords": ["diff", "pull request", "review", "git", "commit", "patch", "changes"],
+  "looks": { "*": "primer dark", "SmallChange": "chalkline" }
+}
