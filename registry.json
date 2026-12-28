@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "millwork",
-  "homepage": "https://mehulkumars.github.io/millwork",
+  "name": "keyline",
+  "homepage": "https://mehulkumars.github.io/keyline",
   "items": [
     {
       "name": "theme-primer",
@@ -2902,8 +2902,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/spinner"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
       ],
       "files": [
         {
@@ -2925,7 +2925,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -2947,7 +2947,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -2966,7 +2966,7 @@
         "display"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -2988,9 +2988,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/copy-button"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/copy-button"
       ],
       "files": [
         {
@@ -3012,8 +3012,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3032,7 +3032,7 @@
         "display"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3054,7 +3054,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3076,7 +3076,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3095,7 +3095,7 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3118,7 +3118,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3140,7 +3140,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3159,7 +3159,7 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3178,7 +3178,7 @@
         "feedback"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3201,7 +3201,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3224,8 +3224,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3248,7 +3248,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3270,7 +3270,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3292,9 +3292,9 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3313,7 +3313,7 @@
         "forms"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3336,8 +3336,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3359,8 +3359,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3383,8 +3383,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3406,7 +3406,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3429,8 +3429,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3452,7 +3452,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3474,7 +3474,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3496,8 +3496,8 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/input"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input"
       ],
       "files": [
         {
@@ -3519,7 +3519,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3542,9 +3542,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/motion",
-        "MehulKumars/millwork/toggle"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/toggle"
       ],
       "files": [
         {
@@ -3566,7 +3566,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3589,8 +3589,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/menu-styles"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/menu-styles"
       ],
       "files": [
         {
@@ -3613,8 +3613,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3636,7 +3636,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3659,8 +3659,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/menu-styles"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/menu-styles"
       ],
       "files": [
         {
@@ -3682,7 +3682,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3704,7 +3704,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3727,8 +3727,8 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3751,9 +3751,9 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/button",
-        "MehulKumars/millwork/cn",
-        "MehulKumars/millwork/spinner"
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner"
       ],
       "files": [
         {
@@ -3775,7 +3775,7 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "MehulKumars/millwork/cn"
+        "MehulKumars/keyline/cn"
       ],
       "files": [
         {
@@ -3789,7 +3789,7 @@
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",
-      "description": "Joins class names, later ones win. Knows Millwork's own utilities.",
+      "description": "Joins class names, later ones win. Knows Keyline's own utilities.",
       "categories": [
         "helpers"
       ],

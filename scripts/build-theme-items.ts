@@ -1,6 +1,6 @@
 /**
  * Turns each theme into a registry item, so a project gets one with
- * `npx shadcn@latest add MehulKumars/millwork/theme-primer`.
+ * `npx shadcn@latest add MehulKumars/keyline/theme-primer`.
  * Writes registry/items.gen.json, which build-registry.ts puts at the top of registry.json.
  */
 import { readFileSync, writeFileSync } from 'node:fs'

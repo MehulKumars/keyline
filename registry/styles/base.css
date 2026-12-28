@@ -1,10 +1,10 @@
 /*
- * Millwork base layer. Import after Tailwind and a theme:
+ * Keyline base layer. Import after Tailwind and a theme:
  *
  *   @import "tailwindcss";
- *   @import "./millwork/theme.css";
- *   @import "./millwork/tailwind.css";
- *   @import "./millwork/base.css";
+ *   @import "./keyline/theme.css";
+ *   @import "./keyline/tailwind.css";
+ *   @import "./keyline/base.css";
  */
 
 @layer base {

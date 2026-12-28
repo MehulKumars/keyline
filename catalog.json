@@ -1668,7 +1668,7 @@
       "title": "cn",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Joins class names, later ones win. Knows Millwork's own utilities.",
+      "summary": "Joins class names, later ones win. Knows Keyline's own utilities.",
       "useWhen": [
         "Every component that accepts className"
       ],
