@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { InventoryGrid, type InventoryItem } from '../registry/components/blocks/inventory-grid.tsx'
-import { LoadingScreen, useLoading } from '../registry/components/blocks/loading-screen.tsx'
+import { LoadingScreen, type LoadJob, useLoading } from '../registry/components/blocks/loading-screen.tsx'
 
 const START: (InventoryItem | null)[] = [
   { id: 'lamp', name: 'Lamp', picture: null },
@@ -105,6 +105,22 @@ describe('InventoryGrid with a gamepad', () => {
   })
 })
 
+function Yard({ jobs, start }: { jobs: LoadJob[]; start: () => void }) {
+  const load = useLoading(jobs)
+  return (
+    <LoadingScreen
+      title="Yard"
+      value={load.value}
+      step={load.step}
+      ready={load.ready}
+      failed={load.failed}
+      onRetry={load.retry}
+      onStart={start}
+      data-value={load.value}
+    />
+  )
+}
+
 describe('LoadingScreen', () => {
   it('counts only what is done, says what failed in one sentence, and tries again', async () => {
     let broken = true
@@ -120,22 +136,7 @@ describe('LoadingScreen', () => {
       },
     ]
     const start = vi.fn()
-    function Yard() {
-      const load = useLoading(jobs)
-      return (
-        <LoadingScreen
-          title="Yard"
-          value={load.value}
-          step={load.step}
-          ready={load.ready}
-          failed={load.failed}
-          onRetry={load.retry}
-          onStart={start}
-          data-value={load.value}
-        />
-      )
-    }
-    render(<Yard />)
+    render(<Yard jobs={jobs} start={start} />)
     expect((await screen.findByRole('alert')).textContent).toMatch(/^The yard could not be loaded\./)
     expect(screen.getByRole('region').dataset.value).toBe('0.25')
     broken = false
