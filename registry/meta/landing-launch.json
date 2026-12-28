@@ -1,0 +1,21 @@
+{
+  "name": "landing-launch",
+  "title": "Landing page: launch",
+  "kind": "page",
+  "group": "Landing pages",
+  "summary": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.",
+  "useWhen": [
+    "Events, releases, campaigns: something with a date or a moment",
+    "Projects with a loud voice and little money for pictures"
+  ],
+  "avoidWhen": [
+    "Calm or serious products: use Landing page: tool",
+    "An app people use every day: use Landing page: app"
+  ],
+  "rules": [
+    "Keep the brand colour to the first screen",
+    "Replace the posters with your own work, or draw new ones from the same few shapes",
+    "The sentence says what, how many and when"
+  ],
+  "keywords": ["landing page", "event", "launch", "open source", "conference", "release", "campaign"]
+}
