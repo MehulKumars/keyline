@@ -15,7 +15,16 @@ const { outputFiles } = await build({
   target: 'node20',
   charset: 'utf8',
 })
-const rows = Object.entries(load(root)).map(([key, value]) =>
+const kit = load(root)
+
+// The demo page without a framework gets exactly the files that setup writes into a plain project.
+const demo = join(root, 'apps/docs/public/plain')
+mkdirSync(demo, { recursive: true })
+writeFileSync(join(demo, 'theme.css'), kit.themes.find((t) => t.id === 'lino')?.css ?? '')
+writeFileSync(join(demo, 'base.css'), kit.plainBase)
+writeFileSync(join(demo, 'classes.css'), kit.classes)
+
+const rows = Object.entries(kit).map(([key, value]) =>
   Array.isArray(value)
     ? `  ${key}: [\n${value.map((v) => `    ${JSON.stringify(v)},`).join('\n')}\n  ],`
     : `  ${key}: ${JSON.stringify(value)},`,

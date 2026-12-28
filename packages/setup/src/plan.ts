@@ -93,6 +93,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     : [
         ['theme.css', theme.css],
         ['base.css', kit.plainBase],
+        ['classes.css', kit.classes],
       ]
   for (const [name, body] of styles) {
     const path = `${home}/${name}`
@@ -124,6 +125,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
     }
 
   // 2. Bring them in.
+  const list = styles.map(([n]) => `${home}/${n}`).join(', ')
   const linkIn = (file: string) => {
     const links = styles
       .map(([n]) => `<link rel="stylesheet" href="${from(file, `${home}/${n}`)}">`)
@@ -166,15 +168,14 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false): Pl
   } else if (p.kind === 'html' || p.kind === 'vite') {
     const pages = files(p.dir, /\.html$/)
     for (const f of pages) linkIn(f)
-    if (!pages.length) todo.push(`Bring in ${home}/theme.css and ${home}/base.css where the page starts.`)
+    if (!pages.length) todo.push(`Bring in ${list} where the page starts, in that order.`)
   } else {
     const roots =
       p.kind === 'astro'
         ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f)))
         : ['app', 'src/app'].flatMap((d) => ['tsx', 'jsx', 'js'].map((e) => `${d}/layout.${e}`)).filter(has)
     for (const f of roots) importIn(f)
-    if (!roots.length)
-      todo.push(`Import ${home}/theme.css and ${home}/base.css in the layout every page uses.`)
+    if (!roots.length) todo.push(`Import ${list} in the layout every page uses, in that order.`)
   }
 
   // 3. Fonts, and the script that runs the checker.
@@ -266,7 +267,7 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
 - ${
     parts
       ? `Before writing any component, look in the index below. Details and when to use what: \`.keyline/parts.md\`. Add one with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.`
-      : 'Build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
+      : 'There are ready classes in `classes.css`: `k-button`, `k-panel`, `k-field`, `k-input`, `k-table`, `k-dialog` and more, listed with examples at https://github.com/MehulKumars/keyline/blob/main/docs/without-react.md. Use them first. For the rest build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
   }
 - Only named colours (${tailwind ? '`bg-card`, `text-muted-foreground`, `text-brand-text`' : '`var(--card)`, `var(--brand-text)`'}). No hex, no Tailwind palette, no sizes off the scale.
 - Real content only. No invented customers, numbers or reviews.${

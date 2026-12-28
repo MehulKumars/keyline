@@ -82,6 +82,7 @@ export function load(root: string): Kit {
     plainBase: `${withoutUtilities(base.slice(base.indexOf('@layer base')))
       .replace(/\n{3,}/g, '\n\n')
       .trim()}\n`,
+    classes: read('registry/styles/classes.css'),
     index: groups
       .map(
         (g) =>
