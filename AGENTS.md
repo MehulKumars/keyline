@@ -258,6 +258,11 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Pages (whole screens)
 
+**Landing pages**
+- `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
+- `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
+- `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+
 **Reading**
 - `article-page`: A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - `changelog-page`: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.

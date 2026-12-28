@@ -160,6 +160,9 @@
 
 ## Pages (whole screens)
 
+- [Landing page: app](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-app.tsx): A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
+- [Landing page: launch](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-launch.tsx): A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
+- [Landing page: tool](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/landing-tool.tsx): A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
 - [Article page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/article-page.tsx): A long article with its facts, a wide drawing, sections beside the text, code, a table, footnotes and two more to read.
 - [Changelog page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/changelog-page.tsx): All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - [Docs page](https://github.com/MehulKumars/keyline/blob/main/registry/components/pages/docs-page.tsx): One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
