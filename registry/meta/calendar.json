@@ -1,0 +1,13 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "A month of days that picks one date or a range, with full keyboard support.",
+  "useWhen": ["Booking, stays and schedules where the month should stay visible"],
+  "avoidWhen": [
+    "A date inside a form: use Date picker",
+    "A date of birth or other far-off date: use Date picker and let people type"
+  ],
+  "keywords": ["month", "date range", "schedule"]
+}

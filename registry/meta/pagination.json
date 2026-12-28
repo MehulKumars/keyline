@@ -1,0 +1,11 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "Page numbers with previous and next, shortened on phones.",
+  "useWhen": ["Long tables or search results where people return to a place"],
+  "avoidWhen": ["Feeds read top to bottom: use a Load more button", "Under about thirty rows: show them all"],
+  "rules": ["Give hrefFor on public pages"],
+  "keywords": ["pages", "next", "previous"]
+}

@@ -3,3 +3,26 @@
 @import "../../../packages/tokens/dist/css/tailwind.css";
 @import "../../../registry/styles/base.css";
 @source "../../../registry";
+
+/* Code is set in three inks, all from the theme, so it follows every theme and mode. */
+:root,
+[data-theme] {
+  --shiki-foreground: var(--foreground);
+  --shiki-background: transparent;
+  --shiki-token-constant: var(--foreground);
+  --shiki-token-string: color-mix(in oklab, var(--foreground) 35%, var(--brand-text));
+  --shiki-token-comment: var(--muted-foreground);
+  --shiki-token-keyword: var(--muted-foreground);
+  --shiki-token-parameter: var(--foreground);
+  --shiki-token-function: var(--foreground);
+  --shiki-token-string-expression: var(--brand-text);
+  --shiki-token-punctuation: var(--muted-foreground);
+  --shiki-token-link: var(--brand-text);
+}
+
+/* The mono faces differ a lot in height. This makes code the same size to the eye in every theme. */
+pre,
+code,
+kbd {
+  font-size-adjust: 0.5;
+}

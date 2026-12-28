@@ -1,0 +1,10 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "A keyboard key, drawn as a key.",
+  "useWhen": ["Shortcut help and hints beside actions"],
+  "avoidWhen": ["Code or commands: use a code element", "Inside a menu item: use DropdownMenuShortcut"],
+  "keywords": ["keyboard", "shortcut", "key"]
+}
