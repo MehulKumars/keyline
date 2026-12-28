@@ -27,7 +27,7 @@ import { cn } from '@/lib/cn'
 import { Contrast } from '../editor/contrast'
 import { Controls } from '../editor/controls'
 import { useHistory } from '../editor/history'
-import { Board } from '../editor/screens'
+import { Board, Strip } from '../editor/screens'
 import { fromHash, shuffle, slug, starter, toHash, toSource } from '../editor/spec'
 import { useTitle } from '../lib/hooks'
 import { useLook } from '../lib/theme'
@@ -102,21 +102,22 @@ export default function EditorPage() {
   return (
     <main id="main" className="lg:grid lg:grid-cols-[21rem_minmax(0,1fr)]">
       <h1 className="sr-only">Theme editor</h1>
-      <div className="sticky top-14 z-10 flex border-b bg-background p-2 lg:hidden">
+      <div className="sticky top-14 z-10 border-b bg-background lg:hidden">
         <ToggleGroup
           aria-label="Show"
           value={[tab]}
           onValueChange={([v]) => v && setTab(v as typeof tab)}
-          className="flex w-full"
+          className="m-2 flex"
         >
           <ToggleGroupItem value="preview">Preview</ToggleGroupItem>
           <ToggleGroupItem value="settings">Settings</ToggleGroupItem>
         </ToggleGroup>
+        {tab === 'settings' && <Strip mode={look.mode} shape={built.shape} colors={built[look.mode]} />}
       </div>
 
       <div
         className={cn(
-          'flex-col border-r lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-var(--spacing)*14)]',
+          'flex-col lg:sticky lg:border-r lg:top-14 lg:flex lg:h-[calc(100dvh-var(--spacing)*14)]',
           tab === 'settings' ? 'flex' : 'hidden',
         )}
       >

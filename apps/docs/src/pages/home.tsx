@@ -159,7 +159,7 @@ export default function Home() {
         <Section title="Pick a theme by where it will be used" className="mt-32">
           <ThemeList />
           <p className="mt-6 text-muted-foreground">
-            See each one as a <Go to="/themes">whole screen</Go>.
+            See each one as a <Go to="/themes">whole screen</Go>, or <Go to="/editor">make your own</Go>.
           </p>
         </Section>
 

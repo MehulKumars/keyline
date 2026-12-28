@@ -244,15 +244,45 @@ const Screens = memo(function Screens() {
   )
 })
 
-export function Board({ mode, shape, colors }: { mode: 'light' | 'dark'; shape: Tokens; colors: Tokens }) {
-  const style = Object.fromEntries(
-    Object.entries({ ...shape, ...colors }).map(([k, v]) => [`--${cssName(k)}`, v]),
-  ) as CSSProperties
+const toStyle = (tokens: Tokens, mode: 'light' | 'dark') =>
+  ({
+    ...Object.fromEntries(Object.entries(tokens).map(([k, v]) => [`--${cssName(k)}`, v])),
+    colorScheme: mode,
+  }) as CSSProperties
+
+interface Dressed {
+  mode: 'light' | 'dark'
+  shape: Tokens
+  colors: Tokens
+}
+
+/** A few parts in one row, to keep an eye on while the settings fill a phone screen. */
+export function Strip({ mode, shape, colors }: Dressed) {
+  return (
+    <div
+      aria-hidden="true"
+      inert
+      className={cn(
+        mode,
+        'flex h-16 items-center gap-3 overflow-hidden bg-background px-4 font-sans text-foreground',
+      )}
+      style={toStyle({ ...shape, ...colors }, mode)}
+    >
+      <span className="type-display text-2xl">Aa</span>
+      <Button>Save</Button>
+      <Button variant="soft">Following</Button>
+      <Badge variant="brand">New</Badge>
+      <Switch defaultChecked />
+    </div>
+  )
+}
+
+export function Board({ mode, shape, colors }: Dressed) {
   return (
     <section
       aria-label={`Preview, ${mode}`}
       className={cn(mode, 'bg-background px-5 py-8 font-sans text-base text-foreground sm:px-8 sm:py-10')}
-      style={{ ...style, colorScheme: mode }}
+      style={toStyle({ ...shape, ...colors }, mode)}
     >
       <Screens />
     </section>
