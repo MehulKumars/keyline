@@ -1,7 +1,9 @@
+'use client'
+
 import type { VariantProps } from 'class-variance-authority'
 import { type ComponentProps, type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Swap } from '@/components/motion/swap'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/lib/button-variants'
 import { cn } from '@/lib/cn'
 
 export interface HoldButtonProps extends Omit<ComponentProps<'button'>, 'onClick'> {

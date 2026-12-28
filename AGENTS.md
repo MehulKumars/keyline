@@ -68,6 +68,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Actions**
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
 
+**Assistant**
+- `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
+- `prompt-input`: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
+- `reasoning`: What an assistant thought before its answer, folded to one quiet line with the time it took.
+- `source-list`: Where an answer comes from: numbered links with the place and the words it rests on.
+- `tool-call`: One step an agent took: running, done or failed, with the input and output folded under it.
+
 **Brand**
 - `logo`: A mark and a name on one line, lined up and spaced the same way at every size.
 
@@ -111,6 +118,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 **Forms**
 - `calendar`: A month of days that picks one date or a range, with full keyboard support.
 - `checkbox`: A tick box for yes or no, with a mixed state.
+- `color-picker`: Pick any colour by eye with an area and a hue strip, type its code, or click a saved one. Opacity if you need it.
 - `combobox`: A searchable list for one choice or several shown as chips.
 - `date-picker`: A date field that takes typed text or a pick from a calendar.
 - `field`: A label, help text and error around one control, plus field sets for related ones.
@@ -123,12 +131,20 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
 - `radio-group`: One choice out of a few, as plain radios or cards.
+- `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
 - `select`: Pick one from a short known list that opens on click.
 - `slider`: Drag to set a rough number or a range.
 - `switch`: An on or off setting that applies immediately.
+- `tag-input`: A field for several short words or addresses the person makes up. Takes a pasted list and says why something was refused.
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
 - `toggle-group`: A segmented control with a sliding pill, or a row of toggles.
+
+**Media**
+- `audio-player`: Sound with its shape drawn as bars. Click or use the arrows to jump, and choose the speed.
+- `carousel`: Slides in a row that snap into place, with buttons and a dot for each. It never moves by itself.
+- `image-crop`: Choose the part of a picture to keep by dragging, pinching or with the keys, in a fixed shape. Comes with a function that cuts the file.
+- `video-player`: A film with sound and its own controls under the picture: play, scrub with a time label, volume, captions, speed, full screen and keys.
 
 **Navigation**
 - `accordion`: Headings that open to show their answer.
@@ -137,6 +153,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `command`: A search box over actions, inline or as a Ctrl K palette.
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
+- `menubar`: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
 - `navigation-menu`: A site header menu whose panel changes size as you move between items.
 - `pagination`: Page numbers with previous and next, shortened on phones.
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
@@ -208,16 +225,31 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `empty-inbox`: A letter tray with nothing in it but a bird on top.
 - `first-project`: A sheet of paper with the first line on it and a pencil.
 - `no-results`: A magnifying glass next to a dashed outline of what is not there.
+- `nothing-yet`: A pot with a name tag in it, and nothing growing so far.
 
 **Good moments**
 - `all-done`: A finished list with a round stamp on it.
+- `message-sent`: A letter with a stamp and a fresh postmark.
+- `payment-received`: A card reader with a tick on it, and the receipt coming out.
+- `trash-emptied`: A bin turned over, and the last ball of paper that fell out.
+
+**Patterns**
+- `pattern-tiles`: Six quiet repeating patterns for covers: shingles, parquet, basket, quarters, knit and paving.
+
+**Scenes**
+- `game-shelf-scene`: A shelf with cartridges, a boxed game and a handheld with a level left on.
+- `lecture-desk-scene`: A desk with an open notebook, some of it marked, a lamp, books and a cup of pens.
+- `shop-front-scene`: A small shop at evening. The window, the door and the street lamp are lit.
+- `workbench-scene`: A bench with a plank and a plane on it, a vice, and a saw, a mallet and a set square on the wall.
 
 **System**
 - `locked`: A closed padlock.
 - `not-found`: A signpost whose two signs are blank.
 - `offline`: A plug and a socket that are not connected.
+- `reading-file`: A sheet with a pair of glasses halfway down. The lines below them are not read yet.
 - `something-broke`: A pencil snapped in two.
 - `under-repair`: A striped barrier with two lamps.
+- `waiting-approval`: A sheet with an open ring where the stamp will go, and the stamp beside it.
 
 ### Blocks (page sections)
 
@@ -298,7 +330,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - `gallery`: Pictures in mixed sizes that open large in a window, with arrow keys to go on. Answers "what does it really look like?"
 - `hero-demo`: An opening where the working product is the hero: one line above it, a live slot that takes most of the screen, and the action at the bottom right. Answers "what does it do?" by letting people do it.
 - `hero-media`: An opening filled edge to edge by a picture or video, with the words in the part of it that is calm. Answers "what does it feel like?"
-- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, with the details in a narrow second column. Answers "is this for me?"
+- `hero-statement`: An opening made of one long sentence in very large type that says exactly what the thing does, across the whole width, with the details and the action on one line under it. Answers "is this for me?"
 - `how-it-works`: Real numbered steps on one line, each with a picture of what you see. Answers "what do I have to do?"
 - `logo-row`: Names or marks in one quiet, static row with a line that says what they have to do with you. Answers "does it work with what I have?"
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
@@ -379,11 +411,15 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Helpers
 
 **Helpers**
+- `app-link`: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
+- `button-variants`: The class names of Button, for links that look like buttons in server files and in Astro.
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - `money`: Writes a price the way its country does, without empty decimals.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
+- `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
+- `theme-script`: One line of script for the head that sets light or dark before the first paint.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

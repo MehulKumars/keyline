@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 export interface ArticleListPost {
@@ -69,9 +70,9 @@ export function ArticleList({
           )}
           <div className={cn('self-center', !featured.media && 'md:col-span-2')}>
             <Post className="type-display text-3xl decoration-brand-line underline-offset-[0.14em] group-hover:underline">
-              <a href={featured.href} className={cover}>
+              <AppLink href={featured.href} className={cover}>
                 {featured.title}
-              </a>
+              </AppLink>
             </Post>
             {featured.summary && (
               <p className="mt-3 max-w-[52ch] text-muted-foreground">{featured.summary}</p>
@@ -91,9 +92,9 @@ export function ArticleList({
               <When post={post} />
               <div className="max-sm:order-first">
                 <Post className="font-semibold text-lg decoration-brand-line underline-offset-4 group-hover:underline">
-                  <a href={post.href} className={cover}>
+                  <AppLink href={post.href} className={cover}>
                     {post.title}
-                  </a>
+                  </AppLink>
                 </Post>
                 {post.summary && (
                   <p className="mt-1 max-w-[62ch] text-muted-foreground text-sm">{post.summary}</p>

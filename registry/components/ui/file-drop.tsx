@@ -1,3 +1,5 @@
+'use client'
+
 import { FileIcon, UploadSimpleIcon, XIcon } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Button } from '@/components/ui/button'

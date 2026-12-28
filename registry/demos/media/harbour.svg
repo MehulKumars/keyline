@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>A sailing boat in front of hills</title>
+  <rect width="960" height="600" fill="#f3d9b8"/>
+  <circle cx="676" cy="232" r="62" fill="#e9835a"/>
+  <path d="M0 330 130 236l96 58 118-112 150 128 104-62 142 82 220-70v240H0z" fill="#8fa9a4"/>
+  <path d="M0 356 176 290l134 52 182-44 176 50 292-38v160H0z" fill="#4f7774"/>
+  <rect y="372" width="960" height="228" fill="#2c5663"/>
+  <g fill="#e9835a"><rect x="612" y="388" width="130" height="7" rx="3"/><rect x="636" y="412" width="92" height="7" rx="3"/><rect x="622" y="438" width="124" height="7" rx="3"/><rect x="656" y="466" width="58" height="7" rx="3"/></g>
+  <g fill="#3f6d79"><rect x="60" y="420" width="150" height="6" rx="3"/><rect x="152" y="506" width="210" height="6" rx="3"/><rect x="470" y="546" width="170" height="6" rx="3"/><rect x="800" y="430" width="110" height="6" rx="3"/><rect x="780" y="526" width="130" height="6" rx="3"/></g>
+  <path d="M318 152v276" stroke="#33261d" stroke-width="8"/>
+  <path d="M326 160c70 74 104 156 112 240H326z" fill="#fbf4e8"/>
+  <path d="M308 196c-46 60-74 126-82 204h82z" fill="#f0e2cc"/>
+  <path d="M196 424h266l-44 62H244z" fill="#b2402f"/>
+  <path d="M196 424h266l-9 13H205z" fill="#fbf4e8"/>
+  <path d="M176 486h310" stroke="#8fa9a4" stroke-width="7" stroke-linecap="round"/>
+  <path d="M540 128q16-16 32 0 16-16 32 0M612 92q12-12 24 0 12-12 24 0M478 86q10-10 20 0 10-10 20 0" fill="none" stroke="#33261d" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,5 @@
+'use client'
+
 import { useRender } from '@base-ui/react/use-render'
 import { SidebarSimpleIcon } from '@phosphor-icons/react'
 import {
@@ -14,6 +16,7 @@ import {
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { AppLink } from '@/lib/app-link'
 import { cn } from '@/lib/cn'
 
 interface SidebarState {
@@ -109,7 +112,10 @@ export function Sidebar({ children, className, label = 'Main' }: ComponentProps<
         'flex min-h-0 flex-col bg-sidebar text-sidebar-foreground',
         isPhone
           ? 'h-full'
-          : ['sticky top-0 h-dvh shrink-0 border-sidebar-border border-r', collapsed ? 'w-14' : 'w-60'],
+          : [
+              'sticky top-0 h-dvh shrink-0 border-sidebar-border border-r',
+              collapsed ? 'w-[max(--spacing(14),calc(var(--control-md)+--spacing(4)+1px))]' : 'w-60',
+            ],
         className,
       )}
     >
@@ -224,8 +230,7 @@ export function SidebarItem({
 }: SidebarItemProps) {
   const { collapsed, setOpenOnPhone } = useSidebar()
   const link = useRender({
-    defaultTagName: 'a',
-    render,
+    render: render ?? <AppLink />,
     props: {
       ...props,
       'data-slot': 'sidebar-item',
