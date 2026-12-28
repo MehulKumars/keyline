@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { squeeze } from '@/components/ui/audio-player'
 import { readHex, writeHex } from '@/components/ui/color-picker'
 import { parsePatch } from '@/components/ui/diff-view'
+import { cropArea } from '@/components/ui/image-crop'
 import { PromptInput } from '@/components/ui/prompt-input'
 import { addTags } from '@/components/ui/tag-input'
 import { clock } from '@/components/ui/video-player'
@@ -50,4 +51,13 @@ it('reads and writes colours without changing them', () => {
 it('words time and keeps the loudest peak', () => {
   expect([clock(75), clock(3675), clock(Number.NaN)]).toEqual(['1:15', '1:01:15', '0:00'])
   expect(squeeze([0.1, 0.9, 0.2, 0.3], 2)).toEqual([0.9, 0.3])
+})
+
+it('never cuts outside the picture and keeps the shape', () => {
+  const wide = 1.6
+  const corner = cropArea({ x: 1, y: 0, zoom: 2 }, wide, 1)
+  expect(corner.x + corner.width).toBeCloseTo(1)
+  expect(corner.y).toBe(0)
+  expect((corner.width * wide) / corner.height).toBeCloseTo(1)
+  expect(cropArea({ x: 0.5, y: 0.5, zoom: 1 }, wide, 3)).toMatchObject({ x: 0, width: 1 })
 })
