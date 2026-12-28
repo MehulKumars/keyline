@@ -334,7 +334,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
   - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
 - `members`: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
-  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, note?
+  - Members: members: {id, name?, email, avatar?, role, status: 'active'|'pending', seen, you?, locked?}[], roles: {value, label, about}[], onInvite, onRole, onRemove, onResend, title?, inviteNote?, note?
 - `notifications`: A bell with a count and a panel, grouped by day, with read and unread. Answers "did something happen that concerns me?"
   - Notifications: items: {id, title, detail?, time, group, read, href?, media?}[], onRead, onReadAll, onOpen?, footer?, defaultOpen?
 - `overview`: What needs a person first, then one leading figure with its history, then the other figures as lines. Answers "do I have to do something today?"
@@ -352,7 +352,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `setup-checklist`: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
   - SetupChecklist: tasks: {id, title, description?, action?, done}[], title?, finished?, onDismiss?
 - `split-inbox`: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
-  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, onKey?
+  - SplitInbox: items: {id, from, title, preview?, time, unread?, media?, badge?}[], selected, onSelect, detail, label, toolbar?, empty?, placeholder?, loading?, opened?, onKey?
 
 **Booking**
 - `booking-summary`: One booked time with the hour as the largest thing, where to go, what it costs and until when it can be changed. Answers "what exactly am I agreeing to?"
@@ -503,19 +503,20 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `chat-page`: An assistant that answers from documents. Earlier conversations on the left, and the passage behind a number opens beside the answer.
   - ChatPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultPassage?
 - `dashboard-page`: A tool that watches scheduled jobs: what broke, how the day went, then every job with its last runs. Filters, a panel per job and run now all work.
-  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?
+  - DashboardPage: content?, state?: 'ready'|'loading'|'empty'|'error', defaultOpen?, onAddJob?
 - `inbox-page`: Support mail in two panes with replies, done and undo, made to be worked through with the keyboard.
-  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?
+  - InboxPage: content?, state?: 'ready'|'loading'|'empty'|'error', onRetry?, onReply?
 - `monitor-page`: A wall of live readings to be seen from across the room. Only what is in trouble is loud. Filled in for the tanks of a brewery cellar.
   - MonitorPage: content?, state?: 'ready'|'loading'|'empty'|'error'
 - `phone-app`: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
   - PhoneApp: content?, state?: 'ready'|'loading'|'empty'|'error'
   - PhoneScreens: content?
 - `settings-page`: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
-  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?
+  - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?
 
 **Booking**
 - `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+  - BookingPage: onBook?
 
 **Company pages**
 - `about-page`: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
@@ -564,6 +565,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 
 **Shop**
 - `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+  - ShopPage: onCheckout?
   - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
   - CoatHookSide: height?
 
@@ -601,12 +603,13 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
-- `money`: Writes a price the way its country does, without empty decimals.
+- `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - `motion`: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
 - `scene`: The wide sheet of the illustration set, 3 to 1, with the same lines, colour and slip.
   - Scene: title?, plate
 - `surface`: What all backgrounds share: colour roles, calm sides for text, and random numbers that repeat for the same seed.
 - `theme-script`: One line of script for the head that sets light or dark before the first paint.
+- `unwired`: The sentence a form shows when its handler was left out. Names the missing prop in development and never claims success.
 
 **Overlays**
 - `menu-styles`: Class names shared by the dropdown and context menus.

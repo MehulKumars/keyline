@@ -27,7 +27,7 @@ Use this instead when you only want the theme and the parts. If the project has 
 npx shadcn@latest init
 ```
 
-Then add a theme. This one is Primer, the safe start. The [themes page](https://mehulkumars.github.io/keyline/themes) shows all six at work.
+Then add a theme. This one is Primer, the safe start. The [themes page](https://mehulkumars.github.io/keyline/themes) shows all ten at work.
 
 ```bash
 npx shadcn@latest add MehulKumars/keyline/theme-primer

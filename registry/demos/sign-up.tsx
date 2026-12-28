@@ -27,6 +27,7 @@ export function BirdingLog() {
         { id: 'google', label: 'Google', icon: <GoogleLogoIcon weight="bold" /> },
         { id: 'github', label: 'GitHub', icon: <GithubLogoIcon weight="bold" /> },
       ]}
+      onProvider={wait}
       onSubmit={async () => {
         await wait()
         return undefined

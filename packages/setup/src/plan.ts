@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { basename, dirname, join, relative } from 'node:path'
-import { files, type Project } from './detect.ts'
+import { basename, join, posix, sep } from 'node:path'
+import { files, type Project, pagesIn, parse } from './detect.ts'
 import type { Kit } from './kit.ts'
 import { next } from './next.ts'
 
 const SOURCE = 'MehulKumars/keyline'
+/** Paths inside the project always have forward slashes, also on Windows, because they are compared. */
+const { dirname, relative } = posix
 const REGISTRY = 'https://mehulkumars.github.io/keyline/r/{name}.json'
 
 /** Words people use for parts that have another name here. They save a search in every session. */
@@ -39,23 +41,27 @@ export function between(
   insert: (block: string) => string,
 ) {
   const block = `${start}\n${body}\n${end}`
-  const a = text.indexOf(start)
-  const b = text.indexOf(end, a)
+  const b = text.indexOf(end, text.indexOf(start) + 1)
+  // The start nearest to that end. An earlier one lost its partner, and what follows it is not ours.
+  const a = text.lastIndexOf(start, b)
   return a >= 0 && b > a ? text.slice(0, a) + block + text.slice(b + end.length) : insert(block)
 }
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
-const STAMP = /^\/\* From Keyline \(([\da-f]{12})\)\. .*\*\/\n/
-const stamp = (body: string) =>
-  `/* From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. */\n${body}`
+const STAMP = /^(?:\/\*|<!--) From Keyline \(([\da-f]{12})\)\. .*(?:\*\/|-->)\n/
+const stamp = (body: string, open = '/*', close = '*/') =>
+  `${open} From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. ${close}\n${body}`
+/** Git on Windows changes the line endings. That is not an edit. */
+const unix = (text: string) => text.replaceAll('\r\n', '\n')
 /** True when nobody edited the file since setup wrote it. */
-const untouched = (text: string) => {
+const untouched = (raw: string) => {
+  const text = unix(raw)
   const m = STAMP.exec(text)
   return m !== null && hash(text.slice(m[0].length)) === m[1]
 }
 
 const from = (file: string, to: string) => {
-  const r = relative(dirname(file), to).replaceAll('\\', '/')
+  const r = relative(dirname(file), to)
   return r.startsWith('.') ? r : `./${r}`
 }
 
@@ -65,6 +71,13 @@ export function themeInUse(dir: string): string | undefined {
     ? /<!-- keyline:start -->[\s\S]*?theme `([\w-]+)`/.exec(readFileSync(file, 'utf8'))?.[1]
     : undefined
 }
+
+const HUES =
+  'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose'
+/** Tailwind's own colours, as a class or as a variable. */
+const PALETTE = new RegExp(
+  `(?<![\\w-])(?:bg|text|border(?:-[trblxyse])?|ring|from|via|to|fill|stroke|outline|decoration|shadow|accent|caret|divide|placeholder|--color)-(?:${HUES})-\\d{2,3}\\b`,
+)
 
 /** The files of a font: its woff2 files as named in the CSS, and its licence. */
 const fontFiles = (css: string) => {
@@ -82,9 +95,17 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   const read = (path: string) =>
     changes.find((c) => c.path === path)?.content.toString() ??
     (has(path) ? readFileSync(join(p.dir, path), 'utf8') : '')
+  const root = realpathSync(p.dir)
   const write = (path: string, content: string) => {
+    if (has(path) && !realpathSync(join(p.dir, path)).startsWith(root + sep)) {
+      todo.push(
+        `${path} is a link to a file outside this project, so it was left alone. Look at it yourself.`,
+      )
+      return
+    }
     const old = has(path) ? readFileSync(join(p.dir, path), 'utf8') : null
-    const change: Change = { path, content, how: old === null ? 'new' : old === content ? 'same' : 'changed' }
+    const same = old !== null && unix(old) === unix(content)
+    const change: Change = { path, content, how: old === null ? 'new' : same ? 'same' : 'changed' }
     const at = changes.findIndex((c) => c.path === path)
     if (at < 0) changes.push(change)
     else changes[at] = change
@@ -96,15 +117,26 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   const tailwind = p.css !== null
   const plainHome =
     p.kind === 'next' ? `${p.src ? 'src/' : ''}app/keyline` : p.src ? 'src/keyline' : 'keyline'
-  const home = tailwind ? join(dirname(p.css as string), 'keyline') : plainHome
+  const home = tailwind ? posix.join(dirname(p.css as string), 'keyline') : plainHome
   // Without a package manager the font files come along, so the page needs no other server.
   const faces = theme.fontFaces
   const ownFonts =
     !tailwind && fonts !== undefined && existsSync(join(fonts, '..', fontFiles(faces)[0] ?? '-'))
+  // Switching Tailwind's palette off would take the colours out of a finished app, so it waits.
+  const painted = tailwind
+    ? files(p.dir, /\.(css|mdx|astro|html|vue|svelte|[jt]sx?)$/).filter((f) => PALETTE.test(read(f)))
+    : []
+  if (painted.length)
+    notes.push(
+      `Tailwind's own colours stay switched on, because ${painted.length === 1 ? 'a file uses' : `${painted.length} files use`} them: ${painted.slice(0, 3).join(', ')}${painted.length > 3 ? ' and more' : ''}. Text sizes, spacing and corners do follow the theme now, so look at your pages. Run setup again once the colours are replaced.`,
+    )
   const styles: [string, string][] = tailwind
     ? [
         ['theme.css', theme.css],
-        ['tailwind.css', kit.tailwind],
+        [
+          'tailwind.css',
+          painted.length ? kit.tailwind.replace(/^ *--color-\*: initial;\n/m, '') : kit.tailwind,
+        ],
         ['base.css', kit.base],
       ]
     : [
@@ -116,6 +148,11 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   for (const [name, body] of styles) {
     const path = `${home}/${name}`
     if (has(path) && !replace && !untouched(read(path))) {
+      const now = themeInUse(p.dir)
+      if (name === 'theme.css' && now && now !== themeId)
+        throw new Error(
+          `Kept ${path}, because it was changed by hand, so the theme is still ${now}. Use --replace to switch to ${themeId}.`,
+        )
       notes.push(`Kept ${path}, because it was changed by hand. Use --replace to overwrite it.`)
       continue
     }
@@ -132,7 +169,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   // The saved light or dark choice has to be on <html> before anything is drawn.
   const shells = p.kind === 'astro' ? files(p.dir, /\.astro$/).filter((f) => /<html\b/.test(read(f))) : []
   if (p.kind !== 'next')
-    for (const file of p.kind === 'astro' ? shells : files(p.dir, /\.html$/)) {
+    for (const file of p.kind === 'astro' ? shells : pagesIn(p.dir, p.kind)) {
       const text = read(file)
       // Already there, by hand or from an earlier run that the person then changed.
       if (text.includes('keyline-theme') && !text.includes('<!-- keyline-theme:start -->')) continue
@@ -178,10 +215,12 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     const text = read(file)
     const next = between(text, '// keyline:start', '// keyline:end', lines, (block) => {
       if (!file.endsWith('.astro')) {
-        const directive = /^\s*['"]use \w+['"];?\n/.exec(text)?.[0] ?? ''
+        const directive =
+          /^(?:\s|\/\/.*|\/\*(?:(?!\*\/)[\s\S])*\*\/)*['"]use \w+['"];?\r?\n/.exec(text)?.[0] ?? ''
         return `${directive}${block}\n${text.slice(directive.length)}`
       }
-      return text.startsWith('---\n') ? `---\n${block}\n${text.slice(4)}` : `---\n${block}\n---\n${text}`
+      const fence = /^\s*---\r?\n/.exec(text)?.[0]
+      return fence ? `${fence}${block}\n${text.slice(fence.length)}` : `---\n${block}\n---\n${text}`
     })
     write(file, next)
   }
@@ -193,8 +232,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     for (const file of pages) {
       const text = read(file)
       const next = text
-        .replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\n?/, '')
-        .replace(/\/\/ keyline:start\n[\s\S]*?\/\/ keyline:end\n?/, '')
+        .replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\r?\n?/, '')
+        .replace(/\/\/ keyline:start\r?\n[\s\S]*?\/\/ keyline:end\r?\n?/, '')
       if (next !== text) write(file, next)
     }
     const old = ['theme.css', 'base.css', 'classes.css', 'fonts.css'].map((n) => `${plainHome}/${n}`)
@@ -218,14 +257,22 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
       ...styles.map(([n]) => `@import "./keyline/${n}";`),
     ].join('\n')
     const text = read(css)
+    if (/:root\s*\{[^}]*--(?:background|primary)\s*:/.test(text))
+      notes.push(
+        `${css} sets --background and other colours of its own below the theme. Those win, so ${theme.title} only shows in part. Take out that :root block, and the .dark block with it, to switch over.`,
+      )
     write(
       css,
       between(text, '/* keyline:start */', '/* keyline:end */', lines, (block) =>
-        text.replace(/^.*@import\s+(?:url\()?["']tailwindcss["'].*$/m, (line) => `${line}\n${block}`),
+        // After the last one, as Tailwind may be brought in piece by piece.
+        text.replace(
+          /^[\s\S]*@import\s+(?:url\()?["']tailwindcss(?:\/[\w.-]+)?["'].*$/m,
+          (head) => `${head}\n${block}`,
+        ),
       ),
     )
   } else if (p.kind === 'html' || p.kind === 'vite') {
-    const pages = files(p.dir, /\.html$/)
+    const pages = pagesIn(p.dir, p.kind)
     for (const f of pages) linkIn(f)
     if (!pages.length) todo.push(`Bring in ${list} where the page starts, in that order.`)
   } else {
@@ -240,7 +287,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   // 3. Fonts, and the script that runs the checker.
   if (p.pkg) {
     const text = read('package.json')
-    const pkg = JSON.parse(text)
+    const pkg = parse(text)
     pkg.scripts = {
       ...pkg.scripts,
       'check-design': pkg.scripts?.['check-design'] ?? 'node .keyline/check.mjs',
@@ -298,6 +345,12 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     config.registries = { ...config.registries, '@keyline': REGISTRY }
     write('components.json', `${JSON.stringify(config, null, 2)}\n`)
     const knows = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json'].some((f) => /"@\/\*"/.test(read(f)))
+    const inVite = () =>
+      files(p.dir, /^vite\.config\.[cm]?[jt]s$/, 0).some((f) => /['"]@\/?['"]|tsconfigPaths/.test(read(f)))
+    if (knows && p.kind === 'vite' && !inVite())
+      todo.push(
+        `Tell Vite about @/ as well. In vite.config: resolve: { tsconfigPaths: true } from Vite 8, or resolve: { alias: { '@': '${p.src ? '/src' : ''}' } }.`,
+      )
     const target = [`./${p.src ? 'src/' : ''}*`]
     let written = false
     if (!knows && p.kind === 'astro')
@@ -333,7 +386,10 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
 
   // 5. What an agent reads and runs.
   write('.keyline/check.mjs', kit.check)
-  write('.keyline/DESIGN.md', kit.design)
+  const rules = '.keyline/DESIGN.md'
+  if (has(rules) && !replace && !untouched(read(rules)))
+    notes.push(`Kept ${rules}, because it was changed by hand. Use --replace to overwrite it.`)
+  else write(rules, stamp(kit.design, '<!--', '-->'))
   write('.keyline/pages.md', kit.pages)
   const parts = p.react && tailwind
   if (parts) write('.keyline/parts.md', kit.parts)

@@ -9,6 +9,7 @@ import { Form } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordField } from '@/components/ui/password-field'
 import { cn } from '@/lib/cn'
+import { unwired } from '@/lib/unwired'
 
 export interface SignUpProblem {
   /** What happened and what to do. May hold a link, such as the way to sign in instead. */
@@ -18,9 +19,12 @@ export interface SignUpProblem {
 
 export interface SignUpProps {
   /** Return a problem to show it. Return nothing when the account exists. */
-  onSubmit: (values: { email: string; password: string }) => Promise<SignUpProblem | undefined>
+  onSubmit: (
+    /** Fields from `children` come along under their `name`. */
+    values: { email: string; password: string } & Record<string, unknown>,
+  ) => Promise<SignUpProblem | undefined>
   providers?: SignInProvider[]
-  onProvider?: (id: string) => void
+  onProvider?: (id: string) => unknown
   title?: string
   /** What the person gets, in one sentence. */
   description?: ReactNode
@@ -69,9 +73,15 @@ export function SignUp({
                 key={id}
                 variant="outline"
                 loading={busy === id}
-                onClick={() => {
+                onClick={async () => {
+                  if (!onProvider) return setProblem({ message: unwired('SignUp', 'onProvider') })
                   setBusy(id)
-                  onProvider?.(id)
+                  try {
+                    await onProvider(id)
+                  } catch {
+                    setProblem({ message: 'The server did not answer. Check the connection and try again.' })
+                  }
+                  setBusy(null)
                 }}
               >
                 {icon}
@@ -90,6 +100,7 @@ export function SignUp({
           try {
             setProblem(
               await onSubmit({
+                ...values,
                 email: String(values.email ?? '').trim(),
                 password: String(values.password ?? ''),
               }),
@@ -106,9 +117,15 @@ export function SignUp({
             <div>{problem.message}</div>
           </Alert>
         )}
-        <Field name="email" invalid={Boolean(under('email')) || undefined}>
+        <Field name="email">
           <FieldLabel>Email</FieldLabel>
-          <Input required type="email" autoComplete="email" onValueChange={() => setProblem(undefined)} />
+          <Input
+            required
+            type="email"
+            autoComplete="email"
+            aria-invalid={under('email') ? true : undefined}
+            onValueChange={() => setProblem(undefined)}
+          />
           {under('email') ? (
             <FieldError match>{under('email')}</FieldError>
           ) : (
@@ -121,9 +138,10 @@ export function SignUp({
           )}
         </Field>
         {children}
-        <Field name="password" invalid={Boolean(under('password')) || undefined}>
+        <Field name="password">
           <FieldLabel>Password</FieldLabel>
           <PasswordField
+            aria-invalid={under('password') ? true : undefined}
             required
             strength
             minLength={minLength}

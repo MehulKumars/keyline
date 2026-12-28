@@ -137,7 +137,8 @@ export function DocsLayout({
           )}
           <h1 className="type-display pt-10 text-4xl xl:pt-12">{title}</h1>
           {description && <p className="mt-3 max-w-[56ch] text-lg text-muted-foreground">{description}</p>}
-          <div className="mt-8">{children}</div>
+          {/* From lg to xl two bars stick to the top, 101px together. Prose keeps only 80px free. */}
+          <div className="mt-8 lg:max-xl:[&_:is(h2,h3)]:scroll-mt-28!">{children}</div>
           <footer className="mt-16 grid gap-8 border-t pt-6 text-sm">
             {(previous || next) && (
               <nav

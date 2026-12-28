@@ -19,7 +19,7 @@ A won because it is the only one that keeps the idea and the letter at the same 
 The files are in `apps/docs/public/`, made by the [brand kit](brand-kit.md) from `packages/brand/keyline/mark.svg`. Change that drawing or the `brand.json` beside it, never the files that come out:
 
 ```sh
-node packages/brand/bin/brand.ts --config packages/brand/keyline/brand.json
+node packages/brand/bin/brand.ts --config packages/brand/keyline/brand.json --replace
 ```
 
 - On a page, use the `logo` part. In a README, an email or a slide, use `lockup-light.svg` or `lockup-dark.svg`.
