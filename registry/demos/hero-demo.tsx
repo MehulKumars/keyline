@@ -37,14 +37,19 @@ function Booked({ pick }: { pick: Pick }) {
     <div
       aria-hidden="true"
       style={{ '--at': `${first} / ${last}` } as CSSProperties}
-      className="pointer-events-none absolute inset-0.5 flex min-w-0 flex-col justify-center overflow-hidden rounded-sm bg-brand px-1 text-brand-foreground text-xs transition-[opacity,scale] duration-base ease-out max-md:top-[3px] max-md:items-center max-md:[grid-row:var(--at)] md:inset-1 md:left-[5px] md:px-3 md:[grid-column:var(--at)] starting:scale-97 starting:opacity-0"
-    >
-      <span className="font-semibold text-sm">You</span>
-      {pick.to > pick.from && (
-        <span className="max-md:hidden">
-          {clock(pick.from)} to {clock(pick.to + 1)}
-        </span>
+      className={cn(
+        slot,
+        'pointer-events-none absolute inset-0 border-transparent max-md:[grid-row:var(--at)] md:[grid-column:var(--at)]',
       )}
+    >
+      <div className="flex size-full flex-col justify-center overflow-hidden rounded-sm bg-brand px-1 text-brand-foreground text-xs transition-[opacity,scale] duration-base ease-out max-md:items-center md:px-3 starting:scale-97 starting:opacity-0">
+        <span className="font-semibold text-sm">You</span>
+        {pick.to > pick.from && (
+          <span className="max-md:hidden">
+            {clock(pick.from)} to {clock(pick.to + 1)}
+          </span>
+        )}
+      </div>
     </div>
   )
 }
