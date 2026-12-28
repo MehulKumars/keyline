@@ -689,24 +689,24 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.552,
-          0.1139,
+          0.534,
+          0.1102,
           83.5
         ],
         "alpha": 1,
-        "hex": "#926b00"
+        "hex": "#8b6600"
       }
     },
     "chart-3": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.646,
+          0.622,
           0.162,
           269.3
         ],
         "alpha": 1,
-        "hex": "#6786f0"
+        "hex": "#607ee7"
       }
     },
     "chart-4": {

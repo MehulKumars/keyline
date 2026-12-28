@@ -57,8 +57,8 @@
     "info-soft": "#e2f3ff",
     "info-line": "#a9cee9",
     "chart-1": "#8f7100",
-    "chart-2": "#af438a",
-    "chart-3": "#00a781",
+    "chart-2": "#a93d84",
+    "chart-3": "#009e7a",
     "chart-4": "#653ca5",
     "chart-5": "#007841",
     "sidebar": "#f8f8f8",
@@ -143,8 +143,8 @@
     "panel": "#171717"
   },
   "px": {
-    "radius-xs": 2,
-    "radius-sm": 2,
+    "radius-xs": 0,
+    "radius-sm": 0,
     "radius-md": 0,
     "radius-lg": 0,
     "radius-xl": 0,

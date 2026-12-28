@@ -4,13 +4,13 @@
     "$type": "dimension",
     "xs": {
       "$value": {
-        "value": 0.125,
+        "value": 0,
         "unit": "rem"
       }
     },
     "sm": {
       "$value": {
-        "value": 0.125,
+        "value": 0,
         "unit": "rem"
       }
     },

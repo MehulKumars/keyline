@@ -846,13 +846,13 @@
     "$type": "dimension",
     "xs": {
       "$value": {
-        "value": 2,
+        "value": 0,
         "unit": "px"
       }
     },
     "sm": {
       "$value": {
-        "value": 2,
+        "value": 0,
         "unit": "px"
       }
     },
