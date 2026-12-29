@@ -114,7 +114,7 @@ function Flap({ letter, delay, pace }: { letter: string; delay: number; pace: nu
       <span ref={lower} className={cn(HALF, BOTTOM)} style={{ transform: 'rotateX(90deg)' }}>
         <Glyph>{cards.next}</Glyph>
       </span>
-      <span className="absolute inset-x-0 top-1/2 h-[0.05em] -translate-y-1/2 bg-background" />
+      <span className="absolute inset-x-0 top-1/2 h-[max(1px,0.03em)] -translate-y-1/2 bg-background/70" />
     </span>
   )
 }
