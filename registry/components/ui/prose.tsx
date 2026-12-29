@@ -67,6 +67,8 @@ const FOOTNOTES = [
 ]
 
 const SIZE = {
+  /** Inside an app: a comment, a description, a side panel. Headings hardly larger than the text, and less air. */
+  sm: '[--h2:var(--text-base)] [--h3:var(--text-sm)] [--read:var(--text-sm)] [&>*+*]:mt-[calc(var(--q)*2.5)] [&>h2]:mt-[calc(var(--q)*5)] [&>h2]:font-semibold [&>h2]:tracking-normal [&>h3]:mt-[calc(var(--q)*4)] [&>:is(h2,h3,h4)+:not(hr)]:mt-(--q) [&>:is(figure,pre,table,hr)]:my-[calc(var(--q)*3)]',
   /** Docs, help and lessons: read in short pieces, next to other things. */
   base: '[--h2:var(--text-2xl)] [--h3:var(--text-lg)] [--read:var(--text-base)]',
   /** Articles: one column, read from top to bottom. */

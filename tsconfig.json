@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["apps/docs/src", "registry", "packages/tokens/src", "tests"],
+  "include": ["apps/docs/src", "apps/baton/src", "registry", "packages/tokens/src", "tests"],
   "exclude": ["tests/node"]
 }
