@@ -607,6 +607,51 @@
       "packages": []
     },
     {
+      "name": "burn-up-chart",
+      "title": "Burn-up chart",
+      "kind": "ui",
+      "group": "Charts",
+      "summary": "Finished work against all there is and an even pace, day by day. Answers \"will we be done in time?\"",
+      "useWhen": [
+        "A sprint, a cycle or a project with an end date",
+        "The amount of work itself changes on the way"
+      ],
+      "avoidWhen": [
+        "Several things compared over time: use Line chart",
+        "How full something is now: use Progress or Meter",
+        "Projects beside each other: use Roadmap"
+      ],
+      "rules": [
+        "Leave done and started out for days that are still to come",
+        "Mark weekends with off, or everyone is behind each Monday",
+        "Say in words next to it whether it will be done"
+      ],
+      "keywords": [
+        "burndown",
+        "sprint",
+        "cycle",
+        "scope",
+        "progress over time",
+        "agile",
+        "velocity"
+      ],
+      "source": "registry/components/ui/burn-up-chart.tsx",
+      "demo": "registry/demos/burn-up-chart.tsx",
+      "demos": [
+        "ProofPages"
+      ],
+      "exports": [
+        "plannedPace",
+        "BurnUpChart"
+      ],
+      "props": "BurnUpChart: label, days: {label, scope, done?, started?, off?}[], unit?, height?",
+      "needs": [
+        "chart-base",
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "kind": "ui",
