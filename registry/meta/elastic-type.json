@@ -1,0 +1,14 @@
+{
+  "name": "elastic-type",
+  "title": "Elastic type",
+  "kind": "motion",
+  "group": "Words and numbers",
+  "summary": "A few large words whose letters grow heavier under the pointer. Every letter keeps its place, so the line never moves.",
+  "useWhen": [
+    "The name or headline of a page that may show off: events, studios, games, magazines",
+    "A 404 page or a closing line with a few words"
+  ],
+  "avoidWhen": ["More than about 20 letters", "Tools and dashboards", "A typeface with only one weight"],
+  "rules": ["Set it at 48 pixels or more", "Give it weights the typeface really has", "One per page"],
+  "keywords": ["variable font", "hover text", "kinetic type", "weight", "cursor"]
+}
