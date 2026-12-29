@@ -81,7 +81,11 @@ Find the change on the left. If it is not here, it probably needs no motion.
 | A person sorts a list | `ReorderList` | Where the row will land |
 | A row opens into its detail | `ExpandCard` | This is the thing you pressed |
 | A box gets more or less in it | `AutoHeight` | The content below was pushed, not replaced |
-| Something cannot be undone | `HoldButton` | How far you are, and that you can still let go |
+| Something cannot be undone | `HoldButton`, on a phone `SlideConfirm` | How far you are, and that you can still let go |
+| A press starts work that takes time | `AsyncButton` | It runs, it worked, or it did not |
+| A person decides about something | `Stamp` | Somebody did this, and when |
+| A word in a sentence is no longer true | `Correction` | What it said before |
+| Something goes from one place to the next | `FlowLines` | Where it goes, and in which order |
 | Something loads | `Skeleton` or `Spinner` | It is working |
 
 Before
@@ -122,7 +126,21 @@ For Motion, take the settings from `@/lib/motion`. `enter` and `exit` are the tw
 - **Cards that lift on hover.** Lifting says "I can be pressed". On a thing that cannot be pressed it is a false promise. The checker calls it `hover-lift`.
 - **Anything that loops beside text.** Movement at the edge of the eye cannot be ignored.
 
-One planned moment per page is allowed. `Reveal` and `RevealText` play once, at the top, in about a second. The words are in the page from the start, so nothing is hidden if the script fails.
+## The one moment a page may have
+
+One planned moment per page is allowed. It plays once, at the top, in about a second, and the content is in the page from the start, so nothing is hidden if the script fails. Pick the one that fits what the page is about.
+
+| The page is about | Use | What it looks like |
+|---|---|---|
+| Anything | `Reveal` and `RevealText` | The words rise, then the rest |
+| Print, craft, music | `InRegister` | Two loose colours find their place, then the black goes on top |
+| A picture or a poster | `PrintIn` | Print dots swell until they close |
+| A name, an event | `ElasticType` | The letters get heavier under the pointer |
+| How something is built | `DrawIn` | One pen draws the lines in order |
+| Why you do it | `ScrollInk` | The sentence takes on ink while it is scrolled |
+| A leaflet, a menu, a map | `FoldOut` | The sheet opens |
+
+A `Ticker` is the only thing here that runs on. It has a button that stops it, it stops under the pointer, and it stands still when everything fits.
 
 ## Less motion
 
