@@ -28,7 +28,6 @@ const USED: Record<string, 'press' | 'point' | 'right press'> = {
   dock: 'point',
   drawer: 'press',
   'dropdown-menu': 'press',
-  'fold-out': 'press',
   menubar: 'press',
   'navigation-menu': 'press',
   popover: 'press',

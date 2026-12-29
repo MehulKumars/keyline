@@ -72,8 +72,8 @@ export function Correction({ from, to, delay = 0, className, ...props }: Correct
           />
         </svg>
       </del>
-      <span className="sr-only">, now </span>
-      <ins className="ml-[0.35em] inline-block font-medium text-brand-text no-underline">{to}</ins>
+      <span className="sr-only">, now</span>{' '}
+      <ins className="inline-block font-medium text-brand-text no-underline">{to}</ins>
     </span>
   )
 }

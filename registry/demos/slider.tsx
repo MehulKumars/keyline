@@ -6,7 +6,7 @@ const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`
 export function PriceRange() {
   const [value, setValue] = useState<readonly number[]>([1200, 4800])
   return (
-    <div className="grid max-w-xs gap-1">
+    <div className="grid w-full max-w-xs gap-1">
       <p className="flex justify-between text-sm">
         <span className="font-medium">Price per night</span>
         <span className="text-muted-foreground tabular-nums">

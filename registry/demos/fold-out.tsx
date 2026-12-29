@@ -24,7 +24,7 @@ const DAYS = [
 /** A programme you take out of your pocket. On a phone it opens downwards. */
 export function FestivalProgramme() {
   return (
-    <FoldOut openLabel="Open the programme" closeLabel="Fold it up">
+    <FoldOut unfolds openLabel="Open the programme" closeLabel="Fold it up">
       <div className="grid h-full content-between bg-brand p-5 text-brand-foreground">
         <p className="type-display text-4xl leading-none">Barn songs</p>
         <p className="font-medium text-sm">

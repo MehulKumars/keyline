@@ -13,6 +13,8 @@ export interface FoldOutProps extends Omit<ComponentProps<'div'>, 'children'> {
   openLabel: string
   closeLabel: string
   defaultOpen?: boolean
+  /** Opens by itself once, when most of the cover is in view. Not where it opens downwards, or the page would jump. */
+  unfolds?: boolean
   /** Size of one panel, as classes. */
   panelClassName?: string
 }
@@ -29,6 +31,7 @@ export function FoldOut({
   openLabel,
   closeLabel,
   defaultOpen = false,
+  unfolds = false,
   panelClassName = 'h-80 w-56',
   className,
   ...props
@@ -49,6 +52,21 @@ export function FoldOut({
     if (still.current) fold.jump(open ? 0 : 1)
     else fold.set(open ? 0 : 1)
   }, [open, fold])
+
+  useEffect(() => {
+    const front = cover.current
+    if (!unfolds || !beside || !front) return
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        seen.disconnect()
+        setOpen(true)
+      },
+      { threshold: 0.8 },
+    )
+    seen.observe(front)
+    return () => seen.disconnect()
+  }, [unfolds, beside])
 
   const length = panel ? (beside ? panel.width : panel.height) : 0
   // Each panel stands at the same angle to the wall, so the sheet is as long as their shadows together.
