@@ -21,6 +21,7 @@
 - area-chart: A total over time, optionally stacked into what it is made of.
 - bar-chart: Amounts across categories or periods, side by side or stacked.
 - bar-list: Names ranked by an amount, with the rest added up in one row.
+- burn-up-chart: Finished work against all there is and an even pace, day by day. Answers "will we be done in time?"
 - chart: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
 - chart-card: A chart with the sentence it proves, a legend and a switch to the plain numbers.
 - cohort-table: Who came back, by when they joined, coloured by share.

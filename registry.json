@@ -5180,6 +5180,26 @@
       ]
     },
     {
+      "name": "burn-up-chart",
+      "type": "registry:ui",
+      "title": "Burn-up chart",
+      "description": "Finished work against all there is and an even pace, day by day. Answers \"will we be done in time?\"",
+      "categories": [
+        "charts"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/chart-base",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/burn-up-chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/burn-up-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
