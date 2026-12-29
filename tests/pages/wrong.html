@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<style>
+body{margin:0;font:16px/1.5 "Definitely Missing",sans-serif;color:#222;background:#fff}
+main{padding:24px}
+.row{display:flex;gap:16px}
+.card{border:1px solid #ccc;width:260px;padding:16px}
+.pale{color:#aaa}
+.cut{width:80px;overflow:hidden;white-space:nowrap}
+.a{position:absolute;top:300px;left:24px}
+.b{position:absolute;top:306px;left:40px}
+.wide{width:1800px;height:20px;background:#eee}
+.under{position:relative;width:160px}
+.lid{position:absolute;inset:0;background:rgba(0,0,0,.01)}
+.none:focus{outline:none}
+.gap{height:1200px}
+.shift{margin-left:3px}
+</style>
+</head>
+<body><main>
+<h2>Orders for Friday</h2>
+<h4>Everything that has to go out</h4>
+<p class="pale">Pale words that nobody can read in the sun</p>
+<p class="shift">This line misses the edge by three pixels</p>
+<p class="cut">Cut in the middle of the sentence</p>
+<p class="a">First text lies here on the page</p>
+<p class="b">Second text lies right on top of it</p>
+<div class="under"><button class="none" onclick="1">Export</button><div class="lid"></div></div>
+<button class="none" onclick="1"><svg width="16" height="16"></svg></button>
+<a href="#">See all orders</a>
+<a href="#nowhere">Jump</a>
+<img src="missing.png" width="200" height="100">
+<p>Delivered to undefined on Monday</p>
+<table><tr><th>What</th><th>Price</th></tr><tr><td>Rye</td><td>€4.50</td></tr><tr><td>Rolls</td><td>€3.20</td></tr><tr><td>Total</td><td>€9.70</td></tr></table>
+<div class="row"><div class="card">One<br>two</div><div class="card" style="height:90px">Three</div></div>
+<div class="wide"></div>
+<div class="gap"></div>
+<p>The end of the page</p><p>And one more</p><p>And another</p>
+</main></body></html>
