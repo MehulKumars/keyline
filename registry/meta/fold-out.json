@@ -1,0 +1,18 @@
+{
+  "name": "fold-out",
+  "title": "Fold-out",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.",
+  "useWhen": [
+    "Something that is a leaflet in real life: a programme, a menu, a walking map",
+    "Two to four panels of the same size"
+  ],
+  "avoidWhen": [
+    "Settings and forms: use Accordion",
+    "Text people must find by searching the page",
+    "More than four panels"
+  ],
+  "rules": ["The cover says what is inside", "Say on the button what opens", "Nothing essential only inside"],
+  "keywords": ["leaflet", "brochure", "fold", "menu", "programme", "3d"]
+}
