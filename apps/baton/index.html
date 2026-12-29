@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baton: know who has it</title>
+    <meta name="description" content="An issue tracker for software teams that shows who has the work, for how long, and who gets it next." />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script>
+      // The remembered mode before the first paint, so nothing flashes.
+      ;(() => {
+        let saved = {}
+        try {
+          saved = JSON.parse(localStorage.getItem('keyline-theme')) || {}
+        } catch {}
+        const mode = new URLSearchParams(location.search).get('mode') || saved.mode
+        const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/site/main.tsx"></script>
+  </body>
+</html>

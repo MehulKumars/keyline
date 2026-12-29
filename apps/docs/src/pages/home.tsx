@@ -192,6 +192,31 @@ export default function Home() {
           </div>
         </Section>
 
+        <Section title="Or a whole product" className="mt-32">
+          <p className="mt-4 max-w-[60ch] text-muted-foreground">
+            Baton is an issue tracker with a board, a roadmap, an inbox and more than forty shortcuts, and the
+            website that goes with it. Every list, menu and chart in it is one of these parts, in a theme of
+            its own.
+          </p>
+          <a
+            href={`${import.meta.env.BASE_URL}baton/`}
+            className="group mt-10 block rounded-xl outline-offset-4"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}pictures/baton.webp`}
+              alt="Baton: a list of issues grouped by status, each with a coloured line that shows who had it and for how long"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+              className="image-edge w-full rounded-xl bg-muted"
+            />
+            <span className="mt-3 block font-medium text-lg underline decoration-brand-line underline-offset-4 group-hover:decoration-current">
+              Open Baton
+            </span>
+          </a>
+        </Section>
+
         <Section title="Whole pages, ready to fill" className="mt-32">
           <Pages />
         </Section>

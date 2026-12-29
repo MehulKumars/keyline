@@ -22,6 +22,8 @@ git clone https://github.com/MehulKumars/keyline
 node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
 ```
 
+A whole product made only from these parts: **[Baton](https://mehulkumars.github.io/keyline/baton/)**, an issue tracker and its website. Its source is in [`apps/baton`](apps/baton).
+
 Starting something new? A [starter](docs/starters.md) gives you a whole project: an open source site, a web app, a portfolio or a game site.
 
 Then add what you need. The files are copied into your project and are yours to change.

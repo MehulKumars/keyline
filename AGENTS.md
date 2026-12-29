@@ -24,6 +24,7 @@ The first screen of a website shows the thing itself. Software people can try: `
 | `packages/mcp` | The MCP server, also as one file: `packages/mcp/dist/server.mjs` |
 | `skills/keyline`, `.claude-plugin` | The skill and the plugin that carry all this into other projects |
 | `apps/docs` | The website. `/bench/<name>` shows one part on an empty page |
+| `apps/baton` | A whole product made from the parts: an issue tracker and its website, with a theme of its own. Look here for how parts work together in a real app |
 
 ## Commands
 
