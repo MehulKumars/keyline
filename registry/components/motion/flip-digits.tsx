@@ -73,7 +73,6 @@ export function FlipDigits({ to, children, onZero, className, ...props }: FlipDi
           style={{ fontSize: `min(1em, ${(98 / wide).toFixed(2)}cqi)` }}
         >
           {parts.map(([n, unit], i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: three fixed places
             <div key={i} aria-hidden="true" className="grid gap-2">
               <span className="flex gap-[0.06em]">
                 {[...String(n).padStart(2, '0')].map((digit, place, all) => (

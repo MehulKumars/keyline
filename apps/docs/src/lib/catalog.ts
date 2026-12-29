@@ -72,9 +72,9 @@ export const partByName = new Map(parts.map((p) => [p.name, p]))
 
 export const KINDS: [Kind, string][] = [
   ['ui', 'Components'],
-  ['block', 'Blocks'],
-  ['page', 'Pages'],
   ['motion', 'Motion'],
+  ['block', 'Sections'],
+  ['page', 'Pages'],
   ['background', 'Backgrounds'],
   ['illustration', 'Illustrations'],
   ['hook', 'Hooks'],
@@ -119,6 +119,7 @@ const GROUPS = [
   'Developer',
   'Phone',
   'Brand',
+  'Words and numbers',
   'State changes',
   'Lists',
   'Pictures and pages',

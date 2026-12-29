@@ -53,7 +53,6 @@ export function Commands({ onShortcuts }: { onShortcuts: () => void }) {
   const ids = open ? targets() : []
   const first = issue(ids[0])
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: worked out when it opens and when work changes
   const groups = useMemo((): CommandSection[] => {
     if (!open) return []
     const same = (value: (i: Issue) => string) =>

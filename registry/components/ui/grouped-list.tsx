@@ -40,7 +40,6 @@ export function GroupedList({
       <ul className="panel divide-y divide-border overflow-hidden">
         {loading
           ? Array.from({ length: loading }, (_, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: placeholders have no identity
               <li key={i} className="flex min-h-13 items-center justify-between px-4">
                 <Skeleton className={cn('h-4', i % 2 ? 'w-24' : 'w-36')} />
                 <Skeleton className="h-4 w-12" />

@@ -226,7 +226,6 @@ export function InventoryGrid({
           }}
         >
           {rows.map((row, r) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: places do not move, things do
             // biome-ignore lint/a11y/useFocusableInteractive: the button in each cell takes the focus
             // biome-ignore lint/a11y/useSemanticElements: see above
             <div key={r} role="row" className="contents">
@@ -234,7 +233,6 @@ export function InventoryGrid({
                 const i = r * columns + c
                 const target = held !== null && held !== i && (drag ? drag.over === i : at === i)
                 return (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: see above
                   // biome-ignore lint/a11y/useFocusableInteractive: see above
                   // biome-ignore lint/a11y/useSemanticElements: see above
                   <div

@@ -58,7 +58,6 @@ export function IssueView({
   const groups = group(found, display, teamId)
 
   // A new page starts with nothing selected.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: path is the page
   useEffect(() => setUi({ selected: [], active: null }), [path])
 
   const change = (next: Partial<Display>) => setPage(path, { display: { ...display, ...next } }, from)

@@ -34,7 +34,6 @@ export function Triage() {
     .sort((a, b) => a.created - b.created)
   const at = rows.findIndex((i) => i.id === picked)
   const now = rows[at] ?? null
-  // biome-ignore lint/correctness/useExhaustiveDependencies: opens the oldest one of another team
   useEffect(() => setPicked(rows[0]?.id ?? null), [t?.id])
   useEffect(() => setUi({ active: now?.id ?? null, selected: [] }), [now?.id])
   if (!t) return <NotThere what="team" />

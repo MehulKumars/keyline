@@ -54,7 +54,6 @@ export function StackCards({
 
   return (
     <MotionConfig reducedMotion="user" transition={spring.settle}>
-      {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: arrow keys work from any control inside */}
       <section
         data-slot="stack-cards"
         aria-label={label}
@@ -75,7 +74,6 @@ export function StackCards({
             const top = under === 0
             return (
               <motion.div
-                // biome-ignore lint/suspicious/noArrayIndexKey: a deck keeps its order
                 key={i}
                 inert={!top}
                 initial={false}

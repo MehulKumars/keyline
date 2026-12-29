@@ -4,11 +4,12 @@ import { Link, useLocation } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/cn'
 import { type Kind, type PartLine, parts, search, shelves } from '../lib/catalog'
+import { seen } from '../lib/chapters'
 import { useTitle } from '../lib/hooks'
 import { PartsColumn } from '../parts-index'
 
-/** What you choose by looking comes first, with a picture. What you look up by name follows. */
-const ORDER: Kind[] = ['page', 'block', 'ui', 'motion', 'background', 'illustration', 'hook', 'lib']
+/** The same order as the front page. What you choose by looking has a picture, the rest has a name. */
+const ORDER: Kind[] = ['ui', 'motion', 'block', 'page', 'background', 'illustration', 'hook', 'lib']
 const PICTURED = new Set<Kind>(['page', 'block', 'background', 'illustration'])
 
 function Picture({ part, large }: { part: PartLine; large: boolean }) {
@@ -293,7 +294,7 @@ export default function PartsPage() {
       </PartsColumn>
       <main id="main" className="mx-auto w-full min-w-0 max-w-6xl px-4 pt-10 pb-28 sm:px-8 sm:pt-14">
         <h1 className="type-display text-4xl" aria-live="polite">
-          {found ? `${found.length} of ${parts.length} parts` : `${parts.length} parts`}
+          {found ? `${found.length} of ${parts.length} parts` : `${seen.length} parts and what they need`}
         </h1>
         {/* On wide screens the search is in the column on the left. */}
         <InputGroup className="mt-5 lg:hidden">

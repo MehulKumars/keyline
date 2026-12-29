@@ -141,7 +141,6 @@ export function PhoneCamera({
           <div className="relative mx-3 min-h-0 flex-1 overflow-hidden rounded-2xl bg-sunken [&>svg]:size-full">
             {scene ??
               (state === 'live' ? (
-                // biome-ignore lint/a11y/useMediaCaption: this is the live view of the camera
                 <video ref={video} autoPlay playsInline muted className="size-full object-cover" />
               ) : (
                 picture && <img src={picture.url} alt="What you took" className="size-full object-cover" />

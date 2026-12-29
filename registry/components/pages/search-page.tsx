@@ -230,7 +230,6 @@ const TIMES = [
 function Marked({ text, query }: { text: string; query: string }) {
   return hits(text, query).map((part, i) =>
     part.hit ? (
-      // biome-ignore lint/suspicious/noArrayIndexKey: the pieces of one text have no other name
       <mark key={i} className="rounded-xs bg-brand-soft font-semibold text-brand-text">
         {part.text}
       </mark>
