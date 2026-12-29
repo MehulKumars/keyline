@@ -72,11 +72,17 @@
     cursor: not-allowed;
   }
 
-  /* iOS zooms into inputs under 16px. */
+  /*
+   * An iPhone zooms into a field whose text is under 16px, and the page jumps. The small sizes are made larger
+   * for fields here, so that text-sm on one still means the size of the page to a mouse.
+   */
   @media (pointer: coarse) {
     input,
     select,
     textarea {
+      --text-xs: max(1rem, 16px);
+      --text-sm: max(1rem, 16px);
+      --text-base: max(1rem, 16px);
       font-size: max(1rem, 16px);
     }
   }
@@ -157,6 +163,11 @@
   outline-offset: -1px;
   &:where(.dark, .dark *) {
     outline-color: oklch(1 0 0 / 0.1); /* design-ok: same, on dark */
+  }
+  /* A picture that is a button needs the same ring as every other one. */
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 

@@ -147,7 +147,7 @@ export function SplitInbox({
                   className={cn(
                     'relative flex cursor-pointer select-none gap-3 border-b px-4 py-3 text-sm outline-none hover:bg-muted',
                     on &&
-                      '@3xl:bg-brand-soft @3xl:hover:bg-brand-soft group-focus-visible/list:outline-2 group-focus-visible/list:outline-ring group-focus-visible/list:-outline-offset-2',
+                      '@3xl:bg-brand-soft @3xl:hover:bg-brand-soft group-focus-visible/list:outline-2 group-focus-visible/list:outline-solid group-focus-visible/list:outline-ring group-focus-visible/list:-outline-offset-2',
                   )}
                 >
                   {item.unread && (

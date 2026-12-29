@@ -48,7 +48,7 @@ export function ChapterSection({
         <p>{chapter.line}</p>
         <Link
           to={`/parts#${chapter.more}`}
-          className="mt-1 block w-fit text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current"
+          className="hit-area mt-1 block w-fit text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current"
         >
           Read what each one is for
         </Link>
