@@ -4961,6 +4961,25 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.",
+      "categories": [
+        "actions"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "diff-view",
       "type": "registry:ui",
       "title": "Diff view",
@@ -5481,6 +5500,30 @@
           "path": "registry/components/ui/item.tsx",
           "type": "registry:ui",
           "target": "@ui/item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "row-list",
+      "type": "registry:ui",
+      "title": "Row list",
+      "description": "Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-hotkeys"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/row-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/row-list.tsx"
         }
       ]
     },
@@ -6281,6 +6324,25 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-edit.tsx"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -6413,6 +6475,29 @@
           "path": "registry/components/ui/password-field.tsx",
           "type": "registry:ui",
           "target": "@ui/password-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picker",
+      "type": "registry:ui",
+      "title": "Picker",
+      "description": "A short searchable list that any button can open, for changing one fact about something: who, which stage, which labels.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picker.tsx"
         }
       ]
     },
@@ -6944,6 +7029,32 @@
           "path": "registry/components/ui/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-sheet",
+      "type": "registry:ui",
+      "title": "Shortcut sheet",
+      "description": "Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/use-hotkeys"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/shortcut-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shortcut-sheet.tsx"
         }
       ]
     },
@@ -8891,6 +9002,30 @@
       ]
     },
     {
+      "name": "filter-builder",
+      "type": "registry:block",
+      "title": "Filter builder",
+      "description": "Conditions as sentences that can be changed in place: \"State is any of Lent out, Being repaired\". With a function that applies them.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/picker"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/filter-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/filter-builder.tsx"
+        }
+      ]
+    },
+    {
       "name": "integrations",
       "type": "registry:block",
       "title": "Integrations",
@@ -9100,6 +9235,26 @@
           "path": "registry/components/blocks/record-detail.tsx",
           "type": "registry:component",
           "target": "@components/blocks/record-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "roadmap",
+      "type": "registry:block",
+      "title": "Roadmap",
+      "description": "Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers \"what overlaps, and what comes next?\"",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/roadmap.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/roadmap.tsx"
         }
       ]
     },
@@ -12441,6 +12596,22 @@
           "path": "registry/hooks/use-gamepad.ts",
           "type": "registry:hook",
           "target": "@hooks/use-gamepad.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-hotkeys",
+      "type": "registry:hook",
+      "title": "useHotkeys",
+      "description": "Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-hotkeys.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-hotkeys.ts"
         }
       ]
     },

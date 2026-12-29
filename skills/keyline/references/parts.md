@@ -10,6 +10,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - ActionBar: count, onClear, actions: {id, label, icon, onClick, disabled?}[], total?, onSelectAll?, busy?, position?: 'sticky'|'fixed'
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
   - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
+- `button-group`: Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.
+  - ButtonGroup: label, orientation?: 'horizontal'|'vertical'
 
 **Assistant**
 - `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
@@ -69,6 +71,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - DataTable: columns, rows, getRowId, label, loading?, pageSize?, bulkActions?, empty?
 - `item`: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
   - Item: render?, variant?: 'default'|'comfortable'
+- `row-list`: Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.
+  - RowList: label, sections, getKey, getLabel, renderRow, onOpen?, selected?: string[], onSelectedChange?, active?, onActiveChange?, keys?: 'page'|'self', defaultClosed?: string[], hideHeadings?, rowClassName?
 - `stat`: One figure with its label, what changed and an optional sparkline.
   - Stat: label, value, change?: {text, direction: 'up'|'down'|'flat', tone?: 'good'|'bad'|'neutral'}, data?: number[]
 - `stepper`: Where the person is in a short series of steps, across or down.
@@ -145,12 +149,15 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
   - FileList: files: {id, name, size, progress?, error?}[], onRemove?
 - `form`: A form that names each problem under its field and focuses the first after submit.
+- `inline-edit`: Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.
+  - InlineEdit: value, onValueChange, label, multiline?, allowEmpty?
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
 - `label`: The words that name a control outside a Field.
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
+- `picker`: A short searchable list that any button can open, for changing one fact about something: who, which stage, which labels.
 - `radio-group`: One choice out of two to six, all visible at once, as plain radios or cards.
   - RadioCard: value, title, description?, aside?, disabled?
 - `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
@@ -199,6 +206,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Pagination: page, count, onPageChange?, hrefFor?
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
   - ScrollArea: viewportClassName?, orientation?: 'vertical'|'horizontal'|'both', fade?, label?
+- `shortcut-sheet`: Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.
+  - Keys: keys
+  - ShortcutList: hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
+  - ShortcutSheet: open?, onOpenChange?, hotkey?, title?, hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
 - `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
@@ -413,6 +424,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - FileBrowser: path: {label, href}[], files: {id, name, kind, size, bytes?, changed, changedAt?, preview?}[], onOpen, onPath, actions?, toolbar?, defaultView?: 'list'|'grid', empty?, loading?
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
   - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
+- `filter-builder`: Conditions as sentences that can be changed in place: "State is any of Lent out, Being repaired". With a function that applies them.
+  - FilterBuilder: fields: {id, label, icon?, options: {value, label, icon?, hint?, keywords?: string[], disabled?}[]}[], value: {field, not?, values: string[]}[], onValueChange, trigger?, open?, onOpenChange?, actions?
 - `integrations`: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
   - Integrations: items: {id, name, mark, does, status: 'off'|'on'|'attention', account?, last?, problem?, stops?: string[], keeps?, blocked?}[], onConnect, onDisconnect, onSettings?, empty?, loading?
 - `leaderboard`: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.
@@ -431,6 +444,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - PhoneStage: screens: {label, render}[]
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
   - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
+- `roadmap`: Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers "what overlaps, and what comes next?"
+  - Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
   - SettingsForm: changes, onSave, onDiscard
   - SettingsSection: title, description?, id?
@@ -759,6 +774,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Hooks**
 - `use-box`: The width, height and corner radius of an element, kept up to date.
 - `use-gamepad`: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
+- `use-hotkeys`: Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.
 - `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ### Helpers
