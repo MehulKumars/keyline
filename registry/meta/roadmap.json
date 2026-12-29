@@ -1,0 +1,19 @@
+{
+  "name": "roadmap",
+  "title": "Roadmap",
+  "kind": "block",
+  "group": "App",
+  "summary": "Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers \"what overlaps, and what comes next?\"",
+  "useWhen": ["Work of weeks or months with a start and an end", "People plan by moving things around"],
+  "avoidWhen": [
+    "What happened inside a request or a build: use Timeline chart",
+    "Meetings and hours: use Week view",
+    "Releases that are only announced: use Release timeline"
+  ],
+  "rules": [
+    "Offer Undo after a bar was moved",
+    "Give the wrapper a height when there are many rows, so the months stay in sight",
+    "Colour only what the colour means something for, such as the team"
+  ],
+  "keywords": ["gantt", "timeline", "project plan", "schedule", "quarter", "milestones"]
+}

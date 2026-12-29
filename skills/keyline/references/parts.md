@@ -440,6 +440,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - PhoneStage: screens: {label, render}[]
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
   - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
+- `roadmap`: Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers "what overlaps, and what comes next?"
+  - Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
   - SettingsForm: changes, onSave, onDiscard
   - SettingsSection: title, description?, id?

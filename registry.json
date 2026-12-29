@@ -9201,6 +9201,26 @@
       ]
     },
     {
+      "name": "roadmap",
+      "type": "registry:block",
+      "title": "Roadmap",
+      "description": "Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers \"what overlaps, and what comes next?\"",
+      "categories": [
+        "app"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/roadmap.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/roadmap.tsx"
+        }
+      ]
+    },
+    {
       "name": "settings-section",
       "type": "registry:block",
       "title": "Settings section",
