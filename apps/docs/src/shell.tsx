@@ -5,6 +5,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/cn'
+import { FindPart } from './find-part'
 import { Keylines, KeylinesSwitch } from './keylines'
 import { partByName, repoUrl } from './lib/catalog'
 import { setLook, useLook } from './lib/theme'
@@ -88,6 +89,7 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <FindPart />
           <KeylinesSwitch />
           <ThemeMenu />
           <ModeButton />
