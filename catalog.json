@@ -3797,7 +3797,7 @@
       "title": "Command",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "A search box over actions, inline or as a Ctrl K palette.",
+      "summary": "A search box over actions, inline or as a Ctrl K palette. An action can open a list of its own.",
       "useWhen": [
         "Apps with many actions or places, for people who use the keyboard"
       ],
@@ -3807,7 +3807,8 @@
         "The only way to reach something: also show it in the interface"
       ],
       "rules": [
-        "One CommandDialog per app"
+        "One CommandDialog per app",
+        "Say in context what the commands act on when something is selected"
       ],
       "keywords": [
         "command palette",
@@ -3819,13 +3820,14 @@
       "demo": "registry/demos/command.tsx",
       "demos": [
         "Palette",
-        "Inline"
+        "Inline",
+        "AboutSelection"
       ],
       "exports": [
         "Command",
         "CommandDialog"
       ],
-      "props": "Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?\nCommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?, open?, onOpenChange?, trigger?, hotkey?, title?",
+      "props": "Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], placeholder?, empty?, context?, startAt?: {groups: {label, items}[], placeholder?, empty?}, onRun?, onQueryChange?\nCommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], placeholder?, empty?, context?, startAt?: {groups: {label, items}[], placeholder?, empty?}, onRun?, onQueryChange?, open?, onOpenChange?, trigger?, hotkey?, title?",
       "needs": [
         "cn"
       ],
@@ -4125,7 +4127,7 @@
       "title": "Sidebar",
       "kind": "ui",
       "group": "Navigation",
-      "summary": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
+      "summary": "Only the navigation at the side of an app, with groups that fold and rows that hold others. With top bar, search and phone version: App shell.",
       "useWhen": [
         "Tools and dashboards with four or more sections used all day"
       ],
@@ -4136,7 +4138,8 @@
       ],
       "rules": [
         "Wrap the whole layout in SidebarProvider",
-        "Put a SidebarTrigger in the page for phones"
+        "Put a SidebarTrigger in the page for phones",
+        "SidebarSub for one level at most. Deeper than that is a Tree"
       ],
       "keywords": [
         "navigation",
@@ -4147,7 +4150,8 @@
       "source": "registry/components/ui/sidebar.tsx",
       "demo": "registry/demos/sidebar.tsx",
       "demos": [
-        "AppShell"
+        "AppShell",
+        "WithTeams"
       ],
       "exports": [
         "useSidebar",
@@ -4158,9 +4162,10 @@
         "SidebarContent",
         "SidebarFooter",
         "SidebarGroup",
+        "SidebarSub",
         "SidebarItem"
       ],
-      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?\nSidebarItem: render?, icon, count?, active?",
+      "props": "SidebarProvider: defaultCollapsed?, storageKey?\nSidebar: label?\nSidebarGroup: label?, collapsible?, defaultOpen?, action?\nSidebarSub: label, icon, defaultOpen?, action?\nSidebarItem: render?, icon, count?, active?, action?",
       "needs": [
         "app-link",
         "button",
@@ -7700,7 +7705,7 @@
       "exports": [
         "AppShell"
       ],
-      "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
+      "props": "AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?",
       "needs": [
         "app-link",
         "breadcrumb",
@@ -7778,7 +7783,8 @@
       ],
       "rules": [
         "Keep the result of onMove in your state with moveCard",
-        "Set a limit only where the team agreed on one"
+        "Set a limit only where the team agreed on one",
+        "Pass onOpen when a card has a page of its own. Then a click and Enter open it"
       ],
       "keywords": [
         "kanban",
@@ -7800,7 +7806,7 @@
         "moveCard",
         "Board"
       ],
-      "props": "Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label",
+      "props": "Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label",
       "needs": [
         "button",
         "cn",

@@ -97,7 +97,7 @@
 - accordion: Several headings that open to show their answer. On a website for questions: the block Questions.
 - breadcrumb: The path to this page, with the middle folded into a menu when it is long.
 - collapsible: One block that can be shown or hidden, such as advanced options.
-- command: A search box over actions, inline or as a Ctrl K palette.
+- command: A search box over actions, inline or as a Ctrl K palette. An action can open a list of its own.
 - kbd: A keyboard key, drawn as a key.
 - link: A text link, inline or quiet, with an optional mark for leaving the site.
 - menubar: The row of menus at the top of an editor, such as File, Edit and View, with shortcuts, ticks and submenus.
@@ -105,7 +105,7 @@
 - pagination: Page numbers with previous and next, shortened on phones.
 - scroll-area: A scrolling box with a thin bar that appears when needed.
 - shortcut-sheet: Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.
-- sidebar: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
+- sidebar: Only the navigation at the side of an app, with groups that fold and rows that hold others. With top bar, search and phone version: App shell.
 - tabs: Two to six panels of one thing at the same level, with an indicator that slides.
 - toolbar: A row of controls for the thing you are working on, one stop for Tab.
 - alert-dialog: A confirmation that must be answered before anything is lost.
