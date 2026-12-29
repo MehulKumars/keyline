@@ -71,5 +71,5 @@ What may be too much for some people: [...]
 In an empty folder begin with the game starter, otherwise with game-page and press-kit-page.
 Use my own pictures. Where one is missing, leave a
 clear placeholder and list it. No awards, quotes or dates that I did not give you.
-Sound never starts by itself. Run the checker, take the four pictures, and fix what you see.
+Sound never starts by itself. Run the checker and the page tool, open its pictures, and fix what you see.
 ```

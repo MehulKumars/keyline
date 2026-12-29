@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { designHead } from '../../tokens/src/design-file.ts'
 import { themes } from '../../tokens/src/themes.ts'
 import type { Kit } from './kit.ts'
 
@@ -74,6 +75,7 @@ export function load(root: string): Kit {
         title: t.title,
         goodFor: t.goodFor,
         css: read(`${dist}/${t.id}.css`),
+        design: designHead(t),
         fonts: Object.fromEntries(packages.map((n) => [n, versions[n] ?? 'latest'])),
         fontImports,
         fontFaces: packages
@@ -131,12 +133,14 @@ ${groups
     pages: read('skills/keyline/references/pages.md'),
     design: read('DESIGN.md')
       .replace(/^---\n[\s\S]*?\n---\n+/, '')
+      .replace(/^# .*\n+/, '')
       .replaceAll('`pnpm check-design`', 'The `check-design` script')
       .replace(
         '`catalog.json` lists what each theme is good for and not for.',
         'The theme of this project is already chosen.',
       ),
     check: read('packages/check/dist/check.mjs'),
+    look: read('packages/look/dist/look.mjs'),
     themeScript: themeScript(read('registry/lib/theme-script.ts')),
   }
 }

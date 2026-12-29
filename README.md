@@ -7,7 +7,7 @@
 
 A design system, a React parts library, and the instructions that let an AI agent build with both.
 
-**[See every part live](https://mehulkumars.github.io/keyline/parts)**, or [make a theme](https://mehulkumars.github.io/keyline/editor).
+**[See every part at work](https://mehulkumars.github.io/keyline/)**, or [make a theme](https://mehulkumars.github.io/keyline/editor).
 
 [![Nine of the pages in Keyline, each in its own theme](docs/images/readme.webp)](https://mehulkumars.github.io/keyline/parts)
 
@@ -44,7 +44,9 @@ Now ask for what you want, in your own words:
 
 > Make a landing page for my screenshot app with Keyline. Use the Lino theme.
 
-The agent gets an index of every part, the design rules, a way to look parts up, and a checker that points out raw colours, sizes off the scale, and the habits that make a page look machine-made.
+The agent gets an index of every part, the design rules, a way to look parts up, and two tools. One reads the code and points out raw colours, sizes off the scale, and the habits that make a page look machine-made. The other opens the running page on a phone and a desk and tells what no code shows: what is cut off, covered, out of line, dead or missing, and whether the totals add up.
+
+It works with Cursor, Codex and others too: **[With an AI](docs/with-an-ai.md)**.
 
 ## What is inside
 
@@ -54,7 +56,7 @@ The agent gets an index of every part, the design rules, a way to look parts up,
 | **Pages** | Landing pages, dashboard, inbox, chat, settings, sign-in, docs, courses, articles, portfolio, résumé, shop, booking, company pages, game site, press kit, and phone screens |
 | **Sections** | Heroes, pricing, app shell, board, billing, CSV import, two-factor login, checkout, code exercises, game menus and more |
 | **Components** | Built on Base UI, so keyboard and screen reader behaviour comes with them. Charts, markdown editor, terminal, players and AI chat parts included |
-| **Motion** | Small parts that explain a change, with a calm version for people who prefer less movement |
+| **Motion** | Parts that explain a change, and a few moments from the print shop: colours that slide into register, pictures that arrive as print dots, a leaflet that unfolds. All stand still for people who prefer less movement |
 | **Drawings** | Backgrounds and empty-state illustrations that take the colours of the theme |
 | **[Brand kit](docs/brand-kit.md)** | One mark in; favicons, app icons, share pictures and lockups out |
 | **Tokens** | CSS, Tailwind, design token JSON, [Figma](docs/figma.md) variables, and plain hex for apps without CSS |

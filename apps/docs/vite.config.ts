@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, readFileSync } from 'node:fs'
+import { copyFileSync, cpSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -36,6 +36,8 @@ const registryFiles = (): Plugin => {
         // Quiet when it works. When it fails, the error holds what the tool said.
         stdio: 'pipe',
       })
+      // Every theme as a DESIGN.md with an address of its own: /design/lino.md
+      cpSync(at('../../packages/tokens/dist/design'), out.replace(/r$/, 'design'), { recursive: true })
     },
   }
 }

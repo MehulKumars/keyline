@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { designHead } from '../../tokens/src/design-file.ts'
 import { themes } from '../../tokens/src/themes.ts'
 import type { Data, Part, Project, Recipe } from './data.ts'
 
@@ -85,6 +86,7 @@ export function load(root: string): Data {
         dark: flat.dark,
         px: flat.px,
         css: read(`${dist}/css/${t.id}.css`),
+        head: designHead(t),
       }
     }),
     projects: readProjects(

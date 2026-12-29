@@ -41,13 +41,13 @@ Part names are written as in `catalog.json`. Add one with `npx shadcn@latest add
 
 **Code.** Use `check_code` on each file you wrote, or `npm run check-design` in a project that was set up. Fix every error, and everything that reads as machine-made. Change the page, not the wording of the check.
 
-**Pictures.** Start the project, then take four pictures: phone and desktop, light and dark.
+**The page.** Start the project, then open it with the page tool. Name the controls people need, and it says when one is missing. It also finds text that is cut off or covered, links to nowhere, pale colours, totals that do not add up, and takes pictures on a phone, a tablet and a desk, in light and dark.
 
 ```bash
-node keyline/skills/keyline/scripts/pictures.mjs http://localhost:5173
+node keyline/packages/look/dist/look.mjs http://localhost:5173 --expect "Add order, Print"
 ```
 
-Open each one and look at it. Is the first thing you see the thing people came for? Does anything touch an edge, wrap badly or scroll sideways? Is dark mode designed, or only turned over?
+In a project that was set up it is `node .keyline/look.mjs`. Open each picture and look at it. Is the first thing you see the thing people came for? Does anything touch an edge, wrap badly or scroll sideways? Is dark mode designed, or only turned over?
 
 **Keyboard.** Put the mouse away and do the one job of the page. You can always see where you are, Escape closes what opened, and afterwards you are back where you started.
 

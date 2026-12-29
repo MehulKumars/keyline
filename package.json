@@ -22,6 +22,7 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "check-design": "node packages/check/bin/check.ts",
+    "look": "node packages/look/bin/look.ts",
     "shot": "node scripts/shot.ts",
     "pictures": "node scripts/pictures.ts",
     "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test && pnpm check-design registry apps/docs/src apps/baton/src"

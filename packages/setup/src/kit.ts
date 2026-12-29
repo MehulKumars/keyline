@@ -5,6 +5,8 @@ export interface Kit {
     title: string
     goodFor: string
     css: string
+    /** Its colours, sizes and times as the head of a DESIGN.md. */
+    design: string
     /** npm packages with their versions. */
     fonts: Record<string, string>
     /** What to @import for those fonts. */
@@ -27,6 +29,8 @@ export interface Kit {
   pages: string
   design: string
   check: string
+  /** Opens a page, measures it and takes pictures. */
+  look: string
   /** Plain script for <head> that sets light or dark before the page is drawn. */
   themeScript: string
 }

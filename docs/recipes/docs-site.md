@@ -69,5 +69,5 @@ Read the code before writing. Run every command and example you write, and show 
 result. In an empty folder begin with the open-source starter, otherwise with the docs-page
 part. Make the menu and the search from the same list
 of files. Write five good pages, not twenty empty ones, and tell me which are missing.
-Run the checker, take the four pictures, and fix what you see.
+Run the checker and the page tool, open its pictures, and fix what you see.
 ```

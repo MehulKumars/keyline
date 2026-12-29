@@ -206,8 +206,8 @@ export default function Home() {
             title="With an AI"
             line={
               <p>
-                Say what you want built. The rules, the names of all parts and a checker come with it, so it
-                does not have to guess what good looks like.
+                It gets the parts, asks who the page is for, and then looks at what it made.{' '}
+                <Go to="/guides/with-an-ai">How that works</Go>
               </p>
             }
           >
@@ -232,11 +232,16 @@ export default function Home() {
                 <h3 className="font-semibold">What Claude does then</h3>
                 <ol className="mt-4 grid list-decimal gap-4 pl-5 marker:text-muted-foreground marker:tabular-nums">
                   <li className="pl-2">
-                    Reads the list of parts and picks the ones that fit a booking page.
+                    Writes five lines: who is looking, what they came to do, what they must see first, the
+                    controls they need, and the one thing that may be loud.
                   </li>
-                  <li className="pl-2">Adds them to your project with the same commands you would use.</li>
-                  <li className="pl-2">Writes the page from them, following the design rules.</li>
-                  <li className="pl-2">Runs the checker, which finds raw colours and odd sizes.</li>
+                  <li className="pl-2">Picks the parts that fit and adds them to your project.</li>
+                  <li className="pl-2">Writes the page from them, with your words and your numbers.</li>
+                  <li className="pl-2">
+                    Opens it on a phone and a desk and measures it: what is cut off, covered, too pale, dead
+                    or missing, and whether the totals add up.
+                  </li>
+                  <li className="pl-2">Fixes that, looks at the pictures, and goes round again.</li>
                 </ol>
                 <p className="mt-6 text-muted-foreground">Every file is yours to change afterwards.</p>
               </div>

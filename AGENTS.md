@@ -7,7 +7,7 @@ A design system and React parts library, made so that people and AI agents can b
 1. Look for the part in the names at the end of this file. `grep '^- dialog:' llms.txt` says in one line what it does. If a part exists, use it. If it nearly fits, pass `className` or compose it.
 2. Read `DESIGN.md` once per session. It is short, and says why where the reason is not plain.
 3. Read `registry/meta/<name>.json` for when to use a part and when not to, and `registry/demos/<name>.tsx` for how.
-4. When done, run `pnpm check-design <files>` and take pictures. Looking at them is the job.
+4. When done, run `pnpm check-design <files>`, then `pnpm look <address>` on the running page. It says what is cut off, covered, out of line or dead, and takes pictures. Looking at them is the job.
 
 The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.
 
@@ -21,6 +21,7 @@ The first screen of a website shows the thing itself. Software people can try: `
 | `registry/demos/<name>.tsx` | Each part in real situations. Docs and tests use the same file |
 | `registry/meta/<name>.json` | When to use it, when not, rules, search words |
 | `packages/check` | The design checker, also as one file: `packages/check/dist/check.mjs` |
+| `packages/look` | The page tool: opens a running page, measures it, takes pictures. As one file: `packages/look/dist/look.mjs` |
 | `packages/mcp` | The MCP server, also as one file: `packages/mcp/dist/server.mjs` |
 | `skills/keyline`, `.claude-plugin` | The skill and the plugin that carry all this into other projects |
 | `apps/docs` | The website. `/bench/<name>` shows one part on an empty page |
@@ -34,6 +35,7 @@ The first screen of a website shows the thing itself. Software people can try: `
 | `pnpm generate` | Rebuilds every generated file |
 | `pnpm format` | Fixes formatting |
 | `pnpm check-design [paths]` | Finds what breaks `DESIGN.md`. `--rules` lists the rules |
+| `pnpm look <address>` | Opens a page on a phone, a tablet and a desk, says what is wrong and takes pictures. `--expect "Save, Print"` names what people need |
 | `pnpm shot <names>` | Pictures of parts in `shots/`. Add `--themes all`, `--width 390`, `--click "Label"` |
 | `pnpm dev` | The website, with live reload |
 

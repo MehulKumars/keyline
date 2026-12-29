@@ -67,6 +67,6 @@ Payment provider: [name, or "not chosen", then leave the payment slot marked]
 
 Start from the shop-page part, then basket, checkout and order-status.
 Never build card fields yourself. No reviews and no stock pressure. Legal texts stay as clear
-placeholders until I give you checked ones. Run the checker, take the four pictures of each
+placeholders until I give you checked ones. Run the checker and the page tool on each
 screen, buy one thing with test data by keyboard, and fix what you find.
 ```

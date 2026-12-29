@@ -67,7 +67,12 @@ describe('Vite with Tailwind 4', () => {
     expect(config.registries['@keyline']).toContain('{name}')
     expect(config.tailwind.css).toBe('src/index.css')
     const pkg = JSON.parse(p.read('package.json'))
-    expect(pkg.scripts).toMatchObject({ dev: 'vite', 'check-design': 'node .keyline/check.mjs' })
+    expect(pkg.scripts).toMatchObject({
+      dev: 'vite',
+      'check-design': 'node .keyline/check.mjs',
+      look: 'node .keyline/look.mjs',
+    })
+    expect(p.read('.keyline/look.mjs')).toContain('Keyline page tool')
     expect(Object.keys(pkg.dependencies).some((d) => d.startsWith('@fontsource-variable/'))).toBe(true)
     expect(first.out).toContain('npm install')
     expect(first.out).not.toContain('Make @/')
@@ -103,6 +108,8 @@ describe('Vite with Tailwind 4', () => {
     expect(dialog).toMatch(/^- Example: https:.*\/registry\/demos\/dialog\.tsx$/m)
     expect(p.read('.keyline/pages.md')).toContain('## Dashboard')
     expect(p.read('.keyline/DESIGN.md')).not.toContain('catalog.json')
+    // Its head has to be the first thing in the file, or no tool reads the values.
+    expect(p.read('.keyline/DESIGN.md')).toMatch(/^---\nversion: alpha\nname: Keyline Chalkline\n/)
   })
   it('passes its own checker', () => expect(p.check()).toMatchObject({ code: 0 }))
   it('changes nothing the second time, and remembers the theme', () => {

@@ -63,5 +63,5 @@ part. The example on the first screen must run the real
 code in the browser. If that is not possible, show a true input with its true output.
 
 No stars, users or quotes. If something is missing, leave it out and tell me.
-Run the checker, take the four pictures, look at them, fix what is off, then show me.
+Run the checker and the page tool, open its pictures, fix what is off, then show me.
 ```

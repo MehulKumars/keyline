@@ -167,6 +167,8 @@ importers:
 
   packages/email: {}
 
+  packages/look: {}
+
   packages/mcp: {}
 
   packages/setup: {}

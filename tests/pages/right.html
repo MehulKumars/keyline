@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders for Friday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:16px/1.5 sans-serif;color:#1b1b1b;background:#fff}
+main{max-width:900px;margin:auto;padding:24px}
+h1{font-size:32px;line-height:1.2}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:12px 0;border-bottom:1px solid #ddd}
+td:last-child,th:last-child{text-align:right}
+button,input{font:inherit;min-height:44px;padding:0 16px}
+form{display:flex;gap:12px;margin-top:24px}
+input{flex:1;min-width:0}
+.dark body{color:#eee;background:#111}
+</style>
+</head>
+<body><main>
+<h1>Orders for Friday</h1>
+<p>Three orders have to leave before noon. The van stands behind the bakery.</p>
+<table><tr><th>What</th><th>Price</th></tr><tr><td>Rye bread</td><td>€1,140.50</td></tr><tr><td>Rolls</td><td>€3.20</td></tr><tr><td>Total</td><td>€1,143.70</td></tr></table>
+<form onsubmit="return false"><label for="who" hidden>Name of the driver</label><input id="who" aria-label="Name of the driver"><button>Send the van</button></form>
+</main></body></html>

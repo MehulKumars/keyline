@@ -65,5 +65,5 @@ The data: [API, file or table, and how often it changes]
 Start from the dashboard-page part. One figure leads, trouble comes first in the table.
 Build ready, empty, loading, late data and error. Show when the data was updated.
 If you need example data, make it believable, keep it in one file and mark it as example.
-Run the checker, take the four pictures, and fix what you see.
+Run the checker and the page tool, open its pictures, and fix what you see.
 ```

@@ -2,9 +2,10 @@
  * Writes every token file from the theme list. Run with `pnpm generate`.
  * Nothing in dist/ is edited by hand, and CI fails if it is out of date.
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { buildTheme, type Tokens } from './src/build-theme.ts'
+import { designFile } from './src/design-file.ts'
 import {
   baseTokens,
   cssName,
@@ -94,6 +95,10 @@ for (const spec of themes) {
   // 5. Hex values and pixels for places without CSS.
   put(`native/${spec.id}.json`, nativeTokens(spec))
 }
+// The same decisions as a DESIGN.md, which design tools and agents read without knowing Keyline.
+const rules = readFileSync(join(import.meta.dirname, '../../DESIGN.md'), 'utf8')
+for (const spec of themes) write(`design/${spec.id}.md`, designFile(spec, rules))
+
 console.log(
   `tokens: ${themes.length} themes, ${Object.keys(primer.light).length + Object.keys(primer.shape).length} variables each`,
 )

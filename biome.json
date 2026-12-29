@@ -13,7 +13,8 @@
       "!registry.json",
       "!catalog.json",
       "!**/*.md",
-      "!apps/docs/public"
+      "!apps/docs/public",
+      "!tests/pages"
     ]
   },
   "formatter": {

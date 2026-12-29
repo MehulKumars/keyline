@@ -9,6 +9,7 @@
     "scripts",
     "packages/*/build.ts",
     "packages/*/bin",
+    "evals",
     "tests/node"
   ]
 }
