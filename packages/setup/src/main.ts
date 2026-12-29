@@ -102,6 +102,7 @@ function run(kit: Kit, argv: string[], undo: { path: string; old: Buffer | null 
         ? ['  Add a part        npx shadcn@latest add MehulKumars/keyline/button']
         : []),
       `  Check the design  ${project.pkg ? project.run : 'node .keyline/check.mjs'}`,
+      '  Look at a page    node .keyline/look.mjs http://localhost:5173',
     ].join('\n'),
   ]
   console.log(out.filter(Boolean).join('\n\n'))

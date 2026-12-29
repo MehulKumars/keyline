@@ -49,13 +49,18 @@ export function between(
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
 const STAMP = /^(?:\/\*|<!--) From Keyline \(([\da-f]{12})\)\. .*(?:\*\/|-->)\n/
+/** In a file that has to begin with its own head, the note stands at the end. */
+const LAST = /\n<!-- From Keyline \(([\da-f]{12})\)\. .* -->\n$/
 const stamp = (body: string, open = '/*', close = '*/') =>
   `${open} From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. ${close}\n${body}`
+const stampLast = (body: string) => `${body}\n${stamp(body, '<!--', '-->').split('\n')[0]}\n`
 /** Git on Windows changes the line endings. That is not an edit. */
 const unix = (text: string) => text.replaceAll('\r\n', '\n')
 /** True when nobody edited the file since setup wrote it. */
 const untouched = (raw: string) => {
   const text = unix(raw)
+  const last = LAST.exec(text)
+  if (last) return hash(text.slice(0, last.index)) === last[1]
   const m = STAMP.exec(text)
   return m !== null && hash(text.slice(m[0].length)) === m[1]
 }
@@ -291,6 +296,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     pkg.scripts = {
       ...pkg.scripts,
       'check-design': pkg.scripts?.['check-design'] ?? 'node .keyline/check.mjs',
+      look: pkg.scripts?.look ?? 'node .keyline/look.mjs',
     }
     if (tailwind) {
       const missing = Object.entries(theme.fonts).filter(
@@ -386,10 +392,11 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
 
   // 5. What an agent reads and runs.
   write('.keyline/check.mjs', kit.check)
+  write('.keyline/look.mjs', kit.look)
   const rules = '.keyline/DESIGN.md'
   if (has(rules) && !replace && !untouched(read(rules)))
     notes.push(`Kept ${rules}, because it was changed by hand. Use --replace to overwrite it.`)
-  else write(rules, stamp(kit.design, '<!--', '-->'))
+  else write(rules, stampLast(`${theme.design}\n${kit.design.trimEnd()}\n`))
   write('.keyline/pages.md', kit.pages)
   const parts = p.react && tailwind
   if (parts) write('.keyline/parts.md', kit.parts)
@@ -398,7 +405,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
 
 This project uses the Keyline design system with the theme \`${theme.id}\`. Follow it for everything a person sees.
 
-- Settle first who is looking, what they came to do, and what they must see first. One loud thing on a screen, the rest quiet.
+- Settle first, in five lines: who is looking, what they came to do, what they must see first, the names of the controls they need for it, and the one loud thing. Everything else is quiet. The page has to keep what these lines promise.
 - ${
     parts
       ? `Before writing any component, find it in the list below. Then read its entry, not the whole file: \`grep -A 10 '^### dialog$' .keyline/parts.md\`. It says when to use it, when not, its props, and where a working example is. Read the example before you first use a part made of several pieces, such as dialog, select or field. Add a part with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.
@@ -411,9 +418,9 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
       ? '\n- The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.'
       : '\n- The first screen of a website shows the thing itself: a small working piece of it, or a real picture.'
   }
-- The rules: \`.keyline/DESIGN.md\`. Read them once before the first page.
+- The rules and the values of the theme: \`.keyline/DESIGN.md\`. Read it once before the first page.
 - What to settle and what comes first, for each kind of page: \`grep -n '^## ' .keyline/pages.md\` lists them. Read the one you are about to build.
-- When done, run \`${check}\` and fix what it says. Then look at the page at phone and desktop width, in light and dark.${
+- When done, run \`${check}\` and fix what it says. Then start the project and run \`node .keyline/look.mjs <address> --expect "Name of a control, Another one"\` with the controls from your five lines. It opens the page on a phone and a desk, in light and dark, says what is cut off, covered, out of line, unreadable or missing, and takes pictures. Open every picture. Fix, and run it again until it finds nothing and the pictures are good.${
     parts
       ? `\n\nPeople say this, the part is called that:\n\n${ALIASES}\n\nParts, by group:\n\n${kit.index}`
       : ''
