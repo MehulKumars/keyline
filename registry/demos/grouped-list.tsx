@@ -13,7 +13,7 @@ export function HeatingSettings() {
     <PhoneFrame className="bg-sunken">
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <ScreenHeader title="Hallway heating" backLabel="Rooms" onBack={() => {}} className="bg-sunken" />
-        <div className="grid gap-7 px-4 pb-12">
+        <div className="grid gap-7 px-5 pb-12">
           <GroupedList note="Heating starts early enough to reach the day temperature at 06:30.">
             <GroupedListItem value="20.5°" onClick={() => {}}>
               Day

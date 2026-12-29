@@ -200,7 +200,7 @@ export function Roadmap({
       <p role="status" className="sr-only">
         {said}
       </p>
-      <div className="relative min-h-full" style={{ width: `calc(var(--side) + ${width}px)` }}>
+      <div className="relative flex min-h-full flex-col" style={{ width: `calc(var(--side) + ${width}px)` }}>
         <div className="sticky top-0 z-20 flex h-control-lg border-b bg-background">
           <div className="sticky left-0 z-10 w-(--side) shrink-0 border-r bg-background" />
           <div aria-hidden className="relative flex-1 text-muted-foreground text-xs">
@@ -254,12 +254,14 @@ export function Roadmap({
                         <Button
                           variant="link"
                           onClick={() => onOpen(row)}
-                          className="block min-w-0 flex-1 truncate text-left text-foreground no-underline hover:underline"
+                          className="block min-w-0 flex-1 text-left text-foreground no-underline hover:underline max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:leading-tight sm:truncate"
                         >
                           {row.name}
                         </Button>
                       ) : (
-                        <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
+                        <span className="min-w-0 flex-1 font-medium max-sm:line-clamp-2 max-sm:leading-tight sm:truncate">
+                          {row.name}
+                        </span>
                       )}
                       {renderSide?.(row)}
                     </div>
@@ -338,6 +340,8 @@ export function Roadmap({
             </ul>
           </div>
         ))}
+        {/* Below the last row the column of names goes on, so that no line runs into it. */}
+        <div aria-hidden className="sticky left-0 z-10 w-(--side) flex-1 border-r bg-background" />
       </div>
     </section>
   )

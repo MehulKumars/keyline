@@ -158,6 +158,10 @@ export function ChatPage({
   // Counts visits, so the chat is rebuilt when another one is opened, but not by the first question.
   const [visit, setVisit] = useState(0)
   const [passage, setPassage] = useState(content.passages.find((p) => p.id === defaultPassage))
+  // Where the source has no column of its own it would lie on the answer, so there it opens only when asked for.
+  useEffect(() => {
+    if (matchMedia('(max-width: 1023px)').matches) setPassage(undefined)
+  }, [])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
   const main = useRef<HTMLElement>(null)
