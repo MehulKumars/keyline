@@ -1,4 +1,12 @@
-import { FilePlusIcon, GearIcon, MoonIcon, UserPlusIcon } from '@phosphor-icons/react'
+import {
+  CalendarIcon,
+  FilePlusIcon,
+  GearIcon,
+  MoonIcon,
+  UserPlusIcon,
+  UsersIcon,
+} from '@phosphor-icons/react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Command, CommandDialog, type CommandSection } from '@/components/ui/command'
 
@@ -25,4 +33,61 @@ export function Palette() {
 
 export function Inline() {
   return <Command groups={groups} className="panel max-w-md" />
+}
+
+/** Commands about what is selected. Two of them lead to a list of their own; Backspace comes back. */
+export function AboutSelection() {
+  const [who, setWho] = useState('Marta Lindgren')
+  const [day, setDay] = useState('Thursday')
+  const choice = (label: string, now: string, set: (next: string) => void) => ({
+    value: label,
+    label,
+    checked: label === now,
+    onSelect: () => set(label),
+  })
+  return (
+    <Command
+      className="panel w-full max-w-md"
+      context={`2 deliveries, ${who} on ${day}`}
+      groups={[
+        {
+          label: 'These deliveries',
+          items: [
+            {
+              value: 'driver',
+              label: 'Give to another driver',
+              icon: <UsersIcon />,
+              page: {
+                placeholder: 'Who drives?',
+                groups: [
+                  {
+                    label: 'On shift today',
+                    items: ['Marta Lindgren', 'Idris Bakker', 'Tomoko Hale'].map((n) =>
+                      choice(n, who, setWho),
+                    ),
+                  },
+                ],
+              },
+            },
+            {
+              value: 'day',
+              label: 'Move to another day',
+              icon: <CalendarIcon />,
+              hint: day,
+              page: {
+                placeholder: 'Which day?',
+                groups: [
+                  {
+                    label: 'This week',
+                    items: ['Wednesday', 'Thursday', 'Friday'].map((d) => choice(d, day, setDay)),
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        ...groups.slice(1),
+      ]}
+    />
+  )
 }

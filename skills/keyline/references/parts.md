@@ -192,9 +192,9 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `breadcrumb`: The path to this page, with the middle folded into a menu when it is long.
   - Breadcrumb: items: {label, href}[], max?
 - `collapsible`: One block that can be shown or hidden, such as advanced options.
-- `command`: A search box over actions, inline or as a Ctrl K palette.
-  - Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?
-  - CommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], placeholder?, empty?, onRun?, open?, onOpenChange?, trigger?, hotkey?, title?
+- `command`: A search box over actions, inline or as a Ctrl K palette. An action can open a list of its own.
+  - Command: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], placeholder?, empty?, context?, startAt?: {groups: {label, items}[], placeholder?, empty?}, onRun?, onQueryChange?
+  - CommandDialog: groups: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], placeholder?, empty?, context?, startAt?: {groups: {label, items}[], placeholder?, empty?}, onRun?, onQueryChange?, open?, onOpenChange?, trigger?, hotkey?, title?
 - `kbd`: A keyboard key, drawn as a key.
 - `link`: A text link, inline or quiet, with an optional mark for leaving the site.
   - Link: render?, external?, variant?: 'inline'|'quiet'
@@ -210,11 +210,12 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Keys: keys
   - ShortcutList: hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
   - ShortcutSheet: open?, onOpenChange?, hotkey?, title?, hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
-- `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
+- `sidebar`: Only the navigation at the side of an app, with groups that fold and rows that hold others. With top bar, search and phone version: App shell.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
-  - SidebarGroup: label?
-  - SidebarItem: render?, icon, count?, active?
+  - SidebarGroup: label?, collapsible?, defaultOpen?, action?
+  - SidebarSub: label, icon, defaultOpen?, action?
+  - SidebarItem: render?, icon, count?, active?, action?
 - `tabs`: Two to six panels of one thing at the same level, with an indicator that slides.
 - `toolbar`: A row of controls for the thing you are working on, one stop for Tab.
 
@@ -409,11 +410,11 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `agenda`: Today from top to bottom with a line for now: what is on, how long it has left, what comes next and where the free time is. Then the next days in short.
   - Agenda: events: {id, title, start, end, allDay?, place?, detail?, action?}[], now?, onOpen?, ahead?, locale?, empty?, loading?
 - `app-shell`: The frame of a tool: sidebar, top bar with breadcrumb and search, and one content area that scrolls. Answers "where am I and where else can I go?"
-  - AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], onSelect?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?
+  - AppShell: name, mark?, nav: {label?, items: {id, label, icon, href, count?}[]}[], footerNav?: {id, label, icon, href, count?}[], current, onNavigate?, crumbs: {label, href}[], commands?: {label, items: {value, label, icon?, shortcut?, keywords?: string[], hint?, checked?, onSelect?, page?}[]}[], actions?, scroll?: 'page'|'panes', defaultCollapsed?
 - `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
   - Billing: plan: {name, price, includes?}, next?, usage, invoices: {id, date, amount, status: 'paid'|'due'|'failed', href}[], onChangePlan, onChangePayment, failed?
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
-  - Board: columns: {id, title, limit?}[], cards, onMove, renderCard, onAdd?, label
+  - Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
   - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"

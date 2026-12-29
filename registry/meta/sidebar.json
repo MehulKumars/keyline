@@ -3,13 +3,17 @@
   "title": "Sidebar",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
+  "summary": "Only the navigation at the side of an app, with groups that fold and rows that hold others. With top bar, search and phone version: App shell.",
   "useWhen": ["Tools and dashboards with four or more sections used all day"],
   "avoidWhen": [
     "Marketing sites: use Navigation menu",
     "Two or three views: use Tabs",
     "A temporary side panel: use Sheet"
   ],
-  "rules": ["Wrap the whole layout in SidebarProvider", "Put a SidebarTrigger in the page for phones"],
+  "rules": [
+    "Wrap the whole layout in SidebarProvider",
+    "Put a SidebarTrigger in the page for phones",
+    "SidebarSub for one level at most. Deeper than that is a Tree"
+  ],
   "keywords": ["navigation", "app shell", "drawer", "collapse"]
 }

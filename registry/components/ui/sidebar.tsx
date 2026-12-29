@@ -1,7 +1,8 @@
 'use client'
 
+import { Collapsible } from '@base-ui/react/collapsible'
 import { useRender } from '@base-ui/react/use-render'
-import { SidebarSimpleIcon } from '@phosphor-icons/react'
+import { CaretRightIcon, SidebarSimpleIcon } from '@phosphor-icons/react'
 import {
   type ComponentProps,
   createContext,
@@ -199,31 +200,152 @@ export function SidebarFooter({ className, ...props }: ComponentProps<'div'>) {
   )
 }
 
+export interface SidebarGroupProps extends ComponentProps<'div'> {
+  label?: string
+  /** The label folds the group. What was open is remembered under the label. */
+  collapsible?: boolean
+  defaultOpen?: boolean
+  /** A small button beside the label, such as "New project". It shows when the group is pointed at. */
+  action?: ReactNode
+}
+
+const hiddenAction =
+  'opacity-0 focus-within:opacity-100 has-data-popup-open:opacity-100 pointer-coarse:opacity-100'
+
+/** Open or closed, kept between visits. Read after mounting, like the width of the sidebar. */
+function useFold(name: string, defaultOpen: boolean) {
+  const key = `sidebar-open:${name}`
+  const [open, setOpen] = useState(defaultOpen)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(key)
+      if (saved) setOpen(saved === 'true')
+    } catch {}
+  }, [key])
+  const change = (next: boolean) => {
+    setOpen(next)
+    try {
+      localStorage.setItem(key, String(next))
+    } catch {}
+  }
+  return [open, change] as const
+}
+
 export function SidebarGroup({
   label,
+  collapsible,
+  defaultOpen = true,
+  action,
   children,
   className,
   ...props
-}: ComponentProps<'div'> & { label?: string }) {
+}: SidebarGroupProps) {
   const { collapsed } = useSidebar()
   const id = useId()
+  const [open, setOpen] = useFold(label ?? 'group', defaultOpen)
+  const folds = collapsible && label && !collapsed
+  const list = (
+    <ul aria-labelledby={label ? id : undefined} className="grid gap-0.5">
+      {children}
+    </ul>
+  )
+  const heading = 'truncate px-2.5 py-1 font-medium text-muted-foreground text-xs'
   return (
-    <div data-slot="sidebar-group" className={cn('grid gap-0.5', className)} {...props}>
+    <Collapsible.Root
+      open={folds ? open : true}
+      onOpenChange={setOpen}
+      render={
+        <div data-slot="sidebar-group" className={cn('group/fold grid gap-0.5', className)} {...props} />
+      }
+    >
       {label && (
-        <div
-          id={id}
-          className={cn(
-            'truncate px-2.5 py-1 font-medium text-muted-foreground text-xs',
-            collapsed && 'sr-only',
+        <div className={cn('flex min-w-0 items-center', collapsed && 'sr-only')}>
+          {folds ? (
+            <Collapsible.Trigger
+              id={id}
+              className={cn(
+                heading,
+                'flex min-w-0 cursor-pointer items-center gap-1 rounded-sm -outline-offset-2 hover:text-foreground',
+              )}
+            >
+              <span className="truncate">{label}</span>
+              <CaretRightIcon
+                aria-hidden
+                weight="bold"
+                className={cn('size-2.5 shrink-0 transition-transform duration-quick', open && 'rotate-90')}
+              />
+            </Collapsible.Trigger>
+          ) : (
+            <div id={id} className={heading}>
+              {label}
+            </div>
           )}
-        >
-          {label}
+          {action && (
+            <div className={cn('ml-auto flex group-hover/fold:opacity-100', hiddenAction)}>{action}</div>
+          )}
         </div>
       )}
-      <ul aria-labelledby={label ? id : undefined} className="grid gap-0.5">
-        {children}
-      </ul>
-    </div>
+      {folds ? <Collapsible.Panel>{list}</Collapsible.Panel> : list}
+    </Collapsible.Root>
+  )
+}
+
+/**
+ * A row that folds its own rows under it, such as a team with its pages. When the sidebar shows only
+ * icons, the rows stand in line with the others.
+ */
+export function SidebarSub({
+  label,
+  icon,
+  defaultOpen = true,
+  action,
+  children,
+  className,
+}: {
+  label: string
+  icon: ReactNode
+  defaultOpen?: boolean
+  action?: ReactNode
+  /** SidebarItems. */
+  children: ReactNode
+  className?: string
+}) {
+  const { collapsed } = useSidebar()
+  const [open, setOpen] = useFold(label, defaultOpen)
+  if (collapsed) return children
+  return (
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      render={<li data-slot="sidebar-sub" className={cn('grid gap-0.5', className)} />}
+    >
+      <div className="group/row relative flex items-center">
+        <Collapsible.Trigger className="flex h-control-md w-full cursor-pointer select-none items-center gap-2.5 rounded-md px-2.5 text-left text-sm -outline-offset-2 transition-colors duration-quick hover:bg-sidebar-accent hover:text-sidebar-accent-foreground pointer-coarse:h-11">
+          <span aria-hidden className="grid shrink-0 place-items-center [&_svg]:size-4">
+            {icon}
+          </span>
+          <span className="min-w-0 truncate">{label}</span>
+          <CaretRightIcon
+            aria-hidden
+            weight="bold"
+            className={cn(
+              'size-2.5 shrink-0 text-muted-foreground transition-transform duration-quick',
+              open && 'rotate-90',
+            )}
+          />
+        </Collapsible.Trigger>
+        {action && (
+          <div className={cn('absolute right-1 flex group-hover/row:opacity-100', hiddenAction)}>
+            {action}
+          </div>
+        )}
+      </div>
+      <Collapsible.Panel>
+        <ul aria-label={label} className="grid gap-0.5 pl-4">
+          {children}
+        </ul>
+      </Collapsible.Panel>
+    </Collapsible.Root>
   )
 }
 
@@ -232,6 +354,8 @@ export interface SidebarItemProps extends useRender.ComponentProps<'a'> {
   /** Something waiting, such as unread messages. */
   count?: number
   active?: boolean
+  /** A small button at the end of the row. It takes the place of the count when the row is pointed at. */
+  action?: ReactNode
 }
 
 /** A link in a SidebarGroup. Pass `render={<RouterLink to="/x" />}` or `render={<button type="button" />}`. */
@@ -239,6 +363,7 @@ export function SidebarItem({
   icon,
   count,
   active,
+  action,
   children,
   className,
   render,
@@ -277,7 +402,7 @@ export function SidebarItem({
               className={
                 collapsed
                   ? 'absolute top-1.5 right-2 size-1.5 rounded-full bg-active'
-                  : 'text-muted-foreground text-xs tabular-nums'
+                  : cn('text-muted-foreground text-xs tabular-nums', action && 'group-hover/row:opacity-0')
               }
             >
               <span className={collapsed ? 'sr-only' : undefined}>{count > 99 ? '99+' : count}</span>
@@ -288,7 +413,7 @@ export function SidebarItem({
     },
   })
   return (
-    <li>
+    <li className={action ? 'group/row relative' : undefined}>
       {collapsed ? (
         <Tooltip>
           <TooltipTrigger render={link} />
@@ -296,6 +421,16 @@ export function SidebarItem({
         </Tooltip>
       ) : (
         link
+      )}
+      {action && !collapsed && (
+        <div
+          className={cn(
+            'absolute inset-y-0 right-1 flex items-center group-hover/row:opacity-100',
+            hiddenAction,
+          )}
+        >
+          {action}
+        </div>
       )}
     </li>
   )

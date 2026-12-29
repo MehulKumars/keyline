@@ -6878,7 +6878,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "A search box over actions, inline or as a Ctrl K palette.",
+      "description": "A search box over actions, inline or as a Ctrl K palette. An action can open a list of its own.",
       "categories": [
         "navigation"
       ],
@@ -7062,7 +7062,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Only the navigation at the side of an app. With top bar, search and phone version: App shell.",
+      "description": "Only the navigation at the side of an app, with groups that fold and rows that hold others. With top bar, search and phone version: App shell.",
       "categories": [
         "navigation"
       ],
