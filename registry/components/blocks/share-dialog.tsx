@@ -166,7 +166,7 @@ export function ShareDialog({
                 }}
               />
               <Select items={roles} value={role} onValueChange={(next) => setRole(next as string)}>
-                <SelectTrigger aria-label="What they may do" className="w-36 flex-1 sm:flex-none" />
+                <SelectTrigger aria-label="What they may do" className="w-36 min-w-36 flex-1 sm:flex-none" />
                 <SelectContent>
                   {roles.map((r) => (
                     <SelectItem key={r.value} value={r.value}>
