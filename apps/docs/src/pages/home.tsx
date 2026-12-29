@@ -31,13 +31,32 @@ const LATER: [string, () => Promise<{ default: ComponentType }>][] = [
 ]
 const chapters = LATER.map(([id, load]) => ({ id, load, Chapter: lazy(load) }))
 
-/** Loads all chapters early, so a jump from the bar lands where it should. */
-function useChaptersSoon() {
+/**
+ * Chapters are only laid out when they come near the screen, so on the way down the page grows and the place
+ * moves on. This goes there again until it stands still.
+ */
+function jumpTo(id: string) {
+  let [still, frames] = [0, 0]
+  const step = () => {
+    const before = scrollY
+    // Looked up every time, because the chapter takes the place of an empty box when it has loaded.
+    document.getElementById(id)?.scrollIntoView()
+    const ready = !document.querySelector('[data-loading]')
+    still = ready && Math.abs(scrollY - before) < 2 ? still + 1 : 0
+    if (still < 5 && ++frames < 240) requestAnimationFrame(step)
+  }
+  step()
+}
+
+/** Loads all chapters early, so that a jump finds them, and follows the address when it names one. */
+function useChapters() {
   useEffect(() => {
-    const id = location.hash.slice(1)
-    Promise.all(chapters.map((c) => c.load())).then(() => {
-      if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-    })
+    const follow = () => {
+      if (location.hash) jumpTo(location.hash.slice(1))
+    }
+    Promise.all(chapters.map((c) => c.load())).then(follow)
+    addEventListener('hashchange', follow)
+    return () => removeEventListener('hashchange', follow)
   }, [])
 }
 
@@ -84,7 +103,7 @@ const ASK = 'Make a booking page for my pottery studio with Keyline. Use the Fol
 
 export default function Home() {
   useTitle('Keyline')
-  useChaptersSoon()
+  useChapters()
   const spec = useThemeSpec()
   return (
     <>
@@ -95,6 +114,7 @@ export default function Home() {
               {/* A new theme is a new pair of inks, so the headline is printed again. */}
               <InRegister
                 key={spec.id}
+                duration={750}
                 as="h1"
                 className="type-display block text-balance text-3xl sm:text-5xl"
               >
@@ -121,7 +141,7 @@ export default function Home() {
         <div className="mt-16 grid gap-24 *:min-w-0">
           <Components />
           {chapters.map(({ id, Chapter }) => (
-            <Suspense key={id} fallback={<div id={id} className="min-h-dvh scroll-mt-25" />}>
+            <Suspense key={id} fallback={<div id={id} data-loading className="min-h-dvh scroll-mt-25" />}>
               <Chapter />
             </Suspense>
           ))}

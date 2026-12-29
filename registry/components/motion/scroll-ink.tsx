@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 export interface ScrollInkProps extends Omit<ComponentProps<'p'>, 'children'> {
   children: string
   as?: ElementType
-  /** How much of a word shows before it is inked, from 0 to 1. */
+  /** How much of a word shows before it is inked, from 0 to 1. Under 0.4 it is hard to read. */
   faint?: number
 }
 
@@ -18,7 +18,7 @@ export interface ScrollInkProps extends Omit<ComponentProps<'p'>, 'children'> {
 export function ScrollInk({
   children,
   as: Tag = 'p',
-  faint = 0.24,
+  faint = 0.4,
   className,
   style,
   ...props

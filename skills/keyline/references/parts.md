@@ -301,7 +301,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `flow-lines`: Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.
   - FlowLines: flows: {from, to, after?}[], rounds?
 - `fold-out`: A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.
-  - FoldOut: openLabel, closeLabel, defaultOpen?, panelClassName?
+  - FoldOut: openLabel, closeLabel, defaultOpen?, unfolds?, panelClassName?
 - `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
   - PageShared: name, as?: 'picture'|'title'
 - `print-in`: A picture arrives as print dots that swell from left to right until they close. Once.

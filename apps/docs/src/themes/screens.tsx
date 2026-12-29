@@ -488,7 +488,6 @@ function FruitStall() {
       <svg aria-hidden="true" viewBox="0 0 960 64" preserveAspectRatio="none" className="block h-14 w-full">
         {Array.from({ length: 24 }, (_, i) => (
           <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: the stripes never change
             key={i}
             d={`M${i * 40} 0h40v44a20 20 0 0 1-40 0Z`}
             className={i % 2 ? 'fill-muted' : 'fill-brand'}
@@ -580,7 +579,6 @@ function StickerMaker() {
           // design-ok: a square of a drawing, coloured by its pen
           <button
             type="button"
-            // biome-ignore lint/suspicious/noArrayIndexKey: a square is its place
             key={i}
             aria-label={`Row ${Math.floor(i / 8) + 1}, square ${(i % 8) + 1}: ${PENS[s]?.name}`}
             onClick={() => setSquares(squares.map((old, n) => (n === i ? Number(pen) : old)))}

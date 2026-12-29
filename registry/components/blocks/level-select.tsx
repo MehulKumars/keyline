@@ -129,7 +129,6 @@ export function LevelSelect({
         className={cn('w-full max-w-2xl text-foreground', className)}
         {...props}
       >
-        {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: arrows move between the buttons inside */}
         <ol className="grid gap-2" onKeyDown={key}>
           {levels.map((l, i) => (
             <li key={l.id}>
@@ -214,7 +213,6 @@ export function LevelSelect({
               />
             )}
           </svg>
-          {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: arrows move between the buttons inside */}
           <ol className="relative" onKeyDown={key}>
             {levels.map((l, i) => (
               <li key={l.id} className="grid grid-cols-3 place-items-center" style={{ height: ROW }}>

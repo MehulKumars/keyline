@@ -5875,7 +5875,7 @@
       "exports": [
         "FoldOut"
       ],
-      "props": "FoldOut: openLabel, closeLabel, defaultOpen?, panelClassName?",
+      "props": "FoldOut: openLabel, closeLabel, defaultOpen?, unfolds?, panelClassName?",
       "needs": [
         "button",
         "cn",

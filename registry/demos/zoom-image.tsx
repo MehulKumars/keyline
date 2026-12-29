@@ -27,13 +27,11 @@ function Chart() {
       <path d={lines(1)} className="stroke-border" strokeWidth="0.5" />
       <path d={lines(12)} className="stroke-foreground" strokeWidth="1" />
       {Array.from({ length: HIGH }, (_, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: rows never move
         <text key={i} x="485" y={(HIGH - i) * CELL - 2.5} fontSize="7" className="fill-muted-foreground">
           {i + 1}
         </text>
       ))}
       {Array.from({ length: WIDE / 4 }, (_, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: stitches never move
         <text
           key={i}
           x={(WIDE - (i + 1) * 4) * CELL + 5}
