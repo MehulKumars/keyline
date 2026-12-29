@@ -1,0 +1,18 @@
+{
+  "name": "button-group",
+  "title": "Button group",
+  "kind": "ui",
+  "group": "Actions",
+  "summary": "Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.",
+  "useWhen": [
+    "A main action has one or two rarer versions",
+    "Two buttons are opposite ways along the same line"
+  ],
+  "avoidWhen": [
+    "Choosing one of several: use Toggle group",
+    "Save and Cancel: leave a gap between them",
+    "Many tools in a row: use Toolbar"
+  ],
+  "rules": ["Same variant and size for all of them", "Name the group for screen readers with label"],
+  "keywords": ["split button", "segmented", "joined buttons", "input group", "previous next"]
+}

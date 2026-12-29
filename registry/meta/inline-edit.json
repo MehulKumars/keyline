@@ -1,0 +1,17 @@
+{
+  "name": "inline-edit",
+  "title": "Inline edit",
+  "kind": "ui",
+  "group": "Forms",
+  "summary": "Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.",
+  "useWhen": [
+    "The title or description of the thing the page is about",
+    "Names in a list that are changed now and then"
+  ],
+  "avoidWhen": ["Several fields saved together: use Form", "Formatted text: use Markdown editor"],
+  "rules": [
+    "Give it the same type classes as the heading or text it stands for",
+    "Save by itself and offer Undo. There is no save button"
+  ],
+  "keywords": ["editable", "contenteditable", "rename", "title", "autosize", "textarea"]
+}
