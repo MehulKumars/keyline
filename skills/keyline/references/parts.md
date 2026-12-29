@@ -417,7 +417,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `billing`: The plan and its price, the next charge, usage against limits and invoices. Answers "what do I pay, when, and am I close to a limit?"
   - Billing: plan: {name, price, includes?}, next?, usage, invoices: {id, date, amount, status: 'paid'|'due'|'failed', href}[], onChangePlan, onChangePayment, failed?
 - `board`: Columns of cards that move by dragging, with the keyboard or through a menu. Answers "what stage is everything in, and what is stuck?"
-  - Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label
+  - Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label, heading?: 'h2'|'h3'
 - `chat`: A conversation with an assistant: streaming answers, code, numbered sources, stop, copy and retry, and a box that grows. Answers "what does it say, and where is that from?"
   - Chat: messages: {id, role: 'person'|'assistant', text, sources?: {title, href, from?}[], files?: {id, name}[], error?}[], status?: 'idle'|'waiting'|'streaming', onSend, onStop, onRetry?, waitingLabel?, empty?, suggestions?: string[], placeholder?, footer?, accept?, openSource?
 - `danger-zone`: Actions that cannot be taken back, each with what it costs and a window to confirm. Answers "what will I lose if I press this?"
@@ -449,7 +449,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `record-detail`: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
   - RecordDetail: header, facts: {title?, items: {label, value}[]}[], activity?, activityTitle?
 - `roadmap`: Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers "what overlaps, and what comes next?"
-  - Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?
+  - Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?, heading?: 'h2'|'h3'
 - `settings-section`: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
   - SettingsForm: changes, onSave, onDiscard
   - SettingsSection: title, description?, id?
@@ -651,7 +651,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `newsletter`: One field for an email address, beside a plain description of what arrives and how often. Handles sending, errors and thanks. Answers "how do I hear more without signing up?"
   - Newsletter: title, onSubscribe, submit?, primary?, done?, promise?
 - `pricing`: Plans as columns of one table, with a monthly and yearly switch and a plain list of what is not included. With one plan it becomes one large price. Answers "what will it cost me in the end?"
-  - Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?
+  - Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?, as?: 'h1'|'h2'
 - `questions`: The FAQ of a website: questions on the right, title and a way to ask the rest on the left.
   - Questions: title, contact?, items: {question, answer}[], open?
 - `quote`: A testimonial: one real sentence from one real person, set large.

@@ -418,10 +418,10 @@ function Property({
         variant="ghost"
         size="sm"
         data-ask={what}
-        aria-label={`${name}, change`}
         onClick={(event) => id && ask(what, [id], event.currentTarget)}
         className="h-auto min-h-control-sm min-w-0 shrink justify-start whitespace-normal text-left font-normal"
       >
+        <span className="sr-only">{name}: </span>
         {content}
       </Button>
     </div>
@@ -852,6 +852,7 @@ export function IssuePage() {
       </header>
       <IssueMenu onOpen={(other) => navigate(`/issue/${other}`)}>
         <div data-anchor-page className="min-h-0 flex-1 overflow-y-auto">
+          <h1 className="sr-only">{i.title}</h1>
           <IssueDetail key={i.id} id={i.id} />
         </div>
       </IssueMenu>

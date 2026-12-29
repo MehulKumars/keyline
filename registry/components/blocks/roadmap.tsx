@@ -51,6 +51,8 @@ export interface RoadmapProps {
   /** Now. Handed in, so that a test or a server gets the same page. */
   today?: Date
   locale?: string
+  /** The level of the section titles. `h2` when the roadmap is the page. */
+  heading?: 'h2' | 'h3'
   className?: string
 }
 
@@ -84,6 +86,7 @@ export function Roadmap({
   renderSide,
   today: todayProp,
   locale,
+  heading: Heading = 'h3',
   className,
 }: RoadmapProps) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -233,11 +236,11 @@ export function Roadmap({
         {sections.map((section) => (
           <div key={section.id}>
             {section.title && (
-              <h3 className="relative border-b bg-sunken">
+              <Heading className="relative border-b bg-sunken">
                 <span className="sticky left-0 inline-flex h-control-md items-center px-4 font-medium">
                   {section.title}
                 </span>
-              </h3>
+              </Heading>
             )}
             <ul>
               {section.rows.map((row) => {

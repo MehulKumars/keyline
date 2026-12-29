@@ -7852,7 +7852,7 @@
         "moveCard",
         "Board"
       ],
-      "props": "Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label",
+      "props": "Board: columns: {id, title, icon?, limit?}[], cards, onMove, renderCard, onAdd?, onOpen?, renderMenu?, label, heading?: 'h2'|'h3'",
       "needs": [
         "button",
         "cn",
@@ -8614,7 +8614,7 @@
       "exports": [
         "Roadmap"
       ],
-      "props": "Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?",
+      "props": "Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?, heading?: 'h2'|'h3'",
       "needs": [
         "button",
         "cn"
@@ -12607,7 +12607,7 @@
       "exports": [
         "Pricing"
       ],
-      "props": "Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?",
+      "props": "Pricing: title, intro?, plans: {name, suits, monthly, yearly?, action}[], rows: {label, values}[], notIncluded?: string[], currency?, yearlyNote?, as?: 'h1'|'h2'",
       "needs": [
         "cn",
         "table",

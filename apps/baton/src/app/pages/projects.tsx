@@ -208,6 +208,7 @@ export function RoadmapPage() {
       </Header>
       <Roadmap
         label="Projects over time"
+        heading="h2"
         className="min-h-0 flex-1"
         zoom={zoom}
         locale="en-GB"

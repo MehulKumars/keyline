@@ -14,6 +14,7 @@ export function Prices() {
   return (
     <div className="grid gap-6 pt-6 pb-24 sm:pt-10">
       <Pricing
+        as="h1"
         title="Free until you are eleven"
         intro="These prices are a sample, like the rest of Baton. The app itself costs nothing."
         currency="EUR"

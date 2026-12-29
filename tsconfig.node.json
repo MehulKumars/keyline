@@ -3,6 +3,7 @@
   "compilerOptions": { "types": ["node"] },
   "include": [
     "apps/docs/vite.config.ts",
+    "apps/baton/vite.config.ts",
     "vitest.config.ts",
     "vitest.setup.ts",
     "scripts",

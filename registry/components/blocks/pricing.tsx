@@ -30,6 +30,8 @@ export interface PricingProps {
   currency?: string
   /** Words beside Yearly, such as "two months free". Must be true for every plan. */
   yearlyNote?: string
+  /** `h1` when the prices are the page and not one section of it. */
+  as?: 'h1' | 'h2'
   className?: string
 }
 
@@ -94,6 +96,7 @@ export function Pricing({
   notIncluded = [],
   currency = 'USD',
   yearlyNote,
+  as: Heading = 'h2',
   className,
 }: PricingProps) {
   const [period, setPeriod] = useState<Period>('monthly')
@@ -115,7 +118,7 @@ export function Pricing({
 
   const head = (
     <div>
-      <h2 className="type-display max-w-[22ch] text-4xl">{title}</h2>
+      <Heading className="type-display max-w-[22ch] text-4xl">{title}</Heading>
       {intro && <div className="mt-3 max-w-[56ch] text-lg text-muted-foreground">{intro}</div>}
     </div>
   )

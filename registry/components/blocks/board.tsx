@@ -53,6 +53,8 @@ export interface BoardProps<T extends BoardCard> {
   /** Takes the place of the card's own menu. `false` when a context menu around the board does it. */
   renderMenu?: false | ((card: T) => ReactNode)
   label: string
+  /** The level of the column titles. `h2` when the board is the page. */
+  heading?: 'h2' | 'h3'
   className?: string
 }
 
@@ -95,6 +97,7 @@ export function Board<T extends BoardCard>({
   onOpen,
   renderMenu,
   label,
+  heading: Heading = 'h3',
   className,
 }: BoardProps<T>) {
   const root = useRef<HTMLDivElement>(null)
@@ -298,7 +301,7 @@ export function Board<T extends BoardCard>({
             >
               <header className="flex h-11 shrink-0 items-center gap-2 px-3 text-sm [&>svg]:size-4 [&>svg]:shrink-0">
                 {column.icon}
-                <h3 className="truncate font-semibold">{column.title}</h3>
+                <Heading className="truncate font-semibold">{column.title}</Heading>
                 <span
                   className={cn(
                     'text-muted-foreground tabular-nums',

@@ -76,7 +76,12 @@ export function Reactions({ kinds, reactions, onToggle, disabled, className, ...
         <PopoverTrigger
           disabled={disabled}
           render={
-            <Button variant="ghost" size={given.length ? 'icon-sm' : 'sm'} aria-label="Add a reaction" />
+            <Button
+              variant="ghost"
+              size={given.length ? 'icon-sm' : 'sm'}
+              // With the word there, that is the name: people who speak to their computer say what they see.
+              aria-label={given.length ? 'React' : undefined}
+            />
           }
           className="text-muted-foreground"
         >

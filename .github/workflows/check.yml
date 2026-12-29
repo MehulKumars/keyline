@@ -25,7 +25,8 @@ jobs:
         # Also files that were made but never added.
         run: git add --intent-to-add . && git diff --exit-code
       - run: pnpm lint
-      - run: pnpm check-design registry apps/docs/src
+      - run: pnpm check-design registry apps/docs/src apps/baton/src
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm exec vite build apps/docs
+      - run: pnpm exec vite build apps/baton

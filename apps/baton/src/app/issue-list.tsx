@@ -126,11 +126,11 @@ export function IssueRow({
       <Button
         variant="ghost"
         size="xs"
-        aria-label={who ? `With ${who === me ? 'you' : ''}. Pass it on` : 'Give it to someone'}
         onClick={asker('holder', i.id)}
         className="-mx-1 justify-start font-normal text-sm hover:bg-foreground/8 max-sm:ml-auto sm:w-20"
       >
         <Who who={who} you={me} className="max-sm:[&>span:last-child]:sr-only" />
+        <span className="sr-only">, pass it on</span>
       </Button>
       <Held issue={i} long={long} className="w-8 shrink-0 text-right text-xs" />
     </>
@@ -186,11 +186,11 @@ function IssueCard({
         <Button
           variant="ghost"
           size="xs"
-          aria-label="Pass it on"
           onClick={asker('holder', i.id)}
           className="-mx-1.5 min-w-0 font-normal"
         >
           <Who who={who} you={me} />
+          <span className="sr-only">, pass it on</span>
         </Button>
         <Held issue={i} long={long} />
       </div>
@@ -268,6 +268,7 @@ export function Issues({ label: name, groups, display, onAdd, empty, className }
           >
             <Board
               label={name}
+              heading="h2"
               className="h-full p-3 pb-3"
               columns={groups.map((g) => ({
                 id: g.id || '-',
