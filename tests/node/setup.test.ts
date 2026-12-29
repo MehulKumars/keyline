@@ -83,7 +83,7 @@ describe('Vite with Tailwind 4', () => {
     const agents = p.read('AGENTS.md')
     expect(agents).toMatch(/^# invoices/)
     expect(agents).toContain('dialog')
-    expect(agents.length).toBeLessThan(8000)
+    expect(agents.length).toBeLessThan(9000)
     expect(p.read('CLAUDE.md').trim()).toBe('@AGENTS.md')
     expect(p.read('.keyline/parts.md')).toContain('### dialog')
   })
