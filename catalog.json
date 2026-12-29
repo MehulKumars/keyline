@@ -5799,6 +5799,93 @@
       ]
     },
     {
+      "name": "flow-lines",
+      "title": "Flow lines",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.",
+      "useWhen": [
+        "How something works: an order, a payment, data from one place to the next",
+        "Three to seven stations"
+      ],
+      "avoidWhen": [
+        "Steps without branches: use a numbered list or How it works",
+        "A diagram people edit",
+        "Decoration behind a headline"
+      ],
+      "rules": [
+        "Every element needs a data-flow name",
+        "Use after to give the order",
+        "The text must explain it without the lines"
+      ],
+      "keywords": [
+        "beam",
+        "connector",
+        "diagram",
+        "integration",
+        "how it works"
+      ],
+      "source": "registry/components/motion/flow-lines.tsx",
+      "demo": "registry/demos/flow-lines.tsx",
+      "demos": [
+        "OneOrder"
+      ],
+      "exports": [
+        "FlowLines"
+      ],
+      "props": "FlowLines: flows: {from, to, after?}[], rounds?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "fold-out",
+      "title": "Fold-out",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.",
+      "useWhen": [
+        "Something that is a leaflet in real life: a programme, a menu, a walking map",
+        "Two to four panels of the same size"
+      ],
+      "avoidWhen": [
+        "Settings and forms: use Accordion",
+        "Text people must find by searching the page",
+        "More than four panels"
+      ],
+      "rules": [
+        "The cover says what is inside",
+        "Say on the button what opens",
+        "Nothing essential only inside"
+      ],
+      "keywords": [
+        "leaflet",
+        "brochure",
+        "fold",
+        "menu",
+        "programme",
+        "3d"
+      ],
+      "source": "registry/components/motion/fold-out.tsx",
+      "demo": "registry/demos/fold-out.tsx",
+      "demos": [
+        "FestivalProgramme"
+      ],
+      "exports": [
+        "FoldOut"
+      ],
+      "props": "FoldOut: openLabel, closeLabel, defaultOpen?, panelClassName?",
+      "needs": [
+        "button",
+        "cn",
+        "use-box"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
       "name": "page-transition",
       "title": "Page transition",
       "kind": "motion",
@@ -5835,6 +5922,48 @@
         "PageShared"
       ],
       "props": "PageShared: name, as?: 'picture'|'title'",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "print-in",
+      "title": "Print in",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A picture arrives as print dots that swell from left to right until they close. Once.",
+      "useWhen": [
+        "The main picture of a page, once",
+        "Turning to another picture when somebody asks for it"
+      ],
+      "avoidWhen": [
+        "Every picture in a list or grid",
+        "Pictures people came for, such as a product: show them at once",
+        "Something with see-through parts: the dots need a filled surface"
+      ],
+      "rules": [
+        "One per page",
+        "Coarse dots for posters, fine ones for portraits",
+        "Reserve the size of the picture, so nothing jumps"
+      ],
+      "keywords": [
+        "halftone",
+        "image reveal",
+        "dots",
+        "print",
+        "photo"
+      ],
+      "source": "registry/components/motion/print-in.tsx",
+      "demo": "registry/demos/print-in.tsx",
+      "demos": [
+        "ShopPicture",
+        "Poster"
+      ],
+      "exports": [
+        "PrintIn"
+      ],
+      "props": "PrintIn: duration?, delay?, dot?",
       "needs": [
         "cn"
       ],
@@ -5919,6 +6048,51 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "ticker",
+      "title": "Ticker",
+      "kind": "motion",
+      "group": "Pictures and pages",
+      "summary": "A row that runs on without an end. It stops under the pointer, with focus and with its button, and stands still when everything fits.",
+      "useWhen": [
+        "Many short things of equal weight: events, places, today’s prices",
+        "A shop window: it may be missed without harm"
+      ],
+      "avoidWhen": [
+        "Anything people must read",
+        "Things to choose from: use Carousel or Card rail",
+        "Two rows running in different directions"
+      ],
+      "rules": [
+        "60 pixels a second or less",
+        "Give it a label that says what the row is about",
+        "Real items, never invented customers"
+      ],
+      "keywords": [
+        "marquee",
+        "logo row",
+        "infinite scroll",
+        "running text",
+        "news"
+      ],
+      "source": "registry/components/motion/ticker.tsx",
+      "demo": "registry/demos/ticker.tsx",
+      "demos": [
+        "OutOfTheOven"
+      ],
+      "exports": [
+        "Ticker"
+      ],
+      "props": "Ticker: label, speed?, gapClassName?",
+      "needs": [
+        "button",
+        "cn",
+        "use-box"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "tilt-frame",
@@ -6089,48 +6263,6 @@
       "packages": []
     },
     {
-      "name": "flip-digits",
-      "title": "Flip digits",
-      "kind": "motion",
-      "group": "Rare moments",
-      "summary": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
-      "useWhen": [
-        "A date people wait for: an opening, a launch, the end of an auction",
-        "The countdown is the main thing on the page"
-      ],
-      "avoidWhen": [
-        "Pushing people to buy with a deadline that is not real",
-        "Any other number that changes: use Number roll",
-        "How long a task still takes: use Progress"
-      ],
-      "rules": [
-        "Write the date and time in words next to it",
-        "Say what is true after zero, for people who come later",
-        "Give the time with its time zone"
-      ],
-      "keywords": [
-        "countdown",
-        "timer",
-        "split flap",
-        "clock",
-        "launch date"
-      ],
-      "source": "registry/components/motion/flip-digits.tsx",
-      "demo": "registry/demos/flip-digits.tsx",
-      "demos": [
-        "SeedSwap",
-        "Bidding"
-      ],
-      "exports": [
-        "FlipDigits"
-      ],
-      "props": "FlipDigits: to, onZero?",
-      "needs": [
-        "cn"
-      ],
-      "packages": []
-    },
-    {
       "name": "product-tour",
       "title": "Product tour",
       "kind": "motion",
@@ -6177,48 +6309,91 @@
       ]
     },
     {
-      "name": "reveal",
-      "title": "Reveal",
+      "name": "stamp",
+      "title": "Stamp",
       "kind": "motion",
       "group": "Rare moments",
-      "summary": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "summary": "A rubber stamp comes down on a document and leaves uneven ink: Approved, Paid, Copy.",
       "useWhen": [
-        "The first screen of a site that people see once or twice"
+        "A decision a person made: approved, turned down, paid",
+        "A finished document or a ticket that was used"
       ],
       "avoidWhen": [
-        "Sections further down the page: show them, do not fade them in on scroll",
-        "Apps, dashboards and docs: people come back every day",
-        "Headlines over about 12 words: use one Reveal around the whole block"
+        "A state that changes by itself: use Badge",
+        "More than one on a page",
+        "Decoration without a decision"
       ],
       "rules": [
-        "One per page, at the top",
-        "Finished within a second, buttons included",
-        "Do not add it to the picture that loads last, that only makes the page feel slower"
+        "One word, with who and when below it",
+        "Lay it half over the thing it belongs to",
+        "Set lands to false when it was already there"
       ],
       "keywords": [
-        "hero animation",
-        "text animation",
-        "entrance",
-        "split text",
-        "fade in",
-        "fade in on scroll",
-        "scroll animation",
-        "animate on scroll"
+        "approved",
+        "paid",
+        "seal",
+        "rubber stamp",
+        "decision"
       ],
-      "source": "registry/components/motion/reveal.tsx",
-      "demo": "registry/demos/reveal.tsx",
+      "source": "registry/components/motion/stamp.tsx",
+      "demo": "registry/demos/stamp.tsx",
       "demos": [
-        "Hero"
+        "LeaveRequest"
       ],
       "exports": [
-        "RevealText",
-        "Reveal"
+        "Stamp"
       ],
-      "props": "RevealText: as?, step?, delay?\nReveal: delay?",
+      "props": "Stamp: note?, tone?: 'brand'|'success'|'destructive', turn?, lands?",
       "needs": [
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "async-button",
+      "title": "Async button",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "A button for work that takes time. It waits, then says in its own place that it worked or that it did not, and never changes its width.",
+      "useWhen": [
+        "Saving, sending or publishing something that takes from half a second to ten",
+        "The answer should be where the person is looking"
+      ],
+      "avoidWhen": [
+        "Work that is instant: use Button",
+        "Work of minutes: use Progress or Upload queue",
+        "Deleting: use Hold button or Timed undo"
+      ],
+      "rules": [
+        "Use the same verb in all states: Publish, Publishing, Published",
+        "Say near the button what went wrong, with onFail",
+        "Return the promise, or it cannot know when the work is done"
+      ],
+      "keywords": [
+        "loading button",
+        "submit",
+        "save",
+        "promise",
+        "success state"
+      ],
+      "source": "registry/components/motion/async-button.tsx",
+      "demo": "registry/demos/async-button.tsx",
+      "demos": [
+        "PublishRota"
+      ],
+      "exports": [
+        "AsyncButton"
+      ],
+      "props": "",
+      "needs": [
+        "button",
+        "cn",
+        "spinner",
+        "swap"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
     },
     {
       "name": "auto-height",
@@ -6259,6 +6434,52 @@
         "cn"
       ],
       "packages": []
+    },
+    {
+      "name": "dock",
+      "title": "Dock",
+      "kind": "motion",
+      "group": "State changes",
+      "summary": "A row of tools that grow under the pointer, so small pictures can be told apart. Arrow keys move inside it.",
+      "useWhen": [
+        "Five to nine tools that are used again and again: drawing, maps, media",
+        "A playful home screen or portfolio"
+      ],
+      "avoidWhen": [
+        "The main navigation of a site: use Site header",
+        "More than about ten items: use Command",
+        "Phones, where nothing hovers"
+      ],
+      "rules": [
+        "Every item needs a label",
+        "Icons that are clearly different from each other",
+        "Leave room above it for the names"
+      ],
+      "keywords": [
+        "macos dock",
+        "magnify",
+        "toolbar",
+        "icons",
+        "tools"
+      ],
+      "source": "registry/components/motion/dock.tsx",
+      "demo": "registry/demos/dock.tsx",
+      "demos": [
+        "DrawingTools"
+      ],
+      "exports": [
+        "Dock",
+        "DockItem",
+        "DockSeparator"
+      ],
+      "props": "DockItem: label, active?, render?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "@base-ui/react",
+        "motion"
+      ]
     },
     {
       "name": "hold-button",
@@ -6305,46 +6526,48 @@
       ]
     },
     {
-      "name": "number-roll",
-      "title": "Number roll",
+      "name": "slide-confirm",
+      "title": "Slide to confirm",
       "kind": "motion",
       "group": "State changes",
-      "summary": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "summary": "Slide a handle to the end to confirm. It waits there while the work runs and goes back when it fails.",
       "useWhen": [
-        "The person changed something and the total follows: quantity, plan, slider",
-        "One key figure that updates every few minutes"
+        "Paying or starting something on a phone, where a tap can be an accident",
+        "Once per screen, for the one step that counts"
       ],
       "avoidWhen": [
-        "Counting up from zero when the page loads: show the real number at once",
-        "Tables and lists of numbers: change them in place",
-        "Values that update every second or faster"
+        "A desktop tool: use Hold button",
+        "Steps that can be undone: just do them and offer undo",
+        "Lists with many rows"
       ],
       "rules": [
-        "One rolling number per view, two when one causes the other",
-        "Set the same format for every value so the digits keep their places"
+        "Put the amount or the name into the label",
+        "Give the past form as done: Paid",
+        "Say what to do when it fails"
       ],
       "keywords": [
-        "counter",
-        "odometer",
-        "animated number",
-        "ticker",
-        "price"
+        "swipe",
+        "slide to pay",
+        "confirm",
+        "mobile",
+        "payment"
       ],
-      "source": "registry/components/motion/number-roll.tsx",
-      "demo": "registry/demos/number-roll.tsx",
+      "source": "registry/components/motion/slide-confirm.tsx",
+      "demo": "registry/demos/slide-confirm.tsx",
       "demos": [
-        "OrderTotal",
-        "MonthlyOrYearly"
+        "PayRent"
       ],
       "exports": [
-        "NumberRoll"
+        "SlideConfirm"
       ],
-      "props": "NumberRoll: value, format?, locale?, duration?",
+      "props": "SlideConfirm: onConfirm, working?, done, failed?, disabled?",
       "needs": [
         "cn",
-        "motion"
+        "motion",
+        "spinner"
       ],
       "packages": [
+        "@phosphor-icons/react",
         "motion"
       ]
     },
@@ -6474,6 +6697,345 @@
       "packages": []
     },
     {
+      "name": "correction",
+      "title": "Correction",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "A pen strikes out the old words in a sentence and writes the new ones after them. Both stay readable.",
+      "useWhen": [
+        "A date, a place or a price that changed after people read it",
+        "Showing what an edit did, inside the sentence"
+      ],
+      "avoidWhen": [
+        "A value that changes all the time: use Number roll",
+        "Long texts with many changes: use Diff view"
+      ],
+      "rules": [
+        "Only what changed, not the whole sentence",
+        "Never invent an old price that was not real",
+        "At most two in a paragraph"
+      ],
+      "keywords": [
+        "strikethrough",
+        "changed",
+        "old price",
+        "edit",
+        "update"
+      ],
+      "source": "registry/components/motion/correction.tsx",
+      "demo": "registry/demos/correction.tsx",
+      "demos": [
+        "MovedDate",
+        "LowerPrice"
+      ],
+      "exports": [
+        "Correction"
+      ],
+      "props": "Correction: from, to, delay?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "elastic-type",
+      "title": "Elastic type",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "A few large words whose letters grow heavier under the pointer. Every letter keeps its place, so the line never moves.",
+      "useWhen": [
+        "The name or headline of a page that may show off: events, studios, games, magazines",
+        "A 404 page or a closing line with a few words"
+      ],
+      "avoidWhen": [
+        "More than about 20 letters",
+        "Tools and dashboards",
+        "A typeface with only one weight"
+      ],
+      "rules": [
+        "Set it at 48 pixels or more",
+        "Give it weights the typeface really has",
+        "One per page"
+      ],
+      "keywords": [
+        "variable font",
+        "hover text",
+        "kinetic type",
+        "weight",
+        "cursor"
+      ],
+      "source": "registry/components/motion/elastic-type.tsx",
+      "demo": "registry/demos/elastic-type.tsx",
+      "demos": [
+        "FootballHeadline",
+        "LightUnderneath"
+      ],
+      "exports": [
+        "ElasticType"
+      ],
+      "props": "ElasticType: as?, weights?, reach?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "flap-text",
+      "title": "Flap text",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "Text on split flaps like a departure board. Each flap turns forward to its new letter, from left to right.",
+      "useWhen": [
+        "A short state that changes now and then and is looked at from far away: a board, a screen in a shop",
+        "Open or closed, a gate, a table number"
+      ],
+      "avoidWhen": [
+        "Text longer than about 20 letters",
+        "A countdown: use Flip digits",
+        "A number that changes in a table: use Number roll"
+      ],
+      "rules": [
+        "Set length to the longest text that will ever stand there",
+        "Change it when something really changed, not for decoration",
+        "Say the change with a live region when it matters"
+      ],
+      "keywords": [
+        "split flap",
+        "departure board",
+        "solari",
+        "text change",
+        "airport"
+      ],
+      "source": "registry/components/motion/flap-text.tsx",
+      "demo": "registry/demos/flap-text.tsx",
+      "demos": [
+        "Departures",
+        "OneWord"
+      ],
+      "exports": [
+        "FlapText"
+      ],
+      "props": "FlapText: length?, pace?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "flip-digits",
+      "title": "Flip digits",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
+      "useWhen": [
+        "A date people wait for: an opening, a launch, the end of an auction",
+        "The countdown is the main thing on the page"
+      ],
+      "avoidWhen": [
+        "Pushing people to buy with a deadline that is not real",
+        "Any other number that changes: use Number roll",
+        "How long a task still takes: use Progress"
+      ],
+      "rules": [
+        "Write the date and time in words next to it",
+        "Say what is true after zero, for people who come later",
+        "Give the time with its time zone"
+      ],
+      "keywords": [
+        "countdown",
+        "timer",
+        "split flap",
+        "clock",
+        "launch date"
+      ],
+      "source": "registry/components/motion/flip-digits.tsx",
+      "demo": "registry/demos/flip-digits.tsx",
+      "demos": [
+        "SeedSwap",
+        "Bidding"
+      ],
+      "exports": [
+        "FlipDigits"
+      ],
+      "props": "FlipDigits: to, onZero?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "in-register",
+      "title": "In register",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "A headline or one-colour drawing whose two loose colours slide over each other and find their place, then the black goes on top. Once.",
+      "useWhen": [
+        "The first headline of a site about print, craft, music or making",
+        "A logo or one-colour drawing that appears once"
+      ],
+      "avoidWhen": [
+        "Text people came to read: let it simply be there",
+        "More than one on a page",
+        "A quiet entrance for a whole block: use Reveal"
+      ],
+      "rules": [
+        "One per page, at the top",
+        "Large text only, from about 40 pixels",
+        "Never on something that is updated often"
+      ],
+      "keywords": [
+        "misregistration",
+        "print",
+        "headline animation",
+        "text effect",
+        "overprint"
+      ],
+      "source": "registry/components/motion/in-register.tsx",
+      "demo": "registry/demos/in-register.tsx",
+      "demos": [
+        "PressDay",
+        "PrintedMark"
+      ],
+      "exports": [
+        "InRegister"
+      ],
+      "props": "InRegister: as?, duration?, delay?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "number-roll",
+      "title": "Number roll",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "useWhen": [
+        "The person changed something and the total follows: quantity, plan, slider",
+        "One key figure that updates every few minutes"
+      ],
+      "avoidWhen": [
+        "Counting up from zero when the page loads: show the real number at once",
+        "Tables and lists of numbers: change them in place",
+        "Values that update every second or faster"
+      ],
+      "rules": [
+        "One rolling number per view, two when one causes the other",
+        "Set the same format for every value so the digits keep their places"
+      ],
+      "keywords": [
+        "counter",
+        "odometer",
+        "animated number",
+        "ticker",
+        "price"
+      ],
+      "source": "registry/components/motion/number-roll.tsx",
+      "demo": "registry/demos/number-roll.tsx",
+      "demos": [
+        "OrderTotal",
+        "MonthlyOrYearly"
+      ],
+      "exports": [
+        "NumberRoll"
+      ],
+      "props": "NumberRoll: value, format?, locale?, duration?",
+      "needs": [
+        "cn",
+        "motion"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
+      "name": "reveal",
+      "title": "Reveal",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "useWhen": [
+        "The first screen of a site that people see once or twice"
+      ],
+      "avoidWhen": [
+        "Sections further down the page: show them, do not fade them in on scroll",
+        "Apps, dashboards and docs: people come back every day",
+        "Headlines over about 12 words: use one Reveal around the whole block"
+      ],
+      "rules": [
+        "One per page, at the top",
+        "Finished within a second, buttons included",
+        "Do not add it to the picture that loads last, that only makes the page feel slower"
+      ],
+      "keywords": [
+        "hero animation",
+        "text animation",
+        "entrance",
+        "split text",
+        "fade in",
+        "fade in on scroll",
+        "scroll animation",
+        "animate on scroll"
+      ],
+      "source": "registry/components/motion/reveal.tsx",
+      "demo": "registry/demos/reveal.tsx",
+      "demos": [
+        "Hero"
+      ],
+      "exports": [
+        "RevealText",
+        "Reveal"
+      ],
+      "props": "RevealText: as?, step?, delay?\nReveal: delay?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
+      "name": "scroll-ink",
+      "title": "Scroll ink",
+      "kind": "motion",
+      "group": "Words and numbers",
+      "summary": "One long sentence whose words take on ink as it is scrolled through.",
+      "useWhen": [
+        "The one paragraph that says why this exists",
+        "A case study or a story that should be read slowly"
+      ],
+      "avoidWhen": [
+        "Text people scan or search in",
+        "Two of them on one page",
+        "Anything a person must read quickly, such as a warning"
+      ],
+      "rules": [
+        "20 to 60 words, large",
+        "Leave room above and below it, so there is something to scroll"
+      ],
+      "keywords": [
+        "scroll reveal",
+        "text reveal",
+        "manifesto",
+        "reading",
+        "words"
+      ],
+      "source": "registry/components/motion/scroll-ink.tsx",
+      "demo": "registry/demos/scroll-ink.tsx",
+      "demos": [
+        "WhyWeStarted"
+      ],
+      "exports": [
+        "ScrollInk"
+      ],
+      "props": "ScrollInk: as?, faint?",
+      "needs": [
+        "cn"
+      ],
+      "packages": [
+        "motion"
+      ]
+    },
+    {
       "name": "contours",
       "title": "Contours",
       "kind": "background",
@@ -6595,6 +7157,98 @@
         "use-box"
       ],
       "packages": []
+    },
+    {
+      "name": "guilloche",
+      "title": "Guilloche",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "The woven rosette of a banknote or certificate. Two layers turn against each other as the pointer crosses, so the weave shimmers.",
+      "useWhen": [
+        "Certificates, gift cards, tickets, membership cards, invoices",
+        "Showing that something is one of a kind: use its number as the seed"
+      ],
+      "avoidWhen": [
+        "Whole pages: it is a detail",
+        "Behind body text without calm",
+        "Making something look official that is not"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "The same thing always gets the same seed",
+        "Thin lines need contrast: check it in dark mode too"
+      ],
+      "keywords": [
+        "banknote",
+        "certificate",
+        "security pattern",
+        "rosette",
+        "spirograph",
+        "gift card"
+      ],
+      "source": "registry/components/backgrounds/guilloche.tsx",
+      "demo": "registry/demos/guilloche.tsx",
+      "demos": [
+        "GiftCard",
+        "Certificate"
+      ],
+      "exports": [
+        "Guilloche"
+      ],
+      "props": "Guilloche: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', seed?, at?: 'center'|'left'|'right'",
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "halftone",
+      "title": "Halftone",
+      "kind": "background",
+      "group": "Drawn",
+      "summary": "A printed tone made of dots you can see. It stands still and swells a little under the pointer.",
+      "useWhen": [
+        "Music, magazines, events, comics, screen print",
+        "A surface that would otherwise be one flat colour"
+      ],
+      "avoidWhen": [
+        "Under body text without calm",
+        "Behind tables and forms",
+        "Next to another pattern"
+      ],
+      "rules": [
+        "The parent needs relative and isolate",
+        "Coarse dots on large areas, fine ones on small areas",
+        "One per page"
+      ],
+      "keywords": [
+        "dots",
+        "print",
+        "pattern",
+        "hero background",
+        "pop art",
+        "interactive"
+      ],
+      "source": "registry/components/backgrounds/halftone.tsx",
+      "demo": "registry/demos/halftone.tsx",
+      "demos": [
+        "RecordShop",
+        "Sleeves"
+      ],
+      "exports": [
+        "Halftone"
+      ],
+      "props": "Halftone: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', dot?, seed?, most?",
+      "needs": [
+        "cn",
+        "surface"
+      ],
+      "packages": [
+        "class-variance-authority"
+      ]
     },
     {
       "name": "hatching",

@@ -298,11 +298,19 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `cursor-preview`: A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
   - CursorPreview: side?: 'left'|'right', gap?, previewClassName?
   - CursorPreviewItem: href, preview
+- `flow-lines`: Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.
+  - FlowLines: flows: {from, to, after?}[], rounds?
+- `fold-out`: A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.
+  - FoldOut: openLabel, closeLabel, defaultOpen?, panelClassName?
 - `page-transition`: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
   - PageShared: name, as?: 'picture'|'title'
+- `print-in`: A picture arrives as print dots that swell from left to right until they close. Once.
+  - PrintIn: duration?, delay?, dot?
 - `scroll-progress`: A thin line at the top that shows how much of an article is read.
 - `scroll-steps`: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
   - ScrollSteps: steps: {title, text}[], drawing
+- `ticker`: A row that runs on without an end. It stops under the pointer, with focus and with its button, and stands still when everything fits.
+  - Ticker: label, speed?, gapClassName?
 - `tilt-frame`: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
 - `zoom-image`: A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
   - ZoomImage: name, full?, caption?, most?
@@ -312,26 +320,45 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Confetti: count?, colors?: string[], fire
 - `draw-in`: The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
   - DrawIn: duration?, delay?
-- `flip-digits`: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
-  - FlipDigits: to, onZero?
 - `product-tour`: Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
   - ProductTour: open, onClose, stops: {target, title, text}[], room?, doneLabel?
-- `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
-  - RevealText: as?, step?, delay?
-  - Reveal: delay?
+- `stamp`: A rubber stamp comes down on a document and leaves uneven ink: Approved, Paid, Copy.
+  - Stamp: note?, tone?: 'brand'|'success'|'destructive', turn?, lands?
 
 **State changes**
+- `async-button`: A button for work that takes time. It waits, then says in its own place that it worked or that it did not, and never changes its width.
 - `auto-height`: A box that follows the height of its content smoothly when the content changes.
+- `dock`: A row of tools that grow under the pointer, so small pictures can be told apart. Arrow keys move inside it.
+  - DockItem: label, active?, render?
 - `hold-button`: Runs only after being held down for a second, with a fill that shows how far you are.
   - HoldButton: onConfirm, duration?, size?, hint?, done?
-- `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
-  - NumberRoll: value, format?, locale?, duration?
+- `slide-confirm`: Slide a handle to the end to confirm. It waits there while the work runs and goes back when it fails.
+  - SlideConfirm: onConfirm, working?, done, failed?, disabled?
 - `swap`: Crossfades between two or more icons or short words in one place, without changing the width.
   - Swap: value, states, align?: 'start'|'center'|'end'
 - `theme-toggle`: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
   - ThemeToggle: + Button props
 - `timed-undo`: The action waits a few seconds in plain sight and can be stopped, then it really happens.
   - TimedUndo: onRun, onStop?, label, delay?, stopLabel?, nowLabel?
+
+**Words and numbers**
+- `correction`: A pen strikes out the old words in a sentence and writes the new ones after them. Both stay readable.
+  - Correction: from, to, delay?
+- `elastic-type`: A few large words whose letters grow heavier under the pointer. Every letter keeps its place, so the line never moves.
+  - ElasticType: as?, weights?, reach?
+- `flap-text`: Text on split flaps like a departure board. Each flap turns forward to its new letter, from left to right.
+  - FlapText: length?, pace?
+- `flip-digits`: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
+  - FlipDigits: to, onZero?
+- `in-register`: A headline or one-colour drawing whose two loose colours slide over each other and find their place, then the black goes on top. Once.
+  - InRegister: as?, duration?, delay?
+- `number-roll`: Digits turn to a new value in the direction of the change, with fixed widths.
+  - NumberRoll: value, format?, locale?, duration?
+- `reveal`: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+  - RevealText: as?, step?, delay?
+  - Reveal: delay?
+- `scroll-ink`: One long sentence whose words take on ink as it is scrolled through.
+  - ScrollInk: as?, faint?
 
 ### Backgrounds
 
@@ -342,6 +369,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - CropMarks: bleed?, targets?, bar?, tone?: 'quiet'|'ink'
 - `dimensions`: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
   - Dimensions: format?, sides?: 'both'|'width'|'height', tone?: 'quiet'|'brand'
+- `guilloche`: The woven rosette of a banknote or certificate. Two layers turn against each other as the pointer crosses, so the weave shimmers.
+  - Guilloche: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', seed?, at?: 'center'|'left'|'right'
+- `halftone`: A printed tone made of dots you can see. It stands still and swells a little under the pointer.
+  - Halftone: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', dot?, seed?, most?
 - `hatching`: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
   - Hatching: tone?: 'quiet'|'brand'|'ink', calm?: 'none'|'left'|'right'|'top'|'bottom', material?, density?, seed?
 - `keylines`: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
