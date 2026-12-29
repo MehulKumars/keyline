@@ -61,7 +61,10 @@ export function ActionBar({
     const onKey = (event: KeyboardEvent) => {
       // A menu or a dialog on top takes Escape first.
       if (event.key !== 'Escape' || event.defaultPrevented) return
-      if (document.querySelector('[role=dialog], [role=alertdialog], [role=menu], [role=listbox]')) return
+      const over = ['[role=dialog]', '[role=alertdialog]', '[role=menu]', '[data-side] [role=listbox]'].map(
+        (one) => `${one}:not([data-hotkeys=on])`,
+      )
+      if (document.querySelector(over.join())) return
       clear.current()
     }
     document.addEventListener('keydown', onKey)

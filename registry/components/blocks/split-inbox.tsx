@@ -156,7 +156,7 @@ export function SplitInbox({
                     </span>
                   )}
                   {item.media}
-                  <div className="grid min-w-0 flex-1 gap-0.5">
+                  <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-0.5">
                     <div className="flex items-baseline gap-3">
                       <span className={cn('min-w-0 flex-1 truncate', item.unread && 'font-semibold')}>
                         {item.from}

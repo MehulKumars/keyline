@@ -1,8 +1,9 @@
 import './setup'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { ShortcutSheet } from '@/components/ui/shortcut-sheet'
+import { Toaster, toast } from '@/components/ui/toast'
 import { type Hotkey, keyNames, useHotkeys } from '@/hooks/use-hotkeys'
 
 const press = (key: string, init: KeyboardEventInit = {}) =>
@@ -11,6 +12,11 @@ const press = (key: string, init: KeyboardEventInit = {}) =>
 function Keys({ list }: { list: Hotkey[] }) {
   useHotkeys(list)
   return <input aria-label="Words" />
+}
+
+function Outer({ shell, inner }: { shell: () => void; inner: () => void }) {
+  useHotkeys([{ keys: 'e', run: shell }])
+  return <Keys list={[{ keys: 'e', run: inner }]} />
 }
 
 describe('hotkeys', () => {
@@ -53,6 +59,41 @@ describe('hotkeys', () => {
     fireEvent.keyDown(screen.getByLabelText('Words'), { key: 'k', ctrlKey: true })
     expect(plain).not.toHaveBeenCalled()
     expect(anywhere).toHaveBeenCalledOnce()
+  })
+  it('goes on while a toast is showing, and stops for a dialog', async () => {
+    const run = vi.fn()
+    render(
+      <>
+        <Keys list={[{ keys: 'c', run }]} />
+        <Toaster />
+      </>,
+    )
+    act(() => void toast('Saved'))
+    await screen.findByText('Saved')
+    press('c')
+    expect(run).toHaveBeenCalledOnce()
+    render(<div role="dialog">Really?</div>)
+    press('c')
+    expect(run).toHaveBeenCalledOnce()
+  })
+  it('lets a screen take over a key from the shell around it, also when both come at once', () => {
+    const shell = vi.fn()
+    const screenKey = vi.fn()
+    render(<Outer shell={shell} inner={screenKey} />)
+    press('e')
+    expect(screenKey).toHaveBeenCalledOnce()
+    expect(shell).not.toHaveBeenCalled()
+  })
+  it('works beside a list box that is part of the page', () => {
+    const run = vi.fn()
+    render(
+      <>
+        <Keys list={[{ keys: 'e', run }]} />
+        <div role="listbox" tabIndex={0} aria-label="Messages" />
+      </>,
+    )
+    press('e')
+    expect(run).toHaveBeenCalledOnce()
   })
   it('forgets the first key of a sequence after a while', () => {
     vi.useFakeTimers()

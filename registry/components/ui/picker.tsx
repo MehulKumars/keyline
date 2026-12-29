@@ -190,7 +190,9 @@ export function Picker(props: PickerProps) {
       }}
       open={open}
       onOpenChange={setOpen}
-      autoHighlight
+      // Without a choice Enter takes the first row right away. With one it keeps the choice and closes.
+      // The type only knows true, which waits until something is typed.
+      autoHighlight={!props.multiple && chosen ? true : ('always' as unknown as boolean)}
     >
       {/* A combobox is not named by its text, a button is, and the box to type in is inside the popup. */}
       {trigger && <Combobox.Trigger role="button" render={trigger} data-slot="picker-trigger" />}

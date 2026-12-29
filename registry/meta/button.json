@@ -3,7 +3,7 @@
   "title": "Button",
   "kind": "ui",
   "group": "Actions",
-  "summary": "Starts an action. Seven variants, six sizes, and a loading state that keeps its width.",
+  "summary": "Starts an action. Seven variants, eight sizes, and a loading state that keeps its width.",
   "useWhen": [
     "The click does something: save, send, open a dialog",
     "Pass render={<a href=…/>} with nativeButton={false} when it goes to another page but must look like a button"
@@ -15,7 +15,8 @@
   "rules": [
     "One primary button per view",
     "Label says what happens: Save changes, not Submit",
-    "Icon-only buttons need aria-label"
+    "Icon-only buttons need aria-label",
+    "`xs` and `icon-xs` only inside rows and chips. Everywhere else they are too small to be found"
   ],
   "keywords": ["cta", "submit", "action", "link button"]
 }

@@ -67,6 +67,8 @@ const FOOTNOTES = [
 ]
 
 const SIZE = {
+  /** Inside an app: a comment, a description, a side panel. Headings hardly larger than the text, and less air. */
+  sm: '[--h2:var(--text-base)] [--h3:var(--text-sm)] [--read:var(--text-sm)] [&>*+*]:mt-[calc(var(--q)*2.5)] [&>h2]:mt-[calc(var(--q)*5)] [&>h2]:font-semibold [&>h2]:tracking-normal [&>h3]:mt-[calc(var(--q)*4)] [&>:is(h2,h3,h4)+:not(hr)]:mt-(--q) [&>:is(figure,pre,table,hr)]:my-[calc(var(--q)*3)]',
   /** Docs, help and lessons: read in short pieces, next to other things. */
   base: '[--h2:var(--text-2xl)] [--h3:var(--text-lg)] [--read:var(--text-base)]',
   /** Articles: one column, read from top to bottom. */
@@ -88,7 +90,6 @@ export function Prose({ size = 'base', face = 'sans', className, ...props }: Pro
     <div
       data-slot="prose"
       className={cn(
-        SIZE[size],
         'min-w-0 max-w-[65ch]',
         RHYTHM,
         HEADINGS,
@@ -97,6 +98,8 @@ export function Prose({ size = 'base', face = 'sans', className, ...props }: Pro
         BLOCKS,
         TABLES,
         FOOTNOTES,
+        // After the headings, because the small size sets them closer.
+        SIZE[size],
         face === 'display' &&
           'font-display [&>:is(h3,h4,pre,table,[data-slot],[data-footnotes])]:font-sans [&>figure:not([data-slot])>figcaption]:font-sans [&>pre]:font-mono',
         className,
