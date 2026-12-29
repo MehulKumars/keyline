@@ -18,10 +18,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Only the newest commit of main. When two merges come close together, the older one is left out: its
+  # files would be built with the steps of the newer one, and it could be published over the newer site.
   build:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_sha == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
