@@ -4961,6 +4961,25 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.",
+      "categories": [
+        "actions"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "diff-view",
       "type": "registry:ui",
       "title": "Diff view",
@@ -6301,6 +6320,25 @@
           "path": "registry/components/ui/form.tsx",
           "type": "registry:ui",
           "target": "@ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.",
+      "categories": [
+        "forms"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "@ui/inline-edit.tsx"
         }
       ]
     },

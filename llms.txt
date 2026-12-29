@@ -11,6 +11,7 @@
 
 - action-bar: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
 - button: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- button-group: Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.
 - diff-view: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
 - prompt-input: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.
 - reasoning: What an assistant thought before its answer, folded to one quiet line with the time it took.
@@ -72,6 +73,7 @@
 - field: A label, help text and error around one control, plus field sets for related ones.
 - file-drop: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
 - form: A form that names each problem under its field and focuses the first after submit.
+- inline-edit: Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.
 - input: A single line of text.
 - input-group: An input with an icon, unit or button inside one outline.
 - label: The words that name a control outside a Field.

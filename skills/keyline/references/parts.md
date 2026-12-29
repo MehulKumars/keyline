@@ -10,6 +10,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - ActionBar: count, onClear, actions: {id, label, icon, onClick, disabled?}[], total?, onSelectAll?, busy?, position?: 'sticky'|'fixed'
 - `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
   - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
+- `button-group`: Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.
+  - ButtonGroup: label, orientation?: 'horizontal'|'vertical'
 
 **Assistant**
 - `diff-view`: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
@@ -147,6 +149,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `file-drop`: Drag and drop or click to choose files, with reasons for rejected ones and a list with progress.
   - FileList: files: {id, name, size, progress?, error?}[], onRemove?
 - `form`: A form that names each problem under its field and focuses the first after submit.
+- `inline-edit`: Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.
+  - InlineEdit: value, onValueChange, label, multiline?, allowEmpty?
 - `input`: A single line of text.
 - `input-group`: An input with an icon, unit or button inside one outline.
 - `label`: The words that name a control outside a Field.
