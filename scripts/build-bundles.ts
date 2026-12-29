@@ -2,7 +2,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-for (const name of ['check', 'mcp', 'setup']) {
+for (const name of ['check', 'look', 'mcp', 'setup']) {
   const file = join(import.meta.dirname, '../packages', name, 'build.ts')
   if (existsSync(file)) await import(file)
 }
