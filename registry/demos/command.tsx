@@ -32,7 +32,7 @@ export function Palette() {
 }
 
 export function Inline() {
-  return <Command groups={groups} className="panel max-w-md" />
+  return <Command groups={groups} className="panel max-w-md bg-panel" />
 }
 
 /** Commands about what is selected. Two of them lead to a list of their own; Backspace comes back. */
@@ -47,7 +47,7 @@ export function AboutSelection() {
   })
   return (
     <Command
-      className="panel w-full max-w-md"
+      className="panel w-full max-w-md bg-panel"
       context={`2 deliveries, ${who} on ${day}`}
       groups={[
         {

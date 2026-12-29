@@ -1,0 +1,8 @@
+{
+  "name": "@keyline-design",
+  "homepage": "https://mehulkumars.github.io/keyline",
+  "url": "https://mehulkumars.github.io/keyline/r/{name}.json",
+  "description": "Components, charts, motion, sections and whole pages in ten themes. Built on Base UI, with rules and a page tool for AI agents. Free under MIT.",
+  "author": "Mehul Kumar",
+  "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 89.883 80.039' fill='var(--foreground)'><path d='M0 4h24v23.51A40 40 0 0 1 89.83 11.27L24 40 89.83 68.73A40 40 0 0 1 24 52.49V76H0z'/></svg>"
+}

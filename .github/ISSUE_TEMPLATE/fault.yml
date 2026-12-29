@@ -1,0 +1,28 @@
+name: Something is wrong
+description: A part looks wrong, behaves wrong or cannot be used by somebody
+labels: [bug]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Which part or page
+      placeholder: date-picker
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen
+      description: Drag a picture in here if you have one.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Theme, light or dark, browser and device
+      placeholder: Lino, dark, Safari on an iPhone
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it
+      render: tsx
