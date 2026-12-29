@@ -133,7 +133,7 @@
       "title": "Button",
       "kind": "ui",
       "group": "Actions",
-      "summary": "Starts an action. Seven variants, six sizes, and a loading state that keeps its width.",
+      "summary": "Starts an action. Seven variants, eight sizes, and a loading state that keeps its width.",
       "useWhen": [
         "The click does something: save, send, open a dialog",
         "Pass render={<a href=…/>} with nativeButton={false} when it goes to another page but must look like a button"
@@ -145,7 +145,8 @@
       "rules": [
         "One primary button per view",
         "Label says what happens: Save changes, not Submit",
-        "Icon-only buttons need aria-label"
+        "Icon-only buttons need aria-label",
+        "`xs` and `icon-xs` only inside rows and chips. Everywhere else they are too small to be found"
       ],
       "keywords": [
         "cta",
@@ -163,7 +164,7 @@
       "exports": [
         "Button"
       ],
-      "props": "Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?",
+      "props": "Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'xs'|'sm'|'md'|'lg'|'icon-xs'|'icon-sm'|'icon'|'icon-lg', loading?",
       "needs": [
         "button-variants",
         "cn",
@@ -3478,7 +3479,7 @@
         "toggleClass",
         "Toggle"
       ],
-      "props": "",
+      "props": "Toggle: size?: 'sm'|'md'",
       "needs": [
         "cn"
       ],
