@@ -68,7 +68,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - Actions: `action-bar`, `button`, `button-group`
 - Assistant: `diff-view`, `prompt-input`, `reasoning`, `source-list`, `tool-call`
 - Brand: `logo`
-- Charts: `area-chart`, `bar-chart`, `bar-list`, `chart`, `chart-card`, `cohort-table`, `donut-chart`, `funnel`, `heatmap`, `line-chart`, `range-chart`, `ring`, `scatter-chart`, `small-multiples`, `sparkline`, `timeline-chart`
+- Charts: `area-chart`, `bar-chart`, `bar-list`, `burn-up-chart`, `chart`, `chart-card`, `cohort-table`, `donut-chart`, `funnel`, `heatmap`, `line-chart`, `range-chart`, `ring`, `scatter-chart`, `small-multiples`, `sparkline`, `timeline-chart`
 - Data: `data-table`, `item`, `row-list`, `stat`, `stepper`, `table`, `timeline`, `tree`
 - Developer: `build-steps`, `file-tree-diff`, `install-command`, `json-view`, `key-values`, `log-viewer`, `resizable-panels`, `terminal`
 - Display: `avatar`, `badge`, `card`, `code-block`, `copy-button`, `description-list`, `loop-video`, `prose`, `separator`
