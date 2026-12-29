@@ -1,0 +1,22 @@
+{
+  "name": "slide-confirm",
+  "title": "Slide to confirm",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "Slide a handle to the end to confirm. It waits there while the work runs and goes back when it fails.",
+  "useWhen": [
+    "Paying or starting something on a phone, where a tap can be an accident",
+    "Once per screen, for the one step that counts"
+  ],
+  "avoidWhen": [
+    "A desktop tool: use Hold button",
+    "Steps that can be undone: just do them and offer undo",
+    "Lists with many rows"
+  ],
+  "rules": [
+    "Put the amount or the name into the label",
+    "Give the past form as done: Paid",
+    "Say what to do when it fails"
+  ],
+  "keywords": ["swipe", "slide to pay", "confirm", "mobile", "payment"]
+}
