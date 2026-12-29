@@ -1169,6 +1169,53 @@
       ]
     },
     {
+      "name": "row-list",
+      "title": "Row list",
+      "kind": "ui",
+      "group": "Data",
+      "summary": "Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.",
+      "useWhen": [
+        "Work that is read down the page: tasks, tickets, orders, messages",
+        "People go through many rows a day and select several at once"
+      ],
+      "avoidWhen": [
+        "Numbers compared in columns: use Data table",
+        "A few rows without selection: use Item",
+        "Stages matter more than order: use Board"
+      ],
+      "rules": [
+        "One line per row. Cut the title and never wrap it",
+        "Pass keys=\"page\" only for the one main list of a screen",
+        "Put Action bar under it when rows can be selected"
+      ],
+      "keywords": [
+        "issue list",
+        "grouped list",
+        "keyboard navigation",
+        "multi select",
+        "inbox",
+        "tasks",
+        "j k"
+      ],
+      "source": "registry/components/ui/row-list.tsx",
+      "demo": "registry/demos/row-list.tsx",
+      "demos": [
+        "FilmArchive"
+      ],
+      "exports": [
+        "RowList"
+      ],
+      "props": "RowList: label, sections, getKey, getLabel, renderRow, onOpen?, selected?: string[], onSelectedChange?, active?, onActiveChange?, keys?: 'page'|'self', defaultClosed?: string[], hideHeadings?, rowClassName?",
+      "needs": [
+        "checkbox",
+        "cn",
+        "use-hotkeys"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
       "name": "stat",
       "title": "Stat",
       "kind": "ui",
@@ -3896,6 +3943,54 @@
       ],
       "packages": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "shortcut-sheet",
+      "title": "Shortcut sheet",
+      "kind": "ui",
+      "group": "Navigation",
+      "summary": "Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.",
+      "useWhen": [
+        "An app with more than a handful of shortcuts",
+        "A help page that lists the keys"
+      ],
+      "avoidWhen": [
+        "Keys the player can change: use Key bindings",
+        "One key beside a button: use Kbd"
+      ],
+      "rules": [
+        "Give every hotkey a label that says what happens, a verb first",
+        "Put a visible button to it somewhere, so people find out that it exists"
+      ],
+      "keywords": [
+        "keyboard shortcuts",
+        "cheat sheet",
+        "hotkeys",
+        "help",
+        "kbd"
+      ],
+      "source": "registry/components/ui/shortcut-sheet.tsx",
+      "demo": "registry/demos/shortcut-sheet.tsx",
+      "demos": [
+        "SortPictures",
+        "OnAPage"
+      ],
+      "exports": [
+        "Keys",
+        "ShortcutList",
+        "ShortcutSheet"
+      ],
+      "props": "Keys: keys\nShortcutList: hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]\nShortcutSheet: open?, onOpenChange?, hotkey?, title?, hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]",
+      "needs": [
+        "cn",
+        "input-group",
+        "kbd",
+        "sheet",
+        "use-hotkeys"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
       ]
     },
     {
@@ -14888,6 +14983,43 @@
       "demos": [],
       "exports": [
         "useGamepad"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "use-hotkeys",
+      "title": "useHotkeys",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.",
+      "useWhen": [
+        "Tools used all day, where a key saves a trip to the mouse",
+        "With Shortcut sheet, which lists what is registered"
+      ],
+      "avoidWhen": [
+        "Keys inside one widget: use its own onKeyDown",
+        "The only way to do something"
+      ],
+      "rules": [
+        "Leave the keys of the browser alone: Ctrl T, Ctrl W, Ctrl L, Ctrl F",
+        "Write `mod` for Cmd on a Mac and Ctrl elsewhere"
+      ],
+      "keywords": [
+        "keyboard",
+        "shortcuts",
+        "keybinding",
+        "sequence",
+        "hotkey"
+      ],
+      "source": "registry/hooks/use-hotkeys.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useHotkeys",
+        "useHotkeyList",
+        "keyNames"
       ],
       "props": "",
       "needs": [],

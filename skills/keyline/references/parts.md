@@ -69,6 +69,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - DataTable: columns, rows, getRowId, label, loading?, pageSize?, bulkActions?, empty?
 - `item`: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
   - Item: render?, variant?: 'default'|'comfortable'
+- `row-list`: Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.
+  - RowList: label, sections, getKey, getLabel, renderRow, onOpen?, selected?: string[], onSelectedChange?, active?, onActiveChange?, keys?: 'page'|'self', defaultClosed?: string[], hideHeadings?, rowClassName?
 - `stat`: One figure with its label, what changed and an optional sparkline.
   - Stat: label, value, change?: {text, direction: 'up'|'down'|'flat', tone?: 'good'|'bad'|'neutral'}, data?: number[]
 - `stepper`: Where the person is in a short series of steps, across or down.
@@ -199,6 +201,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - Pagination: page, count, onPageChange?, hrefFor?
 - `scroll-area`: A scrolling box with a thin bar that appears when needed.
   - ScrollArea: viewportClassName?, orientation?: 'vertical'|'horizontal'|'both', fade?, label?
+- `shortcut-sheet`: Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.
+  - Keys: keys
+  - ShortcutList: hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
+  - ShortcutSheet: open?, onOpenChange?, hotkey?, title?, hotkeys?: {keys, label?, group?, run, disabled?, anywhere?}[]
 - `sidebar`: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
   - SidebarProvider: defaultCollapsed?, storageKey?
   - Sidebar: label?
@@ -759,6 +765,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Hooks**
 - `use-box`: The width, height and corner radius of an element, kept up to date.
 - `use-gamepad`: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
+- `use-hotkeys`: Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.
 - `use-theme`: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ### Helpers

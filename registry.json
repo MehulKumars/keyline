@@ -5485,6 +5485,30 @@
       ]
     },
     {
+      "name": "row-list",
+      "type": "registry:ui",
+      "title": "Row list",
+      "description": "Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/checkbox",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-hotkeys"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/row-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/row-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",
@@ -6944,6 +6968,32 @@
           "path": "registry/components/ui/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-sheet",
+      "type": "registry:ui",
+      "title": "Shortcut sheet",
+      "description": "Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/input-group",
+        "MehulKumars/keyline/kbd",
+        "MehulKumars/keyline/sheet",
+        "MehulKumars/keyline/use-hotkeys"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/shortcut-sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/shortcut-sheet.tsx"
         }
       ]
     },
@@ -12441,6 +12491,22 @@
           "path": "registry/hooks/use-gamepad.ts",
           "type": "registry:hook",
           "target": "@hooks/use-gamepad.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-hotkeys",
+      "type": "registry:hook",
+      "title": "useHotkeys",
+      "description": "Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-hotkeys.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-hotkeys.ts"
         }
       ]
     },
