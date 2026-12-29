@@ -102,7 +102,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Blocks (page sections)
 
-- App: `activity-feed`, `agenda`, `app-shell`, `billing`, `board`, `chat`, `danger-zone`, `edit-grid`, `file-browser`, `filter-bar`, `filter-builder`, `integrations`, `leaderboard`, `members`, `month-view`, `notifications`, `overview`, `page-header`, `phone-stage`, `record-detail`, `settings-section`, `setup-checklist`, `split-inbox`, `survey`, `usage`
+- App: `activity-feed`, `agenda`, `app-shell`, `billing`, `board`, `chat`, `danger-zone`, `edit-grid`, `file-browser`, `filter-bar`, `filter-builder`, `integrations`, `leaderboard`, `members`, `month-view`, `notifications`, `overview`, `page-header`, `phone-stage`, `record-detail`, `roadmap`, `settings-section`, `setup-checklist`, `split-inbox`, `survey`, `usage`
 - App flows: `api-keys`, `audit-log`, `delete-account`, `export-dialog`, `import-wizard`, `invite-accept`, `passkey-setup`, `plan-change`, `share-dialog`, `two-factor-setup`, `webhooks`
 - Booking: `booking-summary`, `slot-picker`, `week-view`
 - Company: `invoice`

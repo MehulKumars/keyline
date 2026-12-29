@@ -213,6 +213,7 @@
 - page-header: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
 - phone-stage: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
 - record-detail: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
+- roadmap: Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers "what overlaps, and what comes next?"
 - settings-section: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - setup-checklist: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - split-inbox: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
