@@ -35,6 +35,7 @@
 - timeline-chart: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
 - data-table: A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.
 - item: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
+- row-list: Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.
 - stat: One figure with its label, what changed and an optional sparkline.
 - stepper: Where the person is in a short series of steps, across or down.
 - table: A plain table to read and compare. Sorting and selecting rows: Data table.
@@ -77,6 +78,7 @@
 - number-field: An exact number with step buttons and a label you can drag.
 - otp-field: Separate boxes for a one-time code, filled by typing or pasting.
 - password-field: A password box with show and hide, and an optional length and variety hint.
+- picker: A short searchable list that any button can open, for changing one fact about something: who, which stage, which labels.
 - radio-group: One choice out of two to six, all visible at once, as plain radios or cards.
 - rating: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
 - select: Pick one from about 5 to 15 fixed options. Fewer: Radio group. Long or searched: Combobox.
@@ -100,6 +102,7 @@
 - navigation-menu: Panels of links that open from a website header. Up to five plain links: Site header alone.
 - pagination: Page numbers with previous and next, shortened on phones.
 - scroll-area: A scrolling box with a thin bar that appears when needed.
+- shortcut-sheet: Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.
 - sidebar: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
 - tabs: Two to six panels of one thing at the same level, with an indicator that slides.
 - toolbar: A row of controls for the thing you are working on, one stop for Tab.
@@ -200,6 +203,7 @@
 - edit-grid: A table to type in. Arrow keys move, typing replaces, ranges copy and paste as in any spreadsheet, and cells that are wrong say why. Undo works.
 - file-browser: Files in a folder as a list or a grid, with path, order and choosing several. Answers "where is that file?"
 - filter-bar: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
+- filter-builder: Conditions as sentences that can be changed in place: "State is any of Lent out, Being repaired". With a function that applies them.
 - integrations: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
 - leaderboard: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.
 - members: People with access, their roles, open invitations and a window to invite more. Answers "who can see this, and who can change it?"
@@ -209,6 +213,7 @@
 - page-header: Title, state, facts and actions of one page. Actions move into a menu when space is short. Answers "what is this and what can I do with it?"
 - phone-stage: Screens of a phone app next to each other in frames, each one live. On a real phone the first screen fills it.
 - record-detail: One record: its content, short facts beside it and its history below. Answers "what is the state of this one, and how did it get there?"
+- roadmap: Projects over weeks and months as bars that can be dragged, made longer or moved with the arrow keys. Answers "what overlaps, and what comes next?"
 - settings-section: Sections with their topic on the left and controls on the right. A bar with Save appears only when something changed. Answers "how do I change this, and is it saved?"
 - setup-checklist: The tasks of the first days, with the next one open. Answers "what is left before this really works for me?"
 - split-inbox: A list and the open item side by side, read with the up and down keys. On a phone it is two steps. Answers "what is new, and what does it say?"
@@ -352,6 +357,7 @@
 
 - use-box: The width, height and corner radius of an element, kept up to date.
 - use-gamepad: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
+- use-hotkeys: Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.
 - use-theme: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers

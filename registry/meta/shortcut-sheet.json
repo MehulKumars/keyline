@@ -1,0 +1,14 @@
+{
+  "name": "shortcut-sheet",
+  "title": "Shortcut sheet",
+  "kind": "ui",
+  "group": "Navigation",
+  "summary": "Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.",
+  "useWhen": ["An app with more than a handful of shortcuts", "A help page that lists the keys"],
+  "avoidWhen": ["Keys the player can change: use Key bindings", "One key beside a button: use Kbd"],
+  "rules": [
+    "Give every hotkey a label that says what happens, a verb first",
+    "Put a visible button to it somewhere, so people find out that it exists"
+  ],
+  "keywords": ["keyboard shortcuts", "cheat sheet", "hotkeys", "help", "kbd"]
+}
