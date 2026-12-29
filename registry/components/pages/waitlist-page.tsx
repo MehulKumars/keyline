@@ -86,7 +86,7 @@ export function WaitlistPage({ onJoin }: WaitlistPageProps) {
   const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle')
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <main className="mx-auto grid min-h-dvh w-full max-w-6xl gap-x-20 gap-y-12 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <main className="mx-auto grid min-h-dvh w-full max-w-[var(--page-width,72rem)] gap-x-20 gap-y-12 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-12">
           <p className="font-semibold text-lg">{content.name}</p>
           <div className="my-auto">

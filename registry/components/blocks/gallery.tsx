@@ -40,7 +40,7 @@ export function Gallery({ title, pictures, className }: GalleryProps) {
     <section
       data-slot="gallery"
       aria-label={title ? undefined : 'Pictures'}
-      className={cn('mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-16 sm:px-6 sm:py-20', className)}
     >
       {title && <h2 className="type-display mb-8 text-3xl">{title}</h2>}
       <Dialog open={open} onOpenChange={setOpen}>

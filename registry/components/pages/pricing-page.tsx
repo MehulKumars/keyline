@@ -112,7 +112,7 @@ export function PricingPage() {
         }
       />
       <main>
-        <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-5 px-4 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
+        <div className="mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-16 gap-y-5 px-4 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
           <h1 className="type-display max-w-[14ch] text-balance text-5xl sm:text-6xl">{content.title}</h1>
           <p className="max-w-[46ch] text-lg text-muted-foreground">{content.intro}</p>
         </div>
@@ -139,7 +139,7 @@ export function PricingPage() {
         />
 
         <section className="bg-sunken">
-          <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <div className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-16 sm:px-6">
             <h2 className="type-display text-3xl">{extras.title}</h2>
             <p className="mt-2 text-muted-foreground">{extras.intro}</p>
             <dl className="mt-10 border-t">

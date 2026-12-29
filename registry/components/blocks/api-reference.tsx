@@ -123,7 +123,7 @@ export function ApiReference({
       className={cn('@container w-full min-w-0', className)}
       {...props}
     >
-      <div className="mx-auto grid max-w-6xl px-4 py-10 sm:px-6 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-12 gap-y-8">
+      <div className="mx-auto grid max-w-[var(--page-width,72rem)] px-4 py-10 sm:px-6 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-12 gap-y-8">
         <div className="min-w-0">
           <Title id={id} className="type-display text-2xl">
             {title}

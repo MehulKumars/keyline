@@ -24,7 +24,7 @@ export function Team({ title, intro, people, className }: TeamProps) {
   return (
     <section
       data-slot="team"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-28', className)}
     >
       <div className="grid gap-x-16 gap-y-3 md:grid-cols-2">
         <h2 className="type-display max-w-[16ch] text-4xl">{title}</h2>

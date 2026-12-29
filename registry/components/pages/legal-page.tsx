@@ -88,14 +88,14 @@ const content = {
 export function LegalPage() {
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+      <header className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-6 sm:px-6">
         <a href="/" className="rounded-sm font-semibold text-lg">
           {content.name}
         </a>
       </header>
 
       <main>
-        <div className="mx-auto grid w-full max-w-6xl gap-x-16 gap-y-8 px-4 pt-8 pb-12 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-16 gap-y-8 px-4 pt-8 pb-12 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <h1 className="type-display text-5xl">{content.title}</h1>
             <p className="mt-3">
@@ -116,7 +116,7 @@ export function LegalPage() {
           </section>
         </div>
 
-        <div className="mx-auto grid w-full max-w-6xl gap-x-12 px-4 pb-24 sm:px-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
+        <div className="mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-12 px-4 pb-24 sm:px-6 lg:grid-cols-[12rem_minmax(0,1fr)]">
           <TableOfContents
             items={content.clauses.map((c) => ({ id: c.id, label: c.title }))}
             className="lg:sticky lg:top-10 lg:self-start lg:pt-10"

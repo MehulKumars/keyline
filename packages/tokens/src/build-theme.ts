@@ -296,6 +296,7 @@ export function shapeTokens(spec: ThemeSpec): Tokens {
   t['font-display'] = withPoints(spec.type.display)
   t['font-mono'] = spec.type.mono
   t['font-weight-display'] = String(spec.type.displayWeight)
+  if (spec.type.displayStretch) t['font-stretch-display'] = `${spec.type.displayStretch}%`
   for (const s of typeScale(spec)) {
     const fluid = ['4xl', '5xl', '6xl'].includes(s.name)
     const min = { '4xl': 0.8, '5xl': 0.68, '6xl': 0.58 }[s.name as '4xl'] ?? 1

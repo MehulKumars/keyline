@@ -69,7 +69,7 @@ export function AboutPage() {
         homeLabel={`${content.name}, front page`}
         links={content.links}
       />
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <main className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 sm:px-6">
         {/* The opening is the loud thing: a whole sentence, set as large as a headline. */}
         <h1 className="sr-only">About {content.name}</h1>
         <p className="type-display max-w-[27ch] text-pretty py-16 text-4xl sm:py-28 sm:text-6xl">

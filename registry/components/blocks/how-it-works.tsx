@@ -18,7 +18,7 @@ export function HowItWorks({ title, steps, className }: HowItWorksProps) {
   return (
     <section
       data-slot="how-it-works"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-24', className)}
     >
       <h2 className="type-display max-w-[22ch] text-4xl">{title}</h2>
       <ol className="mt-12 grid">

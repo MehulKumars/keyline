@@ -19,7 +19,7 @@ export function LogoRow({ label, items, className }: LogoRowProps) {
       data-slot="logo-row"
       aria-label={label}
       className={cn(
-        'mx-auto flex w-full max-w-6xl flex-col gap-x-12 gap-y-4 px-4 py-10 sm:px-6 lg:flex-row lg:items-center',
+        'mx-auto flex w-full max-w-[var(--page-width,72rem)] flex-col gap-x-12 gap-y-4 px-4 py-10 sm:px-6 lg:flex-row lg:items-center',
         className,
       )}
     >
