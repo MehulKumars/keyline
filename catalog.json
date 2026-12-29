@@ -175,6 +175,48 @@
       ]
     },
     {
+      "name": "button-group",
+      "title": "Button group",
+      "kind": "ui",
+      "group": "Actions",
+      "summary": "Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.",
+      "useWhen": [
+        "A main action has one or two rarer versions",
+        "Two buttons are opposite ways along the same line"
+      ],
+      "avoidWhen": [
+        "Choosing one of several: use Toggle group",
+        "Save and Cancel: leave a gap between them",
+        "Many tools in a row: use Toolbar"
+      ],
+      "rules": [
+        "Same variant and size for all of them",
+        "Name the group for screen readers with label"
+      ],
+      "keywords": [
+        "split button",
+        "segmented",
+        "joined buttons",
+        "input group",
+        "previous next"
+      ],
+      "source": "registry/components/ui/button-group.tsx",
+      "demo": "registry/demos/button-group.tsx",
+      "demos": [
+        "PublishWithMore",
+        "LettersAndZoom"
+      ],
+      "exports": [
+        "ButtonGroup",
+        "ButtonGroupLine"
+      ],
+      "props": "ButtonGroup: label, orientation?: 'horizontal'|'vertical'",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
+    },
+    {
       "name": "diff-view",
       "title": "Diff view",
       "kind": "ui",
@@ -2762,6 +2804,46 @@
         "@base-ui/react",
         "@phosphor-icons/react"
       ]
+    },
+    {
+      "name": "inline-edit",
+      "title": "Inline edit",
+      "kind": "ui",
+      "group": "Forms",
+      "summary": "Text that is changed where it stands: a title or a note. Enter keeps it, Escape takes it back, and it grows with the words.",
+      "useWhen": [
+        "The title or description of the thing the page is about",
+        "Names in a list that are changed now and then"
+      ],
+      "avoidWhen": [
+        "Several fields saved together: use Form",
+        "Formatted text: use Markdown editor"
+      ],
+      "rules": [
+        "Give it the same type classes as the heading or text it stands for",
+        "Save by itself and offer Undo. There is no save button"
+      ],
+      "keywords": [
+        "editable",
+        "contenteditable",
+        "rename",
+        "title",
+        "autosize",
+        "textarea"
+      ],
+      "source": "registry/components/ui/inline-edit.tsx",
+      "demo": "registry/demos/inline-edit.tsx",
+      "demos": [
+        "RecipeHead"
+      ],
+      "exports": [
+        "InlineEdit"
+      ],
+      "props": "InlineEdit: value, onValueChange, label, multiline?, allowEmpty?",
+      "needs": [
+        "cn"
+      ],
+      "packages": []
     },
     {
       "name": "input",
