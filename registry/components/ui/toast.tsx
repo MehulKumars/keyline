@@ -78,6 +78,8 @@ function ToastList() {
   const { toasts } = ToastPrimitive.useToastManager()
   return toasts.map((item) => (
     <ToastPrimitive.Root
+      // It has the role of a dialog, but the page goes on under it, so its shortcuts have to go on too.
+      data-hotkeys="on"
       key={item.id}
       toast={item}
       swipeDirection={['right', 'down']}

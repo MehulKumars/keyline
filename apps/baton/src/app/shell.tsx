@@ -166,7 +166,7 @@ function Side({ onHelp }: { onHelp: () => void }) {
                 key={t.id}
                 label={t.name}
                 icon={
-                  <span className="grid size-4 place-items-center rounded-xs border font-semibold text-[0.5625rem]">
+                  <span className="-mx-0.5 grid size-5 place-items-center rounded-xs border font-medium text-xs">
                     {t.key.slice(0, 1)}
                   </span>
                 }

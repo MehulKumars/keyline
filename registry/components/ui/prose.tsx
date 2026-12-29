@@ -90,7 +90,6 @@ export function Prose({ size = 'base', face = 'sans', className, ...props }: Pro
     <div
       data-slot="prose"
       className={cn(
-        SIZE[size],
         'min-w-0 max-w-[65ch]',
         RHYTHM,
         HEADINGS,
@@ -99,6 +98,8 @@ export function Prose({ size = 'base', face = 'sans', className, ...props }: Pro
         BLOCKS,
         TABLES,
         FOOTNOTES,
+        // After the headings, because the small size sets them closer.
+        SIZE[size],
         face === 'display' &&
           'font-display [&>:is(h3,h4,pre,table,[data-slot],[data-footnotes])]:font-sans [&>figure:not([data-slot])>figcaption]:font-sans [&>pre]:font-mono',
         className,

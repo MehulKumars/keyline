@@ -15,9 +15,6 @@ import { Baton, Due, Held, PriorityIcon, PullMark, StatusIcon, Tag, Trail, Who }
 import { IssueMenu } from './issue-menu'
 import { ask, setUi, useUi } from './ui'
 
-const iconButton =
-  'grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm -outline-offset-1 transition-colors duration-quick hover:bg-foreground/8 pointer-coarse:size-9'
-
 const asker =
   (what: Parameters<typeof ask>[0], id: string) =>
   (event: MouseEvent<HTMLElement>): void => {
@@ -73,26 +70,28 @@ export function IssueRow({
   const closed = !isOpen(i)
   return (
     <>
-      <button
-        type="button"
-        className={cn(iconButton, 'max-sm:hidden')}
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        className="hover:bg-foreground/8 max-sm:hidden"
         aria-label="Change priority"
         onClick={asker('priority', i.id)}
       >
         <PriorityIcon priority={i.priority} />
-      </button>
+      </Button>
       {has('id') && (
         <span className="w-17 shrink-0 text-muted-foreground tabular-nums max-sm:hidden">{i.id}</span>
       )}
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="icon-xs"
         data-anchor
-        className={cn(iconButton, '-mx-0.5')}
+        className="-mx-0.5 hover:bg-foreground/8"
         aria-label="Change status"
         onClick={asker('status', i.id)}
       >
         <StatusIcon status={i.status} />
-      </button>
+      </Button>
       <span className={cn('min-w-0 truncate', closed && 'text-muted-foreground')}>{i.title}</span>
       <Parts id={i.id} />
       <span className="ml-auto flex shrink-0 items-center gap-2.5 max-sm:hidden">
@@ -124,14 +123,15 @@ export function IssueRow({
         )}
       </span>
       {has('trail') && <Trail issue={i} className="w-20 shrink-0 max-md:hidden" />}
-      <button
-        type="button"
+      <Button
+        variant="ghost"
+        size="xs"
         aria-label={who ? `With ${who === me ? 'you' : ''}. Pass it on` : 'Give it to someone'}
         onClick={asker('holder', i.id)}
-        className="-mx-1 flex h-6 shrink-0 cursor-pointer items-center rounded-sm px-1.5 text-left -outline-offset-1 transition-colors duration-quick hover:bg-foreground/8 pointer-coarse:h-9 max-sm:ml-auto sm:w-20"
+        className="-mx-1 justify-start font-normal text-sm hover:bg-foreground/8 max-sm:ml-auto sm:w-20"
       >
         <Who who={who} you={me} className="max-sm:[&>span:last-child]:sr-only" />
-      </button>
+      </Button>
       <Held issue={i} long={long} className="w-8 shrink-0 text-right text-xs" />
     </>
   )
@@ -159,14 +159,15 @@ function IssueCard({
         <Parts id={i.id} />
         <span className="ml-auto flex items-center gap-1">
           {has('pull') && <PullMark issue={i} />}
-          <button
-            type="button"
-            className={cn(iconButton, '-my-1 -mr-1')}
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            className="-my-1 -mr-1"
             aria-label="Change priority"
             onClick={asker('priority', i.id)}
           >
             <PriorityIcon priority={i.priority} className="size-3.5" />
-          </button>
+          </Button>
         </span>
       </div>
       <p className="line-clamp-3 leading-snug">
@@ -182,14 +183,15 @@ function IssueCard({
         </div>
       )}
       <div className="flex items-center justify-between gap-2 pt-0.5 text-xs">
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="xs"
           aria-label="Pass it on"
           onClick={asker('holder', i.id)}
-          className="-mx-1.5 flex h-6 min-w-0 cursor-pointer items-center rounded-sm px-1.5 -outline-offset-1 hover:bg-foreground/8"
+          className="-mx-1.5 min-w-0 font-normal"
         >
           <Who who={who} you={me} />
-        </button>
+        </Button>
         <Held issue={i} long={long} />
       </div>
       {has('trail') && <Trail issue={i} className="-mb-0.5 h-1.5 w-full" />}

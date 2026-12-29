@@ -26,9 +26,12 @@ export const buttonVariants = cva(
         link: 'h-auto rounded-sm px-0 text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current active:scale-100',
       },
       size: {
+        /** Inside a row or a chip, where a small button would make the line higher. */
+        xs: 'h-control-xs gap-1 rounded-sm px-1.5 text-xs [&_svg]:size-3.5',
         sm: 'h-control-sm gap-1.5 rounded-sm px-2.5 text-sm has-[>svg:first-child]:pl-2 has-[>svg:last-child]:pr-2 [&_svg]:size-3.5',
         md: 'h-control-md gap-2 rounded-md px-3.5 text-sm has-[>svg:first-child]:pl-3 has-[>svg:last-child]:pr-3 [&_svg]:size-4',
         lg: 'h-control-lg gap-2 rounded-lg px-5 text-base has-[>svg:first-child]:pl-4 has-[>svg:last-child]:pr-4 [&_svg]:size-[1.125em]',
+        'icon-xs': 'size-control-xs rounded-sm [&_svg]:size-4',
         'icon-sm': 'size-control-sm rounded-sm [&_svg]:size-4',
         icon: 'size-control-md rounded-md [&_svg]:size-[1.125rem]',
         'icon-lg': 'size-control-lg rounded-lg [&_svg]:size-5',

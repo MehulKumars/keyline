@@ -665,11 +665,11 @@ export function IssueDetail({ id, narrow }: { id: string; narrow?: boolean }) {
   return (
     <div
       className={cn(
-        'mx-auto grid w-full gap-8 px-4 py-6 sm:px-6',
+        'mx-auto grid w-full grid-cols-[minmax(0,1fr)] gap-8 px-4 py-6 sm:px-6',
         narrow ? 'gap-5 py-4' : 'max-w-6xl lg:flex lg:gap-12 lg:px-10 lg:py-9',
       )}
     >
-      <div className="grid min-w-0 flex-1 content-start gap-6">
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-6">
         <div>
           {parent && (
             <AppLink

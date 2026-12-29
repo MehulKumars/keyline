@@ -7,7 +7,14 @@ import { createRoot } from 'react-dom/client'
 import { createHashRouter, Link, RouterProvider } from 'react-router'
 import { LinkProvider } from '@/lib/app-link'
 import { IssuePage } from './issue-page'
+import { Cycle } from './pages/cycle'
+import { Inbox } from './pages/inbox'
+import { Insights } from './pages/insights'
 import { Mine, NotThere, TeamIssues, ViewPage } from './pages/lists'
+import { ProjectPage, Projects, RoadmapPage } from './pages/projects'
+import { Settings } from './pages/settings'
+import { Triage } from './pages/triage'
+import { Views } from './pages/views'
 import { Shell } from './shell'
 
 const RouterLink = ({ href = '', ...props }: React.ComponentProps<'a'>) => <Link to={href} {...props} />
@@ -22,7 +29,16 @@ const router = createHashRouter([
     children: [
       { index: true, element: <TeamIssues /> },
       { path: 'mine/:tab?', element: <Mine /> },
+      { path: 'inbox', element: <Inbox /> },
+      { path: 'team/:team/new', element: <Triage /> },
+      { path: 'team/:team/cycle/:number?', element: <Cycle /> },
       { path: 'team/:team/:tab?', element: <TeamIssues /> },
+      { path: 'projects', element: <Projects /> },
+      { path: 'project/:id/:tab?', element: <ProjectPage /> },
+      { path: 'roadmap', element: <RoadmapPage /> },
+      { path: 'views', element: <Views /> },
+      { path: 'insights', element: <Insights /> },
+      { path: 'settings/:tab?', element: <Settings /> },
       { path: 'view/:id', element: <ViewPage /> },
       { path: 'issue/:id', element: <IssuePage /> },
       { path: '*', element: <NotThere /> },

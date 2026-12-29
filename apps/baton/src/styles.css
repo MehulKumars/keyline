@@ -29,6 +29,13 @@
   --p-pink: oklch(0.76 0.14 350); /* design-ok: same */
 }
 
+/* Bars and dots that are not about a person are ink and grey. */
+:root,
+.dark {
+  --chart-1: var(--foreground);
+  --chart-2: color-mix(in oklab, var(--foreground) 34%, var(--background));
+}
+
 /* The same typeface, drawn wider. Headlines and the wordmark, like a number on a running vest. */
 @utility wide {
   font-stretch: 118%;

@@ -36,6 +36,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - BarChart: label, data, x, series: {key, label}[], format?, height?, stacked?
 - `bar-list`: Names ranked by an amount, with the rest added up in one row.
   - BarList: label, items: {name, value, href?}[], unit, limit?, format?
+- `burn-up-chart`: Finished work against all there is and an even pace, day by day. Answers "will we be done in time?"
+  - BurnUpChart: label, days: {label, scope, done?, started?, off?}[], unit?, height?
 - `chart`: Themed wrapper for recharts: sizing, tooltip, legend, axis defaults, table fallback and empty state.
   - ChartTooltipContent: active?, payload?: {name?, value?, color?, payload?: {fill?}}[], label?, format?
   - ChartTooltip: format?, cursor?
@@ -172,6 +174,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
+  - Toggle: size?: 'sm'|'md'
 - `toggle-group`: A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.
   - ToggleGroupItem: value
 

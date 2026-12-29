@@ -115,7 +115,7 @@ export function IssueView({
             open={adding}
             onOpenChange={setAdding}
             className="flex-1"
-            actions={<SaveView rules={rules} display={display} teamId={teamId} />}
+            actions={!same && <SaveView rules={rules} display={display} teamId={teamId} />}
           />
           <span role="status" className="shrink-0 pl-2 text-muted-foreground text-sm tabular-nums">
             {found.length} {found.length === 1 ? 'issue' : 'issues'}

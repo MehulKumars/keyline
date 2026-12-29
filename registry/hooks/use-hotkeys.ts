@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 export interface Hotkey {
   /**
@@ -21,19 +21,31 @@ export interface Hotkey {
 
 interface Entry {
   list: { current: Hotkey[] }
+  /** Counted while rendering, where a parent comes before its children. Effects run the other way round. */
+  order: number
 }
 
 const live: Entry[] = []
 const watchers = new Set<() => void>()
 let version = 0
+let counted = 0
 let waiting: { key: string; until: number } | null = null
 let listening = false
 
 /** How long the second key of `g i` may take. */
 const PAUSE = 1200
-/** Things on top of the page. Give a panel that stays beside the page `data-hotkeys="on"` to be passed over. */
-const SURFACE = ['dialog', 'alertdialog', 'menu', 'listbox']
-  .map((role) => `[role=${role}]:not([data-hotkeys=on], [data-hotkeys=on] *)`)
+/**
+ * Things on top of the page. A list box in the page itself, such as an inbox, is not one of them.
+ * Give a panel that stays beside the page `data-hotkeys="on"` to be passed over.
+ */
+const SURFACE = [
+  '[role=dialog]',
+  '[role=alertdialog]',
+  '[role=menu]',
+  '[data-side][role=listbox]',
+  '[data-side] [role=listbox]',
+]
+  .map((one) => `${one}:not([data-hotkeys=on], [data-hotkeys=on] *)`)
   .join()
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
@@ -64,8 +76,8 @@ function onKeyDown(event: KeyboardEvent) {
   waiting = null
 
   const find = (wanted: string) => {
-    // The newest wins, so a screen can take over a key from the shell around it.
-    for (const entry of [...live].reverse())
+    // The innermost and newest wins, so a screen can take over a key from the shell around it.
+    for (const entry of live)
       for (const hotkey of entry.list.current) {
         if (hotkey.disabled || (writing && !hotkey.anywhere)) continue
         // Something on top has the keyboard, unless this can run anywhere.
@@ -102,12 +114,14 @@ const changed = () => {
  */
 export function useHotkeys(hotkeys: Hotkey[]) {
   const list = useRef(hotkeys)
+  const [order] = useState(() => counted++)
   useEffect(() => {
     list.current = hotkeys
   })
   useEffect(() => {
-    const entry = { list }
+    const entry = { list, order }
     live.push(entry)
+    live.sort((a, b) => b.order - a.order)
     if (!listening) {
       window.addEventListener('keydown', onKeyDown)
       listening = true
@@ -121,10 +135,10 @@ export function useHotkeys(hotkeys: Hotkey[]) {
       }
       changed()
     }
-  }, [])
+  }, [order])
 }
 
-/** Every hotkey that works right now and has a label. The newest comes first. */
+/** Every hotkey that works right now and has a label. Those of the innermost screen come first. */
 export function useHotkeyList(): Hotkey[] {
   useSyncExternalStore(
     (tell) => {
@@ -134,7 +148,7 @@ export function useHotkeyList(): Hotkey[] {
     () => version,
     () => 0,
   )
-  return [...live].reverse().flatMap((entry) => entry.list.current.filter((h) => h.label && !h.disabled))
+  return live.flatMap((entry) => entry.list.current.filter((h) => h.label && !h.disabled))
 }
 
 const NAMES: Record<string, string> = {

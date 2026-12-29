@@ -44,7 +44,7 @@ const TITLE: Record<Ask, string> = {
   blocked: 'Which issue does it wait for?',
   related: 'Which issue is related?',
   duplicate: 'Which issue is it a copy of?',
-  snooze: 'Come back',
+  snooze: 'Show it again',
 }
 
 /** The value all of them share, or null. */
@@ -89,7 +89,7 @@ export function Pickers() {
     open: true,
     onOpenChange: (open: boolean) => !open && close(),
     anchor,
-    placeholder: ids.length > 1 ? `${TITLE[what]}, ${ids.length} issues` : TITLE[what],
+    placeholder: ids.length > 1 && what !== 'snooze' ? `${TITLE[what]}, ${ids.length} issues` : TITLE[what],
   }
   const one = (
     items: PickerOption[],
