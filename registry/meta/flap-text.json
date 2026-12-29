@@ -1,0 +1,22 @@
+{
+  "name": "flap-text",
+  "title": "Flap text",
+  "kind": "motion",
+  "group": "Words and numbers",
+  "summary": "Text on split flaps like a departure board. Each flap turns forward to its new letter, from left to right.",
+  "useWhen": [
+    "A short state that changes now and then and is looked at from far away: a board, a screen in a shop",
+    "Open or closed, a gate, a table number"
+  ],
+  "avoidWhen": [
+    "Text longer than about 20 letters",
+    "A countdown: use Flip digits",
+    "A number that changes in a table: use Number roll"
+  ],
+  "rules": [
+    "Set length to the longest text that will ever stand there",
+    "Change it when something really changed, not for decoration",
+    "Say the change with a live region when it matters"
+  ],
+  "keywords": ["split flap", "departure board", "solari", "text change", "airport"]
+}
