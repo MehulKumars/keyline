@@ -2,7 +2,7 @@
   "name": "number-roll",
   "title": "Number roll",
   "kind": "motion",
-  "group": "State changes",
+  "group": "Words and numbers",
   "summary": "Digits turn to a new value in the direction of the change, with fixed widths.",
   "useWhen": [
     "The person changed something and the total follows: quantity, plan, slider",

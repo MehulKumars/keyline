@@ -2,7 +2,7 @@
   "name": "flip-digits",
   "title": "Flip digits",
   "kind": "motion",
-  "group": "Rare moments",
+  "group": "Words and numbers",
   "summary": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
   "useWhen": [
     "A date people wait for: an opening, a launch, the end of an auction",
