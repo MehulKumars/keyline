@@ -153,6 +153,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `number-field`: An exact number with step buttons and a label you can drag.
 - `otp-field`: Separate boxes for a one-time code, filled by typing or pasting.
 - `password-field`: A password box with show and hide, and an optional length and variety hint.
+- `picker`: A short searchable list that any button can open, for changing one fact about something: who, which stage, which labels.
 - `radio-group`: One choice out of two to six, all visible at once, as plain radios or cards.
   - RadioCard: value, title, description?, aside?, disabled?
 - `rating`: One to five stars to choose with mouse or arrow keys, and a version to read in half steps.
@@ -419,6 +420,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - FileBrowser: path: {label, href}[], files: {id, name, kind, size, bytes?, changed, changedAt?, preview?}[], onOpen, onPath, actions?, toolbar?, defaultView?: 'list'|'grid', empty?, loading?
 - `filter-bar`: Search, filters as removable chips, order and saved views for one list. Answers "how do I get to just the ones I care about?"
   - FilterBar: fields: {id, label, options: {value, label}[]}[], sorts: {value, label}[], value: {query, filters, sort}, onValueChange, views?: {id, name, value: {query, filters, sort}}[], onSaveView?, count?, searchLabel?
+- `filter-builder`: Conditions as sentences that can be changed in place: "State is any of Lent out, Being repaired". With a function that applies them.
+  - FilterBuilder: fields: {id, label, icon?, options: {value, label, icon?, hint?, keywords?: string[], disabled?}[]}[], value: {field, not?, values: string[]}[], onValueChange, trigger?, open?, onOpenChange?, actions?
 - `integrations`: Other services that work with this one: what broke first, then what is connected and as whom, then what could be. Disconnect says what stops.
   - Integrations: items: {id, name, mark, does, status: 'off'|'on'|'attention', account?, last?, problem?, stops?: string[], keeps?, blocked?}[], onConnect, onDisconnect, onSettings?, empty?, loading?
 - `leaderboard`: Places by score. Equal scores share a place, and someone far down still sees their own place, their neighbours and how far the next one is.

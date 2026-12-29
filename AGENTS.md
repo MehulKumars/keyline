@@ -73,7 +73,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - Developer: `build-steps`, `file-tree-diff`, `install-command`, `json-view`, `key-values`, `log-viewer`, `resizable-panels`, `terminal`
 - Display: `avatar`, `badge`, `card`, `code-block`, `copy-button`, `description-list`, `loop-video`, `prose`, `separator`
 - Feedback: `alert`, `empty`, `meter`, `progress`, `skeleton`, `spinner`
-- Forms: `calendar`, `checkbox`, `color-picker`, `combobox`, `date-picker`, `field`, `file-drop`, `form`, `input`, `input-group`, `label`, `number-field`, `otp-field`, `password-field`, `radio-group`, `rating`, `select`, `slider`, `switch`, `tag-input`, `textarea`, `toggle`, `toggle-group`
+- Forms: `calendar`, `checkbox`, `color-picker`, `combobox`, `date-picker`, `field`, `file-drop`, `form`, `input`, `input-group`, `label`, `number-field`, `otp-field`, `password-field`, `picker`, `radio-group`, `rating`, `select`, `slider`, `switch`, `tag-input`, `textarea`, `toggle`, `toggle-group`
 - Media: `audio-player`, `carousel`, `image-crop`, `video-player`
 - Navigation: `accordion`, `breadcrumb`, `collapsible`, `command`, `kbd`, `link`, `menubar`, `navigation-menu`, `pagination`, `scroll-area`, `shortcut-sheet`, `sidebar`, `tabs`, `toolbar`
 - Overlays: `alert-dialog`, `context-menu`, `dialog`, `drawer`, `dropdown-menu`, `popover`, `preview-card`, `sheet`, `toast`, `tooltip`
@@ -102,7 +102,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Blocks (page sections)
 
-- App: `activity-feed`, `agenda`, `app-shell`, `billing`, `board`, `chat`, `danger-zone`, `edit-grid`, `file-browser`, `filter-bar`, `integrations`, `leaderboard`, `members`, `month-view`, `notifications`, `overview`, `page-header`, `phone-stage`, `record-detail`, `settings-section`, `setup-checklist`, `split-inbox`, `survey`, `usage`
+- App: `activity-feed`, `agenda`, `app-shell`, `billing`, `board`, `chat`, `danger-zone`, `edit-grid`, `file-browser`, `filter-bar`, `filter-builder`, `integrations`, `leaderboard`, `members`, `month-view`, `notifications`, `overview`, `page-header`, `phone-stage`, `record-detail`, `settings-section`, `setup-checklist`, `split-inbox`, `survey`, `usage`
 - App flows: `api-keys`, `audit-log`, `delete-account`, `export-dialog`, `import-wizard`, `invite-accept`, `passkey-setup`, `plan-change`, `share-dialog`, `two-factor-setup`, `webhooks`
 - Booking: `booking-summary`, `slot-picker`, `week-view`
 - Company: `invoice`

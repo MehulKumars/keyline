@@ -6441,6 +6441,29 @@
       ]
     },
     {
+      "name": "picker",
+      "type": "registry:ui",
+      "title": "Picker",
+      "description": "A short searchable list that any button can open, for changing one fact about something: who, which stage, which labels.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ui/picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -8937,6 +8960,30 @@
           "path": "registry/components/blocks/filter-bar.tsx",
           "type": "registry:component",
           "target": "@components/blocks/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-builder",
+      "type": "registry:block",
+      "title": "Filter builder",
+      "description": "Conditions as sentences that can be changed in place: \"State is any of Lent out, Being repaired\". With a function that applies them.",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/picker"
+      ],
+      "files": [
+        {
+          "path": "registry/components/blocks/filter-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/filter-builder.tsx"
         }
       ]
     },
