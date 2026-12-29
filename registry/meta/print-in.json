@@ -1,0 +1,19 @@
+{
+  "name": "print-in",
+  "title": "Print in",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A picture arrives as print dots that swell from left to right until they close. Once.",
+  "useWhen": ["The main picture of a page, once", "Turning to another picture when somebody asks for it"],
+  "avoidWhen": [
+    "Every picture in a list or grid",
+    "Pictures people came for, such as a product: show them at once",
+    "Something with see-through parts: the dots need a filled surface"
+  ],
+  "rules": [
+    "One per page",
+    "Coarse dots for posters, fine ones for portraits",
+    "Reserve the size of the picture, so nothing jumps"
+  ],
+  "keywords": ["halftone", "image reveal", "dots", "print", "photo"]
+}
