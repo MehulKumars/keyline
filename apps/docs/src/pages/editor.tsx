@@ -7,6 +7,7 @@ import {
 } from '@phosphor-icons/react'
 import { buildTheme } from '@tokens/build-theme'
 import { toHex } from '@tokens/color'
+import { designFile } from '@tokens/design-file'
 import { baseTokens, figmaTokens, modeTokens, themeCss } from '@tokens/export'
 import { readColor } from '@tokens/pairs'
 import { themes } from '@tokens/themes'
@@ -24,6 +25,7 @@ import { Input } from '@/components/ui/input'
 import { Toaster, toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/cn'
+import rules from '../../../../DESIGN.md?raw'
 import { Contrast } from '../editor/contrast'
 import { Controls } from '../editor/controls'
 import { useHistory } from '../editor/history'
@@ -187,6 +189,11 @@ export default function EditorPage() {
                   Copy it for themes.ts
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onClick={() => download('DESIGN.md', designFile(spec, rules), 'text/markdown')}
+                >
+                  Download DESIGN.md for an AI
+                </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() =>
                     download(
