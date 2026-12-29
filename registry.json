@@ -412,6 +412,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -900,6 +901,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -1398,6 +1400,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -1888,6 +1891,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -2375,6 +2379,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -2865,6 +2870,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -3356,6 +3362,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -3846,6 +3853,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -4337,6 +4345,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
@@ -4825,6 +4834,7 @@
         "@utility type-display": {
           "font-family": "var(--font-display)",
           "font-weight": "var(--font-weight-display)",
+          "font-stretch": "var(--font-stretch-display, normal)",
           "overflow-wrap": "break-word"
         },
         "@utility duration-press": {
