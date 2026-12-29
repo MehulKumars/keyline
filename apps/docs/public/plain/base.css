@@ -63,17 +63,11 @@
     cursor: not-allowed;
   }
 
-  /*
-   * An iPhone zooms into a field whose text is under 16px, and the page jumps. The small sizes are made larger
-   * for fields here, so that text-sm on one still means the size of the page to a mouse.
-   */
+  /* iOS zooms into inputs under 16px. */
   @media (pointer: coarse) {
     input,
     select,
     textarea {
-      --text-xs: max(1rem, 16px);
-      --text-sm: max(1rem, 16px);
-      --text-base: max(1rem, 16px);
       font-size: max(1rem, 16px);
     }
   }

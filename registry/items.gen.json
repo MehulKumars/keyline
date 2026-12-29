@@ -401,9 +401,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -469,10 +466,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -897,9 +890,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -965,10 +955,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -1403,9 +1389,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -1471,10 +1454,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -1901,9 +1880,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -1969,10 +1945,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -2396,9 +2368,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -2464,10 +2433,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -2894,9 +2859,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -2962,10 +2924,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -3393,9 +3351,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -3461,10 +3416,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -3891,9 +3842,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -3959,10 +3907,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -4390,9 +4334,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -4458,10 +4399,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
@@ -4886,9 +4823,6 @@
         },
         "@media (pointer: coarse)": {
           "input, select, textarea": {
-            "--text-xs": "max(1rem, 16px)",
-            "--text-sm": "max(1rem, 16px)",
-            "--text-base": "max(1rem, 16px)",
             "font-size": "max(1rem, 16px)"
           }
         }
@@ -4954,10 +4888,6 @@
         "outline-offset": "-1px",
         "&:where(.dark, .dark *)": {
           "outline-color": "oklch(1 0 0 / 0.1)"
-        },
-        "&:focus-visible": {
-          "outline": "2px solid var(--ring)",
-          "outline-offset": "2px"
         }
       },
       "@utility rounded-inner-*": {
