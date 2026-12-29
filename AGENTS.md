@@ -69,13 +69,13 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 - Assistant: `diff-view`, `prompt-input`, `reasoning`, `source-list`, `tool-call`
 - Brand: `logo`
 - Charts: `area-chart`, `bar-chart`, `bar-list`, `chart`, `chart-card`, `cohort-table`, `donut-chart`, `funnel`, `heatmap`, `line-chart`, `range-chart`, `ring`, `scatter-chart`, `small-multiples`, `sparkline`, `timeline-chart`
-- Data: `data-table`, `item`, `stat`, `stepper`, `table`, `timeline`, `tree`
+- Data: `data-table`, `item`, `row-list`, `stat`, `stepper`, `table`, `timeline`, `tree`
 - Developer: `build-steps`, `file-tree-diff`, `install-command`, `json-view`, `key-values`, `log-viewer`, `resizable-panels`, `terminal`
 - Display: `avatar`, `badge`, `card`, `code-block`, `copy-button`, `description-list`, `loop-video`, `prose`, `separator`
 - Feedback: `alert`, `empty`, `meter`, `progress`, `skeleton`, `spinner`
 - Forms: `calendar`, `checkbox`, `color-picker`, `combobox`, `date-picker`, `field`, `file-drop`, `form`, `input`, `input-group`, `label`, `number-field`, `otp-field`, `password-field`, `radio-group`, `rating`, `select`, `slider`, `switch`, `tag-input`, `textarea`, `toggle`, `toggle-group`
 - Media: `audio-player`, `carousel`, `image-crop`, `video-player`
-- Navigation: `accordion`, `breadcrumb`, `collapsible`, `command`, `kbd`, `link`, `menubar`, `navigation-menu`, `pagination`, `scroll-area`, `sidebar`, `tabs`, `toolbar`
+- Navigation: `accordion`, `breadcrumb`, `collapsible`, `command`, `kbd`, `link`, `menubar`, `navigation-menu`, `pagination`, `scroll-area`, `shortcut-sheet`, `sidebar`, `tabs`, `toolbar`
 - Overlays: `alert-dialog`, `context-menu`, `dialog`, `drawer`, `dropdown-menu`, `popover`, `preview-card`, `sheet`, `toast`, `tooltip`
 - Phone: `action-sheet`, `fab`, `grouped-list`, `pull-refresh`, `safe-area`, `screen-header`, `swipe-row`, `tab-bar`
 - Writing: `annotation`, `markdown`, `markdown-editor`, `mention-input`, `reactions`, `save-status`, `version-history`
@@ -134,7 +134,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Hooks
 
-- Hooks: `use-box`, `use-gamepad`, `use-theme`
+- Hooks: `use-box`, `use-gamepad`, `use-hotkeys`, `use-theme`
 
 ### Helpers
 

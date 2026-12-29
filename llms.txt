@@ -35,6 +35,7 @@
 - timeline-chart: Spans on lanes, with zoom, for jobs that overlap and projects over weeks.
 - data-table: A table people work in: sort by any column, one text filter, selection with bulk actions, column choice, pages, loading and empty states. Has its own search box, so do not put a Filter bar above it.
 - item: A list row with picture, title, description, facts and actions. For people, files, settings and search results.
+- row-list: Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.
 - stat: One figure with its label, what changed and an optional sparkline.
 - stepper: Where the person is in a short series of steps, across or down.
 - table: A plain table to read and compare. Sorting and selecting rows: Data table.
@@ -100,6 +101,7 @@
 - navigation-menu: Panels of links that open from a website header. Up to five plain links: Site header alone.
 - pagination: Page numbers with previous and next, shortened on phones.
 - scroll-area: A scrolling box with a thin bar that appears when needed.
+- shortcut-sheet: Every keyboard shortcut of the screen under its heading, opened with ?. It reads useHotkeys, so it is never out of date.
 - sidebar: Only the navigation at the side of an app. With top bar, search and phone version: App shell.
 - tabs: Two to six panels of one thing at the same level, with an indicator that slides.
 - toolbar: A row of controls for the thing you are working on, one stop for Tab.
@@ -352,6 +354,7 @@
 
 - use-box: The width, height and corner radius of an element, kept up to date.
 - use-gamepad: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
+- use-hotkeys: Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.
 - use-theme: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers

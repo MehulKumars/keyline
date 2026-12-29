@@ -1,0 +1,22 @@
+{
+  "name": "row-list",
+  "title": "Row list",
+  "kind": "ui",
+  "group": "Data",
+  "summary": "Rows under headings that fold, made for the keyboard: J and K move, X selects, Shift selects on, Enter opens.",
+  "useWhen": [
+    "Work that is read down the page: tasks, tickets, orders, messages",
+    "People go through many rows a day and select several at once"
+  ],
+  "avoidWhen": [
+    "Numbers compared in columns: use Data table",
+    "A few rows without selection: use Item",
+    "Stages matter more than order: use Board"
+  ],
+  "rules": [
+    "One line per row. Cut the title and never wrap it",
+    "Pass keys=\"page\" only for the one main list of a screen",
+    "Put Action bar under it when rows can be selected"
+  ],
+  "keywords": ["issue list", "grouped list", "keyboard navigation", "multi select", "inbox", "tasks", "j k"]
+}

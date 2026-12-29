@@ -1,0 +1,17 @@
+{
+  "name": "use-hotkeys",
+  "title": "useHotkeys",
+  "kind": "hook",
+  "group": "Hooks",
+  "summary": "Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.",
+  "useWhen": [
+    "Tools used all day, where a key saves a trip to the mouse",
+    "With Shortcut sheet, which lists what is registered"
+  ],
+  "avoidWhen": ["Keys inside one widget: use its own onKeyDown", "The only way to do something"],
+  "rules": [
+    "Leave the keys of the browser alone: Ctrl T, Ctrl W, Ctrl L, Ctrl F",
+    "Write `mod` for Cmd on a Mac and Ctrl elsewhere"
+  ],
+  "keywords": ["keyboard", "shortcuts", "keybinding", "sequence", "hotkey"]
+}
