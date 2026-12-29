@@ -70,5 +70,5 @@ Bookings are kept in: [service or database, or "nowhere yet"]
 Start from the booking-page part. Show the place and the price before the calendar.
 Two people must never get the same hour, so check again when they press Book.
 Build: nothing free, time just taken, saving failed, booked, cancelled.
-Run the checker, take the four pictures, and fix what you see.
+Run the checker and the page tool, open its pictures, and fix what you see.
 ```

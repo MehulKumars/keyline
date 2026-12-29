@@ -14,7 +14,17 @@ The tools below come from the `keyline` MCP server. Without it, search the index
 
 ## 1. Settle who it is for
 
-Before any layout, write three lines: who is looking, what they came to do, what they must see first. Take them from the request and the project (README, existing pages, real data). `plan_page` gives the questions for each kind of page. The same recipes are in `references/pages.md`.
+Before any layout, write these five lines and keep them:
+
+- **Who** is looking, and where: at a desk, on a phone at the door, on a screen on the wall.
+- **Job:** what they came to do, in one sentence.
+- **First:** the one thing they must see before anything else.
+- **Controls:** the names of what they need for the job, as they will stand on the page: Add order, Filter by day, Print.
+- **Loud:** the one thing that may be loud, and it comes from the subject. A real picture, a real number, the product working.
+
+Take them from the request and the project (README, existing pages, real data). `plan_page` gives the questions for each kind of page. The same recipes are in `references/pages.md`.
+
+These lines are a promise. At the end each of them is held against the finished page, so write only what you will build.
 
 If the answer is not there, choose the likely one, go on, and say at the end that you assumed it. Ask only when two answers would lead to two different pages.
 
@@ -55,27 +65,29 @@ Write the real words first, then arrange them. Order by what matters to the read
 
 Read the rules once before the first page: `get_rules`, or `DESIGN.md`.
 
-## 5. Check
+## 5. Check the code
 
 Run the project's `check-design` script, or `check_code` on each file you wrote, or `node ${CLAUDE_PLUGIN_ROOT}/packages/check/dist/check.mjs <paths>`.
 
 Fix every error, and everything that reads as machine-made. Change the page, not the wording of the check. `// design-ok: reason` is for real exceptions, such as a bank's own logo colour.
 
-## 6. Look
+## 6. Look at the page
 
-Start the project and take the four pictures:
-`node ${CLAUDE_PLUGIN_ROOT}/skills/keyline/scripts/pictures.mjs <address>`
+Code that reads well can still look wrong. Start the project and open the page with the page tool. Give it the controls from your five lines:
 
-Open each one and look at it. Ask:
+`node ${CLAUDE_PLUGIN_ROOT}/packages/look/dist/look.mjs <address> --expect "Add order, Filter by day, Print"`
 
-- Is the first thing you see the thing they came for?
-- Does anything touch an edge, wrap badly, or sit a little out of line?
-- Is there a gap that is the same everywhere, so that nothing belongs together?
-- Is dark mode designed, or just inverted?
-- If the logo were covered, would you know what this product is?
+In a project that was set up it is `node .keyline/look.mjs`, and on the MCP server `look_at_page`. It opens the page on a phone, a tablet and a desk, in light and dark, and says what is cut off, covered, out of line, too pale, nameless, dead or missing, whether the totals add up, and what is seen first. `--press "New order"` presses something before it looks, for dialogs, menus and tabs.
 
-Fix, and take them again. Two rounds is normal.
+1. **Fix everything under "Wrong".** Then run it again.
+2. **Open every picture** and decide about each thing under "Look at these". The marked pictures show where it is.
+3. **Hold your five lines against the pictures**, not against the code. Is what is seen first what you wrote down? Can the job be done, from the first press to the last? Is the loud thing really there?
+4. Ask what no tool can: does the space say what belongs together, or is it the same everywhere? Is dark mode designed, or only turned over? If the logo were covered, would you know what this is?
+
+Do the job yourself once: `--press` the main button and look at what comes. Then the empty state, the wrong input and the slow answer.
+
+Two or three rounds are normal. When the same finding comes back a third time, the layout is wrong and not the class.
 
 ## 7. Report
 
-In a few lines: what you built, what you assumed about who it is for, which parts you used, what you built yourself because nothing fitted, and what is still a placeholder.
+In a few lines: what you built, your five lines and whether each of them is kept, what you assumed about who it is for, which parts you used, what you built yourself because nothing fitted, and what is still a placeholder.

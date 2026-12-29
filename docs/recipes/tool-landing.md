@@ -65,6 +65,6 @@ Price: [real price, or "not decided", then leave pricing out]
 
 Start from the landing-tool part. The demo must run real logic on an example a developer
 would recognise. Write the words first and show them to me in the report.
-No invented customers, numbers or quotes. Run the checker, take the four pictures and fix
+No invented customers, numbers or quotes. Run the checker and the page tool, open its pictures, and fix
 what you see before you say it is done.
 ```

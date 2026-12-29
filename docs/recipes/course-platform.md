@@ -66,5 +66,5 @@ How answers are checked: [in the page, or on a server]
 Build one complete lesson first and show it to me. Start from the lesson-page part. It needs
 something to try inside the text, and a reason for each wrong answer. After that: my course,
 the front page, sign-in, settings. Progress must survive closing the browser.
-Run the checker, take the four pictures of each screen, and fix what you see.
+Run the checker and the page tool, open its pictures, and fix what you see.
 ```

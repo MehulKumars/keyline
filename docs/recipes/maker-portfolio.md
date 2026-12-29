@@ -66,5 +66,5 @@ Read my repositories for facts, and ask me for my part in team projects if it is
 In an empty folder begin with the portfolio starter, otherwise with GamePortfolioPage in the
 portfolio-page part. The apps are a project-index.
 Do not invent results, clients or dates. Mark missing pictures clearly and list them for me.
-Run the checker, take the four pictures, and fix what you see.
+Run the checker and the page tool, open its pictures, and fix what you see.
 ```

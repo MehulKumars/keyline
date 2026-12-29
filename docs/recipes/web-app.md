@@ -70,5 +70,5 @@ In an empty folder begin with the web-app starter. Then go in this order: frame,
 thing, home, sign-in, settings. Use one app-shell for all of them. Each screen needs its empty,
 loading and error state before you start the next one.
 Connect to [the real API, or typed example data in one file].
-Run the checker and take pictures after each screen. Report what you assumed.
+Run the checker and the page tool after each screen, and open its pictures. Report what you assumed.
 ```

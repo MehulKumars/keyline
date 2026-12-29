@@ -70,5 +70,5 @@ Must work without a connection: [...]
 Start from the phone-app part and replace its content object. Build the most used screen
 first, with empty, loading, error and no connection. Main action in reach of the thumb,
 rows at least 52px high, no swipe without a button that does the same.
-Run the checker, take pictures at 360 and 390 in light and dark, and fix what you see.
+Run the checker and the page tool with --widths 360,390, open its pictures, and fix what you see.
 ```
