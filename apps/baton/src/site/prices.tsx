@@ -1,7 +1,7 @@
 import { Pricing } from '@/components/blocks/pricing'
 import { Questions } from '@/components/blocks/questions'
 import { Button } from '@/components/ui/button'
-import { at, OpenApp } from './site-frame'
+import { at } from './site-frame'
 
 export function Prices() {
   const go = (label: string, primary = false) => (
@@ -44,10 +44,6 @@ export function Prices() {
           { label: 'Your own sign-in', values: [false, false, true] },
           { label: 'Record of every change', values: [false, '30 days', '7 years'] },
         ]}
-        notIncluded={[
-          'People who only read and comment are not counted',
-          'Leaving is free, and the CSV file has everything in it',
-        ]}
       />
       <Questions
         title="Before you ask"
@@ -74,9 +70,6 @@ export function Prices() {
           },
         ]}
       />
-      <div className="flex justify-center">
-        <OpenApp size="lg" />
-      </div>
     </div>
   )
 }

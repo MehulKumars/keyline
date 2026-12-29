@@ -20,7 +20,7 @@ const DOES: Record<string, string> = {
   b: 'Turn the list into a board and back',
   i: 'Read an issue beside the list',
   g: 'Go somewhere: G I is the inbox, G R the roadmap',
-  h: 'Send a message away until Monday',
+  h: 'Send a message away until later',
   '/': 'Find anything',
   '1': 'Take new work in',
   '2': 'Say no to it',

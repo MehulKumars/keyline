@@ -20,7 +20,7 @@ export function LiveApp() {
   }, [])
   return (
     <figure>
-      <div className="relative h-[34rem] overflow-hidden rounded-xl border border-border-strong bg-background shadow-lg sm:h-[40rem] lg:h-[46rem]">
+      <div className="relative h-[30rem] overflow-hidden rounded-xl border border-border-strong bg-background shadow-lg sm:h-[40rem] lg:h-[46rem]">
         {ready && (
           <iframe
             ref={frame}
@@ -32,7 +32,11 @@ export function LiveApp() {
         )}
       </div>
       <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-3 text-muted-foreground text-sm">
-        <span>This is the app, not a picture. Click a row, or press J, K, A and Ctrl K in it.</span>
+        <span>
+          This is the app, not a picture.{' '}
+          <span className="pointer-coarse:hidden">Click a row, or press J, K, A and Ctrl K in it.</span>
+          <span className="hidden pointer-coarse:inline">Tap a row, or the coloured bar beside it.</span>
+        </span>
         <a href={at('app/')} className="underline underline-offset-4 hover:text-foreground">
           Open it in the whole window
         </a>

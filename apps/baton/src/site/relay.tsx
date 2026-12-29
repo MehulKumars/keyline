@@ -58,14 +58,12 @@ export function Relay({
                 ['--for' as string]: `${Math.round((leg.days / total) * 1400)}ms`,
               }}
             />
-            <span className="grid min-w-0 gap-0.5 pr-3 text-sm">
-              <span className="font-semibold">
-                {firstName(leg.who)}
-                <span className="font-normal text-muted-foreground">
-                  , {leg.days} {leg.days === 1 ? 'day' : 'days'}
-                </span>
+            <span className="grid min-w-0 content-start pr-3 text-sm">
+              <span className="font-semibold">{firstName(leg.who)}</span>
+              <span className="tabular-nums">
+                {leg.days} {leg.days === 1 ? 'day' : 'days'}
               </span>
-              {leg.did && <span className="text-muted-foreground">{leg.did}</span>}
+              {leg.did && <span className="pt-1 text-muted-foreground">{leg.did}</span>}
             </span>
           </li>
         )

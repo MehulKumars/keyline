@@ -20,8 +20,7 @@ export function Frame({ page, children }: { page: 'home' | 'prices' | 'news'; ch
   return (
     <TooltipProvider>
       <AnnouncementBar link={{ label: 'See Keyline', href: KEYLINE }}>
-        Baton is a sample product made with the Keyline design system. The app works, the company does not
-        exist.
+        A sample product made with Keyline. The app works, the company does not exist.
       </AnnouncementBar>
       <SiteHeader
         sticky
