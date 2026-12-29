@@ -73,9 +73,9 @@ export function Settings() {
         title="Settings"
         tabs={tabs.map(([id, name]) => ({ label: name, href: `/settings/${id}`, active: id === tab }))}
       />
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area has to be reachable by keyboard */}
       <section
         aria-label="Settings"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area has to be reachable by keyboard
         tabIndex={0}
         className="min-h-0 flex-1 overflow-y-auto -outline-offset-2"
       >

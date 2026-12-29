@@ -34,7 +34,7 @@ export function PassIt() {
         legs={legs}
         of={15}
         open={!done}
-        className="min-h-20 transition-[width] duration-panel ease-out max-sm:min-h-0 max-sm:pb-6"
+        className="min-h-20 transition-[width] duration-panel ease-out pb-6 max-sm:min-h-0"
       />
       <div className="flex flex-wrap items-center gap-2 border-t pt-5">
         {done || full ? (
