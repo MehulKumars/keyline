@@ -181,12 +181,12 @@ export function ContactPage({ about, onSend }: ContactPageProps) {
   const need = content.needs.find((n) => n.id === chosen)
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+      <header className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-6 sm:px-6">
         <a href="/" className="rounded-sm font-semibold text-lg">
           {content.name}
         </a>
       </header>
-      <main className="mx-auto grid w-full max-w-6xl flex-1 content-start gap-x-16 gap-y-10 px-4 pt-8 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <main className="mx-auto grid w-full max-w-[var(--page-width,72rem)] flex-1 content-start gap-x-16 gap-y-10 px-4 pt-8 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div>
           <h1 id="need" className="type-display text-4xl">
             {content.title}
@@ -228,7 +228,7 @@ export function ContactPage({ about, onSend }: ContactPageProps) {
         </div>
       </main>
       <footer className="border-t">
-        <p className="mx-auto w-full max-w-6xl px-4 py-6 text-muted-foreground text-sm sm:px-6">
+        <p className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-6 text-muted-foreground text-sm sm:px-6">
           {content.address}
         </p>
       </footer>

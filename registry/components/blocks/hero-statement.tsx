@@ -20,7 +20,7 @@ export function HeroStatement({ statement, children, action, standing, className
     <section
       data-slot="hero-statement"
       className={cn(
-        'mx-auto w-full max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pb-28',
+        'mx-auto w-full max-w-[var(--page-width,72rem)] px-4 pt-16 pb-20 sm:px-6 sm:pb-28',
         standing ? 'sm:pt-20' : 'sm:pt-28 lg:pt-36',
         className,
       )}

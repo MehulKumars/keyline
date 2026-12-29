@@ -15,7 +15,7 @@ export function Specs({ title, picture, facts, action, className }: SpecsProps) 
   return (
     <section
       data-slot="specs"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-24', className)}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
         <h2 className="type-display text-3xl">{title}</h2>

@@ -41,6 +41,8 @@ export interface ThemeSpec {
     /** How fast sizes grow from body to headline. */
     ratio: number
     displayWeight: number
+    /** Width of headlines in percent, for a typeface with a width axis: 118 is wide, 80 is narrow. */
+    displayStretch?: number
     /** Tracking of the largest size in em. Smaller sizes fall back towards 0. */
     displayTracking: number
   }

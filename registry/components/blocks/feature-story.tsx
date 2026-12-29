@@ -45,7 +45,7 @@ export function FeatureStory({ title, intro, parts, className }: FeatureStoryPro
   return (
     <section
       data-slot="feature-story"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-24 sm:px-6 sm:py-32', className)}
     >
       <h2 className="type-display max-w-[20ch] text-4xl">{title}</h2>
       {intro && <div className="mt-4 max-w-[56ch] text-lg text-muted-foreground">{intro}</div>}

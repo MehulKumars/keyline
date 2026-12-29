@@ -29,7 +29,11 @@ export function ProjectIndex({ title, projects, className, ...props }: ProjectIn
   const [pointed, setAt] = useState<number | null>(null)
   const at = pointed ?? 0
   return (
-    <section data-slot="project-index" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
+    <section
+      data-slot="project-index"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)]', className)}
+      {...props}
+    >
       <h2 className="text-muted-foreground">{title}</h2>
       <ol className="relative mt-5 max-lg:grid max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-12 lg:mt-3">
         {projects.map((p, i) => (

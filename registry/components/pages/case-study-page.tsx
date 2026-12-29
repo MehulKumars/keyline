@@ -129,7 +129,7 @@ function DriverButtons() {
 export function CaseStudyPage() {
   return (
     <main className="min-h-dvh bg-background px-4 pt-5 pb-20 text-foreground sm:px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[var(--page-width,72rem)]">
         <Link href={content.back.href} variant="quiet" className="inline-block py-2 text-sm">
           {content.back.label}
         </Link>
@@ -176,7 +176,7 @@ export function CaseStudyPage() {
         </p>
       </Prose>
 
-      <nav aria-label="Next project" className="mx-auto mt-28 max-w-6xl border-t pt-8">
+      <nav aria-label="Next project" className="mx-auto mt-28 max-w-[var(--page-width,72rem)] border-t pt-8">
         <p className="text-muted-foreground">Next</p>
         <a
           href={content.next.href}

@@ -36,7 +36,11 @@ export interface ProjectGridProps extends Omit<ComponentProps<'section'>, 'title
 export function ProjectGrid({ title, projects, className, ...props }: ProjectGridProps) {
   const Name = title ? 'h3' : 'h2'
   return (
-    <section data-slot="project-grid" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
+    <section
+      data-slot="project-grid"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)]', className)}
+      {...props}
+    >
       {title && <h2 className="type-display mb-8 text-4xl">{title}</h2>}
       <ul className="grid gap-x-5 gap-y-10 md:grid-cols-6">
         {projects.map((p, i) => {

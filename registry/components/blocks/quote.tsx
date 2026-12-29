@@ -18,7 +18,7 @@ export function Quote({ children, name, about, picture, source, className }: Quo
   return (
     <section
       data-slot="quote"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-24 sm:px-6 sm:py-32', className)}
     >
       <figure className="grid gap-x-16 gap-y-8 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <figcaption className="grid content-start gap-3 max-lg:order-last lg:pt-2.5">

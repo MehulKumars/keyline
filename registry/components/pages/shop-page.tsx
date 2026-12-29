@@ -180,7 +180,7 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
         }
       />
       <main>
-        <div className="mx-auto max-w-6xl px-4 pt-4 pb-20 sm:px-6 md:pt-8 md:pb-28">
+        <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 pt-4 pb-20 sm:px-6 md:pt-8 md:pb-28">
           <ProductDetail
             name={hook.name}
             line={hook.line}
@@ -212,11 +212,14 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
           </ProductDetail>
         </div>
         <div className="bg-brand py-14 text-brand-foreground md:py-20">
-          <p className="type-display mx-auto max-w-6xl text-balance px-4 text-6xl sm:px-6">
+          <p className="type-display mx-auto max-w-[var(--page-width,72rem)] text-balance px-4 text-6xl sm:px-6">
             {content.belief}
           </p>
         </div>
-        <div id="all" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 md:py-24">
+        <div
+          id="all"
+          className="mx-auto max-w-[var(--page-width,72rem)] scroll-mt-16 px-4 py-20 sm:px-6 md:py-24"
+        >
           <ProductList
             title={content.listTitle}
             products={products}
@@ -242,7 +245,7 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
           />
         </div>
         <section id="walls" className="scroll-mt-16 border-t py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-8 px-4 sm:px-6 md:grid-cols-[1fr_2fr]">
+          <div className="mx-auto grid max-w-[var(--page-width,72rem)] gap-x-16 gap-y-8 px-4 sm:px-6 md:grid-cols-[1fr_2fr]">
             <h2 className="type-display text-balance text-3xl">{content.walls.title}</h2>
             <dl className="divide-y border-y">
               {content.walls.rows.map(([wall, how]) => (

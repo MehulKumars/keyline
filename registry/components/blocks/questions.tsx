@@ -17,7 +17,7 @@ export function Questions({ title, contact, items, open, className }: QuestionsP
     <section
       data-slot="questions"
       className={cn(
-        'mx-auto grid w-full max-w-6xl gap-x-16 gap-y-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]',
+        'mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-16 gap-y-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]',
         className,
       )}
     >

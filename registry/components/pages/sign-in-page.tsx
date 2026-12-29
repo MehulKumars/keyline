@@ -106,7 +106,7 @@ export function SignInPage({
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <header className="mx-auto flex h-16 w-full max-w-[var(--page-width,72rem)] items-center justify-between gap-4 px-5 sm:px-8">
         <span className="flex items-center gap-2 font-semibold text-base">
           {logo}
           {content.product}
@@ -120,7 +120,7 @@ export function SignInPage({
       </header>
 
       <main className="flex flex-1 flex-col">
-        <div className="mx-auto grid w-full max-w-6xl flex-1 content-center gap-x-16 gap-y-10 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="mx-auto grid w-full max-w-[var(--page-width,72rem)] flex-1 content-center gap-x-16 gap-y-10 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <p className="type-display hidden text-5xl lg:block">
             {content.heading.map((line) => (
               <span key={line} className="block">
@@ -176,7 +176,7 @@ export function SignInPage({
         </div>
 
         <section id="rooms" aria-labelledby="rooms-title" className="border-t bg-sunken">
-          <div className="mx-auto w-full max-w-6xl px-5 py-6 sm:px-8">
+          <div className="mx-auto w-full max-w-[var(--page-width,72rem)] px-5 py-6 sm:px-8">
             <div className="flex items-baseline justify-between gap-4 pb-4">
               <h2 id="rooms-title" className="font-semibold text-base">
                 {content.boardTitle}

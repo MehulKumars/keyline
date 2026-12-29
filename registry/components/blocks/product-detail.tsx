@@ -118,7 +118,7 @@ export function ProductDetail({
       data-slot="product-detail"
       aria-labelledby={`${id}-name`}
       className={cn(
-        'mx-auto grid w-full max-w-6xl items-start gap-x-14 gap-y-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]',
+        'mx-auto grid w-full max-w-[var(--page-width,72rem)] items-start gap-x-14 gap-y-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]',
         className,
       )}
       {...props}

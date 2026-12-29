@@ -55,7 +55,7 @@ export function ContactPanel({
   return (
     <section
       data-slot="contact-panel"
-      className={cn('mx-auto w-full max-w-6xl border-t pt-10', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] border-t pt-10', className)}
       {...props}
     >
       <h2 className="text-lg text-muted-foreground">{title}</h2>

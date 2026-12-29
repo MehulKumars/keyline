@@ -150,7 +150,7 @@ export function OpenSourcePage() {
     <div className="min-h-dvh bg-background text-foreground">
       <main>
         <div className="bg-brand text-brand-foreground">
-          <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 px-4 py-4 sm:px-6">
+          <header className="mx-auto flex max-w-[var(--page-width,72rem)] flex-wrap items-center justify-between gap-x-8 px-4 py-4 sm:px-6">
             <a href="#top" className="type-display rounded-sm text-2xl">
               {content.name}
             </a>
@@ -166,7 +166,7 @@ export function OpenSourcePage() {
               ))}
             </nav>
           </header>
-          <div className="mx-auto max-w-6xl px-4 pt-14 pb-64 sm:px-6 lg:pt-20">
+          <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 pt-14 pb-64 sm:px-6 lg:pt-20">
             <h1 className="type-display max-w-[14ch] text-6xl">{content.headline}</h1>
             <p className="mt-6 max-w-[50ch] text-lg">{content.line}</p>
             <div className="mt-8 flex w-fit max-w-full items-center gap-2 rounded-lg bg-foreground py-1.5 pr-1.5 pl-4 text-background">
@@ -182,7 +182,7 @@ export function OpenSourcePage() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 pb-20 sm:px-6">
           <section aria-label="Try it" className="-mt-48">
             <LiveProof />
           </section>
@@ -219,7 +219,9 @@ export function OpenSourcePage() {
         </div>
       </main>
       <footer className="border-t">
-        <p className="mx-auto max-w-6xl px-4 py-8 text-muted-foreground text-sm sm:px-6">{content.footer}</p>
+        <p className="mx-auto max-w-[var(--page-width,72rem)] px-4 py-8 text-muted-foreground text-sm sm:px-6">
+          {content.footer}
+        </p>
       </footer>
     </div>
   )

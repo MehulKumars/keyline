@@ -110,11 +110,11 @@ export function BookingPage({ onBook }: BookingPageProps) {
         }
       />
       <main>
-        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-5 px-4 pt-8 pb-8 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:pt-12">
+        <div className="mx-auto grid max-w-[var(--page-width,72rem)] gap-x-12 gap-y-5 px-4 pt-8 pb-8 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:pt-12">
           <h1 className="type-display text-balance text-6xl">{content.title}</h1>
           <p className="max-w-[48ch] text-lg text-muted-foreground">{content.line}</p>
         </div>
-        <div className="mx-auto max-w-6xl sm:px-6">
+        <div className="mx-auto max-w-[var(--page-width,72rem)] sm:px-6">
           <div className="aspect-[4/3] overflow-hidden sm:aspect-[30/13] sm:rounded-xl">
             <DarkroomBench />
           </div>
@@ -123,7 +123,7 @@ export function BookingPage({ onBook }: BookingPageProps) {
         <section
           id="book"
           aria-label="Book"
-          className="mx-auto grid max-w-6xl scroll-mt-8 items-start gap-x-14 gap-y-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]"
+          className="mx-auto grid max-w-[var(--page-width,72rem)] scroll-mt-8 items-start gap-x-14 gap-y-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]"
         >
           <div className="grid gap-8">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -187,7 +187,7 @@ export function BookingPage({ onBook }: BookingPageProps) {
         </section>
 
         <section id="room" className="scroll-mt-8 bg-sunken py-16 md:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 sm:px-6">
             <h2 className="type-display mb-8 max-w-[16ch] text-balance text-4xl">{content.room.title}</h2>
             <dl className="grid gap-x-14 gap-y-7 md:grid-cols-6">
               {content.room.rows.map(([name, text], i) => (

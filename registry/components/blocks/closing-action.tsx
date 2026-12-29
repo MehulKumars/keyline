@@ -24,7 +24,7 @@ export function ClosingAction({ title, action, after, doubts = [], className }: 
     <section data-slot="closing-action" className={cn('w-full bg-sunken', className)}>
       <div
         className={cn(
-          'mx-auto grid w-full max-w-6xl gap-x-16 gap-y-14 px-4 py-20 sm:px-6 sm:py-28',
+          'mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-16 gap-y-14 px-4 py-20 sm:px-6 sm:py-28',
           doubts.length > 0 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]',
         )}
       >

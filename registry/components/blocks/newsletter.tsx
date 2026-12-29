@@ -39,7 +39,10 @@ export function Newsletter({
   const [sent, setSent] = useState('')
 
   return (
-    <section data-slot="newsletter" className={cn('mx-auto w-full max-w-6xl px-4 py-16 sm:px-6', className)}>
+    <section
+      data-slot="newsletter"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-16 sm:px-6', className)}
+    >
       <div className="grid gap-x-16 gap-y-8 border-y py-12 md:py-14 lg:grid-cols-2">
         <div>
           <h2 className={primary ? 'type-display text-5xl' : 'font-semibold text-2xl'}>{title}</h2>

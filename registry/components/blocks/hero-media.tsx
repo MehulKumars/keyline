@@ -62,7 +62,7 @@ export function HeroMedia({
       <div aria-hidden className={cn('pointer-events-none absolute -z-10', CALM[calm].scrim)} />
       <div
         className={cn(
-          'mx-auto flex w-full max-w-6xl px-4 pt-[55vw] pb-10 sm:px-6 sm:py-16 md:py-20',
+          'mx-auto flex w-full max-w-[var(--page-width,72rem)] px-4 pt-[55vw] pb-10 sm:px-6 sm:py-16 md:py-20',
           CALM[calm].text,
         )}
       >

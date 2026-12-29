@@ -23,7 +23,7 @@ export function SiteFooter({ closing, links, note, className }: SiteFooterProps)
     <footer data-slot="site-footer" className={cn('w-full border-t', className)}>
       <div
         className={cn(
-          'mx-auto grid w-full max-w-6xl gap-x-16 px-4 sm:px-6',
+          'mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-16 px-4 sm:px-6',
           closing
             ? 'gap-y-14 pt-14 pb-8 sm:pt-20 md:grid-cols-[minmax(0,1fr)_auto]'
             : // Nothing large to say: the note and the links share one line, like a colophon.

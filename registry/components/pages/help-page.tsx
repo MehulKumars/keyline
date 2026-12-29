@@ -95,7 +95,7 @@ export function HelpPage({ search = '' }: { search?: string }) {
         homeLabel={`${content.name}, front page`}
         links={content.links}
       />
-      <main className="mx-auto w-full max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:pt-20">
+      <main className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 pt-12 pb-24 sm:px-6 sm:pt-20">
         {/* biome-ignore lint/a11y/useSemanticElements: the search element is still unknown to test browsers */}
         <form role="search" onSubmit={(e) => e.preventDefault()}>
           <h1 className="type-display text-4xl sm:text-5xl">

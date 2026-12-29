@@ -58,7 +58,7 @@ Pick the theme from where the product is used, not from taste. `catalog.json` li
 - Space says what belongs together: small inside a group, at least twice that between groups. Sections on a marketing page get `py-20` to `py-32`, and not all the same.
 - Spacing comes from the scale. No `mt-[13px]`.
 - Do phone (360px) and desktop together. Nothing may scroll sideways. Touch targets are at least 44px (`hit-area` helps).
-- Max content width: `max-w-6xl` for sites, full width with a sidebar for tools.
+- Max content width: 72rem for sites, full width with a sidebar for tools. Set `--page-width` to change it for all sections at once.
 
 ## Elevation & Depth
 

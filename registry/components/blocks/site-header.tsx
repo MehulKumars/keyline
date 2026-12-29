@@ -73,7 +73,7 @@ export function SiteHeader({
           className,
         )}
       >
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+        <div className="mx-auto flex h-16 w-full max-w-[var(--page-width,72rem)] items-center gap-2 px-4 sm:gap-3 sm:px-6">
           <AppLink
             href={home}
             aria-label={homeLabel}
