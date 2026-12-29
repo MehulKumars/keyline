@@ -2,7 +2,7 @@
 
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { Dialog } from '@base-ui/react/dialog'
-import { MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { ArrowLeftIcon, CaretRightIcon, CheckIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 
@@ -14,7 +14,20 @@ export interface CommandEntry {
   shortcut?: string
   /** Other words that should find it. */
   keywords?: string[]
+  /** What it is about, in quiet text beside the label, such as the project of a task. */
+  hint?: string
+  /** The choice that holds now, on a page with choices. */
+  checked?: boolean
   onSelect?: () => void
+  /** Choosing it goes one level down, to a list of its own: "Assign to" and then the people. */
+  page?: CommandPage
+}
+
+export interface CommandPage {
+  groups: CommandSection[]
+  /** The question this list answers: "Assign to". */
+  placeholder?: string
+  empty?: ReactNode
 }
 
 export interface CommandSection {
@@ -27,30 +40,56 @@ export interface CommandProps {
   placeholder?: string
   /** Shown when nothing matches. Say what else to try. */
   empty?: ReactNode
+  /** Above the search box: what the commands act on, such as "3 invoices". */
+  context?: ReactNode
+  /** Opens on this list. Back from here leads to the main one. */
+  startAt?: CommandPage
   className?: string
   /** Called after an item runs. */
   onRun?: (item: CommandEntry) => void
+  /** Called with every letter, to look things up elsewhere. */
+  onQueryChange?: (query: string) => void
 }
 
 const matches = (item: CommandEntry, query: string) => {
-  const text = [item.label, ...(item.keywords ?? [])].join(' ').toLocaleLowerCase()
+  const text = [item.label, item.hint ?? '', ...(item.keywords ?? [])].join(' ').toLocaleLowerCase()
   return query
     .toLocaleLowerCase()
     .split(/\s+/)
     .every((word) => text.includes(word))
 }
 
-/** A search box over a list of actions. Type, arrow to one, press Enter. */
+/** A search box over a list of actions. Type, arrow to one, press Enter. Backspace leaves a page. */
 export function Command({
-  groups,
-  placeholder = 'Type a command or search',
-  empty = 'Nothing matches. Try a shorter word.',
+  groups: main,
+  placeholder: question = 'Type a command or search',
+  empty: nothing = 'Nothing matches. Try a shorter word.',
+  context,
+  startAt,
   className,
   onRun,
+  onQueryChange,
 }: CommandProps) {
-  const [query, setQuery] = useState('')
+  const [query, setText] = useState('')
+  const [pages, setPages] = useState<CommandPage[]>(startAt ? [startAt] : [])
+  const page = pages.at(-1)
+  const groups = page?.groups ?? main
+  const placeholder = page?.placeholder ?? question
+  const empty = page?.empty ?? nothing
+  const setQuery = (next: string) => {
+    setText(next)
+    onQueryChange?.(next)
+  }
+  const [moved, setMoved] = useState(false)
+  const turnTo = (next: CommandPage[]) => {
+    setMoved(true)
+    setPages(next)
+    setQuery('')
+  }
+  const back = () => turnTo(pages.slice(0, -1))
   return (
     <Autocomplete.Root
+      key={pages.length}
       inline
       open
       items={groups}
@@ -70,9 +109,32 @@ export function Command({
           className,
         )}
       >
+        {context && (
+          <div data-slot="command-context" className="truncate px-4 pt-3 text-muted-foreground text-sm">
+            {context}
+          </div>
+        )}
         <div className="flex items-center gap-2.5 border-b px-4">
-          <MagnifyingGlassIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          {page ? (
+            <button
+              type="button"
+              aria-label="Back"
+              onClick={back}
+              className="hit-area -mx-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <ArrowLeftIcon className="size-4" />
+            </button>
+          ) : (
+            <MagnifyingGlassIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          )}
           <Autocomplete.Input
+            // A new page is a new box, and the person goes on typing in it.
+            autoFocus={moved}
+            onKeyDown={(event) => {
+              if (!page || query || event.key !== 'Backspace') return
+              event.preventDefault()
+              back()
+            }}
             aria-label={placeholder}
             placeholder={placeholder}
             className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
@@ -93,6 +155,7 @@ export function Command({
                     key={item.value}
                     value={item}
                     onClick={() => {
+                      if (item.page) return turnTo([...pages, item.page])
                       setQuery('')
                       item.onSelect?.()
                       onRun?.(item)
@@ -100,10 +163,20 @@ export function Command({
                     className="flex min-h-control-md cursor-default select-none items-center gap-2.5 rounded-inner-1.5 px-2.5 py-1 text-sm data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground"
                   >
                     {item.icon}
-                    <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {item.label}
+                      {item.hint && <span className="ml-2 text-muted-foreground">{item.hint}</span>}
+                    </span>
+                    {item.checked && (
+                      <>
+                        <span className="sr-only">, now</span>
+                        <CheckIcon aria-hidden weight="bold" />
+                      </>
+                    )}
                     {item.shortcut && (
                       <span className="text-muted-foreground text-xs tabular-nums">{item.shortcut}</span>
                     )}
+                    {item.page && <CaretRightIcon aria-hidden weight="bold" className="size-3!" />}
                   </Autocomplete.Item>
                 )}
               </Autocomplete.Collection>

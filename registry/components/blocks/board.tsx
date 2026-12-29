@@ -28,6 +28,7 @@ import { spring } from '@/lib/motion'
 export interface BoardColumn {
   id: string
   title: string
+  icon?: ReactNode
   /** The most cards that should be here at once. Going over is shown, not prevented. */
   limit?: number
 }
@@ -47,6 +48,10 @@ export interface BoardProps<T extends BoardCard> {
   onMove: (id: string, column: string, index: number) => void
   renderCard: (card: T) => ReactNode
   onAdd?: (column: string) => void
+  /** A click on a card, or Enter while it has the focus. */
+  onOpen?: (card: T) => void
+  /** Takes the place of the card's own menu. `false` when a context menu around the board does it. */
+  renderMenu?: false | ((card: T) => ReactNode)
   label: string
   className?: string
 }
@@ -87,6 +92,8 @@ export function Board<T extends BoardCard>({
   onMove,
   renderCard,
   onAdd,
+  onOpen,
+  renderMenu,
   label,
   className,
 }: BoardProps<T>) {
@@ -190,7 +197,9 @@ export function Board<T extends BoardCard>({
     setDrag(null)
   }
 
-  const up = () => {
+  const up = (card: T) => {
+    // A press that went nowhere is a click. `start` is only set when it did not begin on a button.
+    if (!drag && start.current?.id === card.id) onOpen?.(card)
     if (drag) {
       onMove(drag.id, drag.over.column, drag.over.index)
       setSaid(`Moved to ${name(drag.over.column)}, position ${drag.over.index + 1}.`)
@@ -205,7 +214,10 @@ export function Board<T extends BoardCard>({
     const index = here.findIndex((c) => c.id === card.id)
     const step = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[event.key]
 
-    if (event.key === ' ' || (event.key === 'Enter' && held)) {
+    if (event.key === 'Enter' && !held && onOpen) {
+      event.preventDefault()
+      onOpen(card)
+    } else if (event.key === ' ' || (event.key === 'Enter' && held)) {
       event.preventDefault()
       if (held) {
         setHeld(null)
@@ -284,7 +296,8 @@ export function Board<T extends BoardCard>({
               data-column={column.id}
               className="flex max-h-full w-[78%] min-w-60 max-w-80 shrink-0 snap-start flex-col rounded-xl bg-sunken [--outer-radius:var(--radius-xl)] sm:w-auto sm:flex-1"
             >
-              <header className="flex h-11 shrink-0 items-center gap-2 px-3 text-sm">
+              <header className="flex h-11 shrink-0 items-center gap-2 px-3 text-sm [&>svg]:size-4 [&>svg]:shrink-0">
+                {column.icon}
                 <h3 className="truncate font-semibold">{column.title}</h3>
                 <span
                   className={cn(
@@ -322,7 +335,7 @@ export function Board<T extends BoardCard>({
                       onBlur={() => !focusNext.current && held?.id === card.id && setHeld(null)}
                       onPointerDown={(event) => down(event, card.id)}
                       onPointerMove={move}
-                      onPointerUp={up}
+                      onPointerUp={() => up(card)}
                       onPointerCancel={stop}
                       onContextMenu={(event) => start.current && event.preventDefault()}
                       className={cn(
@@ -333,38 +346,41 @@ export function Board<T extends BoardCard>({
                       )}
                     >
                       {renderCard(card)}
-                      <DropdownMenu>
-                        <DropdownMenuTrigger
-                          render={
-                            <Button
-                              variant="ghost"
-                              size="icon-sm"
-                              aria-label={`Move ${card.title}`}
-                              className="absolute top-1.5 right-1.5 bg-card text-muted-foreground opacity-0 focus-visible:opacity-100 group-hover/card:opacity-100 group-focus-within/card:opacity-100 data-popup-open:opacity-100 pointer-coarse:opacity-100"
-                            />
-                          }
-                        >
-                          <DotsThreeIcon weight="bold" />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuGroup>
-                            <DropdownMenuLabel>Move to</DropdownMenuLabel>
-                            {columns
-                              .filter((c) => c.id !== card.column)
-                              .map((c) => (
-                                <DropdownMenuItem
-                                  key={c.id}
-                                  onClick={() => {
-                                    onMove(card.id, c.id, 0)
-                                    setSaid(`${card.title} moved to ${c.title}.`)
-                                  }}
-                                >
-                                  {c.title}
-                                </DropdownMenuItem>
-                              ))}
-                          </DropdownMenuGroup>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      {renderMenu && renderMenu(card)}
+                      {renderMenu === undefined && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger
+                            render={
+                              <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                aria-label={`Move ${card.title}`}
+                                className="absolute top-1.5 right-1.5 bg-card text-muted-foreground opacity-0 focus-visible:opacity-100 group-hover/card:opacity-100 group-focus-within/card:opacity-100 data-popup-open:opacity-100 pointer-coarse:opacity-100"
+                              />
+                            }
+                          >
+                            <DotsThreeIcon weight="bold" />
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuGroup>
+                              <DropdownMenuLabel>Move to</DropdownMenuLabel>
+                              {columns
+                                .filter((c) => c.id !== card.column)
+                                .map((c) => (
+                                  <DropdownMenuItem
+                                    key={c.id}
+                                    onClick={() => {
+                                      onMove(card.id, c.id, 0)
+                                      setSaid(`${card.title} moved to ${c.title}.`)
+                                    }}
+                                  >
+                                    {c.title}
+                                  </DropdownMenuItem>
+                                ))}
+                            </DropdownMenuGroup>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
                     </motion.li>
                   </Fragment>
                 ))}

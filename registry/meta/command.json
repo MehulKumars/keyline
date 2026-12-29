@@ -3,13 +3,16 @@
   "title": "Command",
   "kind": "ui",
   "group": "Navigation",
-  "summary": "A search box over actions, inline or as a Ctrl K palette.",
+  "summary": "A search box over actions, inline or as a Ctrl K palette. An action can open a list of its own.",
   "useWhen": ["Apps with many actions or places, for people who use the keyboard"],
   "avoidWhen": [
     "Picking a form value: use Combobox",
     "A handful of actions: use Dropdown menu",
     "The only way to reach something: also show it in the interface"
   ],
-  "rules": ["One CommandDialog per app"],
+  "rules": [
+    "One CommandDialog per app",
+    "Say in context what the commands act on when something is selected"
+  ],
   "keywords": ["command palette", "search", "cmdk", "shortcut"]
 }

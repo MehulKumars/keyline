@@ -1,5 +1,16 @@
-import { ChartBarIcon, GearIcon, ReceiptIcon, TrayIcon, UsersIcon } from '@phosphor-icons/react'
+import {
+  BookOpenIcon,
+  ChartBarIcon,
+  GearIcon,
+  MapTrifoldIcon,
+  PlusIcon,
+  ReceiptIcon,
+  StarIcon,
+  TrayIcon,
+  UsersIcon,
+} from '@phosphor-icons/react'
 import { useState } from 'react'
+import { Button } from '@/components/ui/button'
 import {
   Sidebar,
   SidebarContent,
@@ -8,6 +19,7 @@ import {
   SidebarHeader,
   SidebarItem,
   SidebarProvider,
+  SidebarSub,
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar'
@@ -64,6 +76,57 @@ export function AppShell() {
         <h2 className="font-semibold text-lg">{page}</h2>
         <p className="text-muted-foreground text-sm">Ctrl B hides the sidebar.</p>
       </div>
+    </SidebarProvider>
+  )
+}
+
+/** Groups that fold, rows with their own pages, and buttons that come when a row is pointed at. */
+export function WithTeams() {
+  const [page, setPage] = useState('Walks, maps')
+  const row = (team: string, name: string, icon: React.ReactNode, count?: number) => (
+    <SidebarItem
+      icon={icon}
+      count={count}
+      active={page === `${team}, ${name}`}
+      href={`#${name.toLowerCase()}`}
+      onClick={() => setPage(`${team}, ${name}`)}
+    >
+      {name[0]?.toUpperCase() + name.slice(1)}
+    </SidebarItem>
+  )
+  return (
+    <SidebarProvider className="panel min-h-0 overflow-hidden" storageKey="demo-sidebar-teams">
+      <Sidebar className="md:h-[30rem]" label="Guide book">
+        <SidebarHeader>
+          <span className="flex-1 truncate px-2.5 font-semibold text-sm">Uplands Guide, 9th edition</span>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup label="Kept at hand" collapsible>
+            {row('Kept', 'Bridge at Farndale', <StarIcon />)}
+          </SidebarGroup>
+          <SidebarGroup
+            label="Chapters"
+            collapsible
+            action={
+              <Button variant="ghost" size="icon-sm" aria-label="New chapter">
+                <PlusIcon />
+              </Button>
+            }
+          >
+            <SidebarSub label="Walks" icon={<MapTrifoldIcon />}>
+              {row('Walks', 'maps', <MapTrifoldIcon />, 12)}
+              {row('Walks', 'text', <BookOpenIcon />, 3)}
+            </SidebarSub>
+            <SidebarSub label="Places to sleep" icon={<UsersIcon />} defaultOpen={false}>
+              {row('Sleep', 'text', <BookOpenIcon />, 8)}
+            </SidebarSub>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <main className="flex min-w-0 flex-1 flex-col p-4">
+        <SidebarTrigger className="md:hidden" />
+        <h2 className="p-2 font-semibold">{page}</h2>
+      </main>
     </SidebarProvider>
   )
 }

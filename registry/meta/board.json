@@ -12,7 +12,8 @@
   ],
   "rules": [
     "Keep the result of onMove in your state with moveCard",
-    "Set a limit only where the team agreed on one"
+    "Set a limit only where the team agreed on one",
+    "Pass onOpen when a card has a page of its own. Then a click and Enter open it"
   ],
   "keywords": ["kanban", "drag and drop", "columns", "trello", "stages", "pipeline"],
   "looks": {
