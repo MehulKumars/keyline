@@ -147,7 +147,7 @@ export function Insights() {
                   <StatusIcon status={i.status} />
                   <AppLink
                     href={`/issue/${i.id}`}
-                    className="min-w-0 flex-1 truncate underline-offset-4 hover:underline"
+                    className="min-w-0 flex-1 truncate underline-offset-4 hover:underline pointer-coarse:py-2"
                   >
                     {i.title}
                   </AppLink>

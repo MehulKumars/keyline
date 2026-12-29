@@ -28,7 +28,7 @@ export function Tile({ name, children, className, bodyClassName, replay }: TileP
       <div className="mb-3 flex h-8 shrink-0 items-center gap-1 text-muted-foreground text-sm">
         <Link
           to={`/parts/${name}`}
-          className="mr-auto rounded-sm underline-offset-4 hover:text-foreground hover:underline"
+          className="hit-area mr-auto rounded-sm underline-offset-4 hover:text-foreground hover:underline"
         >
           {title}
         </Link>

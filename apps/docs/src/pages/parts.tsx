@@ -122,7 +122,7 @@ function useReading() {
 }
 
 const jump =
-  'text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground'
+  'pointer-coarse:py-1.5 text-muted-foreground underline decoration-border-strong underline-offset-4 hover:text-foreground'
 const count = 'font-normal text-muted-foreground text-xs tabular-nums'
 
 /** Shelves and groups with how many are in each. Marks the one on screen and keeps it in sight. */
