@@ -117,10 +117,18 @@ export function PortfolioPage() {
       <PersonIntro {...intro} />
       <ProjectIndex title="Work" projects={projects} className="mt-28 lg:mt-40" />
       {writing.length > 0 && (
-        <ArticleList title="Writing" posts={writing} className="mt-28 max-w-6xl lg:mt-36" />
+        <ArticleList
+          title="Writing"
+          posts={writing}
+          className="mt-28 max-w-[var(--page-width,72rem)] lg:mt-36"
+        />
       )}
       {experience.length > 0 && (
-        <ExperienceList title="Before this" items={experience} className="mx-auto mt-24 max-w-6xl" />
+        <ExperienceList
+          title="Before this"
+          items={experience}
+          className="mx-auto mt-24 max-w-[var(--page-width,72rem)]"
+        />
       )}
       <ContactPanel {...contact} className="mt-28" />
     </main>

@@ -86,6 +86,8 @@
 @utility type-display {
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
+  /* Only for faces that can be drawn wider or narrower. Others take no notice. */
+  font-stretch: var(--font-stretch-display, normal);
   /* A word that is wider than a phone breaks instead of making the page scroll sideways. */
   overflow-wrap: break-word;
 }

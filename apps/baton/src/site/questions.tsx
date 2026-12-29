@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs'
 import { Baton, StatusIcon, Trail } from '../app/bits'
 import { burn, progress } from '../data/select'
 import { CYCLE_NOW, cycleDates, firstName, holder, isOpen, person, useData } from '../data/store'
-import { clock, DAY, spanWords } from '../data/time'
+import { clock, spanWords } from '../data/time'
 
 /** Everything drawn here comes from the same sample work as the app, through the same parts. */
 export function FourQuestions() {

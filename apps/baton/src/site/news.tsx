@@ -2,8 +2,8 @@ import { ChangelogEntry } from '@/components/blocks/changelog-entry'
 
 export function News() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 pt-14 pb-24 sm:px-6 sm:pt-20">
-      <h1 className="type-display wide pb-12 text-4xl sm:text-5xl">What is new</h1>
+    <div className="mx-auto w-full max-w-5xl px-4 pt-14 pb-24 sm:px-6 sm:pt-20">
+      <h1 className="type-display pb-12 text-4xl sm:text-5xl">What is new</h1>
       <ChangelogEntry
         version="1.0"
         date="29 December 2026"
@@ -11,7 +11,7 @@ export function News() {
         title="The first version"
         changes={[
           {
-            kind: 'New',
+            kind: 'added',
             items: [
               'Lists and boards with filters, saved views, and a panel beside the list',
               'The trail: every pair of hands an issue went through, and for how long',

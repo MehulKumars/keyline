@@ -114,7 +114,7 @@ function FortyTools() {
 
 function Programme() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6 sm:pb-32">
+    <section className="mx-auto w-full max-w-[var(--page-width,72rem)] px-4 pt-10 pb-24 sm:px-6 sm:pb-32">
       <h2 className="sr-only">Programme</h2>
       <div className="grid gap-x-16 gap-y-16 md:grid-cols-2">
         {content.days.map((d) => (

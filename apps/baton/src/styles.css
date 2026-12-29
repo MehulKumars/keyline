@@ -36,9 +36,9 @@
   --chart-2: color-mix(in oklab, var(--foreground) 34%, var(--background));
 }
 
-/* The same typeface, drawn wider. Headlines and the wordmark, like a number on a running vest. */
-@utility wide {
-  font-stretch: 118%;
+/* A wide site: the product in the first screen needs the room. The app does not use this. */
+:root {
+  --page-width: 80rem;
 }
 
 /* Time in which nobody had it. */

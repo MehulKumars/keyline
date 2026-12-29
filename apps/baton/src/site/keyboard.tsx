@@ -52,7 +52,7 @@ export function Keyboard() {
   return (
     <div ref={box} className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div>
-        <h2 className="type-display wide text-3xl sm:text-4xl">Your hands stay on the keys</h2>
+        <h2 className="type-display text-3xl sm:text-4xl">Your hands stay on the keys</h2>
         <p className="max-w-prose pt-4 text-lg text-muted-foreground">
           One letter for each thing you do forty times a day. Press a dark key, here or on your own keyboard.
         </p>

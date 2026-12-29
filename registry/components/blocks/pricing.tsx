@@ -125,7 +125,7 @@ export function Pricing({
       <section
         data-slot="pricing"
         className={cn(
-          'mx-auto grid w-full max-w-6xl gap-x-20 gap-y-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2',
+          'mx-auto grid w-full max-w-[var(--page-width,72rem)] gap-x-20 gap-y-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2',
           className,
         )}
       >
@@ -155,7 +155,7 @@ export function Pricing({
   return (
     <section
       data-slot="pricing"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-24', className)}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         {head}

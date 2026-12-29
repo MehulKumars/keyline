@@ -12,11 +12,14 @@ export interface Leg {
 /** The trail of one issue, large. The bars are as long as the time they stand for. */
 export function Relay({
   legs,
+  of,
   open,
   draw,
   className,
 }: {
   legs: Leg[]
+  /** Days in the whole width. Left out, the legs fill it. */
+  of?: number
   open?: boolean
   draw?: boolean
   className?: string
@@ -24,7 +27,10 @@ export function Relay({
   const total = legs.reduce((n, leg) => n + leg.days, 0)
   let before = 0
   return (
-    <ol className={cn('flex max-sm:flex-col max-sm:gap-4 sm:gap-1', className)}>
+    <ol
+      className={cn('flex max-sm:w-full! max-sm:flex-col max-sm:gap-4 sm:gap-1', className)}
+      style={{ width: of ? `${Math.min(100, (total / of) * 100)}%` : undefined }}
+    >
       {legs.map((leg, i) => {
         const color = person(leg.who)?.color
         const start = before / total

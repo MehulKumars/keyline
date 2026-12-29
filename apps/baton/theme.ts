@@ -38,5 +38,12 @@ export const siteSpec: ThemeSpec = {
   radius: 8,
   control: 42,
   unit: 4.25,
-  type: { ...spec.type, base: 17, ratio: 1.3, displayWeight: 620, displayTracking: -0.034 },
+  type: {
+    ...spec.type,
+    base: 17,
+    ratio: 1.3,
+    displayWeight: 620,
+    displayStretch: 118,
+    displayTracking: -0.034,
+  },
 }

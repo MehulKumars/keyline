@@ -8,14 +8,14 @@ import { FourQuestions } from './questions'
 import { Relay } from './relay'
 import { OpenApp } from './site-frame'
 
-const wrap = 'mx-auto w-full max-w-7xl px-4 sm:px-6'
+const wrap = 'mx-auto w-full max-w-[var(--page-width)] px-4 sm:px-6'
 
 export function Home() {
   return (
     <>
       <section className={`${wrap} pt-10 sm:pt-16`}>
         <div className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-          <h1 className="type-display wide text-4xl leading-none sm:text-6xl xl:text-7xl">
+          <h1 className="type-display text-4xl leading-none sm:text-6xl xl:text-7xl">
             Every issue is in somebody’s hands
           </h1>
           <div className="grid gap-5">
@@ -43,8 +43,8 @@ export function Home() {
         <LiveApp />
       </section>
 
-      <section id="passing" className={`${wrap} scroll-mt-20 pt-24 sm:pt-36`}>
-        <h2 className="type-display wide max-w-4xl text-3xl sm:text-5xl">
+      <section id="passing" className={`${wrap} scroll-mt-20 pt-24 sm:pt-32`}>
+        <h2 className="type-display max-w-5xl text-3xl sm:text-5xl">
           Work does not get stuck. It gets put down.
         </h2>
         <p className="max-w-prose pt-5 pb-10 text-lg text-muted-foreground">
@@ -54,18 +54,18 @@ export function Home() {
         <PassIt />
       </section>
 
-      <section aria-labelledby="questions" className={`${wrap} pt-24 sm:pt-36`}>
-        <h2 id="questions" className="type-display wide max-w-4xl pb-10 text-3xl sm:text-5xl">
+      <section aria-labelledby="questions" className={`${wrap} pt-24 sm:pt-32`}>
+        <h2 id="questions" className="type-display max-w-5xl pb-10 text-3xl sm:text-5xl">
           Four questions you no longer need a meeting for
         </h2>
         <FourQuestions />
       </section>
 
-      <section id="keyboard" className={`${wrap} scroll-mt-20 pt-24 sm:pt-36`}>
+      <section id="keyboard" className={`${wrap} scroll-mt-20 pt-24 sm:pt-32`}>
         <Keyboard />
       </section>
 
-      <section className={`${wrap} pt-24 sm:pt-36`}>
+      <div className="pt-12 sm:pt-16">
         <FeatureIndex
           title="What is in it"
           intro="All of this works in the app now. Nothing on this list is a plan."
@@ -151,10 +151,9 @@ export function Home() {
             },
           ]}
         />
-      </section>
+      </div>
 
       <ClosingAction
-        className="mt-24 sm:mt-36"
         title="See who has it"
         action={<OpenApp size="lg" />}
         after="It opens with the work of a sample team. What you change stays in your browser."

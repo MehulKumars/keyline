@@ -55,7 +55,7 @@ export function AnnouncementBar({ children, link, remember, className }: Announc
         // biome-ignore lint/security/noDangerouslySetInnerHtml: our own text, and the name goes through JSON
         <script dangerouslySetInnerHTML={{ __html: hideClosed(remember) }} />
       )}
-      <div className="mx-auto flex w-full max-w-6xl items-start gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[var(--page-width,72rem)] items-start gap-3 px-4 sm:px-6">
         <p className="min-w-0 flex-1 py-2.5">
           {children}
           {link && (

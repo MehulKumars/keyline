@@ -25,13 +25,12 @@ export function Frame({ page, children }: { page: 'home' | 'prices' | 'news'; ch
       </AnnouncementBar>
       <SiteHeader
         sticky
-        className="[&>div]:max-w-7xl"
         home={at('')}
         homeLabel="Baton, start page"
         logo={
           <span className="flex items-center gap-2.5">
             <Mark className="size-7" />
-            <span className="wide font-semibold text-lg tracking-tight">Baton</span>
+            <span className="font-semibold text-lg tracking-tight [font-stretch:118%]">Baton</span>
           </span>
         }
         links={[
@@ -54,7 +53,6 @@ export function Frame({ page, children }: { page: 'home' | 'prices' | 'news'; ch
       />
       <main>{children}</main>
       <SiteFooter
-        className="[&>div]:max-w-7xl"
         links={[
           { label: 'The app', href: at('app/') },
           { label: 'Prices', href: at('prices/') },

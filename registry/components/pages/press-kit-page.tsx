@@ -112,7 +112,7 @@ export function PressKitPage() {
   const { contact } = content
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 pb-16 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 pt-16 pb-12 lg:pt-24">
           <div>
             <h1 className="type-display text-5xl">{content.title}</h1>

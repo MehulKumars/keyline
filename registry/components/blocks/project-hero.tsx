@@ -24,7 +24,11 @@ export function ProjectHero({
   ...props
 }: ProjectHeroProps) {
   return (
-    <header data-slot="project-hero" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
+    <header
+      data-slot="project-hero"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)]', className)}
+      {...props}
+    >
       <div className="image-edge aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[2/1]">{media}</div>
       <div className="mt-8 grid gap-x-12 gap-y-6 lg:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <h1 className="wrap-break-word type-display text-5xl">{title}</h1>

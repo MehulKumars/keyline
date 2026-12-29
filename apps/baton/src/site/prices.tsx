@@ -12,7 +12,7 @@ export function Prices() {
     />
   )
   return (
-    <div className="mx-auto grid w-full max-w-7xl gap-24 px-4 pt-14 pb-24 sm:px-6 sm:pt-20">
+    <div className="grid gap-6 pt-6 pb-24 sm:pt-10">
       <Pricing
         title="Free until you are eleven"
         intro="These prices are a sample, like the rest of Baton. The app itself costs nothing."

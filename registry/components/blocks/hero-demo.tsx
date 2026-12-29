@@ -18,7 +18,7 @@ export function HeroDemo({ title, children, detail, action, className }: HeroDem
     <section
       data-slot="hero-demo"
       className={cn(
-        'mx-auto flex w-full max-w-6xl flex-col px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-14',
+        'mx-auto flex w-full max-w-[var(--page-width,72rem)] flex-col px-4 pt-6 pb-10 sm:px-6 sm:pt-10 sm:pb-14',
         className,
       )}
     >

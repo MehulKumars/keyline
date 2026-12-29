@@ -22,7 +22,7 @@ export function FeaturePair({ title, main, others, className }: FeaturePairProps
   return (
     <section
       data-slot="feature-pair"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-32', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-32', className)}
     >
       {title && <h2 className="type-display mb-12 max-w-[22ch] text-4xl">{title}</h2>}
       <div className="grid gap-x-14 gap-y-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

@@ -30,7 +30,11 @@ export function PersonIntro({
   ...props
 }: PersonIntroProps) {
   return (
-    <header data-slot="person-intro" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
+    <header
+      data-slot="person-intro"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)]', className)}
+      {...props}
+    >
       <h1 className="wrap-break-word type-display max-w-[19ch] text-6xl">
         {name} {does}
       </h1>

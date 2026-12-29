@@ -17,7 +17,7 @@ export function FeatureIndex({ title, intro, groups, className }: FeatureIndexPr
   return (
     <section
       data-slot="feature-index"
-      className={cn('mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-24', className)}
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)] px-4 py-20 sm:px-6 sm:py-24', className)}
     >
       <h2 className="type-display max-w-[24ch] text-3xl">{title}</h2>
       {intro && <div className="mt-3 max-w-[60ch] text-muted-foreground">{intro}</div>}

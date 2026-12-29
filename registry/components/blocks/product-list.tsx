@@ -69,7 +69,11 @@ export function ProductList({
   const Name = title ? 'h3' : 'h2'
 
   return (
-    <section data-slot="product-list" className={cn('mx-auto w-full max-w-6xl', className)} {...props}>
+    <section
+      data-slot="product-list"
+      className={cn('mx-auto w-full max-w-[var(--page-width,72rem)]', className)}
+      {...props}
+    >
       {title && <h2 className="type-display mb-6 text-4xl">{title}</h2>}
       <FilterBar
         fields={filters}

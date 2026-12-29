@@ -48,7 +48,7 @@ export function CaseSection({
     <section
       data-slot="case-section"
       className={cn(
-        'mx-auto grid w-full max-w-6xl items-start gap-x-14 gap-y-8',
+        'mx-auto grid w-full max-w-[var(--page-width,72rem)] items-start gap-x-14 gap-y-8',
         side === 'right'
           ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
           : 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]',

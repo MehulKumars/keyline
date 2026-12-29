@@ -153,7 +153,7 @@ Never put a card in a card. The second edge says "another object" about somethin
 |---|---|---|
 | Reading text | `max-w-[65ch]` | On longer lines the eye loses its place on the way back |
 | A form | `max-w-sm` to `max-w-md` | A wide box suggests that a long answer is wanted |
-| A website section | `max-w-6xl` | Keeps the parts near enough to be seen together |
+| A website section | `max-w-[var(--page-width,72rem)]` | Keeps the parts near enough to be seen together. Every section reads the same variable, so `--page-width: 80rem` on the body makes the whole site wider |
 | A tool with a sidebar | Full width | Tables and charts gain from every pixel |
 
 Left align by default. Lines that start at the same edge are fast to read. Centre only short and closed things, such as `Empty`, a dialog or a sign-in.
