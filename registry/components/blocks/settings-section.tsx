@@ -135,7 +135,7 @@ export function SettingsRow({
   htmlFor,
   className,
 }: {
-  label: string
+  label: ReactNode
   description?: ReactNode
   children: ReactNode
   /** Id of the control, so the words are clickable too. */

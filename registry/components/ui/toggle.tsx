@@ -12,7 +12,22 @@ export const toggleClass = [
 /** A button that stays pressed: bold, pin, mute. Icon-only ones need an `aria-label`. */
 export function Toggle({
   className,
+  size = 'md',
   ...props
-}: Omit<TogglePrimitive.Props, 'className'> & { className?: string }) {
-  return <TogglePrimitive data-slot="toggle" className={cn(toggleClass, className)} {...props} />
+}: Omit<TogglePrimitive.Props, 'className'> & {
+  className?: string
+  /** `sm` for many of them close together, such as columns to show. */
+  size?: 'sm' | 'md'
+}) {
+  return (
+    <TogglePrimitive
+      data-slot="toggle"
+      className={cn(
+        toggleClass,
+        size === 'sm' && 'h-control-sm min-w-control-sm gap-1.5 rounded-sm px-2 text-xs [&_svg]:size-3.5',
+        className,
+      )}
+      {...props}
+    />
+  )
 }

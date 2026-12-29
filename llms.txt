@@ -10,7 +10,7 @@
 ## Components
 
 - action-bar: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
-- button: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
+- button: Starts an action. Seven variants, eight sizes, and a loading state that keeps its width.
 - button-group: Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.
 - diff-view: Added and removed lines of a text or a file, one under the other, with accept and reject for each change.
 - prompt-input: The box a person writes to an assistant in: grows with the text, takes files, has room for a model or mode picker and turns Send into Stop while the answer is made.

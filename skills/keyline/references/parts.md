@@ -8,8 +8,8 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 **Actions**
 - `action-bar`: Comes up when rows are selected: how many, what can be done with them, and a way out. Escape clears.
   - ActionBar: count, onClear, actions: {id, label, icon, onClick, disabled?}[], total?, onSelectAll?, busy?, position?: 'sticky'|'fixed'
-- `button`: Starts an action. Seven variants, six sizes, and a loading state that keeps its width.
-  - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'sm'|'md'|'lg'|'icon-sm'|'icon'|'icon-lg', loading?
+- `button`: Starts an action. Seven variants, eight sizes, and a loading state that keeps its width.
+  - Button: variant?: 'primary'|'secondary'|'outline'|'ghost'|'soft'|'destructive'|'link', size?: 'xs'|'sm'|'md'|'lg'|'icon-xs'|'icon-sm'|'icon'|'icon-lg', loading?
 - `button-group`: Buttons joined into one shape: a main action with a menu beside it, back and forward, smaller and larger.
   - ButtonGroup: label, orientation?: 'horizontal'|'vertical'
 
@@ -174,6 +174,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - TagInput: value?: string[], defaultValue?: string[], onValueChange?, check?, max?, name?, aria-label?, placeholder?, disabled?
 - `textarea`: Several lines of text in a box that grows as you type.
 - `toggle`: A button that stays pressed.
+  - Toggle: size?: 'sm'|'md'
 - `toggle-group`: A segmented control for two to five views or ranges of the same content. Whole panels: Tabs.
   - ToggleGroupItem: value
 
