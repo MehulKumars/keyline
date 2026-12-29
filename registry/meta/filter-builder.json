@@ -1,0 +1,18 @@
+{
+  "name": "filter-builder",
+  "title": "Filter builder",
+  "kind": "block",
+  "group": "App",
+  "summary": "Conditions as sentences that can be changed in place: \"State is any of Lent out, Being repaired\". With a function that applies them.",
+  "useWhen": ["Four or more fields to filter by", "People save the result as a view"],
+  "avoidWhen": [
+    "A search box and two or three fixed menus: use Filter bar",
+    "One field with few values: use Toggle group"
+  ],
+  "rules": [
+    "Show the number of results next to it",
+    "Say what to do when nothing fits",
+    "Keep the rules in the address or a saved view, so a link shows the same list"
+  ],
+  "keywords": ["query builder", "conditions", "is not", "chips", "saved views", "advanced filter"]
+}
