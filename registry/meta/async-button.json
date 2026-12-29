@@ -1,0 +1,22 @@
+{
+  "name": "async-button",
+  "title": "Async button",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "A button for work that takes time. It waits, then says in its own place that it worked or that it did not, and never changes its width.",
+  "useWhen": [
+    "Saving, sending or publishing something that takes from half a second to ten",
+    "The answer should be where the person is looking"
+  ],
+  "avoidWhen": [
+    "Work that is instant: use Button",
+    "Work of minutes: use Progress or Upload queue",
+    "Deleting: use Hold button or Timed undo"
+  ],
+  "rules": [
+    "Use the same verb in all states: Publish, Publishing, Published",
+    "Say near the button what went wrong, with onFail",
+    "Return the promise, or it cannot know when the work is done"
+  ],
+  "keywords": ["loading button", "submit", "save", "promise", "success state"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "kind": "motion",
+  "group": "State changes",
+  "summary": "A row of tools that grow under the pointer, so small pictures can be told apart. Arrow keys move inside it.",
+  "useWhen": [
+    "Five to nine tools that are used again and again: drawing, maps, media",
+    "A playful home screen or portfolio"
+  ],
+  "avoidWhen": [
+    "The main navigation of a site: use Site header",
+    "More than about ten items: use Command",
+    "Phones, where nothing hovers"
+  ],
+  "rules": [
+    "Every item needs a label",
+    "Icons that are clearly different from each other",
+    "Leave room above it for the names"
+  ],
+  "keywords": ["macos dock", "magnify", "toolbar", "icons", "tools"]
+}

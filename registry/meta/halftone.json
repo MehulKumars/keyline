@@ -1,0 +1,18 @@
+{
+  "name": "halftone",
+  "title": "Halftone",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "A printed tone made of dots you can see. It stands still and swells a little under the pointer.",
+  "useWhen": [
+    "Music, magazines, events, comics, screen print",
+    "A surface that would otherwise be one flat colour"
+  ],
+  "avoidWhen": ["Under body text without calm", "Behind tables and forms", "Next to another pattern"],
+  "rules": [
+    "The parent needs relative and isolate",
+    "Coarse dots on large areas, fine ones on small areas",
+    "One per page"
+  ],
+  "keywords": ["dots", "print", "pattern", "hero background", "pop art", "interactive"]
+}

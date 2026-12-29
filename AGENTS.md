@@ -84,13 +84,14 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 ### Motion
 
 - Lists: `expand-card`, `layout-switch`, `presence-list`, `reorder-list`, `stack-cards`
-- Pictures and pages: `compare`, `cursor-preview`, `page-transition`, `scroll-progress`, `scroll-steps`, `tilt-frame`, `zoom-image`
-- Rare moments: `confetti`, `draw-in`, `flip-digits`, `product-tour`, `reveal`
-- State changes: `auto-height`, `hold-button`, `number-roll`, `swap`, `theme-toggle`, `timed-undo`
+- Pictures and pages: `compare`, `cursor-preview`, `flow-lines`, `fold-out`, `page-transition`, `print-in`, `scroll-progress`, `scroll-steps`, `ticker`, `tilt-frame`, `zoom-image`
+- Rare moments: `confetti`, `draw-in`, `product-tour`, `stamp`
+- State changes: `async-button`, `auto-height`, `dock`, `hold-button`, `slide-confirm`, `swap`, `theme-toggle`, `timed-undo`
+- Words and numbers: `correction`, `elastic-type`, `flap-text`, `flip-digits`, `in-register`, `number-roll`, `reveal`, `scroll-ink`
 
 ### Backgrounds
 
-- Drawn: `contours`, `crop-marks`, `dimensions`, `hatching`, `keylines`
+- Drawn: `contours`, `crop-marks`, `dimensions`, `guilloche`, `halftone`, `hatching`, `keylines`
 - Surfaces: `relief`
 
 ### Illustrations

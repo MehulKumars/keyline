@@ -1,0 +1,22 @@
+{
+  "name": "flow-lines",
+  "title": "Flow lines",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.",
+  "useWhen": [
+    "How something works: an order, a payment, data from one place to the next",
+    "Three to seven stations"
+  ],
+  "avoidWhen": [
+    "Steps without branches: use a numbered list or How it works",
+    "A diagram people edit",
+    "Decoration behind a headline"
+  ],
+  "rules": [
+    "Every element needs a data-flow name",
+    "Use after to give the order",
+    "The text must explain it without the lines"
+  ],
+  "keywords": ["beam", "connector", "diagram", "integration", "how it works"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ticker",
+  "title": "Ticker",
+  "kind": "motion",
+  "group": "Pictures and pages",
+  "summary": "A row that runs on without an end. It stops under the pointer, with focus and with its button, and stands still when everything fits.",
+  "useWhen": [
+    "Many short things of equal weight: events, places, today’s prices",
+    "A shop window: it may be missed without harm"
+  ],
+  "avoidWhen": [
+    "Anything people must read",
+    "Things to choose from: use Carousel or Card rail",
+    "Two rows running in different directions"
+  ],
+  "rules": [
+    "60 pixels a second or less",
+    "Give it a label that says what the row is about",
+    "Real items, never invented customers"
+  ],
+  "keywords": ["marquee", "logo row", "infinite scroll", "running text", "news"]
+}

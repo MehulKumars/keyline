@@ -1,0 +1,18 @@
+{
+  "name": "scroll-ink",
+  "title": "Scroll ink",
+  "kind": "motion",
+  "group": "Words and numbers",
+  "summary": "One long sentence whose words take on ink as it is scrolled through.",
+  "useWhen": [
+    "The one paragraph that says why this exists",
+    "A case study or a story that should be read slowly"
+  ],
+  "avoidWhen": [
+    "Text people scan or search in",
+    "Two of them on one page",
+    "Anything a person must read quickly, such as a warning"
+  ],
+  "rules": ["20 to 60 words, large", "Leave room above and below it, so there is something to scroll"],
+  "keywords": ["scroll reveal", "text reveal", "manifesto", "reading", "words"]
+}

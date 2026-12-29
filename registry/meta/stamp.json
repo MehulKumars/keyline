@@ -1,0 +1,22 @@
+{
+  "name": "stamp",
+  "title": "Stamp",
+  "kind": "motion",
+  "group": "Rare moments",
+  "summary": "A rubber stamp comes down on a document and leaves uneven ink: Approved, Paid, Copy.",
+  "useWhen": [
+    "A decision a person made: approved, turned down, paid",
+    "A finished document or a ticket that was used"
+  ],
+  "avoidWhen": [
+    "A state that changes by itself: use Badge",
+    "More than one on a page",
+    "Decoration without a decision"
+  ],
+  "rules": [
+    "One word, with who and when below it",
+    "Lay it half over the thing it belongs to",
+    "Set lands to false when it was already there"
+  ],
+  "keywords": ["approved", "paid", "seal", "rubber stamp", "decision"]
+}

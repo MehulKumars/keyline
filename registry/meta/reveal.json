@@ -2,7 +2,7 @@
   "name": "reveal",
   "title": "Reveal",
   "kind": "motion",
-  "group": "Rare moments",
+  "group": "Words and numbers",
   "summary": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
   "useWhen": ["The first screen of a site that people see once or twice"],
   "avoidWhen": [

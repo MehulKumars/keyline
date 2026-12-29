@@ -144,28 +144,43 @@
 - stack-cards: A deck with one card in front. Swipe, arrow keys or buttons turn to the next one and bring the last one back.
 - compare: Two versions of the same picture or screen with a line you drag between them. Works with keys and touch.
 - cursor-preview: A list of links that shows the picture of a row in the free space beside it, level with the pointer. Without that space the pictures stand in the rows.
+- flow-lines: Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.
+- fold-out: A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.
 - page-transition: Changes the route while the picture and title both pages share travel to their new place. Instant where that is not possible.
+- print-in: A picture arrives as print dots that swell from left to right until they close. Once.
 - scroll-progress: A thin line at the top that shows how much of an article is read.
 - scroll-steps: A drawing that stays in view and changes with the step being read. A plain numbered list without scripts.
+- ticker: A row that runs on without an end. It stops under the pointer, with focus and with its button, and stands still when everything fits.
 - tilt-frame: A picture that leans two or three degrees towards the pointer. Still on touch and with reduced motion.
 - zoom-image: A picture in a text that grows out of its place to fill the window, then goes closer with wheel, pinch, tap or keys.
 - confetti: A short handful of paper trimmings in the colours of the theme, for one real success.
 - draw-in: The lines of an svg are drawn once with one pen, in order, and labels appear when the pen gets there.
-- flip-digits: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
 - product-tour: Lights up real parts of the screen one after the other. Arrow keys, Back, skip, and it opens by itself only once.
-- reveal: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+- stamp: A rubber stamp comes down on a document and leaves uneven ink: Approved, Paid, Copy.
+- async-button: A button for work that takes time. It waits, then says in its own place that it worked or that it did not, and never changes its width.
 - auto-height: A box that follows the height of its content smoothly when the content changes.
+- dock: A row of tools that grow under the pointer, so small pictures can be told apart. Arrow keys move inside it.
 - hold-button: Runs only after being held down for a second, with a fill that shows how far you are.
-- number-roll: Digits turn to a new value in the direction of the change, with fixed widths.
+- slide-confirm: Slide a handle to the end to confirm. It waits there while the work runs and goes back when it fails.
 - swap: Crossfades between two or more icons or short words in one place, without changing the width.
 - theme-toggle: Switches between light and dark. Dark comes down over the page like a blind, light raises it.
 - timed-undo: The action waits a few seconds in plain sight and can be stopped, then it really happens.
+- correction: A pen strikes out the old words in a sentence and writes the new ones after them. Both stay readable.
+- elastic-type: A few large words whose letters grow heavier under the pointer. Every letter keeps its place, so the line never moves.
+- flap-text: Text on split flaps like a departure board. Each flap turns forward to its new letter, from left to right.
+- flip-digits: A countdown to a real date on split flaps. It says what happens at zero and never starts again.
+- in-register: A headline or one-colour drawing whose two loose colours slide over each other and find their place, then the black goes on top. Once.
+- number-roll: Digits turn to a new value in the direction of the change, with fixed widths.
+- reveal: One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.
+- scroll-ink: One long sentence whose words take on ink as it is scrolled through.
 
 ## Backgrounds
 
 - contours: Height lines of an invented landscape, like on a walking map. Every seed is another place.
 - crop-marks: What a printer leaves around a sheet: cutting marks, targets and a strip of test colours.
 - dimensions: Dimension lines that measure what is inside them and write down its real size, in pixels or your unit.
+- guilloche: The woven rosette of a banknote or certificate. Two layers turn against each other as the pointer crosses, so the weave shimmers.
+- halftone: A printed tone made of dots you can see. It stands still and swells a little under the pointer.
 - hatching: The hatches of a section drawing: plain, steel, brick, wool, earth and concrete.
 - keylines: Construction guides: a circle, a square and two rectangles of exactly equal area, with tangents and centre lines. Also draws itself around a logo or button.
 - relief: Rings pressed into paper without ink, lit from the side by a slowly moving light. WebGL, with plain paper as the fallback.

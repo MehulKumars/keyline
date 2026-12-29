@@ -7914,6 +7914,49 @@
       ]
     },
     {
+      "name": "flow-lines",
+      "type": "registry:component",
+      "title": "Flow lines",
+      "description": "Lines between things on the page with something travelling along them, told in the order it happens. It rests after two rounds.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/flow-lines.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/flow-lines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold-out",
+      "type": "registry:component",
+      "title": "Fold-out",
+      "description": "A folded sheet with a cover. The panels behind it open like a map: sideways where there is room, downwards on a phone.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/fold-out.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/fold-out.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-transition",
       "type": "registry:component",
       "title": "Page transition",
@@ -7929,6 +7972,25 @@
           "path": "registry/components/motion/page-transition.tsx",
           "type": "registry:component",
           "target": "@components/motion/page-transition.tsx"
+        }
+      ]
+    },
+    {
+      "name": "print-in",
+      "type": "registry:component",
+      "title": "Print in",
+      "description": "A picture arrives as print dots that swell from left to right until they close. Once.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/print-in.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/print-in.tsx"
         }
       ]
     },
@@ -7970,6 +8032,30 @@
           "path": "registry/components/motion/scroll-steps.tsx",
           "type": "registry:component",
           "target": "@components/motion/scroll-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ticker",
+      "type": "registry:component",
+      "title": "Ticker",
+      "description": "A row that runs on without an end. It stops under the pointer, with focus and with its button, and stands still when everything fits.",
+      "categories": [
+        "pictures-and-pages"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-box"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/ticker.tsx"
         }
       ]
     },
@@ -8060,25 +8146,6 @@
       ]
     },
     {
-      "name": "flip-digits",
-      "type": "registry:component",
-      "title": "Flip digits",
-      "description": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
-      "categories": [
-        "rare-moments"
-      ],
-      "registryDependencies": [
-        "MehulKumars/keyline/cn"
-      ],
-      "files": [
-        {
-          "path": "registry/components/motion/flip-digits.tsx",
-          "type": "registry:component",
-          "target": "@components/motion/flip-digits.tsx"
-        }
-      ]
-    },
-    {
       "name": "product-tour",
       "type": "registry:component",
       "title": "Product tour",
@@ -8102,10 +8169,10 @@
       ]
     },
     {
-      "name": "reveal",
+      "name": "stamp",
       "type": "registry:component",
-      "title": "Reveal",
-      "description": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "title": "Stamp",
+      "description": "A rubber stamp comes down on a document and leaves uneven ink: Approved, Paid, Copy.",
       "categories": [
         "rare-moments"
       ],
@@ -8114,9 +8181,34 @@
       ],
       "files": [
         {
-          "path": "registry/components/motion/reveal.tsx",
+          "path": "registry/components/motion/stamp.tsx",
           "type": "registry:component",
-          "target": "@components/motion/reveal.tsx"
+          "target": "@components/motion/stamp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "async-button",
+      "type": "registry:component",
+      "title": "Async button",
+      "description": "A button for work that takes time. It waits, then says in its own place that it worked or that it did not, and never changes its width.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/button",
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/spinner",
+        "MehulKumars/keyline/swap"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/async-button.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/async-button.tsx"
         }
       ]
     },
@@ -8136,6 +8228,29 @@
           "path": "registry/components/motion/auto-height.tsx",
           "type": "registry:component",
           "target": "@components/motion/auto-height.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Dock",
+      "description": "A row of tools that grow under the pointer, so small pictures can be told apart. Arrow keys move inside it.",
+      "categories": [
+        "state-changes"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/dock.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/dock.tsx"
         }
       ]
     },
@@ -8164,25 +8279,27 @@
       ]
     },
     {
-      "name": "number-roll",
+      "name": "slide-confirm",
       "type": "registry:component",
-      "title": "Number roll",
-      "description": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "title": "Slide to confirm",
+      "description": "Slide a handle to the end to confirm. It waits there while the work runs and goes back when it fails.",
       "categories": [
         "state-changes"
       ],
       "dependencies": [
+        "@phosphor-icons/react",
         "motion"
       ],
       "registryDependencies": [
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/motion"
+        "MehulKumars/keyline/motion",
+        "MehulKumars/keyline/spinner"
       ],
       "files": [
         {
-          "path": "registry/components/motion/number-roll.tsx",
+          "path": "registry/components/motion/slide-confirm.tsx",
           "type": "registry:component",
-          "target": "@components/motion/number-roll.tsx"
+          "target": "@components/motion/slide-confirm.tsx"
         }
       ]
     },
@@ -8250,6 +8367,165 @@
       ]
     },
     {
+      "name": "correction",
+      "type": "registry:component",
+      "title": "Correction",
+      "description": "A pen strikes out the old words in a sentence and writes the new ones after them. Both stay readable.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/correction.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/correction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-type",
+      "type": "registry:component",
+      "title": "Elastic type",
+      "description": "A few large words whose letters grow heavier under the pointer. Every letter keeps its place, so the line never moves.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/elastic-type.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/elastic-type.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flap-text",
+      "type": "registry:component",
+      "title": "Flap text",
+      "description": "Text on split flaps like a departure board. Each flap turns forward to its new letter, from left to right.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/flap-text.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/flap-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-digits",
+      "type": "registry:component",
+      "title": "Flip digits",
+      "description": "A countdown to a real date on split flaps. It says what happens at zero and never starts again.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/flip-digits.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/flip-digits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-register",
+      "type": "registry:component",
+      "title": "In register",
+      "description": "A headline or one-colour drawing whose two loose colours slide over each other and find their place, then the black goes on top. Once.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/in-register.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/in-register.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-roll",
+      "type": "registry:component",
+      "title": "Number roll",
+      "description": "Digits turn to a new value in the direction of the change, with fixed widths.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/number-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/number-roll.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "One entrance for the top of a page: the words of the headline rise once, then the rest. The text is there without JavaScript.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-ink",
+      "type": "registry:component",
+      "title": "Scroll ink",
+      "description": "One long sentence whose words take on ink as it is scrolled through.",
+      "categories": [
+        "words-and-numbers"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/components/motion/scroll-ink.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/scroll-ink.tsx"
+        }
+      ]
+    },
+    {
       "name": "contours",
       "type": "registry:component",
       "title": "Contours",
@@ -8308,6 +8584,52 @@
           "path": "registry/components/backgrounds/dimensions.tsx",
           "type": "registry:component",
           "target": "@components/backgrounds/dimensions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "guilloche",
+      "type": "registry:component",
+      "title": "Guilloche",
+      "description": "The woven rosette of a banknote or certificate. Two layers turn against each other as the pointer crosses, so the weave shimmers.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/guilloche.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/guilloche.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:component",
+      "title": "Halftone",
+      "description": "A printed tone made of dots you can see. It stands still and swells a little under the pointer.",
+      "categories": [
+        "drawn"
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/surface"
+      ],
+      "files": [
+        {
+          "path": "registry/components/backgrounds/halftone.tsx",
+          "type": "registry:component",
+          "target": "@components/backgrounds/halftone.tsx"
         }
       ]
     },

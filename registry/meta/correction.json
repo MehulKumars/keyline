@@ -1,0 +1,21 @@
+{
+  "name": "correction",
+  "title": "Correction",
+  "kind": "motion",
+  "group": "Words and numbers",
+  "summary": "A pen strikes out the old words in a sentence and writes the new ones after them. Both stay readable.",
+  "useWhen": [
+    "A date, a place or a price that changed after people read it",
+    "Showing what an edit did, inside the sentence"
+  ],
+  "avoidWhen": [
+    "A value that changes all the time: use Number roll",
+    "Long texts with many changes: use Diff view"
+  ],
+  "rules": [
+    "Only what changed, not the whole sentence",
+    "Never invent an old price that was not real",
+    "At most two in a paragraph"
+  ],
+  "keywords": ["strikethrough", "changed", "old price", "edit", "update"]
+}

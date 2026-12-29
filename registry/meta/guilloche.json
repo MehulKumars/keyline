@@ -1,0 +1,22 @@
+{
+  "name": "guilloche",
+  "title": "Guilloche",
+  "kind": "background",
+  "group": "Drawn",
+  "summary": "The woven rosette of a banknote or certificate. Two layers turn against each other as the pointer crosses, so the weave shimmers.",
+  "useWhen": [
+    "Certificates, gift cards, tickets, membership cards, invoices",
+    "Showing that something is one of a kind: use its number as the seed"
+  ],
+  "avoidWhen": [
+    "Whole pages: it is a detail",
+    "Behind body text without calm",
+    "Making something look official that is not"
+  ],
+  "rules": [
+    "The parent needs relative and isolate",
+    "The same thing always gets the same seed",
+    "Thin lines need contrast: check it in dark mode too"
+  ],
+  "keywords": ["banknote", "certificate", "security pattern", "rosette", "spirograph", "gift card"]
+}
