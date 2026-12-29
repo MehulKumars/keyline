@@ -1,0 +1,16 @@
+name: A part is missing
+description: Something you had to build yourself, or could not build
+labels: [part]
+body:
+  - type: textarea
+    id: who
+    attributes:
+      label: Who needs it, and what do they want to get done
+      placeholder: People who plan shifts want to see at a glance who works on two days in a row.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What do you use today
+      description: Another part, another library, or a table with colours.
