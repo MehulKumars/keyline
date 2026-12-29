@@ -116,6 +116,7 @@ export function Pricing({
     </div>
   )
 
+  const Below = Heading === 'h1' ? 'h2' : 'h3'
   const head = (
     <div>
       <Heading className="type-display max-w-[22ch] text-4xl">{title}</Heading>
@@ -209,7 +210,7 @@ export function Pricing({
           <li key={p.name} className="grid gap-4 border-t pt-6">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-semibold text-lg">{p.name}</h3>
+                <Below className="font-semibold text-lg">{p.name}</Below>
                 <p className="text-muted-foreground text-sm">{p.suits}</p>
               </div>
               <div className="shrink-0">

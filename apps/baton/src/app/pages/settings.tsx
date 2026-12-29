@@ -73,7 +73,12 @@ export function Settings() {
         title="Settings"
         tabs={tabs.map(([id, name]) => ({ label: name, href: `/settings/${id}`, active: id === tab }))}
       />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling area has to be reachable by keyboard */}
+      <section
+        aria-label="Settings"
+        tabIndex={0}
+        className="min-h-0 flex-1 overflow-y-auto -outline-offset-2"
+      >
         <div className="mx-auto grid w-full max-w-3xl gap-8 px-4 py-8 sm:px-6">
           {tab === 'work' ? (
             <Work />
@@ -85,7 +90,7 @@ export function Settings() {
             <You />
           )}
         </div>
-      </div>
+      </section>
     </>
   )
 }
