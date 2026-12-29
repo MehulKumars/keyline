@@ -33,6 +33,8 @@ export interface Theme {
   /** Sizes in px. */
   px: Record<string, number>
   css: string
+  /** Its values as the head of a DESIGN.md. The rules follow it. */
+  head: string
 }
 
 export interface Recipe {

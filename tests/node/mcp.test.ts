@@ -38,6 +38,7 @@ describe('the bundled server, through a real client', () => {
       'plan_page',
       'get_rules',
       'check_code',
+      'look_at_page',
     ])
     // Tool descriptions sit in the agent's context all the time, so they stay short.
     for (const t of tools) expect(t.description?.length, t.name).toBeLessThan(330)

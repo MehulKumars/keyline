@@ -1,7 +1,11 @@
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 import { check, passed, report } from '../../check/src/index.ts'
+import { findPlaywright, look, openBrowser, report as reportLook } from '../../look/src/index.ts'
 import type { Data, Part, Project, Recipe } from './data.ts'
 import { findParts, rankRecipes, rankThemes, words } from './find.ts'
 
@@ -179,10 +183,10 @@ export function createServer(data: Data): McpServer {
     {
       title: 'Get a theme',
       description:
-        'One theme: colour values in light and dark, sizes and fonts (format "values"), or a CSS file for projects without Tailwind (format "css"). With Tailwind, run the install command that both give.',
+        'One theme: colour values in light and dark, sizes and fonts (format "values"), a CSS file for projects without Tailwind (format "css"), or a DESIGN.md with values and rules for design tools and other agents (format "design.md"). With Tailwind, run the install command.',
       inputSchema: {
         theme: z.string().describe('Theme id from list_themes'),
-        format: z.enum(['values', 'css']).default('values'),
+        format: z.enum(['values', 'css', 'design.md']).default('values'),
         mode: z.enum(['light', 'dark', 'both']).default('both').describe('For format "values"'),
       },
       annotations,
@@ -200,6 +204,10 @@ export function createServer(data: Data): McpServer {
         return sorry(`There is no theme "${theme}". There are: ${data.themes.map((x) => x.id).join(', ')}.`)
       const fonts = `Fonts: npm install ${t.fonts.join(' ')}, then import each one next to the theme.`
       const all = `With Tailwind 4 and a components.json, this installs everything: ${install(`theme-${t.id}`)}`
+      if (format === 'design.md')
+        return say(
+          `Save this as DESIGN.md in the root of the project.\n\n${fence(`${t.head}\n${data.design.replace(/^# .*\n+/, '')}`, 'md')}`,
+        )
       if (format === 'css')
         return say(
           `${all}\n\nWithout Tailwind, use this file. Dark mode is class="dark" on <html>.\n${fonts}\n\n${fence(t.css, 'css')}`,
@@ -389,6 +397,73 @@ export function createServer(data: Data): McpServer {
       return say(
         `${passed([result]) ? 'Passes.' : 'Does not pass.'}\n\n${report([{ ...result, findings: shown }])}${rest > 0 ? `\n${rest} more. Fix these first and check again.` : ''}`,
       )
+    },
+  )
+
+  server.registerTool(
+    'look_at_page',
+    {
+      title: 'Look at a page',
+      description:
+        'Opens a running page on a phone and a desk, in light and dark, and tells what code cannot: text cut off or covered, dead or nameless controls, pale colours, empty areas, wrong totals, controls that are missing. With pictures. Use it on every page you build, fix, and use it again. Needs Playwright in the project.',
+      inputSchema: {
+        address: z.string().describe('Where the page runs, such as http://localhost:5173/orders'),
+        expect: z
+          .array(z.string())
+          .default([])
+          .describe('Names of the controls people need on this page: ["Add order", "Filter by day"]'),
+        press: z
+          .array(z.string())
+          .default([])
+          .describe('Pressed first, one after the other, to look at a menu, a dialog or another tab'),
+        pictures: z
+          .enum(['first', 'all', 'none'])
+          .default('first')
+          .describe('first = the top of the page at each size, all = the whole page'),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    },
+    async ({ address, expect, press, pictures }) => {
+      const url = /^\w+:\/\//.test(address) ? address : `http://${address}`
+      if (!/^(https?|file):/.test(url)) return sorry('Give an address that begins with http, https or file.')
+      const chromium = await findPlaywright()
+      if (!chromium)
+        return sorry(
+          'Playwright is not in this project. Run npm install -D @playwright/test and npx playwright install chromium, then try again.',
+        )
+      try {
+        const browser = await openBrowser(chromium)
+        try {
+          const out = pictures === 'none' ? false : mkdtempSync(join(tmpdir(), 'keyline-look-'))
+          const seen = await look(browser, url, { widths: [390, 1440], expect, press, out, format: 'jpeg' })
+          const shown = seen.pictures.filter(
+            (p) => pictures === 'all' || (/-(light|dark)(-1)?\.jpg$/.test(p) && !p.includes('-marked')),
+          )
+          const text = [
+            seen.passed ? 'Nothing is measurably wrong.' : 'Some things are wrong.',
+            reportLook(seen.findings),
+            seen.first.length
+              ? `Seen first: ${seen.first.join(', then ')}. Is that what people came for?`
+              : '',
+            ...seen.notes,
+            shown.length ? 'Look at the pictures below as the person who came for something.' : '',
+          ]
+          return {
+            content: [
+              { type: 'text' as const, text: text.filter(Boolean).join('\n\n') },
+              ...shown.map((p) => ({
+                type: 'image' as const,
+                data: readFileSync(p).toString('base64'),
+                mimeType: 'image/jpeg',
+              })),
+            ],
+          }
+        } finally {
+          await browser.close()
+        }
+      } catch (e) {
+        return sorry(`${address} could not be opened: ${(e as Error).message.split('\n')[0]}`)
+      }
     },
   )
 
