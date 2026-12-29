@@ -30,3 +30,13 @@ export const spec: ThemeSpec = {
   pace: 0.8,
   bounce: 0,
 }
+
+/** The website: the same decisions with more room, because people read it instead of working in it. */
+export const siteSpec: ThemeSpec = {
+  ...spec,
+  id: 'baton-site',
+  radius: 8,
+  control: 42,
+  unit: 4.25,
+  type: { ...spec.type, base: 17, ratio: 1.3, displayWeight: 620, displayTracking: -0.034 },
+}

@@ -45,3 +45,16 @@
 @utility unheld {
   background-image: repeating-linear-gradient(-45deg, var(--border-strong) 0 1.5px, transparent 1.5px 4px);
 }
+
+/* Drawn once, one leg after the other, like the baton going round. */
+@media (prefers-reduced-motion: no-preference) {
+  .relay-leg {
+    transform-origin: left;
+    animation: relay-leg var(--for) linear var(--from) backwards;
+  }
+  @keyframes relay-leg {
+    from {
+      scale: 0 1;
+    }
+  }
+}
