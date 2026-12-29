@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { repoUrl } from './lib/catalog'
 import { guideGroups } from './lib/guides'
 
-const linkClass = 'rounded-sm hover:text-foreground'
+const linkClass = 'rounded-sm pointer-coarse:py-1.5 hover:text-foreground'
 
 /** Only links that go somewhere. The first guides are enough here, the guides page has them all. */
 export function Footer() {

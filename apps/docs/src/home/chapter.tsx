@@ -17,7 +17,7 @@ export function ChapterHead({
 }) {
   return (
     <header className="mx-4 grid gap-x-10 gap-y-4 border-foreground border-t-2 pt-5 pb-12 sm:mx-6 lg:grid-cols-[1fr_minmax(0,46ch)] lg:items-end">
-      <h2 id={`${id}-title`} className="type-display flex items-baseline gap-4 text-5xl sm:text-6xl">
+      <h2 id={`${id}-title`} className="type-display flex items-baseline gap-4 text-4xl sm:text-5xl">
         {title}
         {count !== undefined && (
           <span className="font-normal font-sans text-muted-foreground text-xl tabular-nums">{count}</span>

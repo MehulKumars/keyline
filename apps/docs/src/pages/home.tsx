@@ -109,21 +109,19 @@ export default function Home() {
     <>
       <main id="main" className="pb-32">
         <div className="px-4 pt-10 pb-8 sm:px-6 sm:pt-12">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div>
-              {/* A new theme is a new pair of inks, so the headline is printed again. */}
-              <InRegister
-                key={spec.id}
-                duration={750}
-                as="h1"
-                className="type-display block text-balance text-3xl sm:text-5xl"
-              >
-                {seen.length} finished React parts. Try them here
-              </InRegister>
-              <p className="mt-3 text-muted-foreground">
-                Pick one of {themes.length} themes, and everything below changes with it.
-              </p>
-            </div>
+          {/* A new theme is a new pair of inks, so the headline is printed again. */}
+          <InRegister
+            key={spec.id}
+            duration={750}
+            as="h1"
+            className="type-display block text-balance text-4xl sm:text-6xl"
+          >
+            {seen.length} finished React parts. Try them here
+          </InRegister>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
+            <p className="text-lg text-muted-foreground">
+              Pick one of {themes.length} themes, and everything below changes with it.
+            </p>
             <div className="flex flex-wrap gap-2">
               <a href="#project" className={buttonVariants()}>
                 Put it in a project
