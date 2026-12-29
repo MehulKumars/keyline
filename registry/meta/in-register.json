@@ -1,0 +1,22 @@
+{
+  "name": "in-register",
+  "title": "In register",
+  "kind": "motion",
+  "group": "Words and numbers",
+  "summary": "A headline or one-colour drawing whose two loose colours slide over each other and find their place, then the black goes on top. Once.",
+  "useWhen": [
+    "The first headline of a site about print, craft, music or making",
+    "A logo or one-colour drawing that appears once"
+  ],
+  "avoidWhen": [
+    "Text people came to read: let it simply be there",
+    "More than one on a page",
+    "A quiet entrance for a whole block: use Reveal"
+  ],
+  "rules": [
+    "One per page, at the top",
+    "Large text only, from about 40 pixels",
+    "Never on something that is updated often"
+  ],
+  "keywords": ["misregistration", "print", "headline animation", "text effect", "overprint"]
+}
