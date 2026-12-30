@@ -7,7 +7,8 @@ import { agreements, type Box, boxOf, collect, type Guide, matches, partAt } fro
 import { useLook } from './lib/theme'
 
 /** `on` is the switch. `moment` is the short look the home page gives without being asked. */
-let state = { on: false, moment: false }
+const OFF = { on: false, moment: false }
+let state = OFF
 const listeners = new Set<() => void>()
 const change = (next: Partial<typeof state>) => {
   state = { ...state, ...next }
@@ -17,7 +18,12 @@ const subscribe = (tell: () => void) => {
   listeners.add(tell)
   return () => listeners.delete(tell)
 }
-const useKeylines = () => useSyncExternalStore(subscribe, () => state)
+const useKeylines = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => state,
+    () => OFF,
+  )
 
 let timer = 0
 export function showForAMoment(ms: number) {

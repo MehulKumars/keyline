@@ -14,6 +14,7 @@ import { Kiln } from '../home/kiln'
 import { toggleKeylines } from '../keylines'
 import { addCommand } from '../lib/catalog'
 import { seen } from '../lib/chapters'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { useThemeSpec } from '../lib/theme'
 import { ThemeRow } from '../theme-row'
@@ -99,25 +100,47 @@ function Step({ title, note, children }: { title: string; note: ReactNode; child
   )
 }
 
+/** A new theme is a new pair of inks, so it is printed again. */
+function Headline() {
+  const { id } = useThemeSpec()
+  return (
+    <InRegister
+      key={id}
+      duration={750}
+      as="h1"
+      className="type-display block text-balance text-4xl sm:text-6xl"
+    >
+      {seen.length} finished React parts. Try them here
+    </InRegister>
+  )
+}
+
+function SetupStep() {
+  const { id, title } = useThemeSpec()
+  return (
+    <Step
+      title="Set up your project"
+      note={`Adds the ${title} theme and prints every file it touched. Works with Vite, Next, Astro and plain HTML.`}
+    >
+      <Command>{setupCommand(id)}</Command>
+    </Step>
+  )
+}
+
 const ASK = 'Make a booking page for my pottery studio with Keyline. Use the Folio theme.'
 
+/**
+ * Nothing here may follow the theme or keep a state. The published page is brought to life chapter by chapter, and
+ * a change up here before that is done makes the browser throw the rest away and draw it again.
+ */
 export default function Home() {
-  useTitle('Keyline')
+  useTitle(titleFor.home)
   useChapters()
-  const spec = useThemeSpec()
   return (
     <>
       <main id="main" className="pb-32">
         <div className="px-4 pt-10 pb-8 sm:px-6 sm:pt-12">
-          {/* A new theme is a new pair of inks, so the headline is printed again. */}
-          <InRegister
-            key={spec.id}
-            duration={750}
-            as="h1"
-            className="type-display block text-balance text-4xl sm:text-6xl"
-          >
-            {seen.length} finished React parts. Try them here
-          </InRegister>
+          <Headline />
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
             <p className="text-lg text-muted-foreground">
               Pick one of {themes.length} themes, and everything below changes with it.
@@ -260,12 +283,7 @@ export default function Home() {
               <Step title="Get Keyline" note="Once, next to your project.">
                 <Command>git clone https://github.com/MehulKumars/keyline</Command>
               </Step>
-              <Step
-                title="Set up your project"
-                note={`Adds the ${spec.title} theme and prints every file it touched. Works with Vite, Next, Astro and plain HTML.`}
-              >
-                <Command>{setupCommand(spec.id)}</Command>
-              </Step>
+              <SetupStep />
               <Step title="Add the parts you need" note="The files are copied in and are yours to change.">
                 <Command>{addCommand('button')}</Command>
                 <Command>{addCommand('dashboard-page')}</Command>

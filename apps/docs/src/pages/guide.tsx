@@ -1,11 +1,12 @@
 import { CaretUpDownIcon } from '@phosphor-icons/react'
 import { Suspense, use, useEffect, useMemo } from 'react'
-import { Link, Navigate, NavLink, useLocation, useParams } from 'react-router'
+import { Link, NavLink, useLocation, useParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { cn } from '@/lib/cn'
 import { repoUrl } from '../lib/catalog'
 import { type Guide, guideGroups, guides, loadGuide } from '../lib/guides'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { parse } from '../lib/markdown'
 import { Markdown } from '../markdown'
@@ -84,9 +85,9 @@ function Text({ guide }: { guide: Guide }) {
 
 export default function GuidePage() {
   const { slug } = useParams()
-  const guide = guides.find((g) => g.slug === slug)
-  useTitle(guide?.title ?? 'Guides')
-  if (!slug) return <Navigate to={`/guides/${guides[0]?.slug}`} replace />
+  // Without a name it is the first one.
+  const guide = slug ? guides.find((g) => g.slug === slug) : guides[0]
+  useTitle(guide ? titleFor.guide(guide) : titleFor.missing)
   if (!guide) return <NotFound />
   return (
     <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">

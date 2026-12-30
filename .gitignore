@@ -1,6 +1,7 @@
 node_modules
 dist-site
 apps/docs/dist
+apps/docs/dist-server
 apps/baton/dist
 .vite
 *.log

@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 
 export default function NotFound({ what = 'page' }: { what?: 'page' | 'part' }) {
-  useTitle('Not found')
+  useTitle(titleFor.missing)
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
       <h1 className="type-display text-4xl">There is no {what} here</h1>

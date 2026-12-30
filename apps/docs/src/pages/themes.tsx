@@ -3,13 +3,14 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { Command } from '../code'
 import { Footer } from '../footer'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { setLook, useLook } from '../lib/theme'
 import { screens } from '../themes/screens'
 
 /** Every theme, each at work on the kind of product it was made for. */
 export default function ThemesPage() {
-  useTitle('Themes')
+  useTitle(titleFor.themes)
   const { theme } = useLook()
   return (
     <>

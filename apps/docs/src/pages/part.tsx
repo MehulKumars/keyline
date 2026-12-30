@@ -2,7 +2,17 @@ import { Fragment, Suspense, use, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { cn } from '@/lib/cn'
 import { Command, CopyPrompt, LongCode } from '../code'
-import { addCommand, loadCatalog, type Part, partByName, parts, promptFor, repoUrl } from '../lib/catalog'
+import {
+  addCommand,
+  loadCatalog,
+  type Part,
+  partByName,
+  parts,
+  promptFor,
+  propsOf,
+  repoUrl,
+} from '../lib/catalog'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { loadSource } from '../lib/sources'
 import { PartsColumn } from '../parts-index'
@@ -73,6 +83,37 @@ function Row({ name, children }: { name: string; children: React.ReactNode }) {
   )
 }
 
+/** What can be set, for each component. Types that say something get a line of their own. */
+function Props({ part }: { part: Part }) {
+  return (
+    <ul className="grid gap-4">
+      {propsOf(part).map(({ of, props }) => {
+        const plain = props.filter((p) => !p.type)
+        return (
+          <li key={of} className="grid gap-1.5 font-mono">
+            <span>{of}</span>
+            {props
+              .filter((p) => p.type)
+              .map((p) => (
+                <span key={p.name} className="wrap-anywhere text-pretty pl-4 -indent-4">
+                  <span className="text-brand-text">{p.name}</span>{' '}
+                  <span className="text-muted-foreground">{p.type}</span>
+                </span>
+              ))}
+            {plain.length > 0 && (
+              <span className="flex flex-wrap gap-x-4 gap-y-1 text-brand-text">
+                {plain.map((p) => (
+                  <span key={p.name}>{p.name}</span>
+                ))}
+              </span>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 function Sources({ part }: { part: Part }) {
   const files = [part.source, ...(part.files ?? []).map((f) => `registry/${f}`)]
   return files.map((path) => <LongCode key={path} code={use(loadSource(path))} name={path} />)
@@ -129,6 +170,11 @@ function Sheet({ name }: { name: string }) {
                 .join(', ')}
             </code>
           </Row>
+          {part.props && (
+            <Row name="You can set">
+              <Props part={part} />
+            </Row>
+          )}
           {part.needs.length > 0 && (
             <Row name="Comes with">
               <span className="flex flex-wrap gap-x-4 gap-y-1">
@@ -157,6 +203,14 @@ function Sheet({ name }: { name: string }) {
               {part.source}
             </a>
           </Row>
+          <Row name="As plain text">
+            <a
+              href={`${import.meta.env.BASE_URL}parts/${part.name}.md`}
+              className="break-all font-mono text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current"
+            >
+              parts/{part.name}.md
+            </a>
+          </Row>
         </dl>
 
         <h2 className="mt-20 font-semibold">Source</h2>
@@ -173,7 +227,7 @@ function Sheet({ name }: { name: string }) {
 export default function PartPage() {
   const { name = '' } = useParams()
   const line = partByName.get(name)
-  useTitle(line?.title ?? 'Not found')
+  useTitle(line ? titleFor.part(line) : titleFor.missing)
   if (!line) return <NotFound what="part" />
   const wide = line.kind === 'block' || line.kind === 'page'
   return (

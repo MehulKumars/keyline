@@ -22,6 +22,7 @@ export interface Part extends PartLine {
   demo: string | null
   demos: string[]
   exports: string[]
+  props?: string
   needs: string[]
   packages: string[]
 }
@@ -50,10 +51,15 @@ const NOUN: Record<Kind, string> = {
 const clause = (text: string) =>
   text.replace(/\.$/, '').replace(/^[A-Z](?=[a-z]|\s)/, (letter) => letter.toLowerCase())
 
+/** "Button component", "Dashboard page": the title with what kind of thing it is, unless it says so. */
+export function nameFor(part: PartLine) {
+  const noun = NOUN[part.kind]
+  return part.title.toLowerCase().includes(noun) ? part.title : `${part.title} ${noun}`
+}
+
 /** What to tell an AI agent to get this part into a project, ready to paste. */
 export function promptFor(part: Part) {
-  const noun = NOUN[part.kind]
-  const name = part.title.toLowerCase().includes(noun) ? part.title : `${part.title} ${noun}`
+  const name = nameFor(part)
   const [use] = part.useWhen
   const [rule] = part.rules ?? []
   const [avoid] = part.avoidWhen
@@ -65,6 +71,46 @@ export function promptFor(part: Part) {
   ]
     .filter(Boolean)
     .join(' ')
+}
+
+export interface PropLine {
+  name: string
+  /** Empty when the name says enough. */
+  type: string
+}
+
+/** Takes "Button: variant?: 'primary'|'ghost', loading?" apart again, one entry for each component. */
+export function propsOf(part: Part): { of: string; props: PropLine[] }[] {
+  return (part.props ?? '')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => {
+      const cut = line.indexOf(': ')
+      const found: string[] = ['']
+      let depth = 0
+      for (const letter of line.slice(cut + 2)) {
+        if ('{[(<'.includes(letter)) depth++
+        if ('}])>'.includes(letter)) depth--
+        if (letter === ',' && depth === 0) found.push('')
+        else found[found.length - 1] += letter
+      }
+      return {
+        of: line.slice(0, cut),
+        props: found.map((one) => {
+          // "+ SelectPrimitive props" stands for all that the thing underneath takes.
+          if (one.trim().startsWith('+ '))
+            return {
+              name: '...',
+              type: `everything ${one
+                .trim()
+                .slice(2)
+                .replace(/ props$/, '')} takes`,
+            }
+          const [name = '', ...type] = one.trim().split(': ')
+          return { name, type: type.join(': ').replace(/\|/g, ' | ') }
+        }),
+      }
+    })
 }
 
 export const parts = lines
