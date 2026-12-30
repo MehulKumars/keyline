@@ -25,6 +25,15 @@ class Guard extends Component<{ children: ReactNode }, { error: Error | null }> 
 const frameUrl = (part: string, demo: string, look: Look) =>
   `${import.meta.env.BASE_URL}bench/${part}?${new URLSearchParams({ theme: look.theme, mode: look.mode, demo, full: '' })}`
 
+/** Sections made for the inside of an app leave the room around them to the app. Here there is none. */
+const touches = (root: Element) =>
+  [...root.querySelectorAll('h2, h3, p, li')].some((el) => {
+    const { left, top, width, height } = el.getBoundingClientRect()
+    const seen = width > 1 && height > 1 && el.childNodes[0]?.nodeType === Node.TEXT_NODE
+    // A bar has its words near the top on purpose. A heading there has only lost its room.
+    return seen && ((left >= 0 && left < 2) || (top < 6 && /^H/.test(el.tagName)))
+  })
+
 /**
  * A demo in its own window, so screen-size rules see the real width.
  * The frame follows the theme without reloading, and grows to its content up to `max`.
@@ -72,19 +81,27 @@ export function Frame({
   }, [width])
 
   const watcher = useRef<ResizeObserver>(null)
-  useEffect(() => () => watcher.current?.disconnect(), [])
+  useEffect(() => {
+    // On a published page the frame can be done before this runs, and nobody would hear it.
+    const doc = frame.current?.contentDocument
+    if (doc?.readyState === 'complete' && doc.URL !== 'about:blank') onLoad()
+    return () => watcher.current?.disconnect()
+  }, [])
   const onLoad = () => {
     sync()
     setReady(true)
     const doc = frame.current?.contentDocument
     if (!doc || height) return
-    if (pad) doc.body.style.padding = '1.5rem'
     const root = doc.getElementById('root')
     if (!root) return
+    if (pad) doc.body.style.padding = '1.5rem'
     const measure = () => {
-      const content = Math.ceil(root.getBoundingClientRect().height)
+      // As wide as the column of this page, so the section begins under its title.
+      if (!pad && !doc.body.style.padding && touches(root))
+        doc.body.style.padding = '1.5rem max(1rem, calc((100% - 72rem) / 2 + 1.5rem))'
+      const content = Math.ceil(root.getBoundingClientRect().height) + (doc.body.style.padding ? 48 : 0)
       // Small parts get spare room, so their menus and popovers can open inside the frame.
-      setTall(pad ? Math.max(360, content + 48) : Math.min(max, content))
+      setTall(pad ? Math.max(360, content) : Math.min(max, content))
     }
     watcher.current?.disconnect()
     // Must be the frame's own observer: one from this window never reports on another document.
@@ -166,38 +183,43 @@ export function Stage({ part, demo, view }: { part: Part; demo: string; view: Vi
 
   return (
     <figure className="min-w-0">
-      <figcaption className={cn('flex min-h-control-md items-center gap-1 pb-2', section && inset)}>
-        <h2 className="shrink-0 font-semibold">{demoTitle(demo)}</h2>
-        <p
-          className="ml-3 min-w-0 flex-1 truncate text-muted-foreground text-sm max-sm:invisible"
-          title={note}
-        >
+      <figcaption
+        className={cn(
+          'flex min-h-control-md flex-wrap items-center gap-x-1 pb-2 sm:flex-nowrap',
+          section && inset,
+        )}
+      >
+        <h2 className="font-semibold max-sm:mr-auto sm:shrink-0">{demoTitle(demo)}</h2>
+        <p className="ml-3 min-w-0 flex-1 truncate text-muted-foreground text-sm max-sm:hidden" title={note}>
           {note}
         </p>
-        {other && view !== 'themes' && (drawn.theme !== page.theme || drawn.mode !== page.mode) && (
-          <Button variant="ghost" size="sm" onClick={() => setOwn(!own)}>
-            Show in {themes.find((t) => t.id === other.theme)?.title}
-            {other.mode === 'dark' ? ' dark' : ''}
-          </Button>
-        )}
-        {section && (
-          <a
-            href={frameUrl(part.name, demo, look)}
-            target="_blank"
-            rel="noreferrer"
-            className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        {/* On a phone they go under the title together when there is no room beside it. */}
+        <div className="flex shrink-0 items-center gap-1 max-sm:-mx-2.5">
+          {other && view !== 'themes' && (drawn.theme !== page.theme || drawn.mode !== page.mode) && (
+            <Button variant="ghost" size="sm" onClick={() => setOwn(!own)}>
+              Show in {themes.find((t) => t.id === other.theme)?.title}
+              {other.mode === 'dark' ? ' dark' : ''}
+            </Button>
+          )}
+          {section && (
+            <a
+              href={frameUrl(part.name, demo, look)}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+            >
+              <ArrowsOutSimpleIcon weight="bold" /> Open alone
+            </a>
+          )}
+          <Button
+            variant={showCode ? 'secondary' : 'ghost'}
+            size="sm"
+            aria-expanded={showCode}
+            onClick={() => setShowCode(!showCode)}
           >
-            <ArrowsOutSimpleIcon weight="bold" /> Open alone
-          </a>
-        )}
-        <Button
-          variant={showCode ? 'secondary' : 'ghost'}
-          size="sm"
-          aria-expanded={showCode}
-          onClick={() => setShowCode(!showCode)}
-        >
-          <CodeIcon weight="bold" /> Code
-        </Button>
+            <CodeIcon weight="bold" /> Code
+          </Button>
+        </div>
       </figcaption>
 
       <Guard key={view}>
