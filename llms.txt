@@ -376,6 +376,7 @@
 - use-box: The width, height and corner radius of an element, kept up to date.
 - use-gamepad: Turns gamepad buttons and the left stick into up, down, left, right, confirm, back and menu.
 - use-hotkeys: Single keys, combinations and two keys after each other such as G then I. Quiet while someone types or a dialog is open.
+- use-now: The time now, kept up to date, and nothing until the page is in the reader's own browser. Keeps Next and Astro pages free of hydration errors.
 - use-theme: Light, dark or system mode and the theme name, saved, and shared between components and tabs.
 
 ## Helpers

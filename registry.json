@@ -6249,7 +6249,8 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
-        "MehulKumars/keyline/cn"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -7810,7 +7811,8 @@
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/diff-view",
         "MehulKumars/keyline/select",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9204,7 +9206,8 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9539,7 +9542,8 @@
       "registryDependencies": [
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
-        "MehulKumars/keyline/popover"
+        "MehulKumars/keyline/popover",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9670,7 +9674,8 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
-        "MehulKumars/keyline/cn"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9786,7 +9791,8 @@
         "MehulKumars/keyline/button",
         "MehulKumars/keyline/cn",
         "MehulKumars/keyline/meter",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9820,7 +9826,8 @@
         "MehulKumars/keyline/field",
         "MehulKumars/keyline/input",
         "MehulKumars/keyline/select",
-        "MehulKumars/keyline/skeleton"
+        "MehulKumars/keyline/skeleton",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -9952,7 +9959,8 @@
         "MehulKumars/keyline/alert",
         "MehulKumars/keyline/avatar",
         "MehulKumars/keyline/button",
-        "MehulKumars/keyline/cn"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -10162,7 +10170,8 @@
       ],
       "registryDependencies": [
         "MehulKumars/keyline/button",
-        "MehulKumars/keyline/cn"
+        "MehulKumars/keyline/cn",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -10234,7 +10243,8 @@
         "MehulKumars/keyline/dropdown-menu",
         "MehulKumars/keyline/markdown",
         "MehulKumars/keyline/skeleton",
-        "MehulKumars/keyline/textarea"
+        "MehulKumars/keyline/textarea",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -12119,7 +12129,8 @@
         "MehulKumars/keyline/site-header",
         "MehulKumars/keyline/slot-picker",
         "MehulKumars/keyline/toggle-group",
-        "MehulKumars/keyline/unwired"
+        "MehulKumars/keyline/unwired",
+        "MehulKumars/keyline/use-now"
       ],
       "files": [
         {
@@ -13034,6 +13045,22 @@
           "path": "registry/hooks/use-hotkeys.ts",
           "type": "registry:hook",
           "target": "@hooks/use-hotkeys.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-now",
+      "type": "registry:hook",
+      "title": "useNow",
+      "description": "The time now, kept up to date, and nothing until the page is in the reader's own browser. Keeps Next and Astro pages free of hydration errors.",
+      "categories": [
+        "hooks"
+      ],
+      "files": [
+        {
+          "path": "registry/hooks/use-now.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-now.ts"
         }
       ]
     },

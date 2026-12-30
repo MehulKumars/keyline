@@ -22,6 +22,7 @@ Read `DESIGN.md` first. Then copy the shape of `registry/components/ui/button.ts
 - Motion: CSS transitions for open, close, hover and press. `motion/react` only for layout changes, gestures and lists, with presets from `@/lib/motion`.
 - Colours, sizes, radii, shadows and durations come from tokens. Control heights are `h-control-sm`, `h-control-md`, `h-control-lg`.
 - Comment only what surprises. Give a one-line JSDoc to props and variants whose use is not obvious.
+- What only the reader's browser knows has to wait for it: the time, the time zone, the size of the window. `useNow` and `useInBrowser` from `@/hooks/use-now` do that. A test draws every demo on a server, opens it in another country forty days later and fails when anything is different.
 - No new packages without a reason written in the pull request.
 
 ## It is done when

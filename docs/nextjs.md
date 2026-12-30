@@ -41,6 +41,8 @@ You can put every part in a server page. A file that starts with `'use client'` 
 
 The limit is what you pass. From a server page, pass text, numbers, lists and elements. Functions do not go across, such as `onClick`, `onPageChange` or `hrefFor`. Put those in a small client file and give it the data.
 
+Parts that show dates are safe on a page that is made once and read for weeks. What is today, and at which hour an event begins, is filled in by the reader's own browser. If you write such a thing yourself, take `useNow` from `npx shadcn@latest add MehulKumars/keyline/use-now`.
+
 ```tsx
 // app/orders/pages.tsx
 'use client'

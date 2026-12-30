@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Meter } from '@/components/ui/meter'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface UsageItem {
@@ -65,9 +66,9 @@ export function Usage({
   loading,
   className,
 }: UsageProps) {
-  const now = given ?? new Date()
+  const now = useNow(given, 0)
   const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' })
-  const left = Math.max(0, Math.ceil((+reset - +now) / 86_400_000))
+  const left = now && Math.max(0, Math.ceil((+reset - +now) / 86_400_000))
   return (
     <section
       data-slot="usage"
@@ -79,7 +80,8 @@ export function Usage({
         <div className="grid gap-0.5">
           <h2 className="font-semibold text-lg">Usage on the {plan} plan</h2>
           <p className="text-muted-foreground text-sm tabular-nums">
-            Starts again on {day.format(reset)}, in {left} {left === 1 ? 'day' : 'days'}
+            Starts again on {day.format(reset)}
+            {left !== undefined && `, in ${left} ${left === 1 ? 'day' : 'days'}`}
           </p>
         </div>
         {onChangePlan && (
@@ -99,8 +101,10 @@ export function Usage({
             ))
           : items.map((item) => {
               const write = item.format ?? ((n: number) => plain.format(n))
-              const { through, full, runsOut } = pace({ ...item, from, reset, now })
-              const tight = !full && !item.stays && runsOut
+              // How fast it goes is a question of how much time has gone by.
+              const known = !item.stays && now
+              const { through, full, runsOut } = pace({ ...item, from, reset, now: now ?? from })
+              const tight = !full && known && runsOut
               return (
                 <li key={item.id} className="grid gap-x-10 gap-y-4 py-6 @3xl:grid-cols-[minmax(0,1fr)_16rem]">
                   <div className="grid content-start gap-1">
@@ -116,7 +120,7 @@ export function Usage({
                       dangerAt={1}
                       className="[&>div:first-child>span:first-child]:text-base"
                     />
-                    {!item.stays && (
+                    {known && (
                       <div aria-hidden className="relative h-5 text-muted-foreground text-xs">
                         <span
                           className="absolute top-0 h-1.5 w-px bg-foreground"
@@ -145,9 +149,9 @@ export function Usage({
                           ? 'The limit is reached. '
                           : tight
                             ? `At this pace it is used up on ${day.format(tight)}. `
-                            : item.stays
-                              ? `${write(item.limit - item.used)} left. `
-                              : `Lasts until ${day.format(reset)} at this pace. `}
+                            : known
+                              ? `Lasts until ${day.format(reset)} at this pace. `
+                              : `${write(item.limit - item.used)} left. `}
                       </span>
                       <span className="text-muted-foreground">
                         {full ? item.atLimit : `At the limit: ${item.atLimit}`}

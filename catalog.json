@@ -2554,7 +2554,8 @@
       "props": "",
       "needs": [
         "button",
-        "cn"
+        "cn",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -5477,7 +5478,8 @@
         "cn",
         "diff-view",
         "select",
-        "skeleton"
+        "skeleton",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -8361,7 +8363,8 @@
       "props": "Agenda: events: {id, title, start, end, allDay?, place?, detail?, action?}[], now?, onOpen?, ahead?, locale?, empty?, loading?",
       "needs": [
         "cn",
-        "skeleton"
+        "skeleton",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9009,7 +9012,8 @@
       "needs": [
         "button",
         "cn",
-        "popover"
+        "popover",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9271,7 +9275,8 @@
       "props": "Roadmap: label, sections: {id, title?, rows: {id, name, start, end, progress?, marks?, color?}[]}[], zoom?: 'month'|'quarter'|'year', onChange?, onOpen?, renderSide?, today?, locale?, heading?: 'h2'|'h3'",
       "needs": [
         "button",
-        "cn"
+        "cn",
+        "use-now"
       ],
       "packages": []
     },
@@ -9506,7 +9511,8 @@
         "button",
         "cn",
         "meter",
-        "skeleton"
+        "skeleton",
+        "use-now"
       ],
       "packages": []
     },
@@ -9562,7 +9568,8 @@
         "field",
         "input",
         "select",
-        "skeleton"
+        "skeleton",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -9820,7 +9827,8 @@
         "alert",
         "avatar",
         "button",
-        "cn"
+        "cn",
+        "use-now"
       ],
       "packages": []
     },
@@ -10240,7 +10248,8 @@
       "props": "WeekView: week, onWeekChange, events: {id, title, start, end, detail?, tone?: 'mine'|'neutral'|'busy'}[], onOpen?, hours?, now?, weekStartsOn?, locale?",
       "needs": [
         "button",
-        "cn"
+        "cn",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -10394,7 +10403,8 @@
         "dropdown-menu",
         "markdown",
         "skeleton",
-        "textarea"
+        "textarea",
+        "use-now"
       ],
       "packages": [
         "@phosphor-icons/react"
@@ -14212,7 +14222,8 @@
         "site-header",
         "slot-picker",
         "toggle-group",
-        "unwired"
+        "unwired",
+        "use-now"
       ],
       "packages": []
     },
@@ -15942,6 +15953,44 @@
         "useHotkeys",
         "useHotkeyList",
         "keyNames"
+      ],
+      "props": "",
+      "needs": [],
+      "packages": []
+    },
+    {
+      "name": "use-now",
+      "title": "useNow",
+      "kind": "hook",
+      "group": "Hooks",
+      "summary": "The time now, kept up to date, and nothing until the page is in the reader's own browser. Keeps Next and Astro pages free of hydration errors.",
+      "useWhen": [
+        "A part says what is today, how long ago something was, or how much time is left",
+        "useInBrowser from the same file, for anything else only the browser knows: a time zone, a window size"
+      ],
+      "avoidWhen": [
+        "Counting down on screen: use Flip digits",
+        "A moment that does not change: format it with a time zone of its own"
+      ],
+      "rules": [
+        "Show something calm while it is empty, such as the plain date. Never a guess",
+        "Hours without a named time zone are the reader's, so they wait for useInBrowser"
+      ],
+      "keywords": [
+        "clock",
+        "today",
+        "hydration",
+        "server",
+        "ssr",
+        "time ago",
+        "date"
+      ],
+      "source": "registry/hooks/use-now.ts",
+      "demo": null,
+      "demos": [],
+      "exports": [
+        "useInBrowser",
+        "useNow"
       ],
       "props": "",
       "needs": [],

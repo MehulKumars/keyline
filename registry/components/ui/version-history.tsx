@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { type DiffHunk, type DiffLine, DiffView } from '@/components/ui/diff-view'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useInBrowser, useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface Version {
@@ -85,7 +86,15 @@ export function diffText(before: string, after: string, around = 2): DiffHunk[] 
 const TIME = new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
-function day(at: Date, now: Date) {
+/** Without `now` nobody knows the reader's zone yet, so it is the date in the one that is the same for all. */
+function day(at: Date, now?: Date) {
+  if (!now)
+    return new Intl.DateTimeFormat('en', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(at)
   if (dayKey(at) === dayKey(now)) return 'Today'
   if (dayKey(at) === dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)))
     return 'Yesterday'
@@ -98,7 +107,7 @@ export interface VersionHistoryProps {
   versions: Version[]
   /** Should save the old text as a new version, so that nothing is lost. */
   onRestore?: (version: Version) => void | Promise<void>
-  /** The moment "now" for the days. Pass it when the page is made on a server. */
+  /** The moment "now" for the days. The reader's own clock without it. */
   now?: Date
   loading?: boolean
   empty?: ReactNode
@@ -109,11 +118,14 @@ export interface VersionHistoryProps {
 export function VersionHistory({
   versions,
   onRestore,
-  now = new Date(),
+  now: given,
   loading,
   empty = 'No versions yet. The first one is kept as soon as the text is saved.',
   className,
 }: VersionHistoryProps) {
+  const here = useInBrowser()
+  const moment = useNow(given)
+  const now = here ? moment : undefined
   const title = useId()
   const [picked, setPicked] = useState<string>()
   const [against, setAgainst] = useState<string>()
@@ -136,8 +148,9 @@ export function VersionHistory({
     [older?.text, newer?.text, newer],
   )
 
-  const when = (v: Version) => `${day(v.at, now)}, ${TIME.format(v.at)}`
+  const when = (v: Version) => (now ? `${day(v.at, now)}, ${TIME.format(v.at)}` : day(v.at))
   const label = (v: Version) => (v.name ? `${v.name}, ${when(v)}` : when(v))
+  const brief = (v: Version) => (now ? TIME.format(v.at) : day(v.at))
 
   const days: { name: string; versions: Version[] }[] = []
   for (const v of versions) {
@@ -194,7 +207,7 @@ export function VersionHistory({
                         >
                           <span className="wrap-anywhere min-w-0 font-medium">{v.name ?? v.author}</span>
                           <time dateTime={v.at.toISOString()} className="text-muted-foreground tabular-nums">
-                            {TIME.format(v.at)}
+                            {now && TIME.format(v.at)}
                           </time>
                           {(v.name || v === versions[0]) && (
                             <span className="col-span-2 text-muted-foreground">
@@ -281,9 +294,7 @@ export function VersionHistory({
               )}
               <DiffView
                 hunks={hunks}
-                filename={
-                  older && newer ? `${TIME.format(older.at)} to ${TIME.format(newer.at)}` : 'First version'
-                }
+                filename={older && newer ? `${brief(older)} to ${brief(newer)}` : 'First version'}
               />
             </>
           )}

@@ -4,6 +4,7 @@ import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@/components/ui/popover'
+import { useInBrowser, useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface MonthEvent {
@@ -91,29 +92,30 @@ export interface MonthViewProps extends Omit<ComponentProps<'section'>, 'title'>
 export function MonthView({
   month,
   onMonthChange,
-  events,
+  events: given,
   onOpen,
   lines = 3,
-  now: given,
+  now: moment,
   weekStartsOn = 1,
   locale = 'en-GB',
   className,
   ...props
 }: MonthViewProps) {
-  const [clock] = useState(() => new Date())
-  const now = given ?? clock
-  const [picked, setPicked] = useState(now)
+  // The day and the hour of an event are the reader's, so a server draws the month without them.
+  const here = useInBrowser()
+  const events = here ? given : []
+  const now = useNow(moment)
+  const [chosen, setPicked] = useState<Date>()
+  const picked = chosen ?? now
   const [open, setOpen] = useState<string>()
   const root = useRef<HTMLElement>(null)
   const wantsFocus = useRef(false)
 
   const inMonth = (d: Date) => d.getMonth() === month.getMonth() && d.getFullYear() === month.getFullYear()
   // The day that Tab reaches. Arrow keys go on from there.
-  const stop = inMonth(picked)
-    ? startOf(picked)
-    : inMonth(now)
-      ? startOf(now)
-      : new Date(month.getFullYear(), month.getMonth(), 1)
+  const stop = startOf(
+    [picked, now].find((d) => d && inMonth(d)) ?? new Date(month.getFullYear(), month.getMonth(), 1),
+  )
   const weeks = monthWeeks(month, events, weekStartsOn)
 
   useEffect(() => {
@@ -201,7 +203,7 @@ export function MonthView({
       className={cn(
         'grid h-6 min-w-6 place-items-center rounded-full px-1 text-sm tabular-nums',
         !inMonth(d) && 'text-muted-foreground',
-        same(d, now) && 'bg-active font-semibold text-active-foreground',
+        now && same(d, now) && 'bg-active font-semibold text-active-foreground',
       )}
     >
       {d.getDate()}
@@ -229,8 +231,9 @@ export function MonthView({
           variant="outline"
           size="sm"
           onClick={() => {
-            setPicked(now)
-            onMonthChange(now)
+            const today = now ?? new Date()
+            setPicked(today)
+            onMonthChange(today)
           }}
         >
           Today

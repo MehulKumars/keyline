@@ -31,6 +31,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface ApiKey {
@@ -72,7 +73,7 @@ export function maskKey(secret: string) {
 const DAY = 86_400_000
 
 /** Whether a key works, and whether anyone should look at it. */
-export function keyState({ created, lastUsed, expires }: ApiKey, now: number) {
+export function keyState({ created, lastUsed, expires }: ApiKey, now = Date.now()) {
   const left = expires ? Math.ceil((Date.parse(expires) - now) / DAY) : undefined
   if (left !== undefined && left <= 0) return { state: 'expired' as const }
   if (left !== undefined && left <= 7) return { state: 'ending' as const, days: left }
@@ -93,7 +94,7 @@ export interface ApiKeysProps {
   /** Makes the key and returns it whole. It is shown once and then forgotten here. */
   onCreate: (key: NewKey) => Promise<string>
   onRevoke: (id: string) => Promise<unknown>
-  /** The time now. Pass the server's to keep both sides the same. */
+  /** The time now. The reader's own clock without it. */
   now?: number
   title?: string
   note?: ReactNode
@@ -109,13 +110,14 @@ export function ApiKeys({
   scopes,
   onCreate,
   onRevoke,
-  now = Date.now(),
+  now: given,
   title = 'API keys',
   note = 'A key lets a program act as this workspace. Give each program its own.',
   loading,
   defaultOpen,
   className,
 }: ApiKeysProps) {
+  const now = useNow(given === undefined ? undefined : new Date(given), 0)
   const [ending, setEnding] = useState<ApiKey>()
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -161,7 +163,8 @@ export function ApiKeys({
                 </li>
               ))
             : keys.map((key) => {
-                const health = keyState(key, now)
+                // A key is fine until the time is known.
+                const health = now ? keyState(key, +now) : { state: 'fine' as const }
                 return (
                   <li
                     key={key.id}

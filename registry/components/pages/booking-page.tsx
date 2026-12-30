@@ -5,7 +5,7 @@
  * What they came to do: get a few hours at an enlarger this week.
  * What they must see first: the room, what an hour costs, and the next free times.
  */
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BookingSummary } from '@/components/blocks/booking-summary'
 import { SiteFooter } from '@/components/blocks/site-footer'
 import { SiteHeader } from '@/components/blocks/site-header'
@@ -13,6 +13,7 @@ import { type Slot, SlotPicker } from '@/components/blocks/slot-picker'
 import { DarkroomBench } from '@/components/pages/booking-pictures'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useNow } from '@/hooks/use-now'
 import { unwired } from '@/lib/unwired'
 
 /** Replace all of this with your own. */
@@ -51,8 +52,7 @@ const content = {
 }
 
 /** Stands in for your own list of free times: the next ten days, closed on Mondays. */
-function freeSlots(): Slot[] {
-  const today = new Date()
+function freeSlots(today: Date): Slot[] {
   return Array.from({ length: 10 }, (_, i) => {
     const day = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() + i + 1))
     if (day.getUTCDay() === 1) return []
@@ -75,7 +75,8 @@ export interface BookingPageProps {
 }
 
 export function BookingPage({ onBook }: BookingPageProps) {
-  const [slots] = useState(freeSlots)
+  const now = useNow(undefined, 0)
+  const slots = useMemo(() => (now ? freeSlots(now) : []), [now])
   const [start, setStart] = useState<string | null>(null)
   const [hours, setHours] = useState('3')
   const [booked, setBooked] = useState(false)
@@ -146,6 +147,7 @@ export function BookingPage({ onBook }: BookingPageProps) {
             </div>
             <SlotPicker
               slots={slots}
+              loading={!now}
               value={start}
               onValueChange={(next) => {
                 setStart(next)

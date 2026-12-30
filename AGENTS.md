@@ -145,7 +145,7 @@ One branch and one pull request for each feature, then merge. Never commit to `m
 
 ### Hooks
 
-- Hooks: `use-box`, `use-gamepad`, `use-hotkeys`, `use-theme`
+- Hooks: `use-box`, `use-gamepad`, `use-hotkeys`, `use-now`, `use-theme`
 
 ### Helpers
 

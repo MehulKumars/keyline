@@ -13,6 +13,7 @@ import {
 import { Markdown } from '@/components/ui/markdown'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
+import { useInBrowser, useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface ThreadComment {
@@ -42,7 +43,7 @@ export interface CommentThreadProps {
   onDelete?: (id: string) => void
   /** Milliseconds to undo a delete. */
   undoFor?: number
-  /** The moment "now" for the dates. Pass it when the page is made on a server. */
+  /** The moment "now" for the dates. The reader's own clock without it. */
   now?: Date
   loading?: boolean
   className?: string
@@ -50,7 +51,15 @@ export interface CommentThreadProps {
 
 const FULL = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' })
 
-function ago(at: Date, now: Date) {
+function ago(at: Date, now?: Date) {
+  // Until the reader's zone is known it is the date in the one that is the same for all.
+  if (!now)
+    return new Intl.DateTimeFormat('en', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(at)
   const minutes = Math.floor((now.getTime() - at.getTime()) / 60000)
   if (minutes < 1) return 'now'
   if (minutes < 60) return `${minutes} min`
@@ -168,10 +177,13 @@ export function CommentThread({
   onEdit,
   onDelete,
   undoFor = 8000,
-  now = new Date(),
+  now: given,
   loading,
   className,
 }: CommentThreadProps) {
+  const here = useInBrowser()
+  const moment = useNow(given)
+  const now = here ? moment : undefined
   const [editing, setEditing] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
   const [leaving, setLeaving] = useState<string[]>([])
@@ -272,7 +284,7 @@ export function CommentThread({
                     <span className="min-w-0 truncate font-semibold">{c.author.name}</span>
                     <time
                       dateTime={c.at.toISOString()}
-                      title={FULL.format(c.at)}
+                      title={now && FULL.format(c.at)}
                       className="shrink-0 text-muted-foreground text-xs"
                     >
                       {ago(c.at, now)}

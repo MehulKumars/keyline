@@ -1,8 +1,9 @@
 'use client'
 
 import { MapPinIcon } from '@phosphor-icons/react'
-import { Fragment, type ReactNode, useEffect, useState } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
+import { useInBrowser, useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface AgendaEvent {
@@ -71,16 +72,14 @@ export function Agenda({
   ahead = 2,
   locale = 'en-GB',
   empty = 'Nothing planned for today.',
-  loading,
+  loading: waiting,
   className,
 }: AgendaProps) {
-  const [clock, setClock] = useState(() => new Date())
-  useEffect(() => {
-    if (given) return
-    const timer = setInterval(() => setClock(new Date()), 30_000)
-    return () => clearInterval(timer)
-  }, [given])
-  const now = given ?? clock
+  const here = useInBrowser()
+  const moment = useNow(given)
+  // What is on today depends on the reader's clock and zone, so a server can only say that it is coming.
+  const loading = waiting || !here
+  const now = moment ?? new Date(0)
 
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' })
   const date = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' })
@@ -142,7 +141,7 @@ export function Agenda({
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 border-b pb-3">
         <h2 className="font-semibold text-xl">Today</h2>
-        <p className="text-muted-foreground text-sm">{date.format(now)}</p>
+        <p className="text-muted-foreground text-sm">{here && date.format(now)}</p>
       </header>
 
       {loading ? (

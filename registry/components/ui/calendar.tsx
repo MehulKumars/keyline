@@ -3,6 +3,7 @@
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface DateRange {
@@ -64,12 +65,16 @@ export function Calendar(props: CalendarProps) {
   const [cursor, setCursor] = useState(() =>
     startOf(anchor ?? props.month ?? props.defaultMonth ?? new Date()),
   )
-  const [ownMonth, setOwnMonth] = useState(() => startOf(props.defaultMonth ?? anchor ?? new Date()))
-  const month = props.month ?? ownMonth
+  const [ownMonth, setOwnMonth] = useState(() => {
+    const given = props.defaultMonth ?? anchor
+    return given ? startOf(given) : null
+  })
+  // Without a month to begin with it is this one, and only the reader's browser knows which that is. A server
+  // draws the same six weeks, but leaves the names out of sight.
+  const now = useNow(undefined, 0)
+  const unknown = !props.month && !ownMonth && !now
+  const month = props.month ?? ownMonth ?? startOf(now ?? new Date(2001, 0, 1))
   const [hovered, setHovered] = useState<Date | null>(null)
-  // The day on the server may not be the reader's, so today is marked after mounting.
-  const [today, setToday] = useState<Date | null>(null)
-  useEffect(() => setToday(new Date()), [])
   const grid = useRef<HTMLTableElement>(null)
   const wantsFocus = useRef(autoFocus ?? false)
   const titleId = useId()
@@ -147,7 +152,7 @@ export function Calendar(props: CalendarProps) {
   const [lo, hi] = range && end ? (end < range.from ? [end, range.from] : [range.from, end]) : [null, null]
 
   return (
-    <div data-slot="calendar" className={cn('w-fit text-sm', className)}>
+    <div data-slot="calendar" className={cn('w-fit text-sm', unknown && 'invisible', className)}>
       <div className="flex items-center justify-between gap-2 pb-2">
         <Button
           variant="ghost"
@@ -215,7 +220,7 @@ export function Calendar(props: CalendarProps) {
                       tabIndex={same(date, tabStop) ? 0 : -1}
                       aria-label={full.format(date)}
                       aria-disabled={off || undefined}
-                      aria-current={today && same(date, today) ? 'date' : undefined}
+                      aria-current={now && same(date, now) ? 'date' : undefined}
                       onClick={() => choose(date)}
                       onPointerEnter={() => setHovered(off ? null : date)}
                       className={cn(

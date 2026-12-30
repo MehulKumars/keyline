@@ -115,7 +115,7 @@ export function SlotPicker({
         <Calendar
           locale={locale}
           value={day ? asDate(day) : null}
-          month={month ?? (day ? asDate(day) : new Date())}
+          month={month ?? (day ? asDate(day) : undefined)}
           onMonthChange={setMonth}
           onValueChange={(date) => {
             if (!date) return

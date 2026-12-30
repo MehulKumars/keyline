@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
 import { HeroStatement } from '@/components/blocks/hero-statement'
 import { Link } from '@/components/ui/link'
+import { useNow } from '@/hooks/use-now'
 import { buttonVariants } from '@/lib/button-variants'
+import { cn } from '@/lib/cn'
 
 /* The drawings follow the illustration set: lines 2.5 wide, one brand shape that slipped by 4. */
 const lines = {
@@ -107,17 +108,13 @@ const LEAVES = 21 * 60 + 40
 
 /** Counts to the time in the sentence, on the visitor's own clock. */
 function UntilTheBoat() {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const tick = setInterval(() => setNow(new Date()), 10_000)
-    return () => clearInterval(tick)
-  }, [])
-  const left = (LEAVES - now.getHours() * 60 - now.getMinutes() + 1440) % 1440
+  const now = useNow(undefined, 10_000)
+  const left = now ? (LEAVES - now.getHours() * 60 - now.getMinutes() + 1440) % 1440 : 0
   const hours = Math.floor(left / 60)
   return (
     <p className="pb-3 text-right">
       <span className="block text-muted-foreground">Until the next one</span>
-      <span className="type-display text-6xl text-brand-text tabular-nums">
+      <span className={cn('type-display text-6xl text-brand-text tabular-nums', !now && 'invisible')}>
         {hours > 0 && `${hours} h `}
         {left % 60} min
       </span>

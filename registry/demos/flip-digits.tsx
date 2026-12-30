@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { FlipDigits } from '@/components/motion/flip-digits'
 import { Button } from '@/components/ui/button'
+import { useNow } from '@/hooks/use-now'
 
 /** The coming Saturday at ten, wherever and whenever this is opened. */
-function saturday() {
-  const day = new Date()
+function saturday(from: Date) {
+  const day = new Date(from)
   day.setDate(day.getDate() + ((6 - day.getDay() + 7) % 7 || 7))
   day.setHours(10, 0, 0, 0)
   return day
@@ -12,7 +13,10 @@ function saturday() {
 
 /** A date people really wait for. The date itself stands there too, for everyone who plans with a calendar. */
 export function SeedSwap() {
-  const [opens] = useState(saturday)
+  const now = useNow(undefined, 0)
+  const [opens, setOpens] = useState<Date>()
+  if (now && !opens) setOpens(saturday(now))
+  if (!opens) return <div className="min-h-64" />
   return (
     <div className="grid w-full max-w-md gap-5">
       <div className="grid gap-1">
