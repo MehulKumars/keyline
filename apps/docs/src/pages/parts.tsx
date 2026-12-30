@@ -2,9 +2,11 @@ import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+import { useInBrowser } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 import { type Kind, type PartLine, parts, search, shelves } from '../lib/catalog'
 import { seen } from '../lib/chapters'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { PartsColumn } from '../parts-index'
 
@@ -250,15 +252,20 @@ const asked = () => new URLSearchParams(location.search).get('q') ?? ''
 
 /** The whole catalogue on one page. The search beside it filters the pictures too. */
 export default function PartsPage() {
-  useTitle('Parts')
+  useTitle(titleFor.parts)
   const { key } = useLocation()
   const [at, setAt] = useState(key)
-  const [query, setQuery] = useState(asked)
+  const here = useInBrowser()
+  const [query, setQuery] = useState(() => (here ? asked() : ''))
   // Pressing Parts in the header while a search is on starts over.
   if (at !== key) {
     setAt(key)
     setQuery(asked())
   }
+  // The published page knows no search. Read it from the address before that is written again below.
+  useEffect(() => {
+    if (!here) setQuery(asked())
+  }, [])
   // The address holds the search, so going back from a part finds it again.
   useEffect(() => {
     const params = new URLSearchParams(location.search)

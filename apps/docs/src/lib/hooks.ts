@@ -1,8 +1,9 @@
 import { type RefObject, useEffect, useState } from 'react'
 
+/** The title in the browser tab, for a page that was reached without loading it. See lib/head.ts. */
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = title === 'Keyline' ? title : `${title} | Keyline`
+    document.title = title
   }, [title])
 }
 

@@ -1,24 +1,12 @@
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, cpSync, readFileSync } from 'node:fs'
+import { cpSync, readFileSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { writePages } from './pages.ts'
 
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url))
-
-/** GitHub Pages serves 404.html for deep links, so it gets a copy of the app. */
-const spa404 = (): Plugin => {
-  let out = ''
-  return {
-    name: 'spa-404',
-    apply: 'build',
-    configResolved: (c) => {
-      out = `${c.root}/${c.build.outDir}`
-    },
-    closeBundle: () => copyFileSync(`${out}/index.html`, `${out}/404.html`),
-  }
-}
 
 /** Every part and theme as r/<name>.json, so a project can use `shadcn add @keyline/button`. */
 const registryFiles = (): Plugin => {
@@ -26,6 +14,7 @@ const registryFiles = (): Plugin => {
   return {
     name: 'registry-files',
     apply: 'build',
+    applyToEnvironment: (environment) => environment.name === 'client',
     configResolved: (c) => {
       out = `${c.root}/${c.build.outDir}/r`
     },
@@ -67,10 +56,29 @@ const partLines = (): Plugin => {
   }
 }
 
+const base = process.env.BASE_PATH ?? '/'
+
 export default defineConfig({
   root: at('.'),
-  base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), partLines(), spa404(), registryFiles()],
+  base,
+  plugins: [react(), tailwindcss(), partLines(), registryFiles()],
+  // Two builds: the site for the browser, and the same site for Node, which writes every page down as HTML.
+  environments: {
+    client: { build: { manifest: true } },
+    ssr: { build: { ssr: at('src/server.tsx'), outDir: 'dist-server', emptyOutDir: true } },
+  },
+  builder: {
+    async buildApp(builder) {
+      const { client, ssr } = builder.environments
+      if (!client || !ssr) throw new Error('Both builds are needed')
+      await builder.build(client)
+      await builder.build(ssr)
+      const count = await writePages({ out: at('dist'), server: at('dist-server/server.js'), base })
+      rmSync(at('dist-server'), { recursive: true })
+      rmSync(at('dist/.vite'), { recursive: true })
+      console.log(`${count} pages written`)
+    },
+  },
   resolve: {
     alias: { '@tokens': at('../../packages/tokens/src'), '@': at('../../registry') },
     dedupe: ['react', 'react-dom'],

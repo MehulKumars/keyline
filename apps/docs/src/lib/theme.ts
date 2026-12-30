@@ -11,11 +11,14 @@ export interface Look {
 }
 
 const KEY = 'keyline-look'
-const root = document.documentElement
-const read = (): Look => ({
-  theme: root.dataset.theme ?? 'primer',
-  mode: root.classList.contains('dark') ? 'dark' : 'light',
-})
+/** How the pages are published. The browser knows better a moment later. */
+const FIRST: Look = { theme: 'primer', mode: 'light' }
+const root = typeof document === 'undefined' ? null : document.documentElement
+const read = (): Look => {
+  const [theme, dark] = [root?.dataset.theme ?? FIRST.theme, root?.classList.contains('dark')]
+  // The same object when nothing is different, so nothing is drawn twice.
+  return theme === FIRST.theme && !dark ? FIRST : { theme, mode: dark ? 'dark' : 'light' }
+}
 
 let look = read()
 const listeners = new Set<() => void>()
@@ -30,7 +33,7 @@ export function dress(target: HTMLElement, next: Look) {
 
 export function setLook(change: Partial<Look>) {
   look = { ...look, ...change }
-  dress(root, look)
+  if (root) dress(root, look)
   try {
     localStorage.setItem(KEY, JSON.stringify(look))
   } catch {
@@ -44,7 +47,12 @@ const subscribe = (tell: () => void) => {
   return () => listeners.delete(tell)
 }
 
-export const useLook = () => useSyncExternalStore(subscribe, () => look)
+export const useLook = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => look,
+    () => FIRST,
+  )
 export const useThemeSpec = () => {
   const { theme } = useLook()
   return themes.find((t) => t.id === theme) ?? themes[0]!

@@ -24,6 +24,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Toaster, toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useInBrowser } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 import rules from '../../../../DESIGN.md?raw'
 import { Contrast } from '../editor/contrast'
@@ -31,6 +32,7 @@ import { Controls } from '../editor/controls'
 import { useHistory } from '../editor/history'
 import { Board, Strip } from '../editor/screens'
 import { fromHash, shuffle, slug, starter, toHash, toSource } from '../editor/spec'
+import { titleFor } from '../lib/head'
 import { useTitle } from '../lib/hooks'
 import { useLook } from '../lib/theme'
 
@@ -54,8 +56,22 @@ function download(name: string, text: string, type = 'application/json') {
 
 const json = (v: unknown) => JSON.stringify(v, null, 2)
 
+/** A theme lives in the address, which only the browser knows. Until then there is a page that says what this is. */
 export default function EditorPage() {
-  useTitle('Theme editor')
+  useTitle(titleFor.editor)
+  if (useInBrowser()) return <Editor />
+  return (
+    <main id="main" className="min-h-dvh px-4 py-10 sm:px-6">
+      <h1 className="type-display text-4xl">Theme editor</h1>
+      <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">
+        Make a theme from about twenty decisions and see it on real screens, in light and dark. Take it with
+        you as CSS, for Figma or as a DESIGN.md.
+      </p>
+    </main>
+  )
+}
+
+function Editor() {
   const { hash } = useLocation()
   const look = useLook()
   const {
