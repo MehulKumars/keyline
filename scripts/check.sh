@@ -2,6 +2,9 @@
 # The one check, about three minutes. `pnpm check`, the push guard and GitHub all run exactly this.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Lint the workflows and shell scripts where the tools are installed.
+if command -v actionlint >/dev/null; then actionlint; fi
+if command -v shellcheck >/dev/null; then shellcheck scripts/check.sh .githooks/pre-push; fi
 pnpm install --frozen-lockfile
 pnpm generate
 
