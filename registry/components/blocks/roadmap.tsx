@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react'
 import { Button } from '@/components/ui/button'
+import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export type RoadmapZoom = 'month' | 'quarter' | 'year'
@@ -92,13 +93,15 @@ export function Roadmap({
   const scroller = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState<Drag | null>(null)
   const [said, setSaid] = useState('')
-  const [mounted] = useState(() => todayProp ?? new Date())
-  const today = dayOf(todayProp ?? mounted)
+  const now = useNow(todayProp, 0)
+  const today = now && dayOf(now)
   const px = WIDTH[zoom]
 
   const all = sections.flatMap((s) => s.rows)
-  const first = Math.min(today, ...all.map((r) => dayOf(r.start)))
-  const last = Math.max(today, ...all.map((r) => dayOf(r.end)))
+  // Without a row there is only today to go by.
+  const marks = today !== undefined ? [today] : all.length ? [] : [dayOf(new Date())]
+  const first = Math.min(...marks, ...all.map((r) => dayOf(r.start)))
+  const last = Math.max(...marks, ...all.map((r) => dayOf(r.end)))
   // Whole months, with some room on both sides to drag into.
   const from = (() => {
     const d = dateOf(first - 20)
@@ -130,8 +133,8 @@ export function Roadmap({
   // biome-ignore lint/correctness/useExhaustiveDependencies: only when the scale changes, not on every drag
   useLayoutEffect(() => {
     const box = scroller.current
-    if (box) box.scrollLeft = Math.max(0, x(today) - box.clientWidth / 4)
-  }, [zoom])
+    if (box && today !== undefined) box.scrollLeft = Math.max(0, x(today) - box.clientWidth / 4)
+  }, [zoom, today === undefined])
 
   /** The dates of a row with the current drag applied. An end never passes the other one. */
   const place = (row: RoadmapRow) => {
@@ -214,12 +217,14 @@ export function Roadmap({
                 {m.year && <span className="font-medium text-foreground">{m.year}</span>}
               </span>
             ))}
-            <span
-              className="absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-foreground px-1.5 py-0.5 text-background"
-              style={{ left: x(today) }}
-            >
-              {short(today)}
-            </span>
+            {today !== undefined && (
+              <span
+                className="absolute top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-foreground px-1.5 py-0.5 text-background"
+                style={{ left: x(today) }}
+              >
+                {short(today)}
+              </span>
+            )}
           </div>
         </div>
 
@@ -230,7 +235,9 @@ export function Roadmap({
           {months.map((m) => (
             <span key={m.day} className="absolute inset-y-0 w-px bg-border" style={{ left: x(m.day) }} />
           ))}
-          <span className="absolute inset-y-0 w-px bg-foreground" style={{ left: x(today) }} />
+          {today !== undefined && (
+            <span className="absolute inset-y-0 w-px bg-foreground" style={{ left: x(today) }} />
+          )}
         </div>
 
         {sections.map((section) => (

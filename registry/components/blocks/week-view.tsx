@@ -1,8 +1,9 @@
 'use client'
 
 import { CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react'
-import { type ComponentProps, type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type ComponentProps, type KeyboardEvent, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { useInBrowser, useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface WeekEvent {
@@ -70,7 +71,7 @@ function lanes(events: WeekEvent[]) {
 export function WeekView({
   week,
   onWeekChange,
-  events,
+  events: list,
   onOpen,
   hours = [8, 20],
   now: given,
@@ -79,16 +80,11 @@ export function WeekView({
   className,
   ...props
 }: WeekViewProps) {
-  // Empty until it runs in the browser: the server does not know what time it is there.
-  const [clock, setClock] = useState<Date>()
+  // The hour of an event is the reader's, so a server draws the week without them.
+  const here = useInBrowser()
+  const events = here ? list : []
   const box = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (given) return
-    setClock(new Date())
-    const timer = setInterval(() => setClock(new Date()), 60_000)
-    return () => clearInterval(timer)
-  }, [given])
-  const now = given ?? clock
+  const now = useNow(given)
 
   const first = addDays(week, -((week.getDay() - weekStartsOn + 7) % 7))
   const days = Array.from({ length: 7 }, (_, i) => addDays(first, i))
