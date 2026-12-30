@@ -31,7 +31,7 @@ The first screen of a website shows the thing itself. Software people can try: `
 
 | Command | What it does |
 |---|---|
-| `pnpm check` | Everything CI runs: generate, lint, types, tests |
+| `pnpm check` | Everything GitHub runs, from the same file: generate, lint, design, types, tests and both builds. About three minutes |
 | `pnpm generate` | Rebuilds every generated file |
 | `pnpm format` | Fixes formatting |
 | `pnpm check-design [paths]` | Finds what breaks `DESIGN.md`. `--rules` lists the rules |
@@ -62,6 +62,13 @@ The first screen of a website shows the thing itself. Software people can try: `
 ## Git
 
 One branch and one pull request for each feature, then merge. Never commit to `main` directly. Small commits, each with a plain sentence that says what changed. The author is Mehul Kumar, as set in the repository, with no tool names in commits or pull requests.
+
+`main` is locked: it takes only a pull request whose `check` has passed and that is up to date with `main`.
+
+1. Once per copy of the project: `git config core.hooksPath .githooks`. It runs `pnpm check` before every push. Never use `git push --no-verify`.
+2. When GitHub fails, reproduce it here first, then push the fix. Do not push to find out whether something works.
+3. After two failed rounds on the same pull request, stop and tell Mehul what fails and why.
+4. No test may depend on a live website, or fail because a machine is slow or a list grew by one. Do not raise a limit, skip a test or add a retry to get a pass, unless you say so in the pull request.
 
 ## Parts
 
