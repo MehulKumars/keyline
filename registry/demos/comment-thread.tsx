@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { CommentThread, type ThreadComment } from '@/components/blocks/comment-thread'
 
-const NOW = new Date('2026-05-14T15:20:00')
+const NOW = new Date('2026-05-14T15:20:00Z')
 const minutes = (n: number) => new Date(NOW.getTime() - n * 60000)
 
 const START: ThreadComment[] = [

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { type Version, VersionHistory } from '@/components/ui/version-history'
 
-const NOW = new Date('2026-06-18T16:30:00')
+const NOW = new Date('2026-06-18T16:30:00Z')
 
 const MONDAY = `Sourdough, two loaves
 
@@ -28,21 +28,21 @@ const TODAY = TUESDAY.replace(
 )
 
 const VERSIONS: Version[] = [
-  { id: 'v4', at: new Date('2026-06-18T15:52:00'), author: 'Ida Berg', text: TODAY },
+  { id: 'v4', at: new Date('2026-06-18T15:52:00Z'), author: 'Ida Berg', text: TODAY },
   {
     id: 'v3',
-    at: new Date('2026-06-17T11:20:00'),
+    at: new Date('2026-06-17T11:20:00Z'),
     author: 'Samir Haddad',
     text: TUESDAY,
     name: 'Used in the June course',
   },
   {
     id: 'v2',
-    at: new Date('2026-06-17T09:05:00'),
+    at: new Date('2026-06-17T09:05:00Z'),
     author: 'Samir Haddad',
     text: MONDAY.replace('700 g water', '740 g water'),
   },
-  { id: 'v1', at: new Date('2026-06-15T18:41:00'), author: 'Ida Berg', text: MONDAY },
+  { id: 'v1', at: new Date('2026-06-15T18:41:00Z'), author: 'Ida Berg', text: MONDAY },
 ]
 
 export function Recipe() {

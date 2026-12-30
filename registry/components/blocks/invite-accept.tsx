@@ -4,6 +4,7 @@ import { type ReactNode, useId, useState } from 'react'
 import { Alert } from '@/components/ui/alert'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { useNow } from '@/hooks/use-now'
 import { cn } from '@/lib/cn'
 
 export interface Invitation {
@@ -56,7 +57,7 @@ export interface InviteAcceptProps {
 export function InviteAccept({
   invite,
   account,
-  now = Date.now(),
+  now: given,
   onAccept,
   onDecline,
   onSignIn,
@@ -69,7 +70,9 @@ export function InviteAccept({
   const [problem, setProblem] = useState('')
   const [asked, setAsked] = useState(false)
   const [declined, setDeclined] = useState(false)
-  const state = inviteState(invite, account, now)
+  const now = useNow(given === undefined ? undefined : new Date(given))
+  // Nobody is told that it is too late before the time is known.
+  const state = inviteState(invite, account, now ? +now : 0)
   const until = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(
     new Date(invite.expires),
   )
