@@ -25,7 +25,7 @@
     "look": "node packages/look/bin/look.ts",
     "shot": "node scripts/shot.ts",
     "pictures": "node scripts/pictures.ts",
-    "check": "pnpm generate && pnpm lint && pnpm typecheck && pnpm test && pnpm check-design registry apps/docs/src apps/baton/src"
+    "check": "bash scripts/check.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

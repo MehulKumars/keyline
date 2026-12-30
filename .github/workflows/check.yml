@@ -9,6 +9,7 @@ permissions:
   contents: read
 
 jobs:
+  # main is locked until a job with this name passes, so do not rename it.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -19,14 +20,4 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm generate
-      - name: Generated files are up to date
-        # Also files that were made but never added.
-        run: git add --intent-to-add . && git diff --exit-code
-      - run: pnpm lint
-      - run: pnpm check-design registry apps/docs/src apps/baton/src
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm exec vite build apps/docs
-      - run: pnpm exec vite build apps/baton
+      - run: bash scripts/check.sh
