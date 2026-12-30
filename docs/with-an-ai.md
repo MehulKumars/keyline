@@ -25,6 +25,8 @@ claude plugin install keyline@keyline
 { "mcpServers": { "keyline": { "command": "node", "args": ["../keyline/packages/mcp/dist/server.mjs"] } } }
 ```
 
+**An AI that only reads the web**, such as a chat, needs nothing installed. Give it [the list of everything](https://mehulkumars.github.io/keyline/llms.txt). Every page of the website is also there as plain text: put `.md` behind the address of a part or a guide, such as [parts/button.md](https://mehulkumars.github.io/keyline/parts/button.md). It says what the part is for, when to use something else, what can be set, and shows a working example.
+
 **A design tool** that reads the [DESIGN.md format](https://github.com/google-labs-code/design.md) can take a theme as one file. Download it from the [editor](https://mehulkumars.github.io/keyline/editor), also for a theme you made yourself. The ten that come along are at addresses like [design/lino.md](https://mehulkumars.github.io/keyline/design/lino.md).
 
 ## Ask for the job, not for the look

@@ -4,16 +4,22 @@ import { cn } from '@/lib/cn'
 import { Code } from './code'
 import { repoUrl } from './lib/catalog'
 import { guideFor } from './lib/guides'
+import { SITE } from './lib/head'
 import type { Block, Inline } from './lib/markdown'
 
 const linkClass =
   'text-brand-text underline decoration-brand-line underline-offset-4 hover:decoration-current'
 
-/** The guides are read on GitHub too, so links to this site are written in full there. */
-const SITE = 'https://mehulkumars.github.io/keyline'
-
 /** Links between files work here too: a guide opens as a page, any other file opens on GitHub. */
 function Anchor({ href, children }: { href: string; children: ReactNode }) {
+  // The guides are read on GitHub too, so links to this site are written in full there.
+  // A file such as llms.txt, and Baton, stand beside this app and not in it.
+  if (/\.\w+$|^\/baton/.test(href.startsWith(SITE) ? href.slice(SITE.length) : ''))
+    return (
+      <a href={import.meta.env.BASE_URL + href.slice(SITE.length + 1)} className={linkClass}>
+        {children}
+      </a>
+    )
   if (href.startsWith(SITE))
     return (
       <Link to={href.slice(SITE.length)} className={linkClass}>
