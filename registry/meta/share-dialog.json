@@ -16,6 +16,6 @@
   ],
   "keywords": ["share", "invite", "permissions", "link", "access", "collaborate"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

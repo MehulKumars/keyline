@@ -9,6 +9,6 @@
   "rules": ["Pass your real pages", "One drawing that has to do with your subject"],
   "keywords": ["404", "missing page", "error"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

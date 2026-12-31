@@ -1,0 +1,166 @@
+{
+  "$description": "Bubblegum. Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.",
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.3125,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.5625,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.9375,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.2188,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.6875,
+        "unit": "rem"
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 2.125,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 2.4375,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 3.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "unit": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 108,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 135,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 234,
+        "unit": "ms"
+      }
+    },
+    "drawer": {
+      "$value": {
+        "value": 360,
+        "unit": "ms"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.77,
+        0,
+        0.175,
+        1
+      ]
+    },
+    "drawer": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Nunito Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Sour Gummy Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Spline Sans Mono Variable",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  }
+}

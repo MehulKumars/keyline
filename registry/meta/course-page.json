@@ -10,10 +10,10 @@
   ],
   "avoidWhen": ["The lesson itself: use Lesson page", "Selling software: use a site page"],
   "rules": [
-    "Drawn for the Folio theme",
+    "Drawn for the Fig theme",
     "Show the thing people will build, working if you can",
     "Say what is needed beforehand, also when it is nothing"
   ],
   "keywords": ["course", "syllabus", "curriculum", "education", "learning platform", "outline"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

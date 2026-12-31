@@ -69,7 +69,7 @@ export function TheNightIsOver() {
 export function PuzzleSolved() {
   return (
     <div
-      data-theme="enamel"
+      data-theme="mango"
       className="light flex justify-center bg-background px-6 py-12 font-sans text-foreground"
     >
       <ResultScreen

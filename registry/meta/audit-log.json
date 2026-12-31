@@ -13,6 +13,6 @@
   ],
   "keywords": ["audit", "history", "compliance", "security log", "events", "who changed"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

@@ -6,7 +6,7 @@ import { BoatScene, HallScene, HouseScene, StairScene } from '@/components/pages
 export function StreetsOnAPhone() {
   const [said, setSaid] = useState('')
   return (
-    <div data-theme="enamel" className="light bg-background px-5 py-8 font-sans text-foreground">
+    <div data-theme="mango" className="light bg-background px-5 py-8 font-sans text-foreground">
       <h2 className="type-display mx-auto mb-2 max-w-sm text-3xl">Parcel round</h2>
       <p role="status" className="mx-auto min-h-6 max-w-sm text-muted-foreground">
         {said || '7 of 21 stars'}

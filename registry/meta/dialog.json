@@ -13,7 +13,7 @@
   "rules": [
     "Always include DialogTitle",
     "The main button repeats the verb of the trigger",
-    "Without the Keyline theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
+    "Without the Kulfi UI theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
   ],
   "keywords": ["modal", "popup", "confirm", "window"]
 }

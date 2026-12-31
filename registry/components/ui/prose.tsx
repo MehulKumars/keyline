@@ -79,7 +79,7 @@ export interface ProseProps extends ComponentProps<'div'> {
   size?: keyof typeof SIZE
   /**
    * `display` sets the running text in the headline face. Only for themes whose headline face is
-   * made for reading, such as Folio.
+   * made for reading, such as Fig.
    */
   face?: 'sans' | 'display'
 }

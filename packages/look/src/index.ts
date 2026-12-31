@@ -272,13 +272,7 @@ async function press(page: Page, name: string) {
 
 /** Opens one address at every width, in light and dark, and measures what can be measured. */
 export async function look(browser: Browser, address: string, options: Options = {}): Promise<Look> {
-  const {
-    widths = [390, 820, 1440],
-    out = '.keyline/look',
-    expect = [],
-    wait = 300,
-    format = 'png',
-  } = options
+  const { widths = [390, 820, 1440], out = '.kulfi/look', expect = [], wait = 300, format = 'png' } = options
   const { protocol, pathname, search, hash } = new URL(address)
   const spot = protocol === 'file:' ? (pathname.split('/').at(-1) as string) : pathname + search + hash
   const name = spot.replace(/\W+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'home'

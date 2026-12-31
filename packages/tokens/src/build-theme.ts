@@ -273,7 +273,7 @@ export function typeScale(spec: ThemeSpec) {
 }
 
 /** Schibsted needs a helper for its punctuation, see packages/tokens/fonts/README.md. */
-const withPoints = (stack: string) => (stack.startsWith('"Schibsted') ? `"Keyline Points", ${stack}` : stack)
+const withPoints = (stack: string) => (stack.startsWith('"Schibsted') ? `"Kulfi UI Points", ${stack}` : stack)
 
 /** Tokens that do not change between light and dark. */
 export function shapeTokens(spec: ThemeSpec): Tokens {

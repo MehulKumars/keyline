@@ -17,6 +17,6 @@
   ],
   "keywords": ["plans", "price", "subscription", "tiers", "billing"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

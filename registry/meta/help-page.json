@@ -17,6 +17,6 @@
   ],
   "keywords": ["help centre", "support", "faq", "search", "knowledge base"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

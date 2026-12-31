@@ -20,6 +20,6 @@
   ],
   "keywords": ["checkout", "receipt", "paid", "success", "card reader", "invoice"],
   "looks": {
-    "*": "assay"
+    "*": "paan"
   }
 }

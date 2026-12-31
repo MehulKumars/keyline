@@ -14,5 +14,5 @@
     "Name only the direct need of a topic, not everything before it"
   ],
   "keywords": ["roadmap", "skill tree", "path", "prerequisites", "curriculum", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

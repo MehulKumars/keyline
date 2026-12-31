@@ -1,7 +1,7 @@
 /**
  * Takes pictures of parts on the bench so they can be looked at.
  *
- *   pnpm shot button                          both modes, Primer
+ *   pnpm shot button                          both modes, Pista
  *   pnpm shot button --themes all             every theme, both modes, one sheet
  *   pnpm shot hero-split --full --width 390   a block at phone width
  *   pnpm shot dialog --click "Archive project"
@@ -18,7 +18,7 @@ import { themes as specs } from '../packages/tokens/src/themes.ts'
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
-    themes: { type: 'string', default: 'primer' },
+    themes: { type: 'string', default: 'pista' },
     modes: { type: 'string', default: 'light,dark' },
     demo: { type: 'string' },
     width: { type: 'string', default: '1200' },

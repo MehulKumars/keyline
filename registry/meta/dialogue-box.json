@@ -17,6 +17,6 @@
   ],
   "keywords": ["conversation", "visual novel", "typewriter", "choices", "npc"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

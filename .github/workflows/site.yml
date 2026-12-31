@@ -45,11 +45,11 @@ jobs:
       - run: pnpm generate
       - run: pnpm exec vite build apps/docs
         env:
-          BASE_PATH: /keyline/
-      # The sample product, at /keyline/baton/
+          BASE_PATH: /kulfi-ui/
+      # The sample product, at /kulfi-ui/baton/
       - run: pnpm exec vite build apps/baton --outDir ../docs/dist/baton --emptyOutDir
         env:
-          BASE_PATH: /keyline/baton/
+          BASE_PATH: /kulfi-ui/baton/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:

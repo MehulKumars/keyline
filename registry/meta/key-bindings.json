@@ -12,5 +12,5 @@
     "Do not let the player leave with an action that has no key without telling them"
   ],
   "keywords": ["controls", "remap", "shortcuts", "keyboard", "rebind"],
-  "looks": { "*": "nightshift dark" }
+  "looks": { "*": "jamun dark" }
 }

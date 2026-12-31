@@ -2,8 +2,8 @@
   "name": "web-app-starter",
   "private": true,
   "type": "module",
-  "keyline": {
-    "theme": "chalkline"
+  "kulfi": {
+    "theme": "blueberry"
   },
   "scripts": {
     "dev": "vite",

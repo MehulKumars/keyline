@@ -162,10 +162,10 @@ describe('copy button', () => {
   it('announces success and failure', async () => {
     const user = userEvent.setup()
     const write = vi.spyOn(navigator.clipboard, 'writeText')
-    render(<CopyButton value="pnpm add keyline" label="Copy command" />)
+    render(<CopyButton value="pnpm add kulfi" label="Copy command" />)
     const button = screen.getByRole('button', { name: 'Copy command' })
     await user.click(button)
-    expect(write).toHaveBeenCalledWith('pnpm add keyline')
+    expect(write).toHaveBeenCalledWith('pnpm add kulfi')
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Copied'))
     write.mockRejectedValueOnce(new Error('blocked'))
     await user.click(button)

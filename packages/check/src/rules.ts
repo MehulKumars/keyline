@@ -208,7 +208,7 @@ export const rules: Rule[] = [
         new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, 'g'),
         (m) => ({
           pos: m.index,
-          message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Keyline switched that palette off, it draws nothing.`,
+          message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Kulfi UI switched that palette off, it draws nothing.`,
         }),
       ),
   },

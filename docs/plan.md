@@ -23,12 +23,12 @@
 
 ## What is next, in this order
 
-The order follows one question: what stops most people, or most AI agents, from getting something good out of Keyline today?
+The order follows one question: what stops most people, or most AI agents, from getting something good out of Kulfi UI today?
 
 | | What | Why here | Done when |
 |---|---|---|---|
 | 1 | **Pages that everybody can open** | Only a browser could read the site. A search engine, a chat and an AI agent got "not found" for every part | Every page is finished HTML with a text version, and a check fails when one cannot be written. *Done, 31 December 2026* |
-| 2 | **Proof that an AI builds better with it** | It is the promise of the project and nobody has measured it | The six jobs in `evals` are built with and without Keyline by the same models, the scores are published, and what went wrong with Keyline is fixed |
+| 2 | **Proof that an AI builds better with it** | It is the promise of the project and nobody has measured it | The six jobs in `evals` are built with and without Kulfi UI by the same models, the scores are published, and what went wrong with Kulfi UI is fixed |
 | 3 | **One command to begin** | Today it takes a clone of 35 MB and a long path. Others take one line | `npx <name> init` does what the setup script does, on Mac, Linux and Windows |
 | 4 | **Be found** | Good parts that nobody knows of help nobody | Listed in the shadcn directory under a name of our own, a first release, topics and a website link on GitHub |
 | 5 | **Keep copied parts up to date** | Files are copied, so a fix here does not reach a project there | One command shows what changed in the parts a project has, and takes the fix without losing its own changes. Each release says which parts changed |

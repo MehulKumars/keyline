@@ -8,7 +8,7 @@ import { writePages } from './pages.ts'
 
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
-/** Every part and theme as r/<name>.json, so a project can use `shadcn add @keyline/button`. */
+/** Every part and theme as r/<name>.json, so a project can use `shadcn add @kulfi/button`. */
 const registryFiles = (): Plugin => {
   let out = ''
   return {
@@ -25,7 +25,7 @@ const registryFiles = (): Plugin => {
         // Quiet when it works. When it fails, the error holds what the tool said.
         stdio: 'pipe',
       })
-      // Every theme as a DESIGN.md with an address of its own: /design/lino.md
+      // Every theme as a DESIGN.md with an address of its own: /design/rose.md
       cpSync(at('../../packages/tokens/dist/design'), out.replace(/r$/, 'design'), { recursive: true })
     },
   }

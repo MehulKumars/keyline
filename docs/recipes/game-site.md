@@ -11,7 +11,7 @@ For one game, before and around its release. Two pages: one for players, one for
 
 ## Theme
 
-Nightshift in dark mode, so the pictures give the light. Take Decal for a bright game that children play too, or Enamel for a loud party game.
+Jamun in dark mode, so the pictures give the light. Take Bubblegum for a bright game that children play too, or Mango for a loud party game.
 
 ## Parts, in page order
 
@@ -59,8 +59,8 @@ For news between releases: `article-list` and `newsletter`. A game that runs in 
 ## Prompt
 
 ```text
-Build the launch site for my game with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/game-site.md there. Theme: Nightshift, dark.
+Build the launch site for my game with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/game-site.md there. Theme: Jamun, dark.
 
 The game: [name, and what you do in it]
 Where it stands: [demo, wishlist, out]. Release: [date, or "when it is ready"]

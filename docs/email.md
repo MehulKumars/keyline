@@ -3,7 +3,7 @@
 `packages/email` writes the four emails most products need, in the look of any theme, as HTML and as plain text. No packages to install.
 
 ```sh
-node packages/email/bin/email.ts --theme lino --out dist
+node packages/email/bin/email.ts --theme rose --out dist
 ```
 
 That writes to `dist/`:
@@ -23,7 +23,7 @@ From code:
 import { renderHtml, renderText, sample, templates, themeById } from './packages/email/src/index.ts'
 
 const email = templates.receipt({ ...sample, receipt: mine })
-send({ subject: email.subject, html: renderHtml(email, sender, themeById('lino')), text: renderText(email, sender) })
+send({ subject: email.subject, html: renderHtml(email, sender, themeById('rose')), text: renderText(email, sender) })
 ```
 
 ## What it takes care of

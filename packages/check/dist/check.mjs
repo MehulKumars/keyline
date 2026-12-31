@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Keyline design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.
+// Kulfi UI design checker. Built from packages/check, so change it there. MIT, Mehul Kumar.
 
 // packages/check/bin/check.ts
 import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -387,7 +387,7 @@ var rules = [
       new RegExp(`${EDGE}(?:${COLOR_UTIL})-(?:${PALETTE})-(?:50|[1-9]00|950)\\b`, "g"),
       (m) => ({
         pos: m.index,
-        message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Keyline switched that palette off, it draws nothing.`
+        message: `${m[0]} is from Tailwind's own palette, so it does not follow the theme. Where Kulfi UI switched that palette off, it draws nothing.`
       })
     )
   },
@@ -845,7 +845,7 @@ function report(results2, checked = results2.length) {
 }
 
 // packages/check/bin/check.ts
-var HELP = `Finds what breaks the Keyline design rules.
+var HELP = `Finds what breaks the Kulfi UI design rules.
 
   check-design [paths]   files or folders, the current folder when left out
   --json                 the same as data

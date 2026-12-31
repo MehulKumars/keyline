@@ -6,7 +6,7 @@ Motion has one job in an interface: to explain a change that would otherwise be 
 
 This question decides more than any other. A movement of 300ms is pleasant once. A person who opens the same menu a hundred times a day waits half a minute for it.
 
-| Seen | Do | In Keyline |
+| Seen | Do | In Kulfi UI |
 |---|---|---|
 | A hundred times a day | Nothing, or a very short fade | `Command` only fades, in 120ms. It does not grow or slide |
 | Now and then | A short movement | `Dialog` grows from 96 percent in 260ms |
@@ -14,7 +14,7 @@ This question decides more than any other. A movement of 300ms is pleasant once.
 
 ## Five timings, named by what moves
 
-You never write a number of milliseconds. Use the name, and the pace of the theme does the rest. These are the values in Primer.
+You never write a number of milliseconds. Use the name, and the pace of the theme does the rest. These are the values in Pista.
 
 | Class | Time | For |
 |---|---|---|
@@ -24,7 +24,7 @@ You never write a number of milliseconds. Use the name, and the pace of the them
 | `duration-panel` | 260ms | Dialogs |
 | `duration-drawer` | 400ms | Sheets and drawers, with `ease-drawer` |
 
-Bigger things take longer, because they travel further. Chalkline runs at 0.85 of these times, since people work in it all day. Lino runs at 1.1.
+Bigger things take longer, because they travel further. Blueberry runs at 0.85 of these times, since people work in it all day. Rose runs at 1.1.
 
 ## Four rules
 

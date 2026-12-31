@@ -35,10 +35,10 @@ export function TwoThemes() {
   return (
     <Compare
       className="w-full max-w-xl"
-      before={<Invoice theme="chalkline" />}
-      after={<Invoice theme="lino" />}
-      beforeLabel="Chalkline"
-      afterLabel="Lino"
+      before={<Invoice theme="blueberry" />}
+      after={<Invoice theme="rose" />}
+      beforeLabel="Blueberry"
+      afterLabel="Rose"
     />
   )
 }

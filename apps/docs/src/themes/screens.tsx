@@ -676,14 +676,14 @@ function Workshop() {
 }
 
 export const screens: Record<string, ComponentType> = {
-  primer: Domains,
-  chalkline: Queues,
-  folio: Lesson,
-  enamel: Fair,
-  lino: Plants,
-  nightshift: Game,
-  assay: BloodTest,
-  awning: FruitStall,
-  decal: StickerMaker,
-  plumb: Workshop,
+  pista: Domains,
+  blueberry: Queues,
+  fig: Lesson,
+  mango: Fair,
+  rose: Plants,
+  jamun: Game,
+  paan: BloodTest,
+  kesar: FruitStall,
+  bubblegum: StickerMaker,
+  malai: Workshop,
 }

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="primer">
+<html lang="en" data-theme="pista">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Keyline</title>
+    <title>Kulfi UI</title>
     <meta name="description" content="A themeable design system and React parts library that people and AI agents can build from." />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -12,14 +12,14 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e1110" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Keyline" />
-    <meta property="og:title" content="Keyline: Ready-made parts for websites and apps" />
+    <meta property="og:site_name" content="Kulfi UI" />
+    <meta property="og:title" content="Kulfi UI: Ready-made parts for websites and apps" />
     <meta property="og:description" content="A themeable design system and React parts library that people and AI agents can build from." />
-    <meta property="og:url" content="https://mehulkumars.github.io/keyline/" />
-    <meta property="og:image" content="https://mehulkumars.github.io/keyline/og.png" />
+    <meta property="og:url" content="https://mehulkumars.github.io/kulfi-ui/" />
+    <meta property="og:image" content="https://mehulkumars.github.io/kulfi-ui/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Keyline. Ready-made parts for websites and apps" />
+    <meta property="og:image:alt" content="Kulfi UI. Ready-made parts for websites and apps" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       // Sets the remembered theme before the first paint, so nothing flashes. Kept in step with src/lib/theme.ts.
@@ -28,11 +28,11 @@
         const url = new URLSearchParams(location.search)
         let saved = {}
         try {
-          saved = JSON.parse(localStorage.getItem('keyline-look')) || {}
+          saved = JSON.parse(localStorage.getItem('kulfi-look')) || {}
         } catch {}
         const theme = url.get('theme') || saved.theme
         const mode = url.get('mode') || saved.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        if (/^(primer|chalkline|folio|enamel|lino|nightshift|assay|awning|decal|plumb)$/.test(theme)) root.dataset.theme = theme
+        if (/^(pista|blueberry|fig|mango|rose|jamun|paan|kesar|bubblegum|malai)$/.test(theme)) root.dataset.theme = theme
         root.classList.toggle('dark', mode === 'dark')
       })()
     </script>

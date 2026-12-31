@@ -1,0 +1,11 @@
+{
+  "name": "Kulfi UI",
+  "mark": "mark.svg",
+  "theme": "pista",
+  "out": "../../../apps/docs/public",
+  "head": "head.html",
+  "url": "https://mehulkumars.github.io/kulfi-ui",
+  "description": "A themeable design system and React parts library that people and AI agents can build from.",
+  "og": "mark",
+  "title": "Ready-made parts for websites and apps"
+}

@@ -30,7 +30,7 @@ export const LIMITS = {
 
 /** A theme as a short readable address, so a link is enough to share it. */
 export function toHash(s: ThemeSpec) {
-  const pairing = PAIRINGS.find((p) => p.type.display === s.type.display)?.id ?? 'primer'
+  const pairing = PAIRINGS.find((p) => p.type.display === s.type.display)?.id ?? 'pista'
   return new URLSearchParams({
     name: s.title,
     brand: [tidy(s.brand.l), tidy(s.brand.c), tidy(s.brand.h, 1)].join(' '),
@@ -95,7 +95,7 @@ export const starter = (from: ThemeSpec): ThemeSpec => ({
   ...from,
   id: 'my-theme',
   title: 'My theme',
-  look: `Made in the Keyline editor, starting from ${from.title}.`,
+  look: `Made in the Kulfi UI editor, starting from ${from.title}.`,
   goodFor: 'Say what kind of product this is for.',
   notFor: 'Say where it should not be used.',
 })
@@ -116,7 +116,7 @@ const CHARACTERS = [
     bounce: [0, 0],
     edge: ['line'],
     primary: ['brand', 'ink'],
-    fonts: ['chalkline', 'primer'],
+    fonts: ['blueberry', 'pista'],
   },
   {
     name: 'calm product',
@@ -129,7 +129,7 @@ const CHARACTERS = [
     bounce: [0, 0],
     edge: ['line', 'fill'],
     primary: ['ink', 'brand'],
-    fonts: ['primer', 'lino', 'chalkline'],
+    fonts: ['pista', 'rose', 'blueberry'],
   },
   {
     name: 'reading',
@@ -142,7 +142,7 @@ const CHARACTERS = [
     bounce: [0, 0],
     edge: ['fill', 'line'],
     primary: ['ink', 'brand'],
-    fonts: ['folio'],
+    fonts: ['fig'],
   },
   {
     name: 'friendly app',
@@ -155,7 +155,7 @@ const CHARACTERS = [
     bounce: [0.15, 0.3],
     edge: ['lift'],
     primary: ['brand'],
-    fonts: ['lino', 'enamel'],
+    fonts: ['rose', 'mango'],
   },
   {
     name: 'loud launch',
@@ -168,7 +168,7 @@ const CHARACTERS = [
     bounce: [0, 0.2],
     edge: ['fill'],
     primary: ['brand', 'ink'],
-    fonts: ['enamel', 'nightshift'],
+    fonts: ['mango', 'jamun'],
   },
 ] as const
 

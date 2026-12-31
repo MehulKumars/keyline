@@ -16,6 +16,6 @@
   ],
   "keywords": ["upgrade", "downgrade", "proration", "subscription", "switch plan", "billing"],
   "looks": {
-    "*": "assay"
+    "*": "paan"
   }
 }

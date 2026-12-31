@@ -13,9 +13,9 @@
     "Live figures for the public: use Status page",
     "Only the summary: use Overview"
   ],
-  "rules": ["Best in Chalkline", "Sort by trouble first, never by name, when people open it in the morning"],
+  "rules": ["Best in Blueberry", "Sort by trouble first, never by name, when people open it in the morning"],
   "keywords": ["admin", "operations", "jobs", "cron", "table", "monitoring"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

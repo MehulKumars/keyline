@@ -12,6 +12,6 @@
   ],
   "keywords": ["cv", "resume", "print", "a4", "pdf", "job"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

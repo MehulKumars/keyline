@@ -10,12 +10,12 @@
   ],
   "avoidWhen": ["Docs: use Docs page", "A paid product with plans: use Landing page: tool"],
   "rules": [
-    "Drawn for the Enamel theme. It has the one full brand band a site gets",
+    "Drawn for the Mango theme. It has the one full brand band a site gets",
     "The proof must be real: run the tool or a small version of it, not a recording of it",
     "No download counts or stars unless they are read live"
   ],
   "keywords": ["repository", "github", "library", "cli", "launch", "install"],
   "looks": {
-    "*": "enamel"
+    "*": "mango"
   }
 }

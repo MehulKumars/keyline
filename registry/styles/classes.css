@@ -1,17 +1,17 @@
 /*
- * Keyline as ready classes, for sites without React and without Tailwind.
+ * Kulfi UI as ready classes, for sites without React and without Tailwind.
  * Import after a theme and the base layer:
  *
- *   <link rel="stylesheet" href="keyline/theme.css">
- *   <link rel="stylesheet" href="keyline/base.css">
- *   <link rel="stylesheet" href="keyline/classes.css">
+ *   <link rel="stylesheet" href="kulfi/theme.css">
+ *   <link rel="stylesheet" href="kulfi/base.css">
+ *   <link rel="stylesheet" href="kulfi/classes.css">
  *
  * Everything sits in a layer, so any rule of your own wins without tricks.
  * How to use it: docs/without-react.md
  */
-@layer base, keyline;
+@layer base, kulfi;
 
-@layer keyline {
+@layer kulfi {
   /* ---------- Reset and plain tags ---------- */
 
   :where(*, ::before, ::after) {

@@ -1,10 +1,10 @@
 /*
- * Keyline base layer. Import after Tailwind and a theme:
+ * Kulfi UI base layer. Import after Tailwind and a theme:
  *
  *   @import "tailwindcss";
- *   @import "./keyline/theme.css";
- *   @import "./keyline/tailwind.css";
- *   @import "./keyline/base.css";
+ *   @import "./kulfi/theme.css";
+ *   @import "./kulfi/tailwind.css";
+ *   @import "./kulfi/base.css";
  */
 
 @layer base {

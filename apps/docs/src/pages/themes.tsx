@@ -15,7 +15,7 @@ export default function ThemesPage() {
   return (
     <>
       <main id="main" className="mx-auto w-full max-w-6xl px-4 pt-10 pb-32 sm:px-6 sm:pt-14">
-        <h1 className="type-display max-w-[20ch] text-4xl">Pick a theme by where it will be used</h1>
+        <h1 className="type-display max-w-[20ch] text-4xl">Pick a flavour by where it will be used</h1>
         {themes.map((t) => {
           const Screen = screens[t.id]
           return (
@@ -56,7 +56,7 @@ export default function ThemesPage() {
               >
                 {Screen && <Screen />}
               </div>
-              <Command className="mt-4 w-fit">{`npx shadcn@latest add MehulKumars/keyline/theme-${t.id}`}</Command>
+              <Command className="mt-4 w-fit">{`npx shadcn@latest add MehulKumars/kulfi-ui/theme-${t.id}`}</Command>
             </section>
           )
         })}

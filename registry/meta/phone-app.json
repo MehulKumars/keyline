@@ -13,7 +13,7 @@
     "A website that also has to work on phones: use Landing page: app"
   ],
   "rules": [
-    "Best in Lino",
+    "Best in Rose",
     "Rows are at least 52px high",
     "Use PhoneApp in the product and PhoneScreens to show it"
   ],
@@ -30,6 +30,6 @@
     "settings on a phone"
   ],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

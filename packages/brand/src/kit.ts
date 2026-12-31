@@ -57,7 +57,7 @@ const onTile = (mark: Mark, size: number, side: number, reach: number) =>
   mark.box.height *
   Math.min((size * side) / Math.max(mark.box.width, mark.box.height), (size * reach) / mark.reach)
 
-export function findTheme(id = 'primer', color?: string): ThemeSpec {
+export function findTheme(id = 'pista', color?: string): ThemeSpec {
   const spec = themes.find((t) => t.id === id)
   if (!spec) throw new Error(`There is no theme "${id}". Choose from: ${themes.map((t) => t.id).join(', ')}`)
   if (!color) return spec

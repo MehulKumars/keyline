@@ -1,10 +1,10 @@
 {
-  "name": "@keyline/email",
+  "name": "@kulfi/email",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "bin": {
-    "keyline-email": "./bin/email.ts"
+    "kulfi-email": "./bin/email.ts"
   },
   "exports": {
     ".": "./src/index.ts"

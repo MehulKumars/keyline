@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Logo } from '@/components/ui/logo'
 
-const keyline = (
+const kulfi = (
   <svg viewBox="0 0 90 80" fill="currentColor" aria-hidden="true">
     <path d="M0 4h24v23.51A40 40 0 0 1 89.83 11.27L24 40 89.83 68.73A40 40 0 0 1 24 52.49V76H0z" />
   </svg>
@@ -25,7 +25,7 @@ const sorrel = (
 export function Names() {
   return (
     <div className="flex flex-wrap items-center gap-x-14 gap-y-8">
-      <Logo mark={keyline} name="Keyline" size="lg" />
+      <Logo mark={kulfi} name="Kulfi UI" size="lg" />
       <Logo mark={oriel} name="Oriel" size="lg" />
       <Logo mark={sorrel} name="Sorrel" size="lg" />
     </div>
@@ -57,11 +57,11 @@ export function InHeader() {
 export function Sizes() {
   return (
     <div className="flex flex-col items-start gap-8">
-      <Logo mark={keyline} name="Keyline" size="xl" />
-      <Logo mark={keyline} name="Keyline" size="lg" />
-      <Logo mark={keyline} name="Keyline" />
-      <Logo mark={keyline} name="Keyline" size="sm" />
-      <Logo mark={keyline} name="Keyline" markOnly />
+      <Logo mark={kulfi} name="Kulfi UI" size="xl" />
+      <Logo mark={kulfi} name="Kulfi UI" size="lg" />
+      <Logo mark={kulfi} name="Kulfi UI" />
+      <Logo mark={kulfi} name="Kulfi UI" size="sm" />
+      <Logo mark={kulfi} name="Kulfi UI" markOnly />
     </div>
   )
 }
@@ -74,7 +74,7 @@ export function OnColor() {
         <Logo mark={sorrel} name="Sorrel" size="lg" tone="plain" />
       </div>
       <div className="grid h-40 place-items-center rounded-xl bg-foreground text-background">
-        <Logo mark={keyline} name="Keyline" size="lg" tone="plain" />
+        <Logo mark={kulfi} name="Kulfi UI" size="lg" tone="plain" />
       </div>
     </div>
   )

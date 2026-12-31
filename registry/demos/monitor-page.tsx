@@ -1,6 +1,6 @@
 import { MonitorPage } from '@/components/pages/monitor-page'
 
-/** A brewery cellar. The numbers move every few seconds. Best in Chalkline, dark. */
+/** A brewery cellar. The numbers move every few seconds. Best in Blueberry, dark. */
 export function BreweryCellar() {
   return <MonitorPage />
 }

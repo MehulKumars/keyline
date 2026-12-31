@@ -3,7 +3,7 @@
   "title": "Landing page: tool",
   "kind": "page",
   "group": "Landing pages",
-  "summary": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.",
+  "summary": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Pista.",
   "useWhen": [
     "A tool people judge by its output: a linter, an analyser, a converter, a monitor",
     "Visitors who distrust marketing and want to see the thing run"
@@ -20,6 +20,6 @@
   ],
   "keywords": ["landing page", "developer tool", "saas", "homepage", "marketing site", "product page"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

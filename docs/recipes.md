@@ -4,17 +4,17 @@ From a request to a finished page, one short file for each kind of project. For 
 
 | Recipe | Also asked for as | Theme | Start from |
 |---|---|---|---|
-| [Open source project site](recipes/open-source-site.md) | repository page, library site, command line tool, GitHub project | Enamel | `open-source-page` |
-| [Landing page for a developer tool](recipes/tool-landing.md) | developer product, SDK, API service, editor add-on | Primer | `landing-tool` |
-| [Web app, from sign-in to settings](recipes/web-app.md) | product screens, internal tool, app with accounts, client portal | Primer | `app-shell` |
-| [Dashboard](recipes/dashboard.md) | monitor, metrics, reports, admin, status wall | Chalkline | `dashboard-page` |
-| [Portfolio for someone who makes games and apps](recipes/maker-portfolio.md) | game portfolio, developer portfolio, indie developer site | Nightshift | `portfolio-page` |
-| [Game launch site with press kit](recipes/game-site.md) | game, Steam page, trailer, wishlist, demo | Nightshift | `game-page` |
-| [Course platform](recipes/course-platform.md) | course, lessons, exercises, learning site, tutorials | Folio | `lesson-page` |
-| [Docs site](recipes/docs-site.md) | docs, documentation, guide, reference, knowledge base | Primer | `docs-page` |
-| [Phone web app](recipes/phone-app.md) | phone app, mobile app, home screen app, companion app | Lino | `phone-app` |
-| [Small shop](recipes/small-shop.md) | shop, online store, products, selling, basket | Awning | `shop-page` |
-| [Booking site](recipes/booking-site.md) | booking, reservations, appointments, renting by the hour | Awning | `booking-page` |
+| [Open source project site](recipes/open-source-site.md) | repository page, library site, command line tool, GitHub project | Mango | `open-source-page` |
+| [Landing page for a developer tool](recipes/tool-landing.md) | developer product, SDK, API service, editor add-on | Pista | `landing-tool` |
+| [Web app, from sign-in to settings](recipes/web-app.md) | product screens, internal tool, app with accounts, client portal | Pista | `app-shell` |
+| [Dashboard](recipes/dashboard.md) | monitor, metrics, reports, admin, status wall | Blueberry | `dashboard-page` |
+| [Portfolio for someone who makes games and apps](recipes/maker-portfolio.md) | game portfolio, developer portfolio, indie developer site | Jamun | `portfolio-page` |
+| [Game launch site with press kit](recipes/game-site.md) | game, Steam page, trailer, wishlist, demo | Jamun | `game-page` |
+| [Course platform](recipes/course-platform.md) | course, lessons, exercises, learning site, tutorials | Fig | `lesson-page` |
+| [Docs site](recipes/docs-site.md) | docs, documentation, guide, reference, knowledge base | Pista | `docs-page` |
+| [Phone web app](recipes/phone-app.md) | phone app, mobile app, home screen app, companion app | Rose | `phone-app` |
+| [Small shop](recipes/small-shop.md) | shop, online store, products, selling, basket | Kesar | `shop-page` |
+| [Booking site](recipes/booking-site.md) | booking, reservations, appointments, renting by the hour | Kesar | `booking-page` |
 | [Restyle an existing project](recipes/restyle.md) | restyle, redesign, refresh, modernise, new look | from the use | your own project |
 
 Nothing fits? Take the nearest one for its questions, and let the content decide the parts.
@@ -35,7 +35,7 @@ With the [plugin](getting-started.md#build-with-claude) the agent can look parts
 6. **Check** as below, fix, and check again. Two rounds is normal.
 7. **Report** in a few lines: what you built, what you assumed, what is still a placeholder.
 
-Part names are written as in `catalog.json`. Add one with `npx shadcn@latest add MehulKumars/keyline/<name>`. A page brings its blocks along.
+Part names are written as in `catalog.json`. Add one with `npx shadcn@latest add MehulKumars/kulfi-ui/<name>`. A page brings its blocks along.
 
 ## Check, the same for every recipe
 
@@ -44,10 +44,10 @@ Part names are written as in `catalog.json`. Add one with `npx shadcn@latest add
 **The page.** Start the project, then open it with the page tool. Name the controls people need, and it says when one is missing. It also finds text that is cut off or covered, links to nowhere, pale colours, totals that do not add up, and takes pictures on a phone, a tablet and a desk, in light and dark.
 
 ```bash
-node keyline/packages/look/dist/look.mjs http://localhost:5173 --expect "Add order, Print"
+node kulfi-ui/packages/look/dist/look.mjs http://localhost:5173 --expect "Add order, Print"
 ```
 
-In a project that was set up it is `node .keyline/look.mjs`. Open each picture and look at it. Is the first thing you see the thing people came for? Does anything touch an edge, wrap badly or scroll sideways? Is dark mode designed, or only turned over?
+In a project that was set up it is `node .kulfi/look.mjs`. Open each picture and look at it. Is the first thing you see the thing people came for? Does anything touch an edge, wrap badly or scroll sideways? Is dark mode designed, or only turned over?
 
 **Keyboard.** Put the mouse away and do the one job of the page. You can always see where you are, Escape closes what opened, and afterwards you are back where you started.
 

@@ -1,28 +1,29 @@
-# The Keyline mark
+# The Kulfi UI mark
 
-![Upright and circle, cut from the point where they meet](images/mark-construction.svg)
+Four rays start from one point and are cut to a square. What lies between them is a K.
 
-A keyline is the guide designers align icons to: a circle, a square, an upright and a flat rectangle, each a slightly different size so that all of them look equally heavy. The mark is two of them standing side by side, the upright and the circle, with one wedge cut out from the point where they meet. What is left is a K.
-
-- The circle is 80 tall and the upright is 72, the same step icon keylines use. Drawn at the same height, the circle would look smaller.
-- The upright is 24 wide, and each arm is close to 24 at its thickest. Every part weighs the same.
-- The circle reaches 2 units into the upright, so the parts are joined and do not only touch.
+- The rays are the cones a kulfi is frozen in, seen with their tips together. Two of them stand for the upright, two for the arms.
+- The gaps beside each ray are 5 units wide all the way, because each side is moved in by the same distance. Rays that only get thinner would close up at small sizes.
+- All ends are cut on the same two lines, so the mark has the height of a capital letter and stands on the baseline of the name.
+- Corners have a radius of 1.6 on a height of 96: enough to take the needle off the points, too little to look soft.
 
 ## How it was chosen
 
-![Eight candidates at 256, 32 and 16 pixels](images/mark-candidates.svg)
+The first drawing was a kulfi on a stick beside two arms. It was a picture and not a mark, and it looked like a toy. The next round started from what the library is, one part used again and again, and from the shape of the mould. About twenty five drawings were compared at 130, 48, 24 and 16 pixels, in one colour. Two came close: the same cone four times, which has the best idea but is slow to read as a K, and a K cut out of a single cone, which is easy to read but could belong to anybody.
 
-A won because it is the only one that keeps the idea and the letter at the same time. At 256 pixels you can see the whole circle and the upright, and that one is taller than the other. At 16 pixels the step disappears, and what stays is a K with two round arms and one big open wedge, which nothing else in a row of tabs looks like. B is a good shape, but its thin arms fade at 16 and it starts to look like a puzzle piece. C reads as a C first. D is the most literal picture of the idea, and at small sizes it is four blocks with no letter. E is a D. F, G and H are clear Ks, but they are the K that comes out of any set of building blocks, and in G and H the circle is no longer visible as a circle.
+## The name
+
+Write it **Kulfi UI**, two words. In code and addresses it is `kulfi`, and `kulfi-ui` for the repository and the package. The ten themes are called flavours where people choose one. Everywhere else a theme is a theme, because that is what the code calls it.
 
 ## Using it
 
-The files are in `apps/docs/public/`, made by the [brand kit](brand-kit.md) from `packages/brand/keyline/mark.svg`. Change that drawing or the `brand.json` beside it, never the files that come out:
+The files are in `apps/docs/public/`, made by the [brand kit](brand-kit.md) from `packages/brand/kulfi/mark.svg`. Change that drawing or the `brand.json` beside it, never the files that come out:
 
 ```sh
-node packages/brand/bin/brand.ts --config packages/brand/keyline/brand.json --replace
+node packages/brand/bin/brand.ts --config packages/brand/kulfi/brand.json --replace
 ```
 
 - On a page, use the `logo` part. In a README, an email or a slide, use `lockup-light.svg` or `lockup-dark.svg`.
 - One colour at a time: brand green or ink on light, white or light green on dark. Never outlined, never with a shadow.
-- Leave space around it at least as wide as the upright. Smallest size is 16 pixels for the mark, 64 wide for the lockup.
-- The name is set in Schibsted Grotesk at the Primer headline weight, as in the lockup files. Do not type it next to the mark by hand.
+- Leave space around it at least as wide as the top of the upright. Smallest size is 16 pixels for the mark, 64 wide for the lockup.
+- The name is set in Schibsted Grotesk at the Pista headline weight, as in the lockup files. Do not type it next to the mark by hand.

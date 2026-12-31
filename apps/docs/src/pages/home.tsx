@@ -1,4 +1,3 @@
-import { themes } from '@tokens/themes'
 import { type ComponentType, lazy, type ReactNode, Suspense, useEffect } from 'react'
 import { Link } from 'react-router'
 import { InRegister } from '@/components/motion/in-register'
@@ -20,7 +19,7 @@ import { useThemeSpec } from '../lib/theme'
 import { ThemeRow } from '../theme-row'
 
 const setupCommand = (id: string) =>
-  `node keyline/packages/setup/dist/setup.mjs --theme ${id} --dir my-project`
+  `node kulfi-ui/packages/setup/dist/setup.mjs --theme ${id} --dir my-project`
 
 /** The first chapter comes with the page. The others follow as soon as the browser has a moment. */
 const LATER: [string, () => Promise<{ default: ComponentType }>][] = [
@@ -100,7 +99,7 @@ function Step({ title, note, children }: { title: string; note: ReactNode; child
   )
 }
 
-/** A new theme is a new pair of inks, so it is printed again. */
+/** A new flavour is a new pair of inks, so it is printed again. */
 function Headline() {
   const { id } = useThemeSpec()
   return (
@@ -110,7 +109,7 @@ function Headline() {
       as="h1"
       className="type-display block text-balance text-4xl sm:text-6xl"
     >
-      {seen.length} finished React parts. Try them here
+      {seen.length} React parts. Ten flavours
     </InRegister>
   )
 }
@@ -120,14 +119,14 @@ function SetupStep() {
   return (
     <Step
       title="Set up your project"
-      note={`Adds the ${title} theme and prints every file it touched. Works with Vite, Next, Astro and plain HTML.`}
+      note={`Adds the ${title} flavour and prints every file it touched. Works with Vite, Next, Astro and plain HTML.`}
     >
       <Command>{setupCommand(id)}</Command>
     </Step>
   )
 }
 
-const ASK = 'Make a booking page for my pottery studio with Keyline. Use the Folio theme.'
+const ASK = 'Make a booking page for my pottery studio with Kulfi UI. Use the Fig theme.'
 
 /**
  * Nothing here may follow the theme or keep a state. The published page is brought to life chapter by chapter, and
@@ -143,7 +142,7 @@ export default function Home() {
           <Headline />
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
             <p className="text-lg text-muted-foreground">
-              Pick one of {themes.length} themes, and everything below changes with it.
+              Pick a flavour, and everything below changes with it. Every part here works, so try them.
             </p>
             <div className="flex flex-wrap gap-2">
               <a href="#project" className={buttonVariants()}>
@@ -235,10 +234,10 @@ export default function Home() {
             <div className="grid gap-x-16 gap-y-12 *:min-w-0 lg:grid-cols-[1.25fr_1fr]">
               <ol className="grid gap-10 *:min-w-0">
                 <li>
-                  <h3 className="font-semibold">Add Keyline to Claude Code, once</h3>
+                  <h3 className="font-semibold">Add Kulfi UI to Claude Code, once</h3>
                   <div className="mt-3 grid gap-2 *:min-w-0">
-                    <Command>claude plugin marketplace add MehulKumars/keyline</Command>
-                    <Command>claude plugin install keyline@keyline</Command>
+                    <Command>claude plugin marketplace add MehulKumars/kulfi-ui</Command>
+                    <Command>claude plugin install kulfi@kulfi</Command>
                   </div>
                 </li>
                 <li>
@@ -280,8 +279,8 @@ export default function Home() {
             }
           >
             <ol className="divide-y border-y">
-              <Step title="Get Keyline" note="Once, next to your project.">
-                <Command>git clone https://github.com/MehulKumars/keyline</Command>
+              <Step title="Get Kulfi UI" note="Once, next to your project.">
+                <Command>git clone https://github.com/MehulKumars/kulfi-ui</Command>
               </Step>
               <SetupStep />
               <Step title="Add the parts you need" note="The files are copied in and are yours to change.">

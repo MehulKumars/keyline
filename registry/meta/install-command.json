@@ -17,5 +17,5 @@
     "Use another storageKey for tabs that are not package managers"
   ],
   "keywords": ["npm", "pnpm", "yarn", "bun", "package manager", "install", "copy", "homebrew"],
-  "looks": { "*": "chalkline", "Systems": "primer dark" }
+  "looks": { "*": "blueberry", "Systems": "pista dark" }
 }

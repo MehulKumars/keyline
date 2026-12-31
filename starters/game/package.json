@@ -2,8 +2,8 @@
   "name": "game-starter",
   "private": true,
   "type": "module",
-  "keyline": {
-    "theme": "nightshift"
+  "kulfi": {
+    "theme": "jamun"
   },
   "scripts": {
     "dev": "vite",

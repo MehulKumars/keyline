@@ -12,7 +12,7 @@ import { type Pattern, PatternTiles } from '@/components/illustrations/pattern-t
 import { cn } from '@/lib/cn'
 import { type PartLine, partByName } from '../lib/catalog'
 import { chapterById } from '../lib/chapters'
-import { KeylineMark } from '../mark'
+import { KulfiMark } from '../mark'
 import { ChapterSection } from './chapter'
 
 type Module = Record<string, ComponentType<{ className?: string }>>
@@ -84,7 +84,7 @@ export default function Drawings() {
         <Ground name="keylines" className="grid place-items-center">
           <Keylines density={3} className="size-full">
             <span className="grid size-20 place-items-center rounded-xl bg-brand text-brand-foreground [&_svg]:size-10">
-              <KeylineMark />
+              <KulfiMark />
             </span>
           </Keylines>
         </Ground>

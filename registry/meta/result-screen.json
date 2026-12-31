@@ -12,5 +12,5 @@
     "Never put an advert or a price between a loss and the retry"
   ],
   "keywords": ["game over", "victory", "win", "lose", "score", "share"],
-  "looks": { "*": "nightshift dark", "PuzzleSolved": "enamel" }
+  "looks": { "*": "jamun dark", "PuzzleSolved": "mango" }
 }

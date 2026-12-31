@@ -13,6 +13,6 @@
   ],
   "keywords": ["quiz", "question", "test", "learning", "multiple choice", "practice"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

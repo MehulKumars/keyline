@@ -33,7 +33,7 @@ export function drawnFor(part: PartLine, demo: string) {
   return theme ? { theme, mode: mode as 'light' | 'dark' } : null
 }
 
-export const REPO = 'MehulKumars/keyline'
+export const REPO = 'MehulKumars/kulfi-ui'
 export const repoUrl = (path = '') => `https://github.com/${REPO}${path && `/blob/main/${path}`}`
 export const addCommand = (name: string) => `npx shadcn@latest add ${REPO}/${name}`
 
@@ -64,7 +64,7 @@ export function promptFor(part: Part) {
   const [rule] = part.rules ?? []
   const [avoid] = part.avoidWhen
   return [
-    `Use the ${name} from Keyline (https://github.com/${REPO}).`,
+    `Use the ${name} from Kulfi UI (https://github.com/${REPO}).`,
     `Add it with \`${addCommand(part.name)}\` and import it from the file that lands in the project.`,
     use && `It is for this: ${clause(use)}.`,
     rule ? `Keep to this rule: ${clause(rule)}.` : avoid && `It is not for this: ${clause(avoid)}.`,

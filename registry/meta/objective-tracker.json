@@ -12,5 +12,5 @@
     "Switch to brief in quiet scenes"
   ],
   "keywords": ["quest", "mission", "goals", "hud", "tasks"],
-  "looks": { "*": "nightshift dark" }
+  "looks": { "*": "jamun dark" }
 }

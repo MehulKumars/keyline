@@ -21,6 +21,6 @@
   ],
   "keywords": ["cover", "pattern", "repeat", "tile", "thumbnail", "texture", "placeholder"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

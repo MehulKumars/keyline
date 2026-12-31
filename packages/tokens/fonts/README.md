@@ -1,4 +1,4 @@
-# Keyline Points
+# Kulfi UI Points
 
 Full stop, comma, colon and semicolon cut out of Schibsted Grotesk (SIL Open Font License 1.1, copyright 2023 The Schibsted-Grotesk Project Authors).
 

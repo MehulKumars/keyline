@@ -11,11 +11,11 @@ For one person with two kinds of work: games that have to be seen, and apps that
 
 ## Theme
 
-Nightshift, leading in dark, when a game carries the page. Take Primer when the work you want next is mostly apps and web, and Plumb when still pictures should speak. Both use the other form of the same page.
+Jamun, leading in dark, when a game carries the page. Take Pista when the work you want next is mostly apps and web, and Malai when still pictures should speak. Both use the other form of the same page.
 
 ## Parts, in page order
 
-Nothing there yet? The starter [`portfolio`](../starters.md) with `--theme nightshift` has the work, a page for each project, a résumé and contact. Otherwise `portfolio-page` exports two pages: `GamePortfolioPage` for Nightshift, `PortfolioPage` for Primer and Plumb.
+Nothing there yet? The starter [`portfolio`](../starters.md) with `--theme jamun` has the work, a page for each project, a résumé and contact. Otherwise `portfolio-page` exports two pages: `GamePortfolioPage` for Jamun, `PortfolioPage` for Pista and Malai.
 
 1. The newest game fills the first screen: your name, what you make, one button to play or watch it. Use `loop-video` for a silent clip
 2. `project-grid`: the other games, strongest first, because the first gets the most room
@@ -53,8 +53,8 @@ Nothing there yet? The starter [`portfolio`](../starters.md) with `--theme night
 ## Prompt
 
 ```text
-Build my portfolio with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/maker-portfolio.md there. Theme: Nightshift, leading in dark.
+Build my portfolio with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/maker-portfolio.md there. Theme: Jamun, leading in dark.
 
 I make games and apps. I want to hear from: [studios, clients or players]
 Best project, for the first screen: [name, clip or picture, link]

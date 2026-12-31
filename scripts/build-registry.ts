@@ -19,7 +19,7 @@ export interface PartMeta {
   avoidWhen: string[]
   rules?: string[]
   keywords: string[]
-  /** The theme a demo was drawn for, by demo name or `*` for all: "folio", "nightshift dark". */
+  /** The theme a demo was drawn for, by demo name or `*` for all: "fig", "jamun dark". */
   looks?: Record<string, string>
   /** Extra source files that belong to this part, relative to registry/. */
   files?: string[]
@@ -36,7 +36,7 @@ export interface Part extends PartMeta {
   packages: string[]
 }
 
-const OWNER = 'MehulKumars/keyline'
+const OWNER = 'MehulKumars/kulfi-ui'
 const root = join(import.meta.dirname, '..')
 const at = (...p: string[]) => join(root, ...p)
 const read = (p: string) => readFileSync(at(p), 'utf8')
@@ -171,8 +171,8 @@ const target = (f: string) => {
 const extra = existsSync(at('registry/items.gen.json')) ? JSON.parse(read('registry/items.gen.json')) : []
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'keyline',
-  homepage: 'https://mehulkumars.github.io/keyline',
+  name: 'kulfi',
+  homepage: 'https://mehulkumars.github.io/kulfi-ui',
   items: [
     ...extra,
     ...parts.map((p) => ({
@@ -264,7 +264,7 @@ const nameIndex = () =>
 // The skill's list carries what each part does and its props.
 for (const [file, index] of [
   ['AGENTS.md', nameIndex()],
-  ['skills/keyline/references/parts.md', indexOf(long)],
+  ['skills/kulfi-ui/references/parts.md', indexOf(long)],
 ] as const) {
   if (!existsSync(at(file))) continue
   const text = read(file)
@@ -278,7 +278,7 @@ for (const [file, index] of [
 
 writeFileSync(
   at('llms.txt'),
-  `# Keyline
+  `# Kulfi UI
 
 > A themeable design system and React parts library (React, Tailwind 4, Base UI, Motion). Find a part below by what it does, then put its name in place of NAME.
 

@@ -9,13 +9,13 @@ import { FindPart } from './find-part'
 import { Keylines, KeylinesSwitch } from './keylines'
 import { partByName, repoUrl } from './lib/catalog'
 import { setLook, useLook } from './lib/theme'
-import { KeylineMark } from './mark'
+import { KulfiMark } from './mark'
 import { PartsIndex } from './parts-index'
 import { ThemeMenu } from './theme-menu'
 
 const PLACES = [
   ['/parts', 'Parts'],
-  ['/themes', 'Themes'],
+  ['/themes', 'Flavours'],
   ['/editor', 'Editor'],
   ['/guides', 'Guides'],
 ] as const
@@ -49,7 +49,7 @@ function IndexSheet({ className }: { className?: string }) {
       </SheetTrigger>
       <SheetContent side="left">
         <SheetHeader>
-          <SheetTitle className="type-display">Keyline</SheetTitle>
+          <SheetTitle className="type-display">Kulfi UI</SheetTitle>
         </SheetHeader>
         <nav aria-label="Pages" className="grid border-b px-3 pb-3 md:hidden">
           {PLACES.map(([to, name]) => (
@@ -70,7 +70,7 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
       <div className="flex h-14 items-center gap-1 px-3 sm:px-5">
         <IndexSheet className={sheet === 'phone' ? 'lg:hidden' : undefined} />
         <Link to="/" className="type-display rounded-sm px-1 text-lg">
-          <Logo mark={<KeylineMark />} name="Keyline" />
+          <Logo mark={<KulfiMark />} name="Kulfi UI" />
         </Link>
         <nav aria-label="Pages" className="ml-6 hidden items-center gap-1 md:flex">
           {PLACES.map(([to, name]) => (
@@ -95,7 +95,7 @@ function Header({ sheet }: { sheet: 'phone' | 'always' }) {
           <ModeButton />
           <a
             href={repoUrl()}
-            aria-label="Keyline on GitHub"
+            aria-label="Kulfi UI on GitHub"
             className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'max-sm:hidden')}
           >
             <GithubLogoIcon />

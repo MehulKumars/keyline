@@ -73,13 +73,13 @@ describe('command', () => {
 
   it('writes an html and a text file for each email', () => {
     const out = mkdtempSync(join(tmpdir(), 'email-'))
-    expect(run('--theme', 'lino', '--out', out).status).toBe(0)
+    expect(run('--theme', 'rose', '--out', out).status).toBe(0)
     expect(readdirSync(out)).toHaveLength(8)
   })
 
   it('names the themes when one is misspelled', () => {
     const r = run('--theme', 'linen')
     expect(r.status).toBe(1)
-    expect(r.stderr).toContain('lino')
+    expect(r.stderr).toContain('rose')
   })
 })

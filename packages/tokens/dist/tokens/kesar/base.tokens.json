@@ -1,0 +1,166 @@
+{
+  "$description": "Kesar. A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.",
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.3125,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.4688,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.7813,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.0156,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.4063,
+        "unit": "rem"
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 2.3125,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2.625,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 3.125,
+        "unit": "rem"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "unit": {
+      "$value": {
+        "value": 0.2656,
+        "unit": "rem"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 126,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 158,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 210,
+        "unit": "ms"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 273,
+        "unit": "ms"
+      }
+    },
+    "drawer": {
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.77,
+        0,
+        0.175,
+        1
+      ]
+    },
+    "drawer": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Cabin Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Signika Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Spline Sans Mono Variable",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  }
+}

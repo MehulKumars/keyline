@@ -45,7 +45,7 @@ const parse = (v: string) => {
 }
 const pick = (t: Tokens, re: RegExp) => Object.entries(t).filter(([k]) => re.test(k))
 /** Without the punctuation helper, which only means something in CSS. */
-const realFonts = (stack: string) => stack.replace('"Keyline Points", ', '')
+const realFonts = (stack: string) => stack.replace('"Kulfi UI Points", ', '')
 const rem = (v: string) => ({ value: Number.parseFloat(v), unit: 'rem' })
 
 /** Colours of one mode in the 2025.10 community format. */

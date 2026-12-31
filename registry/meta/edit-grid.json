@@ -12,7 +12,7 @@
     "Rows to read, sort and act on: use Data table",
     "One record at a time: use Form",
     "More than about 500 rows: load them in parts",
-    "Formulas that read other cells: Keyline has no spreadsheet. Use a library made for it"
+    "Formulas that read other cells: Kulfi UI has no spreadsheet. Use a library made for it"
   ],
   "rules": [
     "Give every column that can be wrong a check that says how to fix it",
@@ -22,6 +22,6 @@
   ],
   "keywords": ["spreadsheet", "excel", "cells", "bulk edit", "inline edit", "paste", "sheet"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

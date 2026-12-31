@@ -12,6 +12,6 @@
   "rules": ["Finishing one opens the next one", "Everything that moves away can be undone"],
   "keywords": ["support", "helpdesk", "mail", "tickets", "triage", "keyboard"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

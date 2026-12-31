@@ -10,10 +10,10 @@ npm run dev
 
 | Kind | Pages | Theme |
 |---|---|---|
-| `open-source` | Front page, docs with search, changelog | Enamel, or `--theme primer` |
-| `web-app` | Sign-in, overview, list, one record, settings | Chalkline |
-| `portfolio` | Work, one page per project, résumé that prints, contact | Primer, or `--theme nightshift` for games |
-| `game` | Front page with key art, press kit, devlog | Nightshift, always dark |
+| `open-source` | Front page, docs with search, changelog | Mango, or `--theme pista` |
+| `web-app` | Sign-in, overview, list, one record, settings | Blueberry |
+| `portfolio` | Work, one page per project, résumé that prints, contact | Pista, or `--theme jamun` for games |
+| `game` | Front page with key art, press kit, devlog | Jamun, always dark |
 
 ## What to change first
 
@@ -26,6 +26,6 @@ npm run dev
 
 `starters/` holds only pages and words. The script copies them, follows their imports into `registry/`, and copies those files with the packages they need. Then it does what setup does: theme, fonts, the script against a flash of the wrong mode, and `AGENTS.md`. So the parts are never stored twice, and a new project always gets the current ones.
 
-A new kind is a new folder in `starters/` with a `package.json` that names its theme under `keyline`, and a `src/content.ts` that exports `site` with `name`, `description` and `url`. Parts are imported with `@/`. Write `class="dark"` on `<html>` for a site that is always dark, as `game` does.
+A new kind is a new folder in `starters/` with a `package.json` that names its theme under `kulfi`, and a `src/content.ts` that exports `site` with `name`, `description` and `url`. Parts are imported with `@/`. Write `class="dark"` on `<html>` for a site that is always dark, as `game` does.
 
 The router works in the browser, so the host has to answer every address with `index.html`.

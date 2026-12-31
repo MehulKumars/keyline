@@ -10,12 +10,12 @@
   ],
   "avoidWhen": ["A list people edit: use Dashboard page", "A few figures with their history: use Overview"],
   "rules": [
-    "Best in Chalkline, dark",
+    "Best in Blueberry, dark",
     "When readings stop, say so and show how old the values are",
     "Fill with colour only what needs a person"
   ],
   "keywords": ["status wall", "live", "noc", "kiosk", "alarms", "sensors", "dark"],
   "looks": {
-    "*": "chalkline dark"
+    "*": "blueberry dark"
   }
 }

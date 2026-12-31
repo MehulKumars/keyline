@@ -94,7 +94,7 @@ A page can pass every rule and still be the average page. Look for these yoursel
 
 - **The order of every other page.** Hero, logos, three features, quote, prices, questions, footer. Write down what the visitor asks, in their order, and make one section for each question.
 - **All sections the same height and the same space.** Give the important one more room.
-- **Everything with the same corner and edge.** A button, a panel and a dialog do different jobs. In Keyline they have different radii for that reason.
+- **Everything with the same corner and edge.** A button, a panel and a dialog do different jobs. In Kulfi UI they have different radii for that reason.
 - **A fake app window with grey bars in it.** Use `HeroDemo` with something small that works.
 - **A look that could belong to anyone.** Take one thing from the subject. The `landing-launch` page is about a small fair, so its pictures are the posters of that fair.
 

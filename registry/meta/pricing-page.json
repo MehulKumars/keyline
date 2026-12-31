@@ -16,6 +16,6 @@
   ],
   "keywords": ["pricing", "plans", "cost", "faq", "fees", "refund"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

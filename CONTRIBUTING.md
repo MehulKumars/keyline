@@ -1,16 +1,16 @@
-# Working on Keyline
+# Working on Kulfi UI
 
 Thank you for looking in here. Faults, missing parts and better words are all welcome.
 
 ## Something is wrong
 
-Open an [issue](https://github.com/MehulKumars/keyline/issues/new/choose). Say which part, which theme, light or dark, and which browser. A picture helps more than a paragraph.
+Open an [issue](https://github.com/MehulKumars/kulfi-ui/issues/new/choose). Say which part, which theme, light or dark, and which browser. A picture helps more than a paragraph.
 
 ## You want to change something
 
 ```bash
-git clone https://github.com/MehulKumars/keyline
-cd keyline
+git clone https://github.com/MehulKumars/kulfi-ui
+cd kulfi-ui
 pnpm install
 pnpm dev
 ```

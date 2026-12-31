@@ -13,7 +13,7 @@ await build({
   target: 'node20',
   charset: 'utf8',
   banner: {
-    js: '// Keyline page tool. Built from packages/look, so change it there. MIT, Mehul Kumar.',
+    js: '// Kulfi UI page tool. Built from packages/look, so change it there. MIT, Mehul Kumar.',
   },
 })
 console.log('look: packages/look/dist/look.mjs')

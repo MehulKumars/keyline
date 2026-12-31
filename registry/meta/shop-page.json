@@ -3,7 +3,7 @@
   "title": "Shop page",
   "kind": "page",
   "group": "Shop",
-  "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+  "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Mango.",
   "useWhen": [
     "A small shop with a point of view and up to a few dozen products",
     "One maker who sells a handful of things"
@@ -18,7 +18,7 @@
   ],
   "keywords": ["store", "ecommerce", "storefront", "homepage", "products"],
   "looks": {
-    "*": "enamel"
+    "*": "mango"
   },
   "files": ["components/pages/shop-pictures.tsx"]
 }

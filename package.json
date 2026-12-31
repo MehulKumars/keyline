@@ -1,12 +1,12 @@
 {
-  "name": "keyline",
+  "name": "kulfi",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "A themeable design system and React parts library that people and AI agents can build from.",
   "license": "MIT",
   "author": "Mehul Kumar",
-  "repository": "github:MehulKumars/keyline",
+  "repository": "github:MehulKumars/kulfi-ui",
   "engines": {
     "node": ">=22.18"
   },

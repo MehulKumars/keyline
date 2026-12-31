@@ -4,7 +4,7 @@ import type { ThemeSpec } from './themes.ts'
 
 /**
  * A theme as a DESIGN.md: https://github.com/google-labs-code/design.md. Design tools and AI agents read it
- * without knowing Keyline. The front matter has the values, the text says what they are for.
+ * without knowing Kulfi UI. The front matter has the values, the text says what they are for.
  */
 
 /** What an interface needs to be told. Hover steps and sidebars follow from these. */
@@ -103,7 +103,7 @@ export function designHead(spec: ThemeSpec): string {
   const loud = spec.primary === 'ink' ? 'the ink colour' : 'the brand colour'
   return `---
 version: alpha
-name: Keyline ${spec.title}
+name: Kulfi UI ${spec.title}
 description: ${JSON.stringify(spec.look)}
 colors:
   primary: "${hex(light.primary as string)}"
@@ -148,7 +148,7 @@ components:
     rounded: "{rounded.xl}"
 ---
 
-# Keyline ${spec.title}
+# Kulfi UI ${spec.title}
 
 ${spec.look} ${EDGE[spec.edge]} The main button has ${loud}, and there is one of them on a screen.
 

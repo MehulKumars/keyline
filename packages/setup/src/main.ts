@@ -7,7 +7,7 @@ import { plan, themeInUse } from './plan.ts'
 
 const NAMES = { vite: 'Vite', next: 'Next', astro: 'Astro', html: 'plain HTML' }
 
-const help = (kit: Kit) => `Sets up Keyline in a new or existing project. Safe to run again.
+const help = (kit: Kit) => `Sets up Kulfi UI in a new or existing project. Safe to run again.
 
   node setup.mjs --theme <id> [--dir .]
 
@@ -91,7 +91,7 @@ function run(kit: Kit, argv: string[], undo: { path: string; old: Buffer | null 
     }
 
   const out = [
-    `Keyline with the theme ${theme}, in ${dir} (${NAMES[project.kind]}${project.css ? ', Tailwind 4' : ''})`,
+    `Kulfi UI with the theme ${theme}, in ${dir} (${NAMES[project.kind]}${project.css ? ', Tailwind 4' : ''})`,
     dry ? 'Dry run: nothing was changed.' : '',
     changes.map((c) => `  ${c.how.padEnd(9)}${c.path}`).join('\n'),
     notes.length ? `Good to know\n${notes.map((n) => `  - ${n}`).join('\n')}` : '',
@@ -99,10 +99,10 @@ function run(kit: Kit, argv: string[], undo: { path: string; old: Buffer | null 
     [
       'Next',
       ...(project.react && project.css
-        ? ['  Add a part        npx shadcn@latest add MehulKumars/keyline/button']
+        ? ['  Add a part        npx shadcn@latest add MehulKumars/kulfi-ui/button']
         : []),
-      `  Check the design  ${project.pkg ? project.run : 'node .keyline/check.mjs'}`,
-      '  Look at a page    node .keyline/look.mjs http://localhost:5173',
+      `  Check the design  ${project.pkg ? project.run : 'node .kulfi/check.mjs'}`,
+      '  Look at a page    node .kulfi/look.mjs http://localhost:5173',
     ].join('\n'),
   ]
   console.log(out.filter(Boolean).join('\n\n'))

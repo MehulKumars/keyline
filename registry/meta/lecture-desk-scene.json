@@ -17,6 +17,6 @@
   ],
   "keywords": ["study", "notes", "course", "lecture", "learning", "notebook", "hero"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

@@ -10,9 +10,9 @@ export interface Look {
   mode: 'light' | 'dark'
 }
 
-const KEY = 'keyline-look'
+const KEY = 'kulfi-look'
 /** How the pages are published. The browser knows better a moment later. */
-const FIRST: Look = { theme: 'primer', mode: 'light' }
+const FIRST: Look = { theme: 'pista', mode: 'light' }
 const root = typeof document === 'undefined' ? null : document.documentElement
 const read = (): Look => {
   const [theme, dark] = [root?.dataset.theme ?? FIRST.theme, root?.classList.contains('dark')]

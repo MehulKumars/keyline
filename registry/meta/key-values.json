@@ -14,5 +14,5 @@
     "Secrets that were saved before should come back as an empty value with a word about it, not in full"
   ],
   "keywords": ["env", "environment variables", "secrets", "headers", "dotenv", "pairs", "config"],
-  "looks": { "*": "primer dark", "Problems": "chalkline" }
+  "looks": { "*": "pista dark", "Problems": "blueberry" }
 }

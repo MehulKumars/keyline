@@ -18,6 +18,6 @@
   "keywords": ["gallery", "screenshots", "lightbox", "carousel", "trailer"],
   "files": ["components/blocks/art-to-come.tsx"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

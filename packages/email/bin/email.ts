@@ -2,8 +2,8 @@
 /**
  * Writes the emails of a product in the look of a theme.
  *
- *   node packages/email/bin/email.ts --theme lino --out dist
- *   node packages/email/bin/email.ts --theme folio --data my-emails.json --only receipt
+ *   node packages/email/bin/email.ts --theme rose --out dist
+ *   node packages/email/bin/email.ts --theme fig --data my-emails.json --only receipt
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,7 +23,7 @@ const names = Object.keys(templates) as TemplateName[]
 function main() {
   const { values } = parseArgs({
     options: {
-      theme: { type: 'string', default: 'primer' },
+      theme: { type: 'string', default: 'pista' },
       out: { type: 'string', default: 'emails' },
       data: { type: 'string' },
       only: { type: 'string' },

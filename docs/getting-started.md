@@ -1,6 +1,6 @@
 # Getting started
 
-Keyline puts files into your project: a theme, and the parts you ask for. Nothing is hidden in a package, so you can change every line. What you get depends on the project.
+Kulfi UI puts files into your project: a theme, and the parts you ask for. Nothing is hidden in a package, so you can change every line. What you get depends on the project.
 
 | Your project | What to use |
 |---|---|
@@ -10,14 +10,14 @@ Keyline puts files into your project: a theme, and the parts you ask for. Nothin
 
 ## Set up
 
-Get Keyline once, next to your project, then run its setup on it.
+Get Kulfi UI once, next to your project, then run its setup on it.
 
 ```bash
-git clone https://github.com/MehulKumars/keyline
-node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-project
+git clone https://github.com/MehulKumars/kulfi-ui
+node kulfi-ui/packages/setup/dist/setup.mjs --theme pista --dir my-project
 ```
 
-It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds two scripts: `check-design` finds what breaks the design rules in the code, and `look` opens a running page, measures it and takes pictures. The values and rules of the theme go into `.keyline/DESIGN.md`, in the [format](https://github.com/google-labs-code/design.md) that design tools and other agents read too. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
+It adds the theme, tells the part installer about your project, gives AI agents an index of the parts, and adds two scripts: `check-design` finds what breaks the design rules in the code, and `look` opens a running page, measures it and takes pictures. The values and rules of the theme go into `.kulfi/DESIGN.md`, in the [format](https://github.com/google-labs-code/design.md) that design tools and other agents read too. It prints every file it touched and what is left for you to do, which is mostly `npm install` for the fonts. Look first with `--dry-run`. Run it again any time, also after you added Tailwind: it keeps files you changed and takes away what is no longer needed. For Next there is [more to know](nextjs.md).
 
 ## Set up by hand
 
@@ -27,10 +27,10 @@ Use this instead when you only want the theme and the parts. If the project has 
 npx shadcn@latest init
 ```
 
-Then add a theme. This one is Primer, the safe start. The [themes page](https://mehulkumars.github.io/keyline/themes) shows all ten at work.
+Then add a theme. This one is Pista, the safe start. The [themes page](https://mehulkumars.github.io/kulfi-ui/themes) shows all ten at work.
 
 ```bash
-npx shadcn@latest add MehulKumars/keyline/theme-primer
+npx shadcn@latest add MehulKumars/kulfi-ui/theme-pista
 ```
 
 It writes the colours, sizes, radii, shadows and fonts into your stylesheet as CSS variables, for light and dark.
@@ -40,7 +40,7 @@ It writes the colours, sizes, radii, shadows and fonts into your stylesheet as C
 Every part page has its own command. A part brings the other parts it needs.
 
 ```bash
-npx shadcn@latest add MehulKumars/keyline/dialog
+npx shadcn@latest add MehulKumars/kulfi-ui/dialog
 ```
 
 The file lands in your components folder. Import it like anything else you wrote.
@@ -94,7 +94,7 @@ Put the class `dark` on the `html` element. Every colour changes with it, and no
 In Vite, Astro and plain HTML, setup puts a small script in the `head`. It picks the saved choice, or what the system prefers, before the page is drawn. For a switch, add `theme-toggle`, which also saves the choice:
 
 ```bash
-npx shadcn@latest add MehulKumars/keyline/theme-toggle
+npx shadcn@latest add MehulKumars/kulfi-ui/theme-toggle
 ```
 
 Without React, use the button in [Without React](without-react.md#light-and-dark).
@@ -104,15 +104,15 @@ Without React, use the button in [Without React](without-react.md#light-and-dark
 In Claude Code, add the plugin once. It brings a skill with the way of working, and a server that finds parts, gives themes and checks the result.
 
 ```bash
-claude plugin marketplace add MehulKumars/keyline
-claude plugin install keyline@keyline
+claude plugin marketplace add MehulKumars/kulfi-ui
+claude plugin install kulfi@kulfi
 ```
 
-Any other agent that speaks MCP can start the same server with `node keyline/packages/mcp/dist/server.mjs`.
+Any other agent that speaks MCP can start the same server with `node kulfi-ui/packages/mcp/dist/server.mjs`.
 
-Then say what you want, name Keyline, and name a theme:
+Then say what you want, name Kulfi UI, and name a theme:
 
-> Make a booking page for my pottery studio with Keyline (github.com/MehulKumars/keyline). Use the Folio theme.
+> Make a booking page for my pottery studio with Kulfi UI (github.com/MehulKumars/kulfi-ui). Use the Fig theme.
 
 For a whole project, take a [recipe](recipes.md): what to settle first, which parts in which order, and a prompt to paste. There are twelve, from a small shop to restyling a project you already have.
 

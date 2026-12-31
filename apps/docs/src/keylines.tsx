@@ -45,14 +45,14 @@ export function KeylinesSwitch() {
     <Button
       variant={on ? 'soft' : 'ghost'}
       aria-pressed={on}
-      aria-label="Show keylines"
+      aria-label="Show the guide lines"
       aria-keyshortcuts="K"
-      title="Show keylines (K)"
+      title="Show what lines up with what (K)"
       onClick={toggleKeylines}
-      className="max-lg:w-control-md max-lg:px-0"
+      className="max-sm:hidden max-lg:w-control-md max-lg:px-0"
     >
       <RulerIcon />
-      <span className="max-lg:hidden">Keylines</span>
+      <span className="max-lg:hidden">Guide lines</span>
     </Button>
   )
 }

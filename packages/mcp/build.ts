@@ -16,7 +16,7 @@ const { outputFiles } = await build({
   minify: true,
   platform: 'node',
   format: 'iife',
-  globalName: 'Keyline',
+  globalName: 'Kulfi',
   target: 'node20',
   charset: 'utf8',
   legalComments: 'none',
@@ -32,12 +32,12 @@ const data = Object.entries(load(root)).map(([key, value]) => {
 })
 
 const file = `#!/usr/bin/env node
-// Keyline MCP server. Built from packages/mcp by \`pnpm generate\`. MIT, Mehul Kumar.
+// Kulfi UI MCP server. Built from packages/mcp by \`pnpm generate\`. MIT, Mehul Kumar.
 // Contains @modelcontextprotocol/sdk (MIT, Anthropic) and zod (MIT, Colin McDonnell).
 import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 ${outputFiles[0]?.text.trim()}
-await Keyline.start({
+await Kulfi.start({
 ${data.join(',\n')}
 })
 `

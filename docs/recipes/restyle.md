@@ -18,8 +18,8 @@ Choose from where the product is used, not from what it looks like now. A brand 
 One branch, one commit for each step. After each step the project runs and can be shipped.
 
 1. **See it as it is.** Pictures of every screen, light and dark, phone and desktop. Run the tests. List the three things that bother people most, and copy the text of each page, section by section. That text is your content.
-2. **Dry run.** `node keyline/packages/setup/dist/setup.mjs --theme <id> --dir . --dry-run`, and read what would change. With Tailwind 3, upgrade first, as its own step.
-3. **Theme with a bridge.** Setup switches Tailwind's own palette off, so `bg-blue-600` draws nothing. Before you look at the result, give the old names new values, after the Keyline lines in your stylesheet:
+2. **Dry run.** `node kulfi-ui/packages/setup/dist/setup.mjs --theme <id> --dir . --dry-run`, and read what would change. With Tailwind 3, upgrade first, as its own step.
+3. **Theme with a bridge.** Setup switches Tailwind's own palette off, so `bg-blue-600` draws nothing. Before you look at the result, give the old names new values, after the Kulfi UI lines in your stylesheet:
 
    ```css
    @theme inline {
@@ -63,7 +63,7 @@ One branch, one commit for each step. After each step the project runs and can b
 ## Prompt
 
 ```text
-Restyle this project with Keyline (github.com/MehulKumars/keyline), step by step.
+Restyle this project with Kulfi UI (github.com/MehulKumars/kulfi-ui), step by step.
 Follow docs/recipes/restyle.md there. Theme: [id, or "suggest one and say why"].
 
 What bothers me most: [...]

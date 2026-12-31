@@ -173,7 +173,7 @@ async function frame(tab: Page, loose: boolean, use?: (typeof USED)[string]) {
 let bytes = 0
 for (const part of list) {
   const demo = part.demos[0] as string
-  const [theme = 'primer', mode = 'light'] = (part.looks?.[demo] ?? part.looks?.['*'] ?? 'primer').split(' ')
+  const [theme = 'pista', mode = 'light'] = (part.looks?.[demo] ?? part.looks?.['*'] ?? 'pista').split(' ')
   const tab = part.kind === 'illustration' ? small : page
   const wide = part.kind === 'page' || part.kind === 'block'
   const query = new URLSearchParams({ theme, mode, demo, ...(wide && { full: '' }) })

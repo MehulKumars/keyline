@@ -17,6 +17,6 @@
   ],
   "keywords": ["kanban", "drag and drop", "columns", "trello", "stages", "pipeline"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

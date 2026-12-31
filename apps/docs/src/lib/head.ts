@@ -5,17 +5,17 @@ import type { Guide } from './guides'
 import { parse, plain } from './markdown'
 
 /** Where the site is published. Search engines and link previews need whole addresses. */
-export const SITE = 'https://mehulkumars.github.io/keyline'
+export const SITE = 'https://mehulkumars.github.io/kulfi-ui'
 
 /** The words in the browser tab and in a search result, where only the first sixty letters are seen. */
 export const titleFor = {
-  home: `Keyline: ${seen.length} finished React parts in ${themes.length} themes`,
-  parts: 'All React parts | Keyline',
-  part: (part: PartLine) => `${nameFor(part)} for React | Keyline`,
-  themes: 'Themes | Keyline',
-  editor: 'Theme editor | Keyline',
-  guide: (guide: Guide) => `${guide.title} | Keyline`,
-  missing: 'Not found | Keyline',
+  home: `Kulfi UI: ${seen.length} React parts in ${themes.length} flavours`,
+  parts: 'All React parts | Kulfi UI',
+  part: (part: PartLine) => `${nameFor(part)} for React | Kulfi UI`,
+  themes: 'Ten flavours | Kulfi UI',
+  editor: 'Theme editor | Kulfi UI',
+  guide: (guide: Guide) => `${guide.title} | Kulfi UI`,
+  missing: 'Not found | Kulfi UI',
 }
 
 /** Whole sentences, as many as a search result has room for. */

@@ -12,5 +12,5 @@
     "Say what a setting costs or changes, not only its name"
   ],
   "keywords": ["options", "graphics", "audio", "accessibility", "controls", "gamepad"],
-  "looks": { "*": "nightshift dark" }
+  "looks": { "*": "jamun dark" }
 }

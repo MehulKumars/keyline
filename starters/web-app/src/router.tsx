@@ -22,7 +22,7 @@ function Pages({ children }: { children: ReactNode }) {
   )
 }
 
-/** Every link in a Keyline part changes the page without loading the site again. */
+/** Every link in a Kulfi UI part changes the page without loading the site again. */
 export function Router({ children }: { children: ReactNode }) {
   return (
     <BrowserRouter>

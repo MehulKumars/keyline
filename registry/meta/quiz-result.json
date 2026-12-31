@@ -14,5 +14,5 @@
     "The score is a small line, never the headline"
   ],
   "keywords": ["score", "feedback", "test", "review", "assessment", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

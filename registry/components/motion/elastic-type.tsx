@@ -15,7 +15,7 @@ export interface ElasticTypeProps extends Omit<ComponentProps<'span'>, 'children
 /**
  * A few large words whose letters grow heavier near the pointer. When they come into view the weight runs
  * through them once from left to right, so people without a mouse see it too. Every letter keeps its place,
- * so the line never gets longer. Needs a variable typeface, which all Keyline themes have.
+ * so the line never gets longer. Needs a variable typeface, which all Kulfi UI themes have.
  */
 export function ElasticType({
   children,

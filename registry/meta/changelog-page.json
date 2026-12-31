@@ -12,6 +12,6 @@
   ],
   "keywords": ["releases", "release notes", "updates", "history"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

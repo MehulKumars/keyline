@@ -62,9 +62,9 @@ The same goes for buttons. One `primary` button per view, the rest `outline`, `s
 
 People read distance as meaning. Things that are close belong to each other. Things that are far apart do not. So you need far fewer boxes and lines than you think.
 
-The rule is small inside a group, and at least twice that between groups. Keyline's form parts do this for you:
+The rule is small inside a group, and at least twice that between groups. Kulfi UI's form parts do this for you:
 
-| Between | Space in Primer |
+| Between | Space in Pista |
 |---|---|
 | A label and its input (`Field`) | 6px |
 | One field and the next (`FieldGroup`) | 16px |
@@ -98,7 +98,7 @@ After
 </FieldGroup>
 ```
 
-Take spacing from the scale, such as `gap-4` or `p-6`. A value like `mt-[13px]` fits no other value on the page, and it does not follow the theme. Chalkline has a unit of 3.75px and Folio one of 4.25px, so the same `gap-4` is tighter in one and looser in the other.
+Take spacing from the scale, such as `gap-4` or `p-6`. A value like `mt-[13px]` fits no other value on the page, and it does not follow the theme. Blueberry has a unit of 3.75px and Fig one of 4.25px, so the same `gap-4` is tighter in one and looser in the other.
 
 ## Card, list or table
 
@@ -170,7 +170,7 @@ Ask at 360px wide:
 - **Can a thumb hit it?** 44px at least. Buttons already have a larger touch area than they show, through `hit-area`.
 - **Does anything scroll sideways?** Usually it is one long word or a child of a grid. `min-w-0` on that child fixes most cases.
 
-Keyline's app blocks measure their own width with `@container`, not the width of the window. The same block then works in a full page and in a narrow side panel. Use `@3xl:` in blocks you write for a tool, and `md:` in page sections that always span the window.
+Kulfi UI's app blocks measure their own width with `@container`, not the width of the window. The same block then works in a full page and in a narrow side panel. Use `@3xl:` in blocks you write for a tool, and `md:` in page sections that always span the window.
 
 ```tsx
 <div className="@container">

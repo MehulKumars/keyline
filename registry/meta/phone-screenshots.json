@@ -20,6 +20,6 @@
   ],
   "keywords": ["mobile", "gallery", "photos", "ocr", "search", "tags", "multi select", "long press"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

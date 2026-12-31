@@ -27,7 +27,7 @@ afterAll(() => client.close())
 
 describe('the bundled server, through a real client', () => {
   it('says what it is and lists its tools', async () => {
-    expect(client.getServerVersion()?.name).toBe('keyline')
+    expect(client.getServerVersion()?.name).toBe('kulfi')
     expect(client.getInstructions()).toContain('find_parts')
     const { tools } = await client.listTools()
     expect(tools.map((t) => t.name)).toEqual([
@@ -48,10 +48,10 @@ describe('the bundled server, through a real client', () => {
     expect((await call('find_parts', { query: 'dialog' })).text).toMatch(/^- dialog \(ui\)/)
     expect((await call('find_parts', { query: 'start an action' })).text).toContain('- button')
     expect((await call('find_parts', { query: 'dialog', kind: 'lib' })).text).toContain(
-      'Nothing in Keyline fits',
+      'Nothing in Kulfi UI fits',
     )
     expect((await call('find_parts', { query: 'seismograph waveform editor' })).text).toMatch(
-      /^Nothing in Keyline/,
+      /^Nothing in Kulfi UI/,
     )
     const one = await call('find_parts', { query: 'button', limit: 1 })
     expect(one.text.match(/^- /gm)).toHaveLength(1)
@@ -59,7 +59,7 @@ describe('the bundled server, through a real client', () => {
 
   it('get_part gives usage first and the source when asked', async () => {
     const usage = await call('get_part', { name: 'Dialog' })
-    expect(usage.text).toContain('npx shadcn@latest add MehulKumars/keyline/dialog')
+    expect(usage.text).toContain('npx shadcn@latest add MehulKumars/kulfi-ui/dialog')
     expect(usage.text).toContain('Not when:')
     expect(usage.text).toContain(readFileSync(join(root, 'registry/demos/dialog.tsx'), 'utf8').trim())
     expect(usage.text).not.toContain('components/ui/dialog.tsx\n')
@@ -81,12 +81,12 @@ describe('the bundled server, through a real client', () => {
 
   it('list_themes and get_theme', async () => {
     const list = await call('list_themes', { product: 'website for a horror game with a trailer' })
-    expect(list.text).toMatch(/^- nightshift/)
+    expect(list.text).toMatch(/^- jamun/)
     const stray = await call('list_themes', { product: 'turns lecture videos into PDFs' })
-    expect(stray.text).toMatch(/^- primer/)
-    const dark = await call('get_theme', { theme: 'primer', mode: 'dark' })
+    expect(stray.text).toMatch(/^- pista/)
+    const dark = await call('get_theme', { theme: 'pista', mode: 'dark' })
     expect(dark.text).toMatch(/^background: #[0-9a-f]{6}$/m)
-    expect((await call('get_theme', { theme: 'beige' })).text).toContain('primer')
+    expect((await call('get_theme', { theme: 'beige' })).text).toContain('pista')
   })
 
   it('plan_page asks before it offers', async () => {

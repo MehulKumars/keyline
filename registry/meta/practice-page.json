@@ -7,10 +7,10 @@
   "useWhen": ["A problem collection for a programming course", "Practice between lessons"],
   "avoidWhen": ["One exercise in a lesson: use Code exercise in Lesson layout"],
   "rules": [
-    "Drawn for the Primer theme",
+    "Drawn for the Pista theme",
     "Name problems by what they do, not by a pun",
     "Say what a problem trains, so people can pick on purpose"
   ],
   "keywords": ["leetcode", "problems", "practice", "coding", "editor", "learning platform"],
-  "looks": { "*": "primer" }
+  "looks": { "*": "pista" }
 }

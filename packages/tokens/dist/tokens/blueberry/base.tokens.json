@@ -1,0 +1,166 @@
+{
+  "$description": "Blueberry. Compact and blue, with tight corners and visible lines.",
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.1563,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.2344,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.3125,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.3906,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 0.5078,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 0.7031,
+        "unit": "rem"
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 1.6875,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "unit": {
+      "$value": {
+        "value": 0.2344,
+        "unit": "rem"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 102,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 128,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 170,
+        "unit": "ms"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 221,
+        "unit": "ms"
+      }
+    },
+    "drawer": {
+      "$value": {
+        "value": 340,
+        "unit": "ms"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.77,
+        0,
+        0.175,
+        1
+      ]
+    },
+    "drawer": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Hanken Grotesk Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Hanken Grotesk Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Martian Mono Variable",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  }
+}

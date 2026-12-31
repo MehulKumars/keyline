@@ -12,17 +12,17 @@ import { cn } from '@/lib/cn'
 const PAGES = `
 :root[data-page-move]::view-transition { pointer-events: none }
 :root[data-page-move]::view-transition-group(*) { animation-duration: .36s; animation-timing-function: var(--ease-drawer) }
-:root[data-page-move]::view-transition-old(root) { animation: keyline-page-old .12s var(--ease-out) both }
-:root[data-page-move]::view-transition-new(root) { animation: keyline-page-new .32s var(--ease-out) both }
+:root[data-page-move]::view-transition-old(root) { animation: kulfi-page-old .12s var(--ease-out) both }
+:root[data-page-move]::view-transition-new(root) { animation: kulfi-page-new .32s var(--ease-out) both }
 :root[data-page-move=in] { --page-from: 12px }
 :root[data-page-move=out] { --page-from: -12px }
-:root[data-page-move]::view-transition-image-pair(.keyline-picture) { overflow: clip }
-:root[data-page-move]::view-transition-old(.keyline-picture),
-:root[data-page-move]::view-transition-new(.keyline-picture) { width: 100%; height: 100%; object-fit: cover }
-:root[data-page-move]::view-transition-old(.keyline-title),
-:root[data-page-move]::view-transition-new(.keyline-title) { width: auto; height: 100% }
-@keyframes keyline-page-old { to { opacity: 0 } }
-@keyframes keyline-page-new { from { opacity: 0; translate: var(--page-from, 0) 0 } }`
+:root[data-page-move]::view-transition-image-pair(.kulfi-picture) { overflow: clip }
+:root[data-page-move]::view-transition-old(.kulfi-picture),
+:root[data-page-move]::view-transition-new(.kulfi-picture) { width: 100%; height: 100%; object-fit: cover }
+:root[data-page-move]::view-transition-old(.kulfi-title),
+:root[data-page-move]::view-transition-new(.kulfi-title) { width: auto; height: 100% }
+@keyframes kulfi-page-old { to { opacity: 0 } }
+@keyframes kulfi-page-new { from { opacity: 0; translate: var(--page-from, 0) 0 } }`
 
 let latest: ViewTransition | null = null
 
@@ -72,7 +72,7 @@ export interface PageSharedProps extends ComponentProps<'div'> {
 export function PageShared({ name, as = 'picture', className, style, ...props }: PageSharedProps) {
   return (
     <>
-      <style href="keyline-page-transition" precedence="default">
+      <style href="kulfi-page-transition" precedence="default">
         {PAGES}
       </style>
       <div
@@ -82,7 +82,7 @@ export function PageShared({ name, as = 'picture', className, style, ...props }:
         style={
           {
             viewTransitionName: name,
-            viewTransitionClass: `keyline-${as}`,
+            viewTransitionClass: `kulfi-${as}`,
             ...style,
           } as CSSProperties
         }

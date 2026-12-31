@@ -225,7 +225,7 @@ export function Controls({
 }) {
   const type = (next: Partial<ThemeSpec['type']>, key: string) =>
     change({ type: { ...spec.type, ...next } }, key)
-  const pairing = PAIRINGS.find((p) => p.type.display === spec.type.display)?.id ?? 'primer'
+  const pairing = PAIRINGS.find((p) => p.type.display === spec.type.display)?.id ?? 'pista'
   return (
     <div className={cn('min-w-0', className)}>
       <Group title="Start from">

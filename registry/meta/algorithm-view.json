@@ -15,5 +15,5 @@
     "Name the pointers as the code names them"
   ],
   "keywords": ["array", "pointer", "sorting", "binary search", "visualization", "leetcode", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

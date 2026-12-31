@@ -2,8 +2,8 @@
   "name": "open-source-starter",
   "private": true,
   "type": "module",
-  "keyline": {
-    "theme": "enamel"
+  "kulfi": {
+    "theme": "mango"
   },
   "scripts": {
     "dev": "vite",

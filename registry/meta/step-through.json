@@ -15,5 +15,5 @@
     "Give draw a picture when the value is a list or a place, not for a single number"
   ],
   "keywords": ["debugger", "trace", "visualize", "code", "variables", "learning", "loop", "execution"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

@@ -16,6 +16,6 @@
   ],
   "keywords": ["dashboard", "home", "summary", "kpi", "alerts", "metrics"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

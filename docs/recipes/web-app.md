@@ -11,7 +11,7 @@ For a product with accounts, a list of things and one page for each thing.
 
 ## Theme
 
-Primer for most products. Chalkline when people compare rows all day. Assay when it is about money, health or law. Lino when it is for a household and not for work.
+Pista for most products. Blueberry when people compare rows all day. Paan when it is about money, health or law. Rose when it is for a household and not for work.
 
 ## Parts, screen by screen
 
@@ -59,8 +59,8 @@ Build the frame first, then the list, which shows early if the data model is rig
 ## Prompt
 
 ```text
-Build the screens of my web app with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/web-app.md there. Theme: [Primer, Chalkline, Assay or Lino].
+Build the screens of my web app with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/web-app.md there. Theme: [Pista, Blueberry, Paan or Rose].
 
 The app: [what people do with it]
 The thing it is about: [invoice, patient, build], with these fields: [...]

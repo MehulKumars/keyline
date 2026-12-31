@@ -9,7 +9,7 @@ export function TwoPurposes() {
       <div className="panel p-5">
         <CookieNotice
           place="page"
-          storageKey="keyline-demo-cookies"
+          storageKey="kulfi-demo-cookies"
           text="It helps us see which guides people finish. The site works the same if you say no."
           purposes={[
             { id: 'count', name: 'Count visits', text: 'Pages and country, on our own server, for 90 days.' },

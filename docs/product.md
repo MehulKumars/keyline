@@ -1,6 +1,6 @@
-# What Keyline is for
+# What Kulfi UI is for
 
-A keyline is the guide line designers align icons and layouts to, so that everything sits right without anyone noticing why. Keyline does that for whole websites and apps: tokens, parts, pages and rules that line up with each other.
+Kulfi is ice cream from India, set in one mould and made in many flavours. Kulfi UI does that for websites and apps: the parts keep their shape and their manners, and a theme gives them their flavour. Under it are tokens, parts, pages and rules that fit together.
 
 **Who it is for.** Mehul, starting a new project and wanting it to look professional from the first evening, usually by telling an AI agent what to build. Second: anyone who finds the repository and wants the same.
 

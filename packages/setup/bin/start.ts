@@ -2,7 +2,7 @@
 /**
  * Makes a new project from a starter: its pages, the parts they use, a theme, fonts and icons.
  *
- *   node packages/setup/bin/start.ts open-source ../blot --theme primer
+ *   node packages/setup/bin/start.ts open-source ../blot --theme pista
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
@@ -45,7 +45,7 @@ async function main() {
     throw new Error(`${dir} is not empty, so nothing was written.`)
 
   const kit = load(root)
-  const theme = values.theme ?? (json(join(starters, kind, 'package.json')).keyline.theme as string)
+  const theme = values.theme ?? (json(join(starters, kind, 'package.json')).kulfi.theme as string)
   if (!kit.themes.some((t) => t.id === theme))
     throw new Error(`There is no theme "${theme}". Choose from: ${kit.themes.map((t) => t.id).join(', ')}`)
 
@@ -79,10 +79,10 @@ async function main() {
     cpSync(join(root, part), to)
   }
 
-  // 3. Their packages, in the versions Keyline is tested with.
+  // 3. Their packages, in the versions Kulfi UI is tested with.
   const versions = json(join(root, 'package.json')).dependencies as Record<string, string>
   const pkg = json(join(dir, 'package.json'))
-  delete pkg.keyline
+  delete pkg.kulfi
   pkg.name = basename(dir)
     .toLowerCase()
     .replace(/[^a-z0-9._-]+/g, '-')
@@ -128,7 +128,7 @@ async function main() {
 
   const todo = read(join(dir, 'src/content.ts')).match(/TODO/g)?.length ?? 0
   console.log(
-    `Made ${relative('.', dir) || '.'} from "${kind}" with the theme ${theme} and ${parts.size} files from Keyline.\n` +
+    `Made ${relative('.', dir) || '.'} from "${kind}" with the theme ${theme} and ${parts.size} files from Kulfi UI.\n` +
       `The words are an example. ${todo} places in src/content.ts are marked TODO.\n\n` +
       `  cd ${relative('.', dir) || '.'} && npm install\n  npm run dev`,
   )

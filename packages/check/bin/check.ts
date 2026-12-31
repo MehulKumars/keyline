@@ -4,7 +4,7 @@ import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { check, EXTENSIONS, passed, report, rules } from '../src/index.ts'
 
-const HELP = `Finds what breaks the Keyline design rules.
+const HELP = `Finds what breaks the Kulfi UI design rules.
 
   check-design [paths]   files or folders, the current folder when left out
   --json                 the same as data
@@ -22,7 +22,7 @@ const UI = [
   'registry/components/ui',
 ]
 
-/** Another repository inside this one, such as a clone of Keyline, is not this project's design. */
+/** Another repository inside this one, such as a clone of Kulfi UI, is not this project's design. */
 const foreign = (path: string) => path !== '.' && existsSync(join(path, '.git'))
 
 function walk(path: string, found: string[], top = true) {

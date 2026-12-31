@@ -2,8 +2,8 @@
   "name": "portfolio-starter",
   "private": true,
   "type": "module",
-  "keyline": {
-    "theme": "primer"
+  "kulfi": {
+    "theme": "pista"
   },
   "scripts": {
     "dev": "vite",

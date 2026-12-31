@@ -19,6 +19,6 @@
   ],
   "keywords": ["calendar", "agenda", "schedule", "timetable", "planner", "events"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

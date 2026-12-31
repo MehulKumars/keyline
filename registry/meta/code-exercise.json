@@ -15,5 +15,5 @@
     "Run other people's code in a worker or a sandboxed frame, never on the page itself"
   ],
   "keywords": ["editor", "practice", "tests", "coding", "hints", "solution", "leetcode", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

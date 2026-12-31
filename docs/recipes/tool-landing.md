@@ -11,7 +11,7 @@ For a product that developers use at work: a service, an editor add-on, a paid c
 
 ## Theme
 
-Primer. It stays quiet, so the tool is the loud thing. Take Chalkline when the product itself is a dense screen that people keep open all day.
+Pista. It stays quiet, so the tool is the loud thing. Take Blueberry when the product itself is a dense screen that people keep open all day.
 
 ## Parts, in page order
 
@@ -55,8 +55,8 @@ Start from `landing-tool` and replace its `content` object, then the demo.
 ## Prompt
 
 ```text
-Build a landing page for my developer tool with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/tool-landing.md there. Theme: Primer.
+Build a landing page for my developer tool with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/tool-landing.md there. Theme: Pista.
 
 The tool: [what it does, in your own words]
 Who it is for, and the moment they need it: [...]

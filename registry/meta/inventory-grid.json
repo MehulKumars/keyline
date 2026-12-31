@@ -12,5 +12,5 @@
     "Ask before something is destroyed. Leaving it on the floor needs no question"
   ],
   "keywords": ["items", "bag", "backpack", "chest", "loot", "drag and drop"],
-  "looks": { "*": "nightshift dark", "TheShed": "enamel" }
+  "looks": { "*": "jamun dark", "TheShed": "mango" }
 }

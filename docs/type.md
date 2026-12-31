@@ -4,7 +4,7 @@ Most of an interface is text. Get the type right and a plain page already looks 
 
 ## The scale
 
-Sizes are not picked one at a time. Each theme has a body size and a ratio, and the rest follows. These are the sizes in Primer, with a body of 15px and a ratio of 1.24.
+Sizes are not picked one at a time. Each theme has a body size and a ratio, and the rest follows. These are the sizes in Pista, with a body of 15px and a ratio of 1.24.
 
 | Class | Size | Line height | Use it for |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Three things happen here without any work from you.
 
 - **Lines get tighter as text grows.** Small text needs room between lines so the eye finds the next one. A headline with the same spacing falls apart into separate lines.
 - **Letters move closer as text grows.** Gaps that help at 13px look like holes at 60px.
-- **The largest three sizes shrink on phones.** `text-4xl` in Primer goes from 32px on a phone to 40px on a desktop. You do not need `text-3xl md:text-4xl`.
+- **The largest three sizes shrink on phones.** `text-4xl` in Pista goes from 32px on a phone to 40px on a desktop. You do not need `text-3xl md:text-4xl`.
 
 So never add `leading-` or `tracking-` by hand. You would undo one of these, and only for one theme.
 
@@ -38,7 +38,7 @@ After
 <h1 className="type-display text-5xl">Plan the week in ten minutes</h1>
 ```
 
-`type-display` uses the headline font and weight of the theme. That is Literata at 480 in Folio, and Bricolage Grotesque at 780 in Enamel. The first version stays the same bold sans in both, so changing the theme does not change the headline.
+`type-display` uses the headline font and weight of the theme. That is Literata at 480 in Fig, and Bricolage Grotesque at 780 in Mango. The first version stays the same bold sans in both, so changing the theme does not change the headline.
 
 ## Make order without more sizes
 
@@ -79,7 +79,7 @@ After
 
 - **65 characters to a line.** Use `max-w-[65ch]` for running text. `Prose` has it built in.
 - **Sentence case.** Words are known by their shape, and capitals are all the same shape. Small spaced capitals are also the first thing that makes a page look machine-made. The checker calls them `capital-label`.
-- **Headlines break evenly.** Keyline sets `text-wrap: balance` on headings, so the last line is not one lonely word. Give a headline a `max-w-[22ch]` or so and the browser does the rest.
+- **Headlines break evenly.** Kulfi UI sets `text-wrap: balance` on headings, so the last line is not one lonely word. Give a headline a `max-w-[22ch]` or so and the browser does the rest.
 
 ## Numbers
 

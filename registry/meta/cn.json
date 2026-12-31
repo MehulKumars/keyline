@@ -3,7 +3,7 @@
   "title": "cn",
   "kind": "lib",
   "group": "Helpers",
-  "summary": "Joins class names, later ones win. Knows Keyline's own utilities.",
+  "summary": "Joins class names, later ones win. Knows Kulfi UI's own utilities.",
   "useWhen": ["Every component that accepts className"],
   "avoidWhen": ["The class list never changes"],
   "keywords": ["classnames", "tailwind-merge"]

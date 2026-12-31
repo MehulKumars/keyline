@@ -1,10 +1,10 @@
 {
-  "name": "keyline",
+  "name": "kulfi",
   "owner": { "name": "Mehul Kumar", "url": "https://github.com/MehulKumars" },
-  "description": "The Keyline design system for Claude Code",
+  "description": "The Kulfi UI design system for Claude Code",
   "plugins": [
     {
-      "name": "keyline",
+      "name": "kulfi",
       "source": "./",
       "description": "A design system to build with: parts, themes, page recipes and a checker"
     }

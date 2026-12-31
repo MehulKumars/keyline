@@ -3,7 +3,7 @@
   "title": "Landing page: app",
   "kind": "page",
   "group": "Landing pages",
-  "summary": "A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.",
+  "summary": "A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Rose.",
   "useWhen": [
     "Phone apps for people at home: food, health, money, hobbies",
     "Products where the first question is \"is this less work than what I do now?\""
@@ -16,6 +16,6 @@
   ],
   "keywords": ["landing page", "mobile app", "consumer", "app store", "homepage", "phone"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

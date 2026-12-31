@@ -12,5 +12,5 @@
     "Use the same example values in the request and the answer"
   ],
   "keywords": ["endpoint", "rest", "http", "openapi", "docs", "curl", "parameters", "swagger"],
-  "looks": { "*": "chalkline", "Delete": "primer dark" }
+  "looks": { "*": "blueberry", "Delete": "pista dark" }
 }

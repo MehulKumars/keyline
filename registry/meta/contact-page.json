@@ -17,6 +17,6 @@
   ],
   "keywords": ["contact", "support", "form", "message", "email", "phone"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

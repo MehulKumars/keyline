@@ -15,5 +15,5 @@
     "Tips tell something that helps in the place ahead"
   ],
   "keywords": ["progress", "level", "tips", "preloader", "splash"],
-  "looks": { "*": "nightshift dark" }
+  "looks": { "*": "jamun dark" }
 }
