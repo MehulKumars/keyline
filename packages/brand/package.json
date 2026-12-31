@@ -1,10 +1,10 @@
 {
-  "name": "@keyline/brand",
+  "name": "@kulfi/brand",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "bin": {
-    "keyline-brand": "./bin/brand.ts"
+    "kulfi-brand": "./bin/brand.ts"
   },
   "exports": {
     ".": "./src/index.ts"

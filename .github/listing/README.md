@@ -4,7 +4,7 @@ The shadcn directory at https://ui.shadcn.com/docs/directory lists registries pe
 
 ## The name
 
-`@keyline` belongs to an icon set (keylineicons.com) and `@keyline-ui` to another component library (keyline-ui.dev). The entry says `@keyline-design`, which was free on 29 December 2026. Change it in `shadcn.json` when the name is decided.
+`@kulfi`, so a part is added with `npx shadcn add @kulfi/button`. No entry in their list had that name, or one close to it, on 29 December 2026. Look again before you send it.
 
 ## What they ask for
 

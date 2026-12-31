@@ -20,9 +20,6 @@ describe('the entry for the shadcn directory', () => {
     expect(entry.logo).toMatch(/^<svg [^>]*viewBox='[^']+'[^>]*>.*<\/svg>$/)
     expect(entry.logo).toContain('var(--foreground)')
   })
-  it('does not take a name that belongs to somebody else', () => {
-    expect(['@keyline', '@keyline-ui']).not.toContain(entry.name)
-  })
 })
 
 describe('the catalogue behind it', () => {

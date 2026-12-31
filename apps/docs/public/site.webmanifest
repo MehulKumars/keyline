@@ -1,6 +1,6 @@
 {
-  "name": "Keyline",
-  "short_name": "Keyline",
+  "name": "Kulfi UI",
+  "short_name": "Kulfi UI",
   "description": "A themeable design system and React parts library that people and AI agents can build from.",
   "start_url": ".",
   "display": "standalone",

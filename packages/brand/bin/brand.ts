@@ -2,7 +2,7 @@
 /**
  * Makes every picture a site or app needs from one mark.
  *
- *   node packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme chalkline --out public
+ *   node packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme blueberry --out public
  *   node packages/brand/bin/brand.ts --config brand.json
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -18,7 +18,7 @@ const list = (o: Record<string, string>) =>
 
 const HELP = `Makes every picture a site or app needs from one mark.
 
-  node packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme chalkline --out public
+  node packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme blueberry --out public
 
   --name          Name of the project (required)
   --mark          SVG file. Without it a monogram is made from the name
