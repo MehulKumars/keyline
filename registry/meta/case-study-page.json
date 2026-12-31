@@ -12,6 +12,6 @@
   ],
   "keywords": ["portfolio", "case study", "redesign", "project"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

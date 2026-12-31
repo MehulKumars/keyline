@@ -57,8 +57,8 @@ const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 
 export const themes: ThemeSpec[] = [
   {
-    id: 'primer',
-    title: 'Primer',
+    id: 'pista',
+    title: 'Pista',
     look: 'White surfaces, ink buttons and a deep evergreen that only marks what is active.',
     goodFor:
       'The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.',
@@ -84,8 +84,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0,
   },
   {
-    id: 'chalkline',
-    title: 'Chalkline',
+    id: 'blueberry',
+    title: 'Blueberry',
     look: 'Compact and blue, with tight corners and visible lines.',
     goodFor: 'Dense tools people keep open all day: dashboards, admin panels, monitors, editors.',
     notFor: 'Marketing pages that need air.',
@@ -110,8 +110,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0,
   },
   {
-    id: 'folio',
-    title: 'Folio',
+    id: 'fig',
+    title: 'Fig',
     look: 'Bright paper, book type and an oxblood accent. Generous lines, few boxes.',
     goodFor: 'Reading from start to end: courses, handbooks, blogs, case studies, long explanations.',
     notFor: 'Data tables, settings screens, and docs people search in.',
@@ -136,11 +136,11 @@ export const themes: ThemeSpec[] = [
     bounce: 0,
   },
   {
-    id: 'enamel',
-    title: 'Enamel',
+    id: 'mango',
+    title: 'Mango',
     look: 'Pure white and black with a street-sign yellow and heavy, wide headlines.',
     goodFor: 'Launch pages, open source projects, events, anything that has to be noticed.',
-    notFor: 'Calm products, health, finance, and games, which want Nightshift.',
+    notFor: 'Calm products, health, finance, and games, which want Jamun.',
     neutral: { hue: 0, chroma: 0 },
     brand: { l: 0.87, c: 0.178, h: 95 },
     primary: 'brand',
@@ -162,8 +162,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0.18,
   },
   {
-    id: 'lino',
-    title: 'Lino',
+    id: 'rose',
+    title: 'Rose',
     look: 'Soft, round and berry coloured, with panels that float.',
     goodFor: 'Phone apps and friendly consumer products.',
     notFor: 'Developer tools and dense data.',
@@ -188,8 +188,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0.25,
   },
   {
-    id: 'nightshift',
-    title: 'Nightshift',
+    id: 'jamun',
+    title: 'Jamun',
     look: 'Cold slate in the dark with one pale ice light. Tall, narrow headlines.',
     goodFor: 'Games, films, music and media sites where pictures and video do the talking.',
     notFor: 'Text-heavy pages read in daylight.',
@@ -214,8 +214,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0,
   },
   {
-    id: 'assay',
-    title: 'Assay',
+    id: 'paan',
+    title: 'Paan',
     look: 'Deep petrol, wide banknote headlines and figures that cannot be misread.',
     goodFor:
       'Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.',
@@ -241,8 +241,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0,
   },
   {
-    id: 'awning',
-    title: 'Awning',
+    id: 'kesar',
+    title: 'Kesar',
     look: 'A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.',
     goodFor:
       'Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.',
@@ -274,8 +274,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0.1,
   },
   {
-    id: 'decal',
-    title: 'Decal',
+    id: 'bubblegum',
+    title: 'Bubblegum',
     look: 'Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.',
     goodFor:
       'Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.',
@@ -301,8 +301,8 @@ export const themes: ThemeSpec[] = [
     bounce: 0.35,
   },
   {
-    id: 'plumb',
-    title: 'Plumb',
+    id: 'malai',
+    title: 'Malai',
     look: 'Black, white and true grey with square corners, light headlines and a small touch of brass.',
     goodFor:
       'Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.',

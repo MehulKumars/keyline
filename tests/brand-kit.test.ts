@@ -78,7 +78,7 @@ describe('a full kit', () => {
   const { files } = makeKit({
     name: 'Earshot',
     mark: MARK,
-    theme: 'chalkline',
+    theme: 'blueberry',
     url: 'https://earshot.app/',
     description: 'Calls & meetings, "written down"',
   })
@@ -236,7 +236,7 @@ describe.each(themes.map((t) => [t.id]))('share pictures in %s', (id) => {
 })
 
 describe('type', () => {
-  const { display } = faces(findTheme('primer'))
+  const { display } = faces(findTheme('pista'))
 
   it('draws the chosen weight and kerns pairs', () => {
     const { font } = display
@@ -284,7 +284,7 @@ describe('marks', () => {
     expect(() => readMark('<svg viewBox="0 0 1 1"><text>A</text></svg>')).toThrow('outlines')
     expect(() => readMark('<svg viewBox="0 0 9 9"><path d=""/></svg>')).toThrow('empty')
     expect(() => makeKit({ name: '' })).toThrow('needs a name')
-    expect(() => makeKit({ name: 'A', theme: 'beige' })).toThrow('primer')
+    expect(() => makeKit({ name: 'A', theme: 'beige' })).toThrow('pista')
     expect(() => makeKit({ name: 'A', og: { layout: 'quote' } })).toThrow('--by')
   })
 
@@ -305,12 +305,12 @@ describe('marks', () => {
   })
 })
 
-describe("Keyline's own files", () => {
+describe("Kulfi UI's own files", () => {
   const home = `${import.meta.dirname}/../`
-  const config = JSON.parse(readFileSync(`${home}packages/brand/keyline/brand.json`, 'utf8'))
+  const config = JSON.parse(readFileSync(`${home}packages/brand/kulfi/brand.json`, 'utf8'))
   const { files } = makeKit({
     ...config,
-    mark: readFileSync(`${home}packages/brand/keyline/mark.svg`, 'utf8'),
+    mark: readFileSync(`${home}packages/brand/kulfi/mark.svg`, 'utf8'),
     og: { layout: config.og, title: config.title },
   })
 

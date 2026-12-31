@@ -19,6 +19,6 @@
   ],
   "keywords": ["layout", "sidebar", "navigation", "top bar", "dashboard shell", "admin"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

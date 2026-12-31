@@ -1,23 +1,23 @@
 # Without React
 
-Keyline also works on a page that has no React, no Tailwind and no build step. Three stylesheets do it: the theme, a small base, and `classes.css` with the common parts as ready classes. [This page](https://mehulkumars.github.io/keyline/plain.html) is made with nothing else.
+Kulfi UI also works on a page that has no React, no Tailwind and no build step. Three stylesheets do it: the theme, a small base, and `classes.css` with the common parts as ready classes. [This page](https://mehulkumars.github.io/kulfi-ui/plain.html) is made with nothing else.
 
 ## Plain HTML
 
-Get Keyline once, then run its setup on your folder.
+Get Kulfi UI once, then run its setup on your folder.
 
 ```bash
-git clone https://github.com/MehulKumars/keyline
-node keyline/packages/setup/dist/setup.mjs --theme lino --dir my-site
+git clone https://github.com/MehulKumars/kulfi-ui
+node kulfi-ui/packages/setup/dist/setup.mjs --theme rose --dir my-site
 ```
 
-It puts the files in `my-site/keyline` and links them in every HTML page, before your own styles:
+It puts the files in `my-site/kulfi` and links them in every HTML page, before your own styles:
 
 ```html
-<link rel="stylesheet" href="./keyline/fonts.css">
-<link rel="stylesheet" href="./keyline/theme.css">
-<link rel="stylesheet" href="./keyline/base.css">
-<link rel="stylesheet" href="./keyline/classes.css">
+<link rel="stylesheet" href="./kulfi/fonts.css">
+<link rel="stylesheet" href="./kulfi/theme.css">
+<link rel="stylesheet" href="./kulfi/base.css">
+<link rel="stylesheet" href="./kulfi/classes.css">
 ```
 
 The font files of the theme lie in the same folder with their licences, so the page asks no other server for anything.
@@ -48,10 +48,10 @@ Run the same setup on the project. Without Tailwind it adds the same files and i
 
 ```astro
 ---
-import '../keyline/fonts.css'
-import '../keyline/theme.css'
-import '../keyline/base.css'
-import '../keyline/classes.css'
+import '../kulfi/fonts.css'
+import '../kulfi/theme.css'
+import '../kulfi/base.css'
+import '../kulfi/classes.css'
 const { title } = Astro.props
 ---
 <html lang="en">
@@ -158,6 +158,6 @@ Put the class `dark` on the `html` element and every colour follows. Setup adds 
 ```html
 <button class="k-button" data-variant="ghost" onclick="
   const dark = document.documentElement.classList.toggle('dark')
-  localStorage.setItem('keyline-theme', JSON.stringify({ mode: dark ? 'dark' : 'light' }))
+  localStorage.setItem('kulfi-theme', JSON.stringify({ mode: dark ? 'dark' : 'light' }))
 ">Light or dark</button>
 ```

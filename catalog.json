@@ -1,80 +1,80 @@
 {
   "themes": [
     {
-      "id": "primer",
-      "title": "Primer",
+      "id": "pista",
+      "title": "Pista",
       "look": "White surfaces, ink buttons and a deep evergreen that only marks what is active.",
       "goodFor": "The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
       "notFor": "Products that need to be loud in the first second.",
       "leads": "light"
     },
     {
-      "id": "chalkline",
-      "title": "Chalkline",
+      "id": "blueberry",
+      "title": "Blueberry",
       "look": "Compact and blue, with tight corners and visible lines.",
       "goodFor": "Dense tools people keep open all day: dashboards, admin panels, monitors, editors.",
       "notFor": "Marketing pages that need air.",
       "leads": "light"
     },
     {
-      "id": "folio",
-      "title": "Folio",
+      "id": "fig",
+      "title": "Fig",
       "look": "Bright paper, book type and an oxblood accent. Generous lines, few boxes.",
       "goodFor": "Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
       "notFor": "Data tables, settings screens, and docs people search in.",
       "leads": "light"
     },
     {
-      "id": "enamel",
-      "title": "Enamel",
+      "id": "mango",
+      "title": "Mango",
       "look": "Pure white and black with a street-sign yellow and heavy, wide headlines.",
       "goodFor": "Launch pages, open source projects, events, anything that has to be noticed.",
-      "notFor": "Calm products, health, finance, and games, which want Nightshift.",
+      "notFor": "Calm products, health, finance, and games, which want Jamun.",
       "leads": "light"
     },
     {
-      "id": "lino",
-      "title": "Lino",
+      "id": "rose",
+      "title": "Rose",
       "look": "Soft, round and berry coloured, with panels that float.",
       "goodFor": "Phone apps and friendly consumer products.",
       "notFor": "Developer tools and dense data.",
       "leads": "light"
     },
     {
-      "id": "nightshift",
-      "title": "Nightshift",
+      "id": "jamun",
+      "title": "Jamun",
       "look": "Cold slate in the dark with one pale ice light. Tall, narrow headlines.",
       "goodFor": "Games, films, music and media sites where pictures and video do the talking.",
       "notFor": "Text-heavy pages read in daylight.",
       "leads": "dark"
     },
     {
-      "id": "assay",
-      "title": "Assay",
+      "id": "paan",
+      "title": "Paan",
       "look": "Deep petrol, wide banknote headlines and figures that cannot be misread.",
       "goodFor": "Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
       "notFor": "Playful brands and pages that sell with big pictures.",
       "leads": "light"
     },
     {
-      "id": "awning",
-      "title": "Awning",
+      "id": "kesar",
+      "title": "Kesar",
       "look": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white.",
       "goodFor": "Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
       "notFor": "Banks, clinics, and screens full of warnings, which its orange would drown.",
       "leads": "light"
     },
     {
-      "id": "decal",
-      "title": "Decal",
+      "id": "bubblegum",
+      "title": "Bubblegum",
       "look": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers.",
       "goodFor": "Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
       "notFor": "Formal products, long reading and anything about money.",
       "leads": "light"
     },
     {
-      "id": "plumb",
-      "title": "Plumb",
+      "id": "malai",
+      "title": "Malai",
       "look": "Black, white and true grey with square corners, light headlines and a small touch of brass.",
       "goodFor": "Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
       "notFor": "Products that need energy, and forms that need a loud button.",
@@ -1528,8 +1528,8 @@
         "actions"
       ],
       "looks": {
-        "*": "primer dark",
-        "StillRunning": "chalkline"
+        "*": "pista dark",
+        "StillRunning": "blueberry"
       },
       "source": "registry/components/ui/build-steps.tsx",
       "demo": "registry/demos/build-steps.tsx",
@@ -1580,8 +1580,8 @@
         "changes"
       ],
       "looks": {
-        "*": "primer dark",
-        "SmallChange": "chalkline"
+        "*": "pista dark",
+        "SmallChange": "blueberry"
       },
       "source": "registry/components/ui/file-tree-diff.tsx",
       "demo": "registry/demos/file-tree-diff.tsx",
@@ -1631,8 +1631,8 @@
         "homebrew"
       ],
       "looks": {
-        "*": "chalkline",
-        "Systems": "primer dark"
+        "*": "blueberry",
+        "Systems": "pista dark"
       },
       "source": "registry/components/ui/install-command.tsx",
       "demo": "registry/demos/install-command.tsx",
@@ -1681,8 +1681,8 @@
         "response"
       ],
       "looks": {
-        "*": "primer dark",
-        "LargeAnswer": "chalkline"
+        "*": "pista dark",
+        "LargeAnswer": "blueberry"
       },
       "source": "registry/components/ui/json-view.tsx",
       "demo": "registry/demos/json-view.tsx",
@@ -1733,8 +1733,8 @@
         "config"
       ],
       "looks": {
-        "*": "primer dark",
-        "Problems": "chalkline"
+        "*": "pista dark",
+        "Problems": "blueberry"
       },
       "source": "registry/components/ui/key-values.tsx",
       "demo": "registry/demos/key-values.tsx",
@@ -1788,8 +1788,8 @@
         "windowing"
       ],
       "looks": {
-        "*": "primer dark",
-        "Finished": "chalkline"
+        "*": "pista dark",
+        "Finished": "blueberry"
       },
       "source": "registry/components/ui/log-viewer.tsx",
       "demo": "registry/demos/log-viewer.tsx",
@@ -1844,7 +1844,7 @@
         "layout"
       ],
       "looks": {
-        "*": "primer dark"
+        "*": "pista dark"
       },
       "source": "registry/components/ui/resizable-panels.tsx",
       "demo": "registry/demos/resizable-panels.tsx",
@@ -1889,8 +1889,8 @@
         "asciinema"
       ],
       "looks": {
-        "*": "chalkline",
-        "WhatWentWrong": "primer dark"
+        "*": "blueberry",
+        "WhatWentWrong": "pista dark"
       },
       "source": "registry/components/ui/terminal.tsx",
       "demo": "registry/demos/terminal.tsx",
@@ -2218,12 +2218,12 @@
         "Interface text such as labels and settings: use the text sizes directly",
         "Comparing records in an app: use Table",
         "Code people copy: put a Code block inside the prose",
-        "People write formatted text: Keyline has no editor. Use Tiptap or Lexical, with a Toolbar above it"
+        "People write formatted text: Kulfi UI has no editor. Use Tiptap or Lexical, with a Toolbar above it"
       ],
       "rules": [
         "Put the text straight inside, without wrapper elements: the styles reach direct children",
         "size lg for one long article, base for docs and lessons",
-        "face display only in Folio, where the headline face is a book face",
+        "face display only in Fig, where the headline face is a book face",
         "A quote inside a figure is a pull quote; a bare blockquote quotes a source"
       ],
       "keywords": [
@@ -4423,7 +4423,7 @@
       "rules": [
         "Always include DialogTitle",
         "The main button repeats the verb of the trigger",
-        "Without the Keyline theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
+        "Without the Kulfi UI theme, bg-overlay, duration-panel and duration-quick mean nothing: write bg-black/50, duration-250 and duration-150"
       ],
       "keywords": [
         "modal",
@@ -4808,7 +4808,7 @@
         "ios"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/action-sheet.tsx",
       "demo": "registry/demos/action-sheet.tsx",
@@ -4859,7 +4859,7 @@
         "mobile"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/fab.tsx",
       "demo": "registry/demos/fab.tsx",
@@ -4906,7 +4906,7 @@
         "ios"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/grouped-list.tsx",
       "demo": "registry/demos/grouped-list.tsx",
@@ -4956,7 +4956,7 @@
         "pull to refresh"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/pull-refresh.tsx",
       "demo": "registry/demos/pull-refresh.tsx",
@@ -5004,7 +5004,7 @@
         "pwa"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/safe-area.tsx",
       "demo": "registry/demos/safe-area.tsx",
@@ -5046,7 +5046,7 @@
         "back button"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/screen-header.tsx",
       "demo": "registry/demos/screen-header.tsx",
@@ -5093,7 +5093,7 @@
         "mobile"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/swipe-row.tsx",
       "demo": "registry/demos/swipe-row.tsx",
@@ -5141,7 +5141,7 @@
         "badge"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/ui/tab-bar.tsx",
       "demo": "registry/demos/tab-bar.tsx",
@@ -7658,7 +7658,7 @@
         "postmark"
       ],
       "looks": {
-        "*": "awning"
+        "*": "kesar"
       },
       "source": "registry/components/illustrations/message-sent.tsx",
       "demo": "registry/demos/message-sent.tsx",
@@ -7703,7 +7703,7 @@
         "invoice"
       ],
       "looks": {
-        "*": "assay"
+        "*": "paan"
       },
       "source": "registry/components/illustrations/payment-received.tsx",
       "demo": "registry/demos/payment-received.tsx",
@@ -7791,7 +7791,7 @@
         "placeholder"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/illustrations/pattern-tiles.tsx",
       "demo": "registry/demos/pattern-tiles.tsx",
@@ -7839,7 +7839,7 @@
         "hero"
       ],
       "looks": {
-        "*": "decal"
+        "*": "bubblegum"
       },
       "source": "registry/components/illustrations/game-shelf-scene.tsx",
       "demo": "registry/demos/game-shelf-scene.tsx",
@@ -7884,7 +7884,7 @@
         "hero"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/illustrations/lecture-desk-scene.tsx",
       "demo": "registry/demos/lecture-desk-scene.tsx",
@@ -7930,7 +7930,7 @@
         "hero"
       ],
       "looks": {
-        "*": "awning"
+        "*": "kesar"
       },
       "source": "registry/components/illustrations/shop-front-scene.tsx",
       "demo": "registry/demos/shop-front-scene.tsx",
@@ -7975,7 +7975,7 @@
         "banner"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/illustrations/workbench-scene.tsx",
       "demo": "registry/demos/workbench-scene.tsx",
@@ -8345,7 +8345,7 @@
         "events"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/agenda.tsx",
       "demo": "registry/demos/agenda.tsx",
@@ -8398,7 +8398,7 @@
         "admin"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/app-shell.tsx",
       "demo": "registry/demos/app-shell.tsx",
@@ -8498,7 +8498,7 @@
         "pipeline"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/board.tsx",
       "demo": "registry/demos/board.tsx",
@@ -8629,7 +8629,7 @@
         "Rows to read, sort and act on: use Data table",
         "One record at a time: use Form",
         "More than about 500 rows: load them in parts",
-        "Formulas that read other cells: Keyline has no spreadsheet. Use a library made for it"
+        "Formulas that read other cells: Kulfi UI has no spreadsheet. Use a library made for it"
       ],
       "rules": [
         "Give every column that can be wrong a check that says how to fix it",
@@ -8647,7 +8647,7 @@
         "sheet"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/edit-grid.tsx",
       "demo": "registry/demos/edit-grid.tsx",
@@ -8897,7 +8897,7 @@
         "high score"
       ],
       "looks": {
-        "*": "decal"
+        "*": "bubblegum"
       },
       "source": "registry/components/blocks/leaderboard.tsx",
       "demo": "registry/demos/leaderboard.tsx",
@@ -8997,7 +8997,7 @@
         "month"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/month-view.tsx",
       "demo": "registry/demos/month-view.tsx",
@@ -9091,7 +9091,7 @@
         "metrics"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/overview.tsx",
       "demo": "registry/demos/overview.tsx",
@@ -9182,7 +9182,7 @@
         "preview"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/phone-stage.tsx",
       "demo": "registry/demos/phone-stage.tsx",
@@ -9442,7 +9442,7 @@
         "typeform"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/survey.tsx",
       "demo": "registry/demos/survey.tsx",
@@ -9493,7 +9493,7 @@
         "allowance"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/usage.tsx",
       "demo": "registry/demos/usage.tsx",
@@ -9601,7 +9601,7 @@
         "who changed"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/audit-log.tsx",
       "demo": "registry/demos/audit-log.tsx",
@@ -9860,7 +9860,7 @@
         "security key"
       ],
       "looks": {
-        "*": "assay"
+        "*": "paan"
       },
       "source": "registry/components/blocks/passkey-setup.tsx",
       "demo": "registry/demos/passkey-setup.tsx",
@@ -9915,7 +9915,7 @@
         "billing"
       ],
       "looks": {
-        "*": "assay"
+        "*": "paan"
       },
       "source": "registry/components/blocks/plan-change.tsx",
       "demo": "registry/demos/plan-change.tsx",
@@ -9967,7 +9967,7 @@
         "collaborate"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/share-dialog.tsx",
       "demo": "registry/demos/share-dialog.tsx",
@@ -10024,7 +10024,7 @@
         "otp"
       ],
       "looks": {
-        "*": "assay"
+        "*": "paan"
       },
       "source": "registry/components/blocks/two-factor-setup.tsx",
       "demo": "registry/demos/two-factor-setup.tsx",
@@ -10082,7 +10082,7 @@
         "events"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/webhooks.tsx",
       "demo": "registry/demos/webhooks.tsx",
@@ -10138,7 +10138,7 @@
         "receipt"
       ],
       "looks": {
-        "*": "awning"
+        "*": "kesar"
       },
       "source": "registry/components/blocks/booking-summary.tsx",
       "demo": "registry/demos/booking-summary.tsx",
@@ -10184,7 +10184,7 @@
         "time zone"
       ],
       "looks": {
-        "*": "awning"
+        "*": "kesar"
       },
       "source": "registry/components/blocks/slot-picker.tsx",
       "demo": "registry/demos/slot-picker.tsx",
@@ -10235,7 +10235,7 @@
         "events"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/blocks/week-view.tsx",
       "demo": "registry/demos/week-view.tsx",
@@ -10283,7 +10283,7 @@
         "PDF"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/blocks/invoice.tsx",
       "demo": "registry/demos/invoice.tsx",
@@ -10335,8 +10335,8 @@
         "swagger"
       ],
       "looks": {
-        "*": "chalkline",
-        "Delete": "primer dark"
+        "*": "blueberry",
+        "Delete": "pista dark"
       },
       "source": "registry/components/blocks/api-reference.tsx",
       "demo": "registry/demos/api-reference.tsx",
@@ -10383,7 +10383,7 @@
         "feedback"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/comment-thread.tsx",
       "demo": "registry/demos/comment-thread.tsx",
@@ -10437,7 +10437,7 @@
         "npc"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/dialogue-box.tsx",
       "demo": "registry/demos/dialogue-box.tsx",
@@ -10485,7 +10485,7 @@
         "title screen"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/game-hero.tsx",
       "demo": "registry/demos/game-hero.tsx",
@@ -10536,7 +10536,7 @@
         "settings"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/game-menu.tsx",
       "demo": "registry/demos/game-menu.tsx",
@@ -10583,7 +10583,7 @@
         "gamepad"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/game-settings.tsx",
       "demo": "registry/demos/game-settings.tsx",
@@ -10626,7 +10626,7 @@
         "overlay"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/hud-bars.tsx",
       "demo": "registry/demos/hud-bars.tsx",
@@ -10671,8 +10671,8 @@
         "drag and drop"
       ],
       "looks": {
-        "*": "nightshift dark",
-        "TheShed": "enamel"
+        "*": "jamun dark",
+        "TheShed": "mango"
       },
       "source": "registry/components/blocks/inventory-grid.tsx",
       "demo": "registry/demos/inventory-grid.tsx",
@@ -10719,7 +10719,7 @@
         "rebind"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/key-bindings.tsx",
       "demo": "registry/demos/key-bindings.tsx",
@@ -10767,8 +10767,8 @@
         "unlock"
       ],
       "looks": {
-        "*": "nightshift dark",
-        "StreetsOnAPhone": "enamel"
+        "*": "jamun dark",
+        "StreetsOnAPhone": "mango"
       },
       "source": "registry/components/blocks/level-select.tsx",
       "demo": "registry/demos/level-select.tsx",
@@ -10816,7 +10816,7 @@
         "splash"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/loading-screen.tsx",
       "demo": "registry/demos/loading-screen.tsx",
@@ -10869,7 +10869,7 @@
         "components/blocks/art-to-come.tsx"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/media-strip.tsx",
       "demo": "registry/demos/media-strip.tsx",
@@ -10918,7 +10918,7 @@
         "tasks"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/objective-tracker.tsx",
       "demo": "registry/demos/objective-tracker.tsx",
@@ -10965,7 +10965,7 @@
         "store button"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/platform-links.tsx",
       "demo": "registry/demos/platform-links.tsx",
@@ -11012,7 +11012,7 @@
         "release date"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/release-timeline.tsx",
       "demo": "registry/demos/release-timeline.tsx",
@@ -11055,8 +11055,8 @@
         "share"
       ],
       "looks": {
-        "*": "nightshift dark",
-        "PuzzleSolved": "enamel"
+        "*": "jamun dark",
+        "PuzzleSolved": "mango"
       },
       "source": "registry/components/blocks/result-screen.tsx",
       "demo": "registry/demos/result-screen.tsx",
@@ -11105,7 +11105,7 @@
         "autosave"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/save-slots.tsx",
       "demo": "registry/demos/save-slots.tsx",
@@ -11154,7 +11154,7 @@
         "speech"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/subtitles.tsx",
       "demo": "registry/demos/subtitles.tsx",
@@ -11202,7 +11202,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/algorithm-view.tsx",
       "demo": "registry/demos/algorithm-view.tsx",
@@ -11250,7 +11250,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/certificate.tsx",
       "demo": "registry/demos/certificate.tsx",
@@ -11296,7 +11296,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/code-exercise.tsx",
       "demo": "registry/demos/code-exercise.tsx",
@@ -11346,7 +11346,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/course-map.tsx",
       "demo": "registry/demos/course-map.tsx",
@@ -11392,7 +11392,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/flash-cards.tsx",
       "demo": "registry/demos/flash-cards.tsx",
@@ -11438,7 +11438,7 @@
         "portfolio"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/progress-card.tsx",
       "demo": "registry/demos/progress-card.tsx",
@@ -11483,7 +11483,7 @@
         "learning"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/quiz-result.tsx",
       "demo": "registry/demos/quiz-result.tsx",
@@ -11533,7 +11533,7 @@
         "execution"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/step-through.tsx",
       "demo": "registry/demos/step-through.tsx",
@@ -11583,7 +11583,7 @@
         "essay"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/article-header.tsx",
       "demo": "registry/demos/article-header.tsx",
@@ -11629,7 +11629,7 @@
         "notes"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/article-list.tsx",
       "demo": "registry/demos/article-list.tsx",
@@ -11763,7 +11763,7 @@
         "practice"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/exercise.tsx",
       "demo": "registry/demos/exercise.tsx",
@@ -11814,7 +11814,7 @@
         "curriculum"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/blocks/lesson-layout.tsx",
       "demo": "registry/demos/lesson-layout.tsx",
@@ -11906,7 +11906,7 @@
         "undo"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/blocks/basket.tsx",
       "demo": "registry/demos/basket.tsx",
@@ -11960,7 +11960,7 @@
         "form"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/blocks/checkout.tsx",
       "demo": "registry/demos/checkout.tsx",
@@ -12014,7 +12014,7 @@
         "receipt"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/blocks/order-status.tsx",
       "demo": "registry/demos/order-status.tsx",
@@ -12064,7 +12064,7 @@
         "ecommerce"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/blocks/product-detail.tsx",
       "demo": "registry/demos/product-detail.tsx",
@@ -12116,7 +12116,7 @@
         "ecommerce"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/blocks/product-list.tsx",
       "demo": "registry/demos/product-list.tsx",
@@ -12857,7 +12857,7 @@
         "highlight"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/feature-pair.tsx",
       "demo": "registry/demos/feature-pair.tsx",
@@ -13041,7 +13041,7 @@
         "cover"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/blocks/hero-media.tsx",
       "demo": "registry/demos/hero-media.tsx",
@@ -13260,7 +13260,7 @@
         "billing"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/blocks/pricing.tsx",
       "demo": "registry/demos/pricing.tsx",
@@ -13756,7 +13756,7 @@
         "Mail between people: use Inbox page"
       ],
       "rules": [
-        "Best in Primer",
+        "Best in Pista",
         "Show where an answer is from next to it, not in another tab"
       ],
       "keywords": [
@@ -13769,7 +13769,7 @@
         "knowledge base"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/chat-page.tsx",
       "demo": "registry/demos/chat-page.tsx",
@@ -13813,7 +13813,7 @@
         "Only the summary: use Overview"
       ],
       "rules": [
-        "Best in Chalkline",
+        "Best in Blueberry",
         "Sort by trouble first, never by name, when people open it in the morning"
       ],
       "keywords": [
@@ -13825,7 +13825,7 @@
         "monitoring"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/pages/dashboard-page.tsx",
       "demo": "registry/demos/dashboard-page.tsx",
@@ -13890,7 +13890,7 @@
         "keyboard"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/pages/inbox-page.tsx",
       "demo": "registry/demos/inbox-page.tsx",
@@ -13938,7 +13938,7 @@
         "A few figures with their history: use Overview"
       ],
       "rules": [
-        "Best in Chalkline, dark",
+        "Best in Blueberry, dark",
         "When readings stop, say so and show how old the values are",
         "Fill with colour only what needs a person"
       ],
@@ -13952,7 +13952,7 @@
         "dark"
       ],
       "looks": {
-        "*": "chalkline dark"
+        "*": "blueberry dark"
       },
       "source": "registry/components/pages/monitor-page.tsx",
       "demo": "registry/demos/monitor-page.tsx",
@@ -13996,7 +13996,7 @@
         "A website that also has to work on phones: use Landing page: app"
       ],
       "rules": [
-        "Best in Lino",
+        "Best in Rose",
         "Rows are at least 52px high",
         "Use PhoneApp in the product and PhoneScreens to show it"
       ],
@@ -14013,7 +14013,7 @@
         "settings on a phone"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/phone-app.tsx",
       "demo": "registry/demos/phone-app.tsx",
@@ -14071,7 +14071,7 @@
         "query"
       ],
       "looks": {
-        "*": "chalkline"
+        "*": "blueberry"
       },
       "source": "registry/components/pages/search-page.tsx",
       "demo": "registry/demos/search-page.tsx",
@@ -14132,7 +14132,7 @@
         "team"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/settings-page.tsx",
       "demo": "registry/demos/settings-page.tsx",
@@ -14178,7 +14178,7 @@
       "title": "Booking page",
       "kind": "page",
       "group": "Booking",
-      "summary": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.",
+      "summary": "A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Jamun in the dark.",
       "useWhen": [
         "Studios, courts, workshops, rooms and equipment by the hour",
         "One place with one kind of booking"
@@ -14200,7 +14200,7 @@
         "hourly"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "files": [
         "components/pages/booking-pictures.tsx"
@@ -14255,7 +14255,7 @@
         "values"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/pages/about-page.tsx",
       "demo": "registry/demos/about-page.tsx",
@@ -14301,7 +14301,7 @@
         "phone"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/contact-page.tsx",
       "demo": "registry/demos/contact-page.tsx",
@@ -14353,7 +14353,7 @@
         "knowledge base"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/help-page.tsx",
       "demo": "registry/demos/help-page.tsx",
@@ -14402,7 +14402,7 @@
         "agreement"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/pages/legal-page.tsx",
       "demo": "registry/demos/legal-page.tsx",
@@ -14446,7 +14446,7 @@
         "refund"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/pricing-page.tsx",
       "demo": "registry/demos/pricing-page.tsx",
@@ -14496,7 +14496,7 @@
         "health"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/status-page.tsx",
       "demo": "registry/demos/status-page.tsx",
@@ -14545,7 +14545,7 @@
         "sign up"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/pages/waitlist-page.tsx",
       "demo": "registry/demos/waitlist-page.tsx",
@@ -14581,10 +14581,10 @@
         "Material for writers: use Press kit page"
       ],
       "rules": [
-        "Drawn for Nightshift in dark mode",
+        "Drawn for Jamun in dark mode",
         "Replace the scenes with your key art. Keep one light in the picture",
         "Say what may be too much. It brings more people in than it keeps out",
-        "The project needs the theme Nightshift and class=\"dark\" on <html>. The data-theme wrapper in the example is only for the Keyline website"
+        "The project needs the theme Jamun and class=\"dark\" on <html>. The data-theme wrapper in the example is only for the Kulfi UI website"
       ],
       "keywords": [
         "horror",
@@ -14594,7 +14594,7 @@
         "trailer"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/pages/game-page.tsx",
       "demo": "registry/demos/game-page.tsx",
@@ -14646,7 +14646,7 @@
         "logo"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/pages/press-kit-page.tsx",
       "demo": "registry/demos/press-kit-page.tsx",
@@ -14673,7 +14673,7 @@
       "title": "Landing page: app",
       "kind": "page",
       "group": "Landing pages",
-      "summary": "A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.",
+      "summary": "A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Rose.",
       "useWhen": [
         "Phone apps for people at home: food, health, money, hobbies",
         "Products where the first question is \"is this less work than what I do now?\""
@@ -14696,7 +14696,7 @@
         "phone"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/landing-app.tsx",
       "demo": "registry/demos/landing-app.tsx",
@@ -14730,7 +14730,7 @@
       "title": "Landing page: launch",
       "kind": "page",
       "group": "Landing pages",
-      "summary": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.",
+      "summary": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Mango.",
       "useWhen": [
         "Events, releases, campaigns: something with a date or a moment",
         "Projects with a loud voice and little money for pictures"
@@ -14754,7 +14754,7 @@
         "campaign"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/pages/landing-launch.tsx",
       "demo": "registry/demos/landing-launch.tsx",
@@ -14786,7 +14786,7 @@
       "title": "Landing page: tool",
       "kind": "page",
       "group": "Landing pages",
-      "summary": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.",
+      "summary": "A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Pista.",
       "useWhen": [
         "A tool people judge by its output: a linter, an analyser, a converter, a monitor",
         "Visitors who distrust marketing and want to see the thing run"
@@ -14810,7 +14810,7 @@
         "product page"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/landing-tool.tsx",
       "demo": "registry/demos/landing-tool.tsx",
@@ -14852,7 +14852,7 @@
         "Selling software: use a site page"
       ],
       "rules": [
-        "Drawn for the Folio theme",
+        "Drawn for the Fig theme",
         "Show the thing people will build, working if you can",
         "Say what is needed beforehand, also when it is nothing"
       ],
@@ -14865,7 +14865,7 @@
         "outline"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/pages/course-page.tsx",
       "demo": "registry/demos/course-page.tsx",
@@ -14901,7 +14901,7 @@
         "One exercise in a lesson: use Code exercise in Lesson layout"
       ],
       "rules": [
-        "Drawn for the Primer theme",
+        "Drawn for the Pista theme",
         "Name problems by what they do, not by a pun",
         "Say what a problem trains, so people can pick on purpose"
       ],
@@ -14914,7 +14914,7 @@
         "learning platform"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/practice-page.tsx",
       "demo": "registry/demos/practice-page.tsx",
@@ -14968,7 +14968,7 @@
         "viewfinder"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/pages/phone-camera.tsx",
       "demo": "registry/demos/phone-camera.tsx",
@@ -15020,7 +15020,7 @@
         "item page"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/phone-detail.tsx",
       "demo": "registry/demos/phone-detail.tsx",
@@ -15073,7 +15073,7 @@
         "steps"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/phone-onboarding.tsx",
       "demo": "registry/demos/phone-onboarding.tsx",
@@ -15129,7 +15129,7 @@
         "premium"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/phone-paywall.tsx",
       "demo": "registry/demos/phone-paywall.tsx",
@@ -15181,7 +15181,7 @@
         "member"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/phone-profile.tsx",
       "demo": "registry/demos/phone-profile.tsx",
@@ -15240,7 +15240,7 @@
         "long press"
       ],
       "looks": {
-        "*": "lino"
+        "*": "rose"
       },
       "source": "registry/components/pages/phone-screenshots.tsx",
       "demo": "registry/demos/phone-screenshots.tsx",
@@ -15298,7 +15298,7 @@
         "no results"
       ],
       "looks": {
-        "*": "nightshift dark"
+        "*": "jamun dark"
       },
       "source": "registry/components/pages/phone-search.tsx",
       "demo": "registry/demos/phone-search.tsx",
@@ -15344,7 +15344,7 @@
         "Showing finished work: use Case study page"
       ],
       "rules": [
-        "Drawn for the Folio theme. In other themes set face to sans on Prose",
+        "Drawn for the Fig theme. In other themes set face to sans on Prose",
         "Replace the content object and ArticleBody, keep the order"
       ],
       "keywords": [
@@ -15354,7 +15354,7 @@
         "writing"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/pages/article-page.tsx",
       "demo": "registry/demos/article-page.tsx",
@@ -15399,7 +15399,7 @@
         "history"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/changelog-page.tsx",
       "demo": "registry/demos/changelog-page.tsx",
@@ -15434,7 +15434,7 @@
         "The front page of a project: use Open source page"
       ],
       "rules": [
-        "Drawn for the Primer theme",
+        "Drawn for the Pista theme",
         "Feed nav from your files, so the list and the search never disagree",
         "One page of many: keep content.nav in one file, and give every page its own title, toc and Body"
       ],
@@ -15445,7 +15445,7 @@
         "manual"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/docs-page.tsx",
       "demo": "registry/demos/docs-page.tsx",
@@ -15484,7 +15484,7 @@
         "A single article: use Article page"
       ],
       "rules": [
-        "Drawn for the Folio theme",
+        "Drawn for the Fig theme",
         "Let people try the thing inside the text before you ask about it"
       ],
       "keywords": [
@@ -15495,7 +15495,7 @@
         "education"
       ],
       "looks": {
-        "*": "folio"
+        "*": "fig"
       },
       "source": "registry/components/pages/lesson-page.tsx",
       "demo": "registry/demos/lesson-page.tsx",
@@ -15523,7 +15523,7 @@
       "title": "Shop page",
       "kind": "page",
       "group": "Shop",
-      "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.",
+      "summary": "A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Mango.",
       "useWhen": [
         "A small shop with a point of view and up to a few dozen products",
         "One maker who sells a handful of things"
@@ -15544,7 +15544,7 @@
         "products"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "files": [
         "components/pages/shop-pictures.tsx"
@@ -15601,7 +15601,7 @@
         "project"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/case-study-page.tsx",
       "demo": "registry/demos/case-study-page.tsx",
@@ -15638,7 +15638,7 @@
         "A paid product with plans: use Landing page: tool"
       ],
       "rules": [
-        "Drawn for the Enamel theme. It has the one full brand band a site gets",
+        "Drawn for the Mango theme. It has the one full brand band a site gets",
         "The proof must be real: run the tool or a small version of it, not a recording of it",
         "No download counts or stars unless they are read live"
       ],
@@ -15651,7 +15651,7 @@
         "install"
       ],
       "looks": {
-        "*": "enamel"
+        "*": "mango"
       },
       "source": "registry/components/pages/open-source-page.tsx",
       "demo": "registry/demos/open-source-page.tsx",
@@ -15688,7 +15688,7 @@
       "rules": [
         "Replace the object at the top, developer for PortfolioPage or maker for GamePortfolioPage, and keep the layout. In maker, scene takes any element, such as a Loop video",
         "Three to six projects. Leave weak ones out",
-        "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
+        "PortfolioPage is drawn for Pista, GamePortfolioPage for Jamun in dark mode"
       ],
       "keywords": [
         "portfolio",
@@ -15703,8 +15703,8 @@
         "components/pages/game-scenes.tsx"
       ],
       "looks": {
-        "Developer": "primer",
-        "GameDeveloper": "nightshift dark"
+        "Developer": "pista",
+        "GameDeveloper": "jamun dark"
       },
       "source": "registry/components/pages/portfolio-page.tsx",
       "demo": "registry/demos/portfolio-page.tsx",
@@ -15758,7 +15758,7 @@
         "job"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/resume-page.tsx",
       "demo": "registry/demos/resume-page.tsx",
@@ -15801,7 +15801,7 @@
         "landing"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/sign-in-page.tsx",
       "demo": "registry/demos/sign-in-page.tsx",
@@ -15845,7 +15845,7 @@
         "error"
       ],
       "looks": {
-        "*": "primer"
+        "*": "pista"
       },
       "source": "registry/components/pages/not-found-page.tsx",
       "demo": "registry/demos/not-found-page.tsx",
@@ -16174,7 +16174,7 @@
       "title": "cn",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Joins class names, later ones win. Knows Keyline's own utilities.",
+      "summary": "Joins class names, later ones win. Knows Kulfi UI's own utilities.",
       "useWhen": [
         "Every component that accepts className"
       ],

@@ -49,7 +49,7 @@ export const guideText = (source: string) =>
 /** The way in for an AI agent: what there is, each with a line on what it is for. See llmstxt.org. */
 export function siteIndex(about: (guide: Guide) => string) {
   return `${[
-    '# Keyline',
+    '# Kulfi UI',
     `> A themeable design system and React parts library (React, Tailwind 4, Base UI, Motion). Every link below opens as plain text: what a part is for, when not to use it, its rules, its props and a working example.`,
     `- [Design rules](${SITE}/guides/design.md): read them before you build\n- [With an AI](${SITE}/guides/with-an-ai.md): how to set a project up and how to check the finished page\n- Install a part: \`${addCommand('NAME')}\``,
     ...guideGroups.flatMap((g) => [

@@ -1,5 +1,5 @@
 // @vitest-environment node
-/** Runs setup with the path functions of Windows, where `join('src', 'keyline')` gives `src\keyline`. */
+/** Runs setup with the path functions of Windows, where `join('src', 'kulfi')` gives `src\kulfi`. */
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname } from 'node:path'
@@ -38,9 +38,9 @@ it.each([
   writeFileSync(`${dir}/package.json`, JSON.stringify(pkg, null, 2))
   writeFileSync(`${dir}/${css}`, '@import "tailwindcss";\n')
   const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-  expect(main(kit, ['--theme', 'primer', '--dir', dir])).toBe(0)
+  expect(main(kit, ['--theme', 'pista', '--dir', dir])).toBe(0)
   const first = all(dir)
-  expect(Object.keys(first)).toContain(`${dir}/${dirname(css)}/keyline/theme.css`)
+  expect(Object.keys(first)).toContain(`${dir}/${dirname(css)}/kulfi/theme.css`)
   expect(main(kit, ['--dir', dir])).toBe(0)
   expect(log.mock.lastCall?.[0]).not.toMatch(/\\/)
   log.mockRestore()

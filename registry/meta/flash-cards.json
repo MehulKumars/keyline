@@ -18,5 +18,5 @@
     "Keep the grades honest: forgetting is information, not failure"
   ],
   "keywords": ["spaced repetition", "anki", "recall", "memory", "review", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

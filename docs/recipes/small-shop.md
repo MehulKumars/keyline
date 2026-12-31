@@ -11,7 +11,7 @@ For someone who sells between one and about fifty things, made or chosen by them
 
 ## Theme
 
-Awning, warm and local: a bakery, a potter, a garden centre. Take Enamel, which `shop-page` is drawn for, when the shop should be loud, and Plumb for furniture and design, where the photos speak first.
+Kesar, warm and local: a bakery, a potter, a garden centre. Take Mango, which `shop-page` is drawn for, when the shop should be loud, and Malai for furniture and design, where the photos speak first.
 
 ## Parts, screen by screen
 
@@ -57,8 +57,8 @@ Awning, warm and local: a bakery, a potter, a garden centre. Take Enamel, which 
 ## Prompt
 
 ```text
-Build my small shop with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/small-shop.md there. Theme: [Awning, Enamel or Plumb].
+Build my small shop with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/small-shop.md there. Theme: [Kesar, Mango or Malai].
 
 I sell: [...]. The first product people should see: [...]
 Products: [file or list with name, price, options, measures, stock]

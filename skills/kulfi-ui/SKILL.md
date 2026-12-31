@@ -1,14 +1,14 @@
 ---
-name: keyline
-description: Build, restyle or review interface with the Keyline design system - websites, landing pages, dashboards, settings, sign-in, docs, portfolios, game sites, app screens, forms and single components. Use whenever a project has Keyline (components.json with @keyline, an AGENTS.md section between keyline markers, or theme variables such as --brand-soft), when someone asks for Keyline by name, or when a new project needs a look and has none yet.
+name: kulfi
+description: Build, restyle or review interface with the Kulfi UI design system - websites, landing pages, dashboards, settings, sign-in, docs, portfolios, game sites, app screens, forms and single components. Use whenever a project has Kulfi UI (components.json with @kulfi, an AGENTS.md section between kulfi markers, or theme variables such as --brand-soft), when someone asks for Kulfi UI by name, or when a new project needs a look and has none yet.
 license: MIT
 ---
 
-# Building with Keyline
+# Building with Kulfi UI
 
-Keyline gives you themes, finished parts and rules, so that your effort goes into the one thing they cannot give: what this page is for.
+Kulfi UI gives you themes, finished parts and rules, so that your effort goes into the one thing they cannot give: what this page is for.
 
-The tools below come from the `keyline` MCP server. Without it, search the index next to this file instead of reading all of it: `grep -i -A 3 "filter" references/parts.md`. Get a part with `npx shadcn@latest add MehulKumars/keyline/<name>`.
+The tools below come from the `kulfi` MCP server. Without it, search the index next to this file instead of reading all of it: `grep -i -A 3 "filter" references/parts.md`. Get a part with `npx shadcn@latest add MehulKumars/kulfi-ui/<name>`.
 
 `${CLAUDE_PLUGIN_ROOT}` below is the folder of this plugin. In a plain clone of the repository it is the clone. Keep that clone outside the project you are working on.
 
@@ -30,7 +30,7 @@ If the answer is not there, choose the likely one, go on, and say at the end tha
 
 ## 2. Get the project ready
 
-Look for `components.json`, theme variables and a Keyline section in `AGENTS.md`.
+Look for `components.json`, theme variables and a Kulfi UI section in `AGENTS.md`.
 
 - **Already set up**: keep its theme. Never bring in a second one.
 - **Not set up**: choose a theme from where the product is used (`list_themes` with one sentence about the product), then run the setup. It works for Vite, Next, Astro and plain HTML, and is safe to run twice:
@@ -38,9 +38,9 @@ Look for `components.json`, theme variables and a Keyline section in `AGENTS.md`
 - **Has its own look, and the request is a new look for everything**: `plan_page` with "restyle", then the setup. Say that every page will change.
 - **Has its own look, and the request is one part**: do not run the setup and do not add a theme. Both change every page, because Tailwind's own colours stop working. Do this instead:
   1. Look for the part in the project first. If it has a dialog, use that one.
-  2. Otherwise `get_part` with show "code", and write the file yourself next to the project's own parts. Do not run `shadcn add`: it also brings Keyline's Button and may write over the project's.
+  2. Otherwise `get_part` with show "code", and write the file yourself next to the project's own parts. Do not run `shadcn add`: it also brings Kulfi UI's Button and may write over the project's.
   3. Change the imports to the project's own button, icons and class helper, which is often `@/lib/utils`. Install `@base-ui/react`, which holds the behaviour.
-  4. Change the names only Keyline has: `bg-overlay` to `bg-black/50`, `duration-panel` to `duration-250`, `duration-quick` to `duration-150`, `panel` to the card classes of the project, `h-control-md` to the height of its buttons. Take out `pressable`, `hit-area` and `type-display`. Colours, corners and shadow come from a part the project already has. With Tailwind 3, `data-ending-style:` is written `data-[ending-style]:`.
+  4. Change the names only Kulfi UI has: `bg-overlay` to `bg-black/50`, `duration-panel` to `duration-250`, `duration-quick` to `duration-150`, `panel` to the card classes of the project, `h-control-md` to the height of its buttons. Take out `pressable`, `hit-area` and `type-display`. Colours, corners and shadow come from a part the project already has. With Tailwind 3, `data-ending-style:` is written `data-[ending-style]:`.
   5. Open it beside an existing screen. It must look as if it had always been there.
 
 More in `references/theming.md`.
@@ -77,7 +77,7 @@ Code that reads well can still look wrong. Start the project and open the page w
 
 `node ${CLAUDE_PLUGIN_ROOT}/packages/look/dist/look.mjs <address> --expect "Add order, Filter by day, Print"`
 
-In a project that was set up it is `node .keyline/look.mjs`, and on the MCP server `look_at_page`. It opens the page on a phone, a tablet and a desk, in light and dark, and says what is cut off, covered, out of line, too pale, nameless, dead or missing, whether the totals add up, and what is seen first. `--press "New order"` presses something before it looks, for dialogs, menus and tabs.
+In a project that was set up it is `node .kulfi/look.mjs`, and on the MCP server `look_at_page`. It opens the page on a phone, a tablet and a desk, in light and dark, and says what is cut off, covered, out of line, too pale, nameless, dead or missing, whether the totals add up, and what is seen first. `--press "New order"` presses something before it looks, for dialogs, menus and tabs.
 
 1. **Fix everything under "Wrong".** Then run it again.
 2. **Open every picture** and decide about each thing under "Look at these". The marked pictures show where it is.

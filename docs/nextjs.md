@@ -1,4 +1,4 @@
-# Keyline in Next.js
+# Kulfi UI in Next.js
 
 For the App Router, with Next 16, React 19 and Tailwind 4.
 
@@ -6,10 +6,10 @@ For the App Router, with Next 16, React 19 and Tailwind 4.
 
 ```bash
 npx create-next-app@latest my-app --ts --tailwind --app
-git clone https://github.com/MehulKumars/keyline
-node keyline/packages/setup/dist/setup.mjs --theme primer --dir my-app
+git clone https://github.com/MehulKumars/kulfi-ui
+node kulfi-ui/packages/setup/dist/setup.mjs --theme pista --dir my-app
 cd my-app && npm install
-npx shadcn@latest add MehulKumars/keyline/button
+npx shadcn@latest add MehulKumars/kulfi-ui/button
 ```
 
 Setup adds the theme to your stylesheet and changes `app/layout.tsx` (or `src/app/layout.tsx`):
@@ -17,20 +17,20 @@ Setup adds the theme to your stylesheet and changes `app/layout.tsx` (or `src/ap
 - a small script in `<head>` that sets light or dark
 - `suppressHydrationWarning` on `<html>`, because that script changes its class before React starts
 - `isolate` on `<body>`, so popups always sit above the page
-- `KeylineProvider` around the page, so links in the parts use the Next router
+- `KulfiProvider` around the page, so links in the parts use the Next router
 
 It prints what it could not do. It leaves out what is already there, so you can run it again. The starter of Next sets its own `--background` and `font-family` in `globals.css`. Remove them, or they win over the theme.
 
 ## Fonts
 
-The fonts of the theme come as npm packages, and your stylesheet imports them. `next/font` is not needed. To use your own font, load it with `next/font` and set the variable below the Keyline block in `globals.css`.
+The fonts of the theme come as npm packages, and your stylesheet imports them. `next/font` is not needed. To use your own font, load it with `next/font` and set the variable below the Kulfi UI block in `globals.css`.
 
 ## Dark mode without a flash
 
 The script in `<head>` reads the saved choice before anything is drawn. `ThemeToggle` and `useTheme` change and save it.
 
 ```bash
-npx shadcn@latest add MehulKumars/keyline/theme-toggle
+npx shadcn@latest add MehulKumars/kulfi-ui/theme-toggle
 ```
 
 With `next-themes`, setup leaves the script out. Give its provider `attribute="class"`.
@@ -41,7 +41,7 @@ You can put every part in a server page. A file that starts with `'use client'` 
 
 The limit is what you pass. From a server page, pass text, numbers, lists and elements. Functions do not go across, such as `onClick`, `onPageChange` or `hrefFor`. Put those in a small client file and give it the data.
 
-Parts that show dates are safe on a page that is made once and read for weeks. What is today, and at which hour an event begins, is filled in by the reader's own browser. If you write such a thing yourself, take `useNow` from `npx shadcn@latest add MehulKumars/keyline/use-now`.
+Parts that show dates are safe on a page that is made once and read for weeks. What is today, and at which hour an event begins, is filled in by the reader's own browser. If you write such a thing yourself, take `useNow` from `npx shadcn@latest add MehulKumars/kulfi-ui/use-now`.
 
 ```tsx
 // app/orders/pages.tsx
@@ -68,7 +68,7 @@ Icons from `@phosphor-icons/react` need the browser build too. In a server file 
 
 ## Links
 
-Inside `KeylineProvider`, the links in Breadcrumb, Link, Pagination, Sidebar, AppShell, SiteHeader and the other parts open pages without a reload. Links to other sites, `mailto:`, `#places` and downloads stay normal links.
+Inside `KulfiProvider`, the links in Breadcrumb, Link, Pagination, Sidebar, AppShell, SiteHeader and the other parts open pages without a reload. Links to other sites, `mailto:`, `#places` and downloads stay normal links.
 
 In your own parts, use the same link:
 
@@ -78,7 +78,7 @@ import { AppLink } from '@/lib/app-link'
 export const Back = () => <AppLink href="/orders">All orders</AppLink>
 ```
 
-By hand, `app/keyline-provider.tsx` is this, and goes around the page inside `<body>`:
+By hand, `app/kulfi-provider.tsx` is this, and goes around the page inside `<body>`:
 
 ```tsx
 'use client'
@@ -88,7 +88,7 @@ import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { LinkProvider } from '@/lib/app-link'
 
-export function KeylineProvider({ children }: { children: ReactNode }) {
+export function KulfiProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
   return (
     <LinkProvider component={Link} navigate={(href) => router.push(href)}>
@@ -132,4 +132,4 @@ export function Shell({ children }: { children: ReactNode }) {
 }
 ```
 
-Use it in `app/layout.tsx`, inside `KeylineProvider`: `<Shell>{children}</Shell>`.
+Use it in `app/layout.tsx`, inside `KulfiProvider`: `<Shell>{children}</Shell>`.

@@ -199,7 +199,7 @@ const maker: {
   },
 }
 
-/** For someone whose work has to be seen: the newest thing fills the window, the rest are pictures. Best in Nightshift, dark. */
+/** For someone whose work has to be seen: the newest thing fills the window, the rest are pictures. Best in Jamun, dark. */
 export function GamePortfolioPage() {
   const { name, line, featured, projects, about, skills, contact } = maker
   return (

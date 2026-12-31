@@ -1,15 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "keyline",
-  "displayName": "Keyline",
-  "description": "Build interface with the Keyline design system: a skill with the workflow and page recipes, and an MCP server that finds parts, gives themes and checks the result.",
+  "name": "kulfi",
+  "displayName": "Kulfi UI",
+  "description": "Build interface with the Kulfi UI design system: a skill with the workflow and page recipes, and an MCP server that finds parts, gives themes and checks the result.",
   "author": { "name": "Mehul Kumar", "url": "https://github.com/MehulKumars" },
-  "homepage": "https://github.com/MehulKumars/keyline",
-  "repository": "https://github.com/MehulKumars/keyline",
+  "homepage": "https://github.com/MehulKumars/kulfi-ui",
+  "repository": "https://github.com/MehulKumars/kulfi-ui",
   "license": "MIT",
   "keywords": ["design-system", "react", "tailwind", "components", "ui"],
   "mcpServers": {
-    "keyline": {
+    "kulfi": {
       "command": "node",
       "args": ["${CLAUDE_PLUGIN_ROOT}/packages/mcp/dist/server.mjs"]
     }

@@ -10,11 +10,11 @@
     "Showing finished work: use Case study page"
   ],
   "rules": [
-    "Drawn for the Folio theme. In other themes set face to sans on Prose",
+    "Drawn for the Fig theme. In other themes set face to sans on Prose",
     "Replace the content object and ArticleBody, keep the order"
   ],
   "keywords": ["blog", "post", "essay", "writing"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

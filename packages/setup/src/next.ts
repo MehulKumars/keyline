@@ -10,7 +10,7 @@ interface Tools {
   todo: string[]
 }
 
-const GUIDE = 'https://github.com/MehulKumars/keyline/blob/main/docs/nextjs.md'
+const GUIDE = 'https://github.com/MehulKumars/kulfi-ui/blob/main/docs/nextjs.md'
 
 /** Start and end of an opening tag. Skips a `>` inside quotes and braces. */
 function tag(text: string, name: string): { start: number; end: number } | null {
@@ -85,11 +85,11 @@ export function next(p: Project, kit: Kit, home: string, { has, read, write, not
     notes.push(
       'This project has next-themes, so the theme script was left out. Give its ThemeProvider attribute="class".',
     )
-  else if (!/themeScript|keyline-theme/.test(text)) {
+  else if (!/themeScript|kulfi-theme/.test(text)) {
     const file = `${home}/theme-script.${typed ? 'ts' : 'js'}`
     write(
       file,
-      `// From Keyline. Sets light or dark before the page is drawn. Setup writes this file again.\nexport const themeScript =\n  ${JSON.stringify(kit.themeScript)}\n`,
+      `// From Kulfi UI. Sets light or dark before the page is drawn. Setup writes this file again.\nexport const themeScript =\n  ${JSON.stringify(kit.themeScript)}\n`,
     )
     imports.push(`import { themeScript } from '${path(file)}'`)
     const script = '<script dangerouslySetInnerHTML={{ __html: themeScript }} />'
@@ -106,7 +106,7 @@ export function next(p: Project, kit: Kit, home: string, { has, read, write, not
   }
 
   // The parts are React and Tailwind. Without those there is nothing whose links need the router.
-  if (p.react && p.css && !text.includes('KeylineProvider')) {
+  if (p.react && p.css && !text.includes('KulfiProvider')) {
     const config =
       has('components.json') || read('components.json') ? JSON.parse(read('components.json')) : {}
     const lib: string = config.aliases?.lib ?? '@/lib'
@@ -119,7 +119,7 @@ export function next(p: Project, kit: Kit, home: string, { has, read, write, not
       )
     else {
       const link = join(root, lib.slice(2), 'app-link.tsx')
-      const provider = `${app}/keyline-provider.tsx`
+      const provider = `${app}/kulfi-provider.tsx`
       if (!has(link)) write(link, kit.appLink)
       if (!has(provider))
         write(
@@ -131,8 +131,8 @@ import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { LinkProvider } from '${path(link)}'
 
-/** Lets the links inside Keyline's parts change the page without a reload. */
-export function KeylineProvider({ children }: { children: ReactNode }) {
+/** Lets the links inside Kulfi UI's parts change the page without a reload. */
+export function KulfiProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
   return (
     <LinkProvider component={Link} navigate={(href) => router.push(href)}>
@@ -142,16 +142,16 @@ export function KeylineProvider({ children }: { children: ReactNode }) {
 }
 `,
         )
-      imports.push(`import { KeylineProvider } from '${path(provider)}'`)
+      imports.push(`import { KulfiProvider } from '${path(provider)}'`)
       const open = tag(text, 'body') as { start: number; end: number }
       const close = text.lastIndexOf('</body>')
       const pad = indentAt(text, open.start)
       const inner = text.slice(open.end, close).trim()
       // Moves the lines in by one step, except where that would change a text.
       const body = inner.includes('`') ? inner : inner.replaceAll('\n', '\n  ')
-      text = `${text.slice(0, open.end)}\n${pad}  <KeylineProvider>${
+      text = `${text.slice(0, open.end)}\n${pad}  <KulfiProvider>${
         inner.includes('\n') ? `\n${pad}    ${body}\n${pad}  ` : inner
-      }</KeylineProvider>\n${pad}${text.slice(close)}`
+      }</KulfiProvider>\n${pad}${text.slice(close)}`
     }
   }
 
@@ -164,13 +164,13 @@ export function KeylineProvider({ children }: { children: ReactNode }) {
 
   // The starter's own colours and font come later in the file, so they would win over the theme.
   if (p.css) {
-    const own = read(p.css).replace(/\/\* keyline:start \*\/[\s\S]*?\/\* keyline:end \*\//, '')
+    const own = read(p.css).replace(/\/\* kulfi:start \*\/[\s\S]*?\/\* kulfi:end \*\//, '')
     const sets = ['--background', '--foreground', '--font-sans', 'font-family'].filter((n) =>
       new RegExp(`(?:^|[\\s{;])${n}\\s*:`).test(own),
     )
     if (sets.length)
       todo.push(
-        `${p.css} sets ${sets.join(', ')} after Keyline, so the theme does not show there. Remove those lines if they came with the starter.`,
+        `${p.css} sets ${sets.join(', ')} after Kulfi UI, so the theme does not show there. Remove those lines if they came with the starter.`,
       )
   }
 }

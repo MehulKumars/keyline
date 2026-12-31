@@ -9,9 +9,9 @@
     "A tutorial that asks the reader to answer something"
   ],
   "avoidWhen": ["Docs people search in: use Docs page", "A single article: use Article page"],
-  "rules": ["Drawn for the Folio theme", "Let people try the thing inside the text before you ask about it"],
+  "rules": ["Drawn for the Fig theme", "Let people try the thing inside the text before you ask about it"],
   "keywords": ["course", "learning platform", "tutorial", "quiz", "education"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

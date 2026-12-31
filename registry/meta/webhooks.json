@@ -13,6 +13,6 @@
   ],
   "keywords": ["webhook", "endpoint", "delivery", "retry", "integration", "developer", "events"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

@@ -21,7 +21,7 @@ function project(files: Record<string, string>) {
   return {
     dir,
     setup: (...args: string[]) => run(script, ...args),
-    check: () => run('.keyline/check.mjs'),
+    check: () => run('.kulfi/check.mjs'),
     read: (p: string) => readFileSync(join(dir, p), 'utf8'),
     has: (p: string) => existsSync(join(dir, p)),
   }
@@ -45,44 +45,44 @@ const vite = () =>
 
 describe('Vite with Tailwind 4', () => {
   const p = vite()
-  const first = p.setup('--theme', 'chalkline')
+  const first = p.setup('--theme', 'blueberry')
   it('adds the styles after Tailwind and before the project', () => {
     expect(first.code, first.out).toBe(0)
     const css = p.read('src/index.css')
     const order = [
       '@import "tailwindcss"',
       '@fontsource-variable/',
-      'keyline/theme.css',
-      'keyline/tailwind.css',
-      'keyline/base.css',
+      'kulfi/theme.css',
+      'kulfi/tailwind.css',
+      'kulfi/base.css',
       '.mine',
     ]
     const at = order.map((o) => css.indexOf(o))
     expect(at).toEqual([...at].sort((a, b) => a - b))
     expect(at[0]).toBe(0)
-    expect(p.read('src/keyline/theme.css')).toContain('Chalkline')
+    expect(p.read('src/kulfi/theme.css')).toContain('Blueberry')
   })
   it('sets up shadcn, the fonts and the checker', () => {
     const config = JSON.parse(p.read('components.json'))
-    expect(config.registries['@keyline']).toContain('{name}')
+    expect(config.registries['@kulfi']).toContain('{name}')
     expect(config.tailwind.css).toBe('src/index.css')
     const pkg = JSON.parse(p.read('package.json'))
     expect(pkg.scripts).toMatchObject({
       dev: 'vite',
-      'check-design': 'node .keyline/check.mjs',
-      look: 'node .keyline/look.mjs',
+      'check-design': 'node .kulfi/check.mjs',
+      look: 'node .kulfi/look.mjs',
     })
-    expect(p.read('.keyline/look.mjs')).toContain('Keyline page tool')
+    expect(p.read('.kulfi/look.mjs')).toContain('Kulfi UI page tool')
     expect(Object.keys(pkg.dependencies).some((d) => d.startsWith('@fontsource-variable/'))).toBe(true)
     expect(first.out).toContain('npm install')
     expect(first.out).not.toContain('Make @/')
   })
   it('sets light or dark before the page is drawn, once', () => {
-    expect(count(p.read('index.html'), "localStorage.getItem('keyline-theme')")).toBe(1)
-    p.setup('--theme', 'chalkline')
-    expect(count(p.read('index.html'), '<!-- keyline-theme:start -->')).toBe(1)
+    expect(count(p.read('index.html'), "localStorage.getItem('kulfi-theme')")).toBe(1)
+    p.setup('--theme', 'blueberry')
+    expect(count(p.read('index.html'), '<!-- kulfi-theme:start -->')).toBe(1)
     expect(JSON.parse(p.read('components.json')).aliases.utils).toBe('@/lib/cn')
-    expect(p.read('.keyline/parts.md')).toContain('- Props: ')
+    expect(p.read('.kulfi/parts.md')).toContain('- Props: ')
   })
   it('tells agents, with the parts index in reach', () => {
     const agents = p.read('AGENTS.md')
@@ -90,26 +90,26 @@ describe('Vite with Tailwind 4', () => {
     expect(agents).toContain('dialog')
     expect(agents.length).toBeLessThan(9000)
     expect(p.read('CLAUDE.md').trim()).toBe('@AGENTS.md')
-    expect(p.read('.keyline/parts.md')).toContain('### dialog')
+    expect(p.read('.kulfi/parts.md')).toContain('### dialog')
   })
   it('names only parts that exist, and says where the example is', () => {
     const said = p.read('AGENTS.md').split('the part is called that:')[1]?.split('Parts, by group:')[0] ?? ''
     const names = [...said.matchAll(/`([\w-]+)`/g)].map((m) => m[1])
     expect(names.length).toBeGreaterThan(20)
-    for (const n of names) expect(p.read('.keyline/parts.md')).toContain(`\n### ${n}\n`)
+    for (const n of names) expect(p.read('.kulfi/parts.md')).toContain(`\n### ${n}\n`)
     expect(p.read('AGENTS.md')).not.toContain('\\`')
     // The command in AGENTS.md shows ten lines after the name. An entry has to fit.
     const entries = p
-      .read('.keyline/parts.md')
+      .read('.kulfi/parts.md')
       .split(/^(?=### )/m)
       .slice(1)
     for (const e of entries) expect(e.trim().split(/\n## /)[0]?.trim().split('\n').length).toBeLessThan(12)
     const dialog = entries.find((e) => e.startsWith('### dialog\n'))
     expect(dialog).toMatch(/^- Example: https:.*\/registry\/demos\/dialog\.tsx$/m)
-    expect(p.read('.keyline/pages.md')).toContain('## Dashboard')
-    expect(p.read('.keyline/DESIGN.md')).not.toContain('catalog.json')
+    expect(p.read('.kulfi/pages.md')).toContain('## Dashboard')
+    expect(p.read('.kulfi/DESIGN.md')).not.toContain('catalog.json')
     // Its head has to be the first thing in the file, or no tool reads the values.
-    expect(p.read('.keyline/DESIGN.md')).toMatch(/^---\nversion: alpha\nname: Keyline Chalkline\n/)
+    expect(p.read('.kulfi/DESIGN.md')).toMatch(/^---\nversion: alpha\nname: Kulfi UI Blueberry\n/)
   })
   it('passes its own checker', () => expect(p.check()).toMatchObject({ code: 0 }))
   it('changes nothing the second time, and remembers the theme', () => {
@@ -118,31 +118,31 @@ describe('Vite with Tailwind 4', () => {
     expect(again.out).not.toMatch(/^ {2}(new|changed) /m)
   })
   it('switches theme, but keeps a file that was changed by hand', () => {
-    expect(p.setup('--theme', 'folio').code).toBe(0)
-    expect(p.read('src/keyline/theme.css')).toContain('Folio')
+    expect(p.setup('--theme', 'fig').code).toBe(0)
+    expect(p.read('src/kulfi/theme.css')).toContain('Fig')
     const css = p.read('src/index.css')
-    expect(count(css, 'keyline:start')).toBe(1)
-    expect(count(p.read('AGENTS.md'), 'keyline:start')).toBe(1)
+    expect(count(css, 'kulfi:start')).toBe(1)
+    expect(count(p.read('AGENTS.md'), 'kulfi:start')).toBe(1)
 
-    writeFileSync(join(p.dir, 'src/keyline/theme.css'), `${p.read('src/keyline/theme.css')}/* mine */\n`)
-    const kept = p.setup('--theme', 'primer')
-    expect(kept.out).toContain('Kept src/keyline/theme.css')
-    expect(p.read('src/keyline/theme.css')).toContain('/* mine */')
-    p.setup('--theme', 'primer', '--replace')
-    expect(p.read('src/keyline/theme.css')).not.toContain('/* mine */')
+    writeFileSync(join(p.dir, 'src/kulfi/theme.css'), `${p.read('src/kulfi/theme.css')}/* mine */\n`)
+    const kept = p.setup('--theme', 'pista')
+    expect(kept.out).toContain('Kept src/kulfi/theme.css')
+    expect(p.read('src/kulfi/theme.css')).toContain('/* mine */')
+    p.setup('--theme', 'pista', '--replace')
+    expect(p.read('src/kulfi/theme.css')).not.toContain('/* mine */')
   })
 })
 
 describe('what is already there', () => {
   it('stays dark, when the page says so', () => {
     const p = vite()
-    p.setup('--theme', 'nightshift')
+    p.setup('--theme', 'jamun')
     const path = join(p.dir, 'index.html')
     const always = p
       .read('index.html')
       .replace(
-        /<!-- keyline-theme:start -->[\s\S]*<!-- keyline-theme:end -->/,
-        '<!-- keyline-theme: always dark -->',
+        /<!-- kulfi-theme:start -->[\s\S]*<!-- kulfi-theme:end -->/,
+        '<!-- kulfi-theme: always dark -->',
       )
     writeFileSync(path, always)
     p.setup()
@@ -156,30 +156,30 @@ describe('what is already there', () => {
       join(p.dir, 'components.json'),
       json({ style: 'x', aliases: { ui: '@/kit' }, registries: { '@a': 'b' } }),
     )
-    p.setup('--theme', 'primer')
-    p.setup('--theme', 'primer')
-    expect(p.read('AGENTS.md')).toMatch(/^# Invoices\n\nRun the tests\.\n\n<!-- keyline:start -->/)
+    p.setup('--theme', 'pista')
+    p.setup('--theme', 'pista')
+    expect(p.read('AGENTS.md')).toMatch(/^# Invoices\n\nRun the tests\.\n\n<!-- kulfi:start -->/)
     expect(p.read('CLAUDE.md')).toBe('Be brief.\n\n@AGENTS.md\n')
     expect(JSON.parse(p.read('components.json'))).toMatchObject({
       style: 'x',
       aliases: { ui: '@/kit' },
-      registries: { '@a': 'b', '@keyline': expect.any(String) },
+      registries: { '@a': 'b', '@kulfi': expect.any(String) },
     })
   })
   it('leaves a CLAUDE.md that is a link to AGENTS.md', () => {
     const p = vite()
     writeFileSync(join(p.dir, 'AGENTS.md'), '# Invoices\n')
     symlinkSync('AGENTS.md', join(p.dir, 'CLAUDE.md'))
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     expect(p.read('AGENTS.md')).not.toContain('@AGENTS.md')
   })
   it('a dry run writes nothing', () => {
     const p = vite()
-    const r = p.setup('--theme', 'primer', '--dry-run')
+    const r = p.setup('--theme', 'pista', '--dry-run')
     expect(r.out).toContain('nothing was changed')
     expect(r.out).toContain('AGENTS.md')
     expect(p.has('AGENTS.md')).toBe(false)
-    expect(p.read('src/index.css')).not.toContain('keyline')
+    expect(p.read('src/index.css')).not.toContain('kulfi')
   })
 })
 
@@ -194,8 +194,8 @@ describe('other projects', () => {
       'app/layout.tsx': "import './globals.css'\n",
       'pnpm-lock.yaml': '',
     })
-    const r = p.setup('--theme', 'primer')
-    expect(p.read('app/globals.css')).toContain('@import "./keyline/theme.css";')
+    const r = p.setup('--theme', 'pista')
+    expect(p.read('app/globals.css')).toContain('@import "./kulfi/theme.css";')
     expect(JSON.parse(p.read('components.json')).rsc).toBe(true)
     expect(r.out).toContain('pnpm install')
     expect(r.out).toContain('Make @/ point at the project')
@@ -208,17 +208,17 @@ describe('other projects', () => {
       'src/app/layout.tsx':
         'import "./globals.css";\n\nexport default function Layout({ children }) {\n  return (\n    <html lang="en" className={`${a.b} x`}>\n      <body className={cn("p", { m: 1 > 0 })}>{children}</body>\n    </html>\n  );\n}\n',
     })
-    const first = p.setup('--theme', 'primer')
+    const first = p.setup('--theme', 'pista')
     const layout = p.read('src/app/layout.tsx')
     expect(layout).toContain('className={`${a.b} x`} suppressHydrationWarning>')
     expect(layout).toContain('<script dangerouslySetInnerHTML={{ __html: themeScript }} />')
     expect(layout).toContain('<body className={`isolate ${cn("p", { m: 1 > 0 })}`}>')
-    expect(layout).toContain('<KeylineProvider>{children}</KeylineProvider>')
-    expect(p.read('src/app/keyline-provider.tsx')).toContain("from '../lib/app-link'")
+    expect(layout).toContain('<KulfiProvider>{children}</KulfiProvider>')
+    expect(p.read('src/app/kulfi-provider.tsx')).toContain("from '../lib/app-link'")
     expect(p.has('src/lib/app-link.tsx')).toBe(true)
-    expect(p.read('src/app/keyline/theme-script.ts')).toContain('keyline-theme')
-    expect(first.out).toContain('sets --background after Keyline')
-    p.setup('--theme', 'primer')
+    expect(p.read('src/app/kulfi/theme-script.ts')).toContain('kulfi-theme')
+    expect(first.out).toContain('sets --background after Kulfi UI')
+    p.setup('--theme', 'pista')
     expect(p.read('src/app/layout.tsx')).toBe(layout)
   })
   it('Next without Tailwind gets the plain theme in its layout', () => {
@@ -226,9 +226,9 @@ describe('other projects', () => {
       'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0' } }),
       'src/app/layout.tsx': "'use client'\nimport './globals.css'\nexport default () => null\n",
     })
-    const r = p.setup('--theme', 'primer')
+    const r = p.setup('--theme', 'pista')
     expect(p.read('src/app/layout.tsx')).toMatch(
-      /^'use client'\n\/\/ keyline:start\nimport '\.\/keyline\/fonts\.css'/,
+      /^'use client'\n\/\/ kulfi:start\nimport '\.\/kulfi\/fonts\.css'/,
     )
     expect(p.has('components.json')).toBe(false)
     expect(r.out).toContain('need Tailwind 4')
@@ -241,12 +241,12 @@ describe('other projects', () => {
         '---\nconst { title } = Astro.props\n---\n<html lang="en"><head></head></html>\n',
       'src/pages/index.astro': '<p>Hi</p>\n',
     })
-    for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'folio').code).toBe(0)
+    for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'fig').code).toBe(0)
     const layout = p.read('src/layouts/base.astro')
-    expect(layout).toMatch(/^---\n\/\/ keyline:start\nimport '\.\.\/keyline\/fonts\.css'/)
-    expect(count(layout, 'keyline:start')).toBe(1)
-    expect(p.read('src/pages/index.astro')).not.toContain('keyline')
-    expect(p.read('src/keyline/base.css')).not.toContain('@utility')
+    expect(layout).toMatch(/^---\n\/\/ kulfi:start\nimport '\.\.\/kulfi\/fonts\.css'/)
+    expect(count(layout, 'kulfi:start')).toBe(1)
+    expect(p.read('src/pages/index.astro')).not.toContain('kulfi')
+    expect(p.read('src/kulfi/base.css')).not.toContain('@utility')
   })
   it('plain HTML links the theme before the styles of the page', () => {
     const p = project({
@@ -255,15 +255,15 @@ describe('other projects', () => {
       'about/index.html': '<html><head><title>About</title></head><body></body></html>',
       'site.css': 'h1 { color: var(--brand-text); }\n',
     })
-    for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'enamel').code).toBe(0)
+    for (let i = 0; i < 2; i++) expect(p.setup('--theme', 'mango').code).toBe(0)
     const html = p.read('index.html')
     const order = ['theme.css', 'base.css', 'classes.css', 'site.css'].map((f) => html.indexOf(f))
     expect(order).toEqual([...order].sort((a, b) => a - b))
     expect(order[0]).toBeGreaterThan(0)
-    expect(p.read('keyline/classes.css')).toContain('.k-button')
+    expect(p.read('kulfi/classes.css')).toContain('.k-button')
     expect(p.read('AGENTS.md')).toContain('k-button')
-    expect(count(html, 'keyline:start')).toBe(1)
-    expect(p.read('about/index.html')).toContain('href="../keyline/theme.css"')
+    expect(count(html, 'kulfi:start')).toBe(1)
+    expect(p.read('about/index.html')).toContain('href="../kulfi/theme.css"')
     expect(p.has('package.json')).toBe(false)
     expect(p.check().code).toBe(0)
   })
@@ -276,7 +276,7 @@ describe('other projects', () => {
       'index.html': '<html><head></head></html>',
       'src/index.css': '@tailwind base;\n',
     })
-    expect(p.setup('--theme', 'primer').out).toContain('Tailwind 3')
+    expect(p.setup('--theme', 'pista').out).toContain('Tailwind 3')
     expect(p.read('src/index.css')).toBe('@tailwind base;\n')
   })
 })
@@ -288,13 +288,13 @@ describe('Astro, from plain to Tailwind', () => {
     'src/layouts/base.astro': '---\n---\n<html lang="en"><head>\n<title>Hi</title>\n</head></html>\n',
   })
   it('sets light or dark inline, before the page is drawn', () => {
-    p.setup('--theme', 'primer')
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
+    p.setup('--theme', 'pista')
     const layout = p.read('src/layouts/base.astro')
     expect(count(layout, '<script is:inline>')).toBe(1)
     expect(layout.indexOf('is:inline')).toBeGreaterThan(layout.indexOf('<head>'))
     expect(layout.indexOf('is:inline')).toBeLessThan(layout.indexOf('</head>'))
-    expect(layout).toContain("import '../keyline/classes.css'")
+    expect(layout).toContain("import '../kulfi/classes.css'")
   })
   it('takes the plain files away again and says what to import', () => {
     writeFileSync(
@@ -305,10 +305,10 @@ describe('Astro, from plain to Tailwind', () => {
     writeFileSync(join(p.dir, 'src/styles/global.css'), '@import "tailwindcss";\n')
     const r = p.setup()
     expect(r.code, r.out).toBe(0)
-    expect(p.read('src/layouts/base.astro')).not.toContain('keyline/theme.css')
-    expect(p.has('src/keyline/classes.css')).toBe(false)
-    expect(p.has('src/keyline/theme.css')).toBe(false)
-    expect(p.has('src/styles/keyline/theme.css')).toBe(true)
+    expect(p.read('src/layouts/base.astro')).not.toContain('kulfi/theme.css')
+    expect(p.has('src/kulfi/classes.css')).toBe(false)
+    expect(p.has('src/kulfi/theme.css')).toBe(false)
+    expect(p.has('src/styles/kulfi/theme.css')).toBe(true)
     expect(r.out).toContain("import '../styles/global.css'")
   })
   it('gets .tsx parts and the @/ path', () => {
@@ -322,15 +322,15 @@ describe('Astro, from plain to Tailwind', () => {
 
 it('brings the font files and their licence to a plain page', () => {
   const p = project({ 'index.html': '<html><head></head><body></body></html>' })
-  const r = p.setup('--theme', 'lino')
-  const css = p.read('keyline/fonts.css')
+  const r = p.setup('--theme', 'rose')
+  const css = p.read('kulfi/fonts.css')
   const files = [...css.matchAll(/url\(\.\/([^)]+)\)/g)].map((m) => m[1] as string)
   expect(files.length).toBeGreaterThan(3)
   for (const f of files) {
-    expect(p.has(`keyline/${f}`), f).toBe(true)
-    expect(p.has(`keyline/${dirname(f)}/LICENSE`)).toBe(true)
+    expect(p.has(`kulfi/${f}`), f).toBe(true)
+    expect(p.has(`kulfi/${dirname(f)}/LICENSE`)).toBe(true)
   }
-  expect(p.read('index.html')).toContain('keyline/fonts.css')
+  expect(p.read('index.html')).toContain('kulfi/fonts.css')
   expect(r.out + css).not.toContain('https://cdn')
   expect(p.setup().out).not.toMatch(/^ {2}(new|changed) /m)
 })
@@ -339,7 +339,7 @@ describe('another repository inside the project', () => {
   const sheet = '@import "tailwindcss";\n'
   it.each([
     ['its own .git', { 'a-clone/.git/HEAD': 'ref' }],
-    ['the name keyline', { 'a-clone/package.json': '{ "name": "keyline" }' }],
+    ['the name kulfi', { 'a-clone/package.json': '{ "name": "kulfi" }' }],
   ])('is left alone when it has %s', (_, mark) => {
     const p = project({
       'package.json': json({ dependencies: { react: '19.0.0' }, devDependencies: { vite: '8.0.0' } }),
@@ -348,10 +348,10 @@ describe('another repository inside the project', () => {
       'a-clone/index.html': '<html><head></head></html>',
       ...(mark as Record<string, string>),
     })
-    expect(p.setup('--theme', 'primer').code).toBe(0)
-    expect(p.read('src/index.css')).toContain('keyline/theme.css')
+    expect(p.setup('--theme', 'pista').code).toBe(0)
+    expect(p.read('src/index.css')).toContain('kulfi/theme.css')
     expect(p.read('a-clone/apps/docs/index.css')).toBe(sheet)
-    expect(p.read('a-clone/index.html')).not.toContain('keyline')
+    expect(p.read('a-clone/index.html')).not.toContain('kulfi')
   })
   it('src wins over other folders', () => {
     const p = project({
@@ -359,7 +359,7 @@ describe('another repository inside the project', () => {
       'examples/index.css': sheet,
       'src/index.css': sheet,
     })
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     expect(p.read('examples/index.css')).toBe(sheet)
   })
 })
@@ -367,10 +367,10 @@ describe('another repository inside the project', () => {
 describe('mistakes', () => {
   it('says what is wrong and what there is', () => {
     const p = vite()
-    expect(p.setup()).toMatchObject({ code: 2, out: expect.stringContaining('chalkline') })
+    expect(p.setup()).toMatchObject({ code: 2, out: expect.stringContaining('blueberry') })
     expect(p.setup('--theme', 'beige').out).toContain('no theme "beige"')
-    expect(p.setup('--them', 'primer').code).toBe(2)
-    expect(project({ 'notes.txt': 'x' }).setup('--theme', 'primer').out).toContain('No project found')
+    expect(p.setup('--them', 'pista').code).toBe(2)
+    expect(project({ 'notes.txt': 'x' }).setup('--theme', 'pista').out).toContain('No project found')
   })
 })
 

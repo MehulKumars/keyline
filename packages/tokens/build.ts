@@ -41,8 +41,8 @@ write(
 )
 
 // 2. The Tailwind side: which utilities exist and which variable each one reads.
-const primer = buildTheme(themes[0] as ThemeSpec)
-const colors = Object.entries(primer.light).filter(([k, v]) => isColor(v) && k !== 'overlay')
+const pista = buildTheme(themes[0] as ThemeSpec)
+const colors = Object.entries(pista.light).filter(([k, v]) => isColor(v) && k !== 'overlay')
 // Tailwind's own palette is switched off, so a stray bg-indigo-500 does nothing instead of slipping in.
 const reset: Tokens = {
   'color-*': 'initial',
@@ -54,11 +54,11 @@ const reset: Tokens = {
 const theme: Tokens = {}
 for (const [k] of colors) theme[`color-${k}`] = `var(--${k})`
 theme['color-overlay'] = 'var(--overlay)'
-for (const k of Object.keys(primer.light).filter((k) => k.startsWith('shadow-')))
+for (const k of Object.keys(pista.light).filter((k) => k.startsWith('shadow-')))
   theme[k] = `var(--${cssName(k)})`
 for (const k of ['xs', 'sm', 'md', 'lg']) theme[`spacing-control-${k}`] = `var(--control-${k})`
 const shape = Object.fromEntries(
-  Object.entries(primer.shape).filter(([k]) => !/^(control|duration|spring|radius$)/.test(k)),
+  Object.entries(pista.shape).filter(([k]) => !/^(control|duration|spring|radius$)/.test(k)),
 )
 write(
   'css/tailwind.css',
@@ -95,10 +95,10 @@ for (const spec of themes) {
   // 5. Hex values and pixels for places without CSS.
   put(`native/${spec.id}.json`, nativeTokens(spec))
 }
-// The same decisions as a DESIGN.md, which design tools and agents read without knowing Keyline.
+// The same decisions as a DESIGN.md, which design tools and agents read without knowing Kulfi UI.
 const rules = readFileSync(join(import.meta.dirname, '../../DESIGN.md'), 'utf8')
 for (const spec of themes) write(`design/${spec.id}.md`, designFile(spec, rules))
 
 console.log(
-  `tokens: ${themes.length} themes, ${Object.keys(primer.light).length + Object.keys(primer.shape).length} variables each`,
+  `tokens: ${themes.length} themes, ${Object.keys(pista.light).length + Object.keys(pista.shape).length} variables each`,
 )

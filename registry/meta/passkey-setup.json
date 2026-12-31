@@ -13,6 +13,6 @@
   ],
   "keywords": ["passkey", "webauthn", "biometrics", "face id", "fingerprint", "passwordless", "security key"],
   "looks": {
-    "*": "assay"
+    "*": "paan"
   }
 }

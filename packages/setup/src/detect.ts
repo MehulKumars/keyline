@@ -9,7 +9,7 @@ export interface Project {
   react: boolean
   /** The CSS file that brings in Tailwind 4, or null when there is none. */
   css: string | null
-  /** Tailwind 3 or older, which Keyline's utilities do not work with. */
+  /** Tailwind 3 or older, which Kulfi UI's utilities do not work with. */
   oldTailwind: boolean
   pkg: Record<string, unknown> | null
   src: boolean
@@ -30,7 +30,7 @@ const nameIn = (dir: string) => {
     return undefined
   }
 }
-/** Another repository or package inside the project, such as a clone of Keyline. Its files are not the project's. */
+/** Another repository or package inside the project, such as a clone of Kulfi UI. Its files are not the project's. */
 const foreign = (dir: string) => existsSync(join(dir, '.git')) || nameIn(dir) !== undefined
 
 /** Files below a folder, as paths relative to it. */
@@ -61,7 +61,7 @@ export function pagesIn(dir: string, kind: Kind): string[] {
 
 /** Tailwind as a whole, or in pieces: `tailwindcss/theme.css` and `tailwindcss/utilities.css`. */
 const TAILWIND = /@import\s+(?:url\()?["']tailwindcss(?:\/[\w.-]+)?["']/
-/** Comments do not count. Keyline's own base.css shows the import in one. */
+/** Comments do not count. Kulfi UI's own base.css shows the import in one. */
 const hasTailwind = (css: string) => TAILWIND.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))
 
 export function detect(dir: string): Project | null {

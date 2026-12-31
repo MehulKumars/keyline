@@ -1,6 +1,6 @@
 # Colour
 
-In Keyline you never pick a colour for a thing. You say what the thing is, and the theme knows its colour.
+In Kulfi UI you never pick a colour for a thing. You say what the thing is, and the theme knows its colour.
 
 ## Colours are named by their job
 
@@ -41,9 +41,9 @@ Status colours have the same family: `bg-destructive`, `text-destructive-text`, 
 
 Contrast is how far apart two colours are in lightness, written as a ratio. Normal text needs at least 4.5 to 1. The outline of an input needs 3 to 1.
 
-Most systems pick colours first and then check them. Keyline turns it around. You give the hue and the strength, and the lightness moves until the ratio is reached on the hardest surface the text may sit on. It aims a little above the limit, at 4.8 for coloured text.
+Most systems pick colours first and then check them. Kulfi UI turns it around. You give the hue and the strength, and the lightness moves until the ratio is reached on the hardest surface the text may sit on. It aims a little above the limit, at 4.8 for coloured text.
 
-Take Enamel. Its yellow has a contrast of 1.5 to 1 on white, so yellow words would be invisible. The theme therefore has two yellows:
+Take Mango. Its yellow has a contrast of 1.5 to 1 on white, so yellow words would be invisible. The theme therefore has two yellows:
 
 - `bg-brand` stays bright, and gets a dark label.
 - `text-brand-text` becomes a dark ochre that reaches 6 to 1 on the page.
@@ -62,7 +62,7 @@ After
 <span className="text-brand-text">Selected</span>
 ```
 
-In Primer you would never see the difference. In Enamel the first one cannot be read.
+In Pista you would never see the difference. In Mango the first one cannot be read.
 
 The other half of the rule is about labels on a fill. Use the partner of the fill, never grey. Grey text on colour looks dirty and loses contrast.
 
@@ -80,9 +80,9 @@ These three look alike in some themes. They have different jobs.
 | `active` | This is switched on | A ticked `Checkbox`, a `Switch` that is on |
 | `brand` | This is ours, or this is selected | The mark, `Badge variant="brand"`, a link |
 
-In Primer `primary` is ink, nearly black. The green is saved for what is active, so a green thing always tells you something. In Lino the main button is berry, because a friendly phone app may be louder.
+In Pista `primary` is ink, nearly black. The green is saved for what is active, so a green thing always tells you something. In Rose the main button is berry, because a friendly phone app may be louder.
 
-`active` exists because of pale brands. A ticked box in Enamel yellow on white would hardly show. When the brand colour does not reach 3 to 1 on the page, ink steps in. Folio has the same problem the other way round: its deep red is too dark for the dark page, so ticked boxes there are nearly white. If you build something that switches on, use `bg-active text-active-foreground` and you get this for free.
+`active` exists because of pale brands. A ticked box in Mango yellow on white would hardly show. When the brand colour does not reach 3 to 1 on the page, ink steps in. Fig has the same problem the other way round: its deep red is too dark for the dark page, so ticked boxes there are nearly white. If you build something that switches on, use `bg-active text-active-foreground` and you get this for free.
 
 Keep brand to about a tenth of the screen. It marks the important thing, and it cannot do that when it is everywhere.
 
@@ -110,7 +110,7 @@ After
 
 Turning colours around does not make a dark mode. These things change on purpose:
 
-- **Higher surfaces get lighter.** In the light, a menu is lifted by its shadow. In the dark a shadow cannot be seen, so page, card and menu get lighter step by step: 17.5, 20.5 and 23 percent lightness in Primer.
+- **Higher surfaces get lighter.** In the light, a menu is lifted by its shadow. In the dark a shadow cannot be seen, so page, card and menu get lighter step by step: 17.5, 20.5 and 23 percent lightness in Pista.
 - **Shadows get a rim.** `shadow-md` in the dark adds a faint light line at the top edge.
 - **The page is not black.** Pure black behind bright text makes the edges of letters seem to swim. It also leaves no room for a surface below the page, which `bg-sunken` needs.
 - **Coloured text gets lighter, coloured fills hardly change.** Each is solved again for the dark page.
@@ -120,10 +120,10 @@ You get all of it by using the names. It breaks when you write a fixed colour, o
 Look at both modes for every screen:
 
 ```bash
-pnpm shot overview --themes primer,enamel --modes light,dark
+pnpm shot overview --themes pista,mango --modes light,dark
 ```
 
-Enamel is a good second theme to test with. Its pale brand shows every place where a fill was used for words.
+Mango is a good second theme to test with. Its pale brand shows every place where a fill was used for words.
 
 ## Charts
 

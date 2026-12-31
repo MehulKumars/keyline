@@ -19,5 +19,5 @@
     "Give storageKey, or people set the size again every day"
   ],
   "keywords": ["split", "splitter", "resize", "pane", "divider", "gutter", "layout"],
-  "looks": { "*": "primer dark" }
+  "looks": { "*": "pista dark" }
 }

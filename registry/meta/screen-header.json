@@ -16,6 +16,6 @@
   ],
   "keywords": ["large title", "navigation bar", "app bar", "back button"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

@@ -83,7 +83,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function ResumePage() {
   return (
     <main className="min-h-dvh bg-sunken text-foreground sm:py-10 print:min-h-0 print:[color-scheme:light] print:bg-transparent print:py-0 print:[--background:Canvas] print:[--border-strong:GrayText] print:[--border:color-mix(in_oklab,CanvasText_22%,Canvas)] print:[--brand-text:CanvasText] print:[--foreground:CanvasText] print:[--muted-foreground:color-mix(in_oklab,CanvasText_72%,Canvas)]">
-      <style href="keyline-resume" precedence="default">
+      <style href="kulfi-resume" precedence="default">
         {'@page{size:A4;margin:14mm 15mm}@media print{html{font-size:14px}}'}
       </style>
       <div className="mx-auto flex max-w-[52rem] items-center justify-between gap-4 px-6 py-4 sm:px-0 sm:pt-0 print:hidden">

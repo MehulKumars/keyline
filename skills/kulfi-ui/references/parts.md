@@ -1,6 +1,6 @@
 # Parts
 
-Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a part are the props of what it exports, without `className`, `children` and what the element or Base UI part takes. Install one with `npx shadcn@latest add MehulKumars/keyline/<name>`.
+Every part in Kulfi UI, by kind. This list is written by `pnpm generate`. Under a part are the props of what it exports, without `className`, `children` and what the element or Base UI part takes. Install one with `npx shadcn@latest add MehulKumars/keyline/<name>`.
 
 <!-- parts:start -->
 ### Components
@@ -728,7 +728,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - SettingsPage: content?, defaultTab?, state?: 'ready'|'loading'|'error', onSave?, onInvite?, onResend?
 
 **Booking**
-- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+- `booking-page`: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Jamun in the dark.
   - BookingPage: onBook?
 
 **Company pages**
@@ -749,10 +749,10 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `press-kit-page`: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
 
 **Landing pages**
-- `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
-- `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
+- `landing-app`: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Rose.
+- `landing-launch`: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Mango.
   - LandingLaunch: onSubscribe?
-- `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+- `landing-tool`: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Pista.
 
 **Learning pages**
 - `course-page`: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
@@ -781,7 +781,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
 - `lesson-page`: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
 
 **Shop**
-- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+- `shop-page`: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Mango.
   - ShopPage: onCheckout?
   - CoatHook: finish?: 'raw'|'painted'|'zinc', ground?
   - CoatHookSide: height?
@@ -828,7 +828,7 @@ Every part in Keyline, by kind. This list is written by `pnpm generate`. Under a
   - ChartAxes: xTicks: {at, text}[], yTicks: {at, text}[], height
   - ChartReadout: x, y, title, rows: {name, value, color?}[], note?
   - ChartDot: x, y, color?
-- `cn`: Joins class names, later ones win. Knows Keyline's own utilities.
+- `cn`: Joins class names, later ones win. Knows Kulfi UI's own utilities.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.

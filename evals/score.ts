@@ -6,7 +6,7 @@
  *   node evals/score.ts bakery-orders <address> <folder> scores the running page and its code
  *
  * 100 is not a good page. It is a page without measurable faults, and a person still has to look at it. Use it to
- * compare: the same brief and the same AI, with Keyline and without it, or before and after a change of the skill.
+ * compare: the same brief and the same AI, with Kulfi UI and without it, or before and after a change of the skill.
  */
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'

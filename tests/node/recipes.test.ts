@@ -86,23 +86,23 @@ describe('plan_page', () => {
   const maker = 'Portfolio for someone who makes games and apps'
 
   it.each([
-    ['dark game launch site', games, 'nightshift', ''],
-    ['game launch page', games, 'nightshift', ''],
-    ['phone app settings screen', 'Phone web app', 'lino', 'Settings'],
-    ['settings of a phone app', 'Settings', 'lino', 'Phone web app'],
-    ['restyle my landing page', 'Restyle an existing project', 'primer', 'Landing page'],
-    ['shop', 'Small shop', 'awning', ''],
-    ['pricing page', 'Company page', 'primer', ''],
-    ['booking site', 'Booking site', 'awning', ''],
-    ['landing page', 'Landing page', 'primer', ''],
-    ['landing page for a developer tool', 'Landing page for a developer tool', 'primer', ''],
-    ['restyle my dashboard', 'Restyle an existing project', 'chalkline', 'Dashboard'],
-    ['online store for ceramics', 'Small shop', 'awning', ''],
-    ['appointment page for a barber', 'Booking site', 'awning', ''],
-    ['leetcode style learning site', 'Course platform', 'folio', ''],
-    ['docs', 'Docs site', 'primer', ''],
-    ['portfolio for my games', maker, 'nightshift', ''],
-    ['checkout for my shop', 'Form or checkout', 'awning', 'Small shop'],
+    ['dark game launch site', games, 'jamun', ''],
+    ['game launch page', games, 'jamun', ''],
+    ['phone app settings screen', 'Phone web app', 'rose', 'Settings'],
+    ['settings of a phone app', 'Settings', 'rose', 'Phone web app'],
+    ['restyle my landing page', 'Restyle an existing project', 'pista', 'Landing page'],
+    ['shop', 'Small shop', 'kesar', ''],
+    ['pricing page', 'Company page', 'pista', ''],
+    ['booking site', 'Booking site', 'kesar', ''],
+    ['landing page', 'Landing page', 'pista', ''],
+    ['landing page for a developer tool', 'Landing page for a developer tool', 'pista', ''],
+    ['restyle my dashboard', 'Restyle an existing project', 'blueberry', 'Dashboard'],
+    ['online store for ceramics', 'Small shop', 'kesar', ''],
+    ['appointment page for a barber', 'Booking site', 'kesar', ''],
+    ['leetcode style learning site', 'Course platform', 'fig', ''],
+    ['docs', 'Docs site', 'pista', ''],
+    ['portfolio for my games', maker, 'jamun', ''],
+    ['checkout for my shop', 'Form or checkout', 'kesar', 'Small shop'],
   ])('%s', async (page, title, theme, also) => {
     const answer = await plan(page)
     expect({ title: answer.title, theme: answer.themes[0], also: answer.also }).toEqual({
@@ -124,7 +124,7 @@ describe('plan_page', () => {
   ])('a single screen: %s', async (page, title) => expect((await plan(page)).title).toBe(title))
 
   it('offers a theme only when something speaks for it', async () => {
-    expect((await plan('landing page')).themes).toEqual(['primer'])
+    expect((await plan('landing page')).themes).toEqual(['pista'])
   })
 
   it('finds every recipe by its own name, and stays under 1,500 tokens', async () => {
@@ -138,7 +138,7 @@ describe('plan_page', () => {
     const { text } = await plan('small shop')
     expect(text).toContain('Start with get_part "shop-page"')
     expect(text).toMatch(/^- order-status\b.*: \w/m)
-    expect(text).not.toContain('Build my small shop with Keyline')
+    expect(text).not.toContain('Build my small shop with Kulfi UI')
   })
 })
 
@@ -150,7 +150,7 @@ describe('find_parts', () => {
     ['let the visitor pick a start and end date for a hotel stay', 'date-picker'],
   ])('understands a sentence: %s', async (query, name) => {
     const text = await ask('find_parts', { query })
-    expect(text).not.toContain('Nothing in Keyline fits')
+    expect(text).not.toContain('Nothing in Kulfi UI fits')
     expect(text).toContain(`- ${name} (`)
   })
 
@@ -160,7 +160,7 @@ describe('find_parts', () => {
     'a viewer that turns a molecule in three dimensions',
     'a family tree editor with portraits',
   ])('has nothing for: %s', async (query) =>
-    expect(await ask('find_parts', { query })).toMatch(/^Nothing in Keyline fits/),
+    expect(await ask('find_parts', { query })).toMatch(/^Nothing in Kulfi UI fits/),
   )
 })
 
@@ -176,7 +176,7 @@ describe('get_part', () => {
     const text = await ask('get_part', { name: 'dialog' })
     const more = /^The examples also use: (.*)\. Add them/m.exec(text)?.[1]?.split(', ') ?? []
     for (const name of more) expect(dialog?.needs).not.toContain(name)
-    expect(await ask('get_part', { name: 'game-hero' })).toContain('Sample drawings of Keyline')
+    expect(await ask('get_part', { name: 'game-hero' })).toContain('Sample drawings of Kulfi UI')
   })
 
   it('knows a part by the names people see in code', async () => {

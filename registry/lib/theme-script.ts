@@ -1,5 +1,5 @@
 /** Where the choice is kept, and how the system says it prefers dark. Shared with use-theme. */
-export const KEY = 'keyline-theme'
+export const KEY = 'kulfi-theme'
 export const DARK = '(prefers-color-scheme: dark)'
 
 /**

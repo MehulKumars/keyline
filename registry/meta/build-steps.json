@@ -18,5 +18,5 @@
     "Offer retry only where running it again is safe"
   ],
   "keywords": ["ci", "pipeline", "deploy", "job", "workflow", "run", "retry", "actions"],
-  "looks": { "*": "primer dark", "StillRunning": "chalkline" }
+  "looks": { "*": "pista dark", "StillRunning": "blueberry" }
 }

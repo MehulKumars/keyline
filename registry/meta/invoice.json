@@ -16,6 +16,6 @@
   ],
   "keywords": ["invoice", "receipt", "bill", "tax", "VAT", "print", "PDF"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

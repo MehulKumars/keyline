@@ -20,7 +20,7 @@ body:
     id: where
     attributes:
       label: Theme, light or dark, browser and device
-      placeholder: Lino, dark, Safari on an iPhone
+      placeholder: Rose, dark, Safari on an iPhone
   - type: textarea
     id: code
     attributes:

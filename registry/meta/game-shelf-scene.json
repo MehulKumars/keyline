@@ -17,6 +17,6 @@
   ],
   "keywords": ["games", "cartridge", "handheld", "console", "collection", "retro", "hero"],
   "looks": {
-    "*": "decal"
+    "*": "bubblegum"
   }
 }

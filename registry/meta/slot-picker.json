@@ -19,6 +19,6 @@
   ],
   "keywords": ["appointment", "time slots", "schedule", "reservation", "availability", "time zone"],
   "looks": {
-    "*": "awning"
+    "*": "kesar"
   }
 }

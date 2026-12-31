@@ -11,7 +11,7 @@
       ;(() => {
         let saved = {}
         try {
-          saved = JSON.parse(localStorage.getItem('keyline-theme')) || {}
+          saved = JSON.parse(localStorage.getItem('kulfi-theme')) || {}
         } catch {}
         const mode = new URLSearchParams(location.search).get('mode') || saved.mode
         const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)

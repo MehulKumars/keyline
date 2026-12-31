@@ -57,7 +57,7 @@ export async function pages(): Promise<Page[]> {
       'parts',
       {
         title: titleFor.parts,
-        description: `Every part in Keyline with what it is for: components, motion, sections, pages, backgrounds and drawings for React and Tailwind 4.`,
+        description: `Every part in Kulfi UI with what it is for: components, motion, sections, pages, backgrounds and drawings for React and Tailwind 4.`,
         text: 'llms.txt',
       },
       ['src/pages/parts.tsx'],

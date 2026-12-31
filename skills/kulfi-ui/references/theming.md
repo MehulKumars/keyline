@@ -9,7 +9,7 @@ A theme follows from where the product is used and by whom, not from taste. `lis
 | Project | How |
 |---|---|
 | Any, in one go | `setup.mjs --theme <id>`, which also does the agent files and the checker |
-| Tailwind 4 with a `components.json` | `npx shadcn@latest add MehulKumars/keyline/theme-<id>` |
+| Tailwind 4 with a `components.json` | `npx shadcn@latest add MehulKumars/kulfi-ui/theme-<id>` |
 | No Tailwind | Link the theme's CSS file and use the variables: `background: var(--card)` |
 | No CSS at all (games, desktop bars, React Native) | `packages/tokens/dist/native/<id>.json`, or `get_theme` with format `values` |
 
@@ -19,9 +19,9 @@ Import order with Tailwind: `tailwindcss`, the theme, `tailwind.css`, `base.css`
 
 Dark mode is the class `dark` on `<html>`. Setup puts a script in the `<head>` that takes the saved choice, or what the system prefers, before anything is drawn. In Next.js add it yourself with the part `theme-script`. Do not write your own: Theme toggle and this script share one saved choice.
 
-**Only dark**, for a game or a film: write `<html class="dark">`, and replace everything from `<!-- keyline-theme:start -->` to `<!-- keyline-theme:end -->` with `<!-- keyline-theme: always dark -->`. Setup leaves that alone when it runs again. In Next.js write `<html className="dark">` and leave `theme-script` out. Then leave out Theme toggle as well. Without this, visitors with a light system see a light page.
+**Only dark**, for a game or a film: write `<html class="dark">`, and replace everything from `<!-- kulfi-theme:start -->` to `<!-- kulfi-theme:end -->` with `<!-- kulfi-theme: always dark -->`. Setup leaves that alone when it runs again. In Next.js write `<html className="dark">` and leave `theme-script` out. Then leave out Theme toggle as well. Without this, visitors with a light system see a light page.
 
-`data-theme` in some examples is for the Keyline website, which shows several themes on one page. A project has one theme, chosen with `setup.mjs --theme`, and needs no attribute.
+`data-theme` in some examples is for the Kulfi UI website, which shows several themes on one page. A project has one theme, chosen with `setup.mjs --theme`, and needs no attribute.
 
 ## Making it your own
 
@@ -32,7 +32,7 @@ Change variables in the theme file, not classes in the parts. A part that needs 
 - **Density**: `--spacing` and `--control-*`.
 - **Fonts**: `--font-sans`, `--font-display`, `--font-mono`. Install the fonts, or the system font shows.
 
-For a real new theme, add one to `packages/tokens/src/themes.ts` in the Keyline repository. It takes about 20 decisions, and the contrast is worked out for you.
+For a real new theme, add one to `packages/tokens/src/themes.ts` in the Kulfi UI repository. It takes about 20 decisions, and the contrast is worked out for you.
 
 ## Which colour for what
 

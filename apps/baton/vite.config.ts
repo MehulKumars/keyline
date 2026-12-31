@@ -7,7 +7,7 @@ import { siteSpec, spec } from './theme.ts'
 
 const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
-/** `virtual:theme.css` and `virtual:theme-site.css`, worked out from theme.ts by the Keyline engine. */
+/** `virtual:theme.css` and `virtual:theme-site.css`, worked out from theme.ts by the Kulfi UI engine. */
 const theme = (): Plugin => {
   const sheets: Record<string, string> = {
     'virtual:theme.css': themeCss(spec),

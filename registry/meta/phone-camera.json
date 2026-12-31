@@ -16,6 +16,6 @@
   ],
   "keywords": ["mobile", "photo", "capture", "permission", "retake", "getusermedia", "viewfinder"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

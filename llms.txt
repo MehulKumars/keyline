@@ -1,11 +1,11 @@
-# Keyline
+# Kulfi UI
 
 > A themeable design system and React parts library (React, Tailwind 4, Base UI, Motion). Find a part below by what it does, then put its name in place of NAME.
 
-- The design rules, read them first: https://raw.githubusercontent.com/MehulKumars/keyline/main/DESIGN.md
-- When to use a part and when not: https://raw.githubusercontent.com/MehulKumars/keyline/main/registry/meta/NAME.json
-- A working example: https://raw.githubusercontent.com/MehulKumars/keyline/main/registry/demos/NAME.tsx
-- Install: `npx shadcn@latest add MehulKumars/keyline/NAME`
+- The design rules, read them first: https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/DESIGN.md
+- When to use a part and when not: https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/registry/meta/NAME.json
+- A working example: https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/registry/demos/NAME.tsx
+- Install: `npx shadcn@latest add MehulKumars/kulfi-ui/NAME`
 
 ## Components
 
@@ -337,7 +337,7 @@
 - phone-app: Three connected screens of a small consumer app with a bottom bar, a drawer that follows the finger, and a profile screen with settings. Filled in for planning a shared dinner.
 - search-page: Results across everything a workspace holds, grouped by kind, with the words marked. Filters, arrow keys, and a guess when a word is misspelt.
 - settings-page: Settings in topics with one bar that saves them all, plus people, billing and deleting. Validation, failed saving, loading and error included.
-- booking-page: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Nightshift in the dark.
+- booking-page: A place that rents something by the hour: the room itself, then free times with the price beside them, then what is there. Drawn for Jamun in the dark.
 - about-page: Who makes it, why it exists and how they work, told in the first person with one large opening sentence. Answers "are these people I want to rely on?"
 - contact-page: Asks what people need first, gives the quickest answer to that, and shows a form only where a form helps. Answers "how do I reach the right person?"
 - help-page: Search first, then the few things most people ask with their short answer, then every topic. Search also finds the words people use for a thing. Answers "how do I fix this now?"
@@ -347,9 +347,9 @@
 - waitlist-page: One field, and a dated list of what happens after it. The drawing shows the place being taken. Answers "what am I signing up for, and when?"
 - game-page: The site of one game: a night scene with a lamp that follows the pointer, a talk you can play, pictures, plan, and what a careful buyer asks.
 - press-kit-page: Facts, texts to copy in three lengths, pictures to download, what is allowed, and who answers.
-- landing-app: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Lino.
-- landing-launch: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.
-- landing-tool: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Primer.
+- landing-app: A landing page for a friendly phone app: the app in front of the thing it is about, one story of using it, what it means at home, one price. Drawn for Rose.
+- landing-launch: A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Mango.
+- landing-tool: A landing page for a developer or work tool that opens with the tool working, then shows how to set it up, what it checks and how it compares. Drawn for Pista.
 - course-page: The page of one course: what you will be able to build, the outline with how long it takes, and the first lesson open to try right there.
 - practice-page: A list of problems with search and filters beside the problem that is open, with its editor and checks. On a phone it is one after the other.
 - phone-camera: Takes one picture for one purpose: explains, asks for the camera, then retake or use. Works with the real camera of a browser.
@@ -363,7 +363,7 @@
 - changelog-page: All releases of a product, newest first, with a picture for the ones that matter and a feed to follow.
 - docs-page: One page of documentation: all pages on the left, text with code and options, sections on the right, search with Ctrl K.
 - lesson-page: One lesson of a course with the outline and progress, a working model inside the text, and questions beside it.
-- shop-page: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Enamel.
+- shop-page: A small shop that opens with one product you can buy straight away, then says what it believes in and shows the rest. The basket opens in a sheet. Drawn for Mango.
 - case-study-page: One project told through its decisions, each beside a picture that can be compared before and after.
 - open-source-page: The front page of a repository: one line on what it does, the install command, and the tool working right there.
 - portfolio-page: A personal site in two forms: PortfolioPage for work told in words, GamePortfolioPage for games and films that have to be seen.
@@ -385,7 +385,7 @@
 - app-link: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - button-variants: The class names of Button, for links that look like buttons in server files and in Astro.
 - chart-base: What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
-- cn: Joins class names, later ones win. Knows Keyline's own utilities.
+- cn: Joins class names, later ones win. Knows Kulfi UI's own utilities.
 - illustration: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - money: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - motion: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.

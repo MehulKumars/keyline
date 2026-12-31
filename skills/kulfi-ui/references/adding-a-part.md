@@ -1,6 +1,6 @@
 # Adding a part
 
-Do this when nothing in Keyline fits and the thing will be used again. For something used once, build it in the project from tokens and move on.
+Do this when nothing in Kulfi UI fits and the thing will be used again. For something used once, build it in the project from tokens and move on.
 
 ## In a project
 
@@ -12,9 +12,9 @@ Put it in the project's own `components` folder, not in `components/ui`, so an u
 - Hover, press, focus, disabled, loading, empty and very long text all work
 - Motion only on `opacity` and `transform`, short, and with a version for reduced motion
 
-Then add a line about it to the project's `AGENTS.md`, outside the Keyline markers, so the next agent finds it.
+Then add a line about it to the project's `AGENTS.md`, outside the Kulfi UI markers, so the next agent finds it.
 
-## In Keyline itself
+## In Kulfi UI itself
 
 Three files, described in `docs/building-parts.md` in the repository:
 

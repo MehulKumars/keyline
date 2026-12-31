@@ -10,7 +10,7 @@ const HELP = `Opens a page at phone, tablet and desktop width, in light and dark
   --press "a, b"      press these first, to look at a menu, a dialog or another tab
   --widths 390,1440   other widths. 700 and less is a phone. Default 390, 820, 1440
   --wait 1000         milliseconds to wait after loading, for a page that fetches late
-  --out folder        where the pictures go. Default .keyline/look
+  --out folder        where the pictures go. Default .kulfi/look
   --no-pictures       only measure
   --json              the same as data
   --rules             list what is measured

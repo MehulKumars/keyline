@@ -14,7 +14,7 @@ describe.each(themes.map((t) => t.id))('the DESIGN.md of %s', (id) => {
   }
 
   it('begins with values and not with names of variables', () => {
-    expect(head).toMatch(/^version: alpha\nname: Keyline /)
+    expect(head).toMatch(/^version: alpha\nname: Kulfi UI /)
     expect(head).not.toMatch(/var\(|oklch|undefined|NaN/)
   })
   it('holds colours that can be read on each other', () => {

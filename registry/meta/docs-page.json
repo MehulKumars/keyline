@@ -10,12 +10,12 @@
     "The front page of a project: use Open source page"
   ],
   "rules": [
-    "Drawn for the Primer theme",
+    "Drawn for the Pista theme",
     "Feed nav from your files, so the list and the search never disagree",
     "One page of many: keep content.nav in one file, and give every page its own title, toc and Body"
   ],
   "keywords": ["documentation", "api", "reference", "manual"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

@@ -65,15 +65,15 @@ describe('running it again', () => {
       'index.html': shell,
       [css]: `${tailwind}\n.mine { color: inherit }\n`,
     })
-    expect(p.setup('--theme', 'primer').code).toBe(0)
+    expect(p.setup('--theme', 'pista').code).toBe(0)
     const first = p.all()
     const again = p.setup()
     expect(again.code, again.out).toBe(0)
     expect(p.all()).toEqual(first)
     expect(again.out).not.toMatch(/^ {2}(new|changed|removed) /m)
-    const home = `${dirname(css)}/keyline`
-    p.setup('--theme', 'folio')
-    expect(p.read(`${home}/theme.css`)).toContain('Folio')
+    const home = `${dirname(css)}/kulfi`
+    p.setup('--theme', 'fig')
+    expect(p.read(`${home}/theme.css`)).toContain('Fig')
     expect(p.read(`${home}/base.css`)).toContain('@layer base')
     expect(p.read(css)).toContain('.mine')
   })
@@ -86,7 +86,7 @@ describe('running it again', () => {
     ]
     for (const files of kinds) {
       const p = project(files)
-      expect(p.setup('--theme', 'lino').code).toBe(0)
+      expect(p.setup('--theme', 'rose').code).toBe(0)
       const first = p.all()
       p.setup()
       expect(p.all()).toEqual(first)
@@ -119,7 +119,7 @@ describe('files that are not its own', () => {
   ])('only touches the pages of the project, %s', (_, files) => {
     const p = project({ ...files, ...other } as Files)
     const before = p.all()
-    expect(p.setup('--theme', 'primer').code).toBe(0)
+    expect(p.setup('--theme', 'pista').code).toBe(0)
     const after = p.all()
     expect(gone(before, after)).toEqual([])
     for (const f of Object.keys(other)) expect(after[f], f).toBe(before[f])
@@ -141,7 +141,7 @@ describe('files that are not its own', () => {
     ] as Files[]) {
       const p = project(files)
       const before = p.all()
-      expect(p.setup('--theme', 'primer')).toMatchObject({
+      expect(p.setup('--theme', 'pista')).toMatchObject({
         code: 2,
         out: expect.stringContaining('No project'),
       })
@@ -154,7 +154,7 @@ describe('files that are not its own', () => {
     symlinkSync(join(shared.dir, 'CLAUDE.md'), join(p.dir, 'CLAUDE.md'))
     symlinkSync(join(shared.dir, 'page.html'), join(p.dir, 'page.html'))
     symlinkSync('nowhere.css', join(p.dir, 'src/broken.css'))
-    const r = p.setup('--theme', 'primer')
+    const r = p.setup('--theme', 'pista')
     expect(r.code, r.out).toBe(0)
     expect(r.out).toContain('CLAUDE.md is a link')
     expect(shared.all()).toEqual({ 'CLAUDE.md': 'For all my projects.\n', 'page.html': shell })
@@ -169,9 +169,9 @@ describe('taking files away', () => {
   }
   it('only happens to files setup wrote and nobody changed', () => {
     const p = project(plain)
-    p.setup('--theme', 'primer')
-    p.write('src/keyline/mine.css', '.mine {}\n')
-    p.write('src/keyline/classes.css', `${p.read('src/keyline/classes.css')}.also-mine {}\n`)
+    p.setup('--theme', 'pista')
+    p.write('src/kulfi/mine.css', '.mine {}\n')
+    p.write('src/kulfi/classes.css', `${p.read('src/kulfi/classes.css')}.also-mine {}\n`)
     p.write('src/styles/app.css', tailwind)
     const before = p.all()
     p.setup()
@@ -179,18 +179,18 @@ describe('taking files away', () => {
       gone(before, p.all())
         .filter((f) => f.endsWith('.css'))
         .sort(),
-    ).toEqual(['src/keyline/base.css', 'src/keyline/fonts.css', 'src/keyline/theme.css'])
-    expect(p.read('src/keyline/classes.css')).toContain('.also-mine')
+    ).toEqual(['src/kulfi/base.css', 'src/kulfi/fonts.css', 'src/kulfi/theme.css'])
+    expect(p.read('src/kulfi/classes.css')).toContain('.also-mine')
   })
   it('never happens to a file that was there before setup', () => {
     const p = project({
       ...plain,
       'src/styles/app.css': tailwind,
-      'src/keyline/theme.css': ':root { --a: 1 }\n',
+      'src/kulfi/theme.css': ':root { --a: 1 }\n',
     })
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     p.setup()
-    expect(p.read('src/keyline/theme.css')).toBe(':root { --a: 1 }\n')
+    expect(p.read('src/kulfi/theme.css')).toBe(':root { --a: 1 }\n')
   })
   it('leaves what stands between a broken marker and the next block', () => {
     const put = (text: string) => between(text, '<start>', '<end>', 'new', (b) => `${text}\n${b}\n`)
@@ -204,17 +204,17 @@ describe('what people changed', () => {
   const app = { 'package.json': pkg, 'index.html': shell, 'src/index.css': tailwind }
   it('stays in the rules, until --replace', () => {
     const p = project(app)
-    p.setup('--theme', 'primer')
-    p.write('.keyline/DESIGN.md', `${p.read('.keyline/DESIGN.md')}\nOur logo is always left.\n`)
-    expect(p.setup().out).toContain('Kept .keyline/DESIGN.md')
-    expect(p.read('.keyline/DESIGN.md')).toContain('Our logo is always left.')
+    p.setup('--theme', 'pista')
+    p.write('.kulfi/DESIGN.md', `${p.read('.kulfi/DESIGN.md')}\nOur logo is always left.\n`)
+    expect(p.setup().out).toContain('Kept .kulfi/DESIGN.md')
+    expect(p.read('.kulfi/DESIGN.md')).toContain('Our logo is always left.')
     p.setup('--replace')
-    expect(p.read('.keyline/DESIGN.md')).not.toContain('Our logo is always left.')
+    expect(p.read('.kulfi/DESIGN.md')).not.toContain('Our logo is always left.')
   })
   it("keeps Tailwind's own colours while the app still uses them", () => {
     const p = project({ ...app, 'src/app.tsx': 'export const A = () => <p className="bg-blue-600">Hi</p>\n' })
-    const sheet = 'src/keyline/tailwind.css'
-    expect(p.setup('--theme', 'primer').out).toContain('src/app.tsx')
+    const sheet = 'src/kulfi/tailwind.css'
+    expect(p.setup('--theme', 'pista').out).toContain('src/app.tsx')
     expect(p.read(sheet)).not.toContain('--color-*: initial')
     expect(p.read(sheet)).toContain('--color-card')
     p.write('src/app.tsx', 'export const A = () => <p className="bg-primary">Hi</p>\n')
@@ -223,21 +223,21 @@ describe('what people changed', () => {
   })
   it('never ends up with half of a theme', () => {
     const p = project(app)
-    p.setup('--theme', 'primer')
-    p.write('src/keyline/theme.css', p.read('src/keyline/theme.css').replace('0.870vw', '0.87vw'))
+    p.setup('--theme', 'pista')
+    p.write('src/kulfi/theme.css', p.read('src/kulfi/theme.css').replace('0.870vw', '0.87vw'))
     const before = p.all()
-    const r = p.setup('--theme', 'folio')
-    expect(r).toMatchObject({ code: 1, out: expect.stringContaining('the theme is still primer') })
+    const r = p.setup('--theme', 'fig')
+    expect(r).toMatchObject({ code: 1, out: expect.stringContaining('the theme is still pista') })
     expect(p.all()).toEqual(before)
   })
   it('says when the stylesheet has colours that win over the theme', () => {
     const p = project({ ...app, 'src/index.css': `${tailwind}:root {\n  --background: oklch(1 0 0);\n}\n` })
-    expect(p.setup('--theme', 'primer').out).toContain('Those win')
+    expect(p.setup('--theme', 'pista').out).toContain('Those win')
   })
   it('all goes back when a file cannot be written', () => {
-    const p = project({ ...app, '.keyline': 'a file where setup wants a folder' })
+    const p = project({ ...app, '.kulfi': 'a file where setup wants a folder' })
     const before = p.all()
-    const r = p.setup('--theme', 'primer')
+    const r = p.setup('--theme', 'pista')
     expect(r).toMatchObject({ code: 1, out: expect.stringContaining('Nothing was changed') })
     expect(p.all()).toEqual(before)
   })
@@ -250,10 +250,10 @@ describe('projects from Windows', () => {
       'package.json': json({ dependencies: { astro: '6.0.0' } }),
       'src/layouts/base.astro': dos(`---\nconst { title } = Astro.props\n---\n${shell}`),
     })
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     const layout = p.read('src/layouts/base.astro').replaceAll('\r', '')
     expect(layout.match(/^---$/gm)).toHaveLength(2)
-    expect(layout).toMatch(/^---\n\/\/ keyline:start\n[\s\S]*\/\/ keyline:end\nconst \{ title \}/)
+    expect(layout).toMatch(/^---\n\/\/ kulfi:start\n[\s\S]*\/\/ kulfi:end\nconst \{ title \}/)
   })
   it("keeps 'use client' first in Next, also under a comment", () => {
     for (const top of ['', '/* (c) us */\n// a layout\n']) {
@@ -261,24 +261,24 @@ describe('projects from Windows', () => {
         'package.json': json({ dependencies: { next: '16.0.0', react: '19.0.0' } }),
         'app/layout.tsx': dos(`${top}'use client'\nexport default () => null\n`),
       })
-      p.setup('--theme', 'primer')
+      p.setup('--theme', 'pista')
       const layout = p.read('app/layout.tsx')
       expect(layout.indexOf("'use client'")).toBeLessThan(layout.indexOf('import '))
     }
   })
   it('does not take new line endings for an edit', () => {
     const p = project({ 'package.json': pkg, 'index.html': shell, 'src/index.css': tailwind })
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     for (const f of Object.keys(p.all())) p.write(f, dos(p.read(f)))
     const again = p.setup()
     expect(again.out).not.toContain('changed by hand')
     expect(again.out).not.toMatch(/^ {2}(new|changed|removed) /m)
-    p.setup('--theme', 'folio')
-    expect(p.read('src/keyline/theme.css')).toContain('Folio')
+    p.setup('--theme', 'fig')
+    expect(p.read('src/kulfi/theme.css')).toContain('Fig')
   })
   it('reads a package.json with an invisible mark in front', () => {
     const p = project({ 'package.json': `\uFEFF${pkg}`, 'index.html': shell, 'src/index.css': tailwind })
-    expect(p.setup('--theme', 'primer').code).toBe(0)
+    expect(p.setup('--theme', 'pista').code).toBe(0)
   })
 })
 
@@ -290,16 +290,16 @@ describe('seeing what is there', () => {
       'src/index.css':
         '@layer theme, base, components, utilities;\n@import "tailwindcss/theme.css" layer(theme);\n@import "tailwindcss/utilities.css" layer(utilities);\n.mine {}\n',
     })
-    p.setup('--theme', 'primer')
+    p.setup('--theme', 'pista')
     const css = p.read('src/index.css')
-    const at = ['utilities.css', 'keyline:start', 'keyline:end', '.mine'].map((x) => css.indexOf(x))
+    const at = ['utilities.css', 'kulfi:start', 'kulfi:end', '.mine'].map((x) => css.indexOf(x))
     expect(at).toEqual([...at].sort((a, b) => a - b))
     expect(at[0]).toBeGreaterThan(0)
   })
   it('the package manager of a monorepo, from inside one app', () => {
     const p = project({ 'pnpm-lock.yaml': '', 'pnpm-workspace.yaml': '', 'apps/web/package.json': pkg })
     p.write('apps/web/index.html', shell)
-    expect(p.setup('--theme', 'primer', '--dir', 'apps/web').out).toContain('pnpm run check-design')
+    expect(p.setup('--theme', 'pista', '--dir', 'apps/web').out).toContain('pnpm run check-design')
   })
   it('that Vite does not know @/ yet', () => {
     const paths = '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } } }'
@@ -309,9 +309,9 @@ describe('seeing what is there', () => {
       'src/index.css': tailwind,
       'tsconfig.json': paths,
     }
-    expect(project(files).setup('--theme', 'primer').out).toContain('Tell Vite about @/')
+    expect(project(files).setup('--theme', 'pista').out).toContain('Tell Vite about @/')
     const config = 'export default { resolve: { tsconfigPaths: true } }\n'
-    expect(project({ ...files, 'vite.config.ts': config }).setup('--theme', 'primer').out).not.toContain(
+    expect(project({ ...files, 'vite.config.ts': config }).setup('--theme', 'pista').out).not.toContain(
       'Tell Vite',
     )
   })

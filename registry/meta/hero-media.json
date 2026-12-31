@@ -20,6 +20,6 @@
   ],
   "keywords": ["hero", "image", "video", "full bleed", "game", "film", "cover"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

@@ -16,6 +16,6 @@
   ],
   "keywords": ["mobile", "first run", "welcome", "tutorial", "setup", "steps"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

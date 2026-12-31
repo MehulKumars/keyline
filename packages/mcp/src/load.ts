@@ -27,7 +27,7 @@ export function readRecipes(md: string): Recipe[] {
     })
 }
 
-const DOCS = 'https://raw.githubusercontent.com/MehulKumars/keyline/main/docs'
+const DOCS = 'https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/docs'
 
 /**
  * Reads the table in docs/recipes.md and the file behind each row. The prompt at the end of a recipe
@@ -95,7 +95,7 @@ export function load(root: string): Data {
       themes.map((t) => t.id),
       parts.map((p) => p.name),
     ),
-    recipes: readRecipes(read('skills/keyline/references/pages.md')),
+    recipes: readRecipes(read('skills/kulfi-ui/references/pages.md')),
     design: read('DESIGN.md').replace(/^---\n[\s\S]*?\n---\n+/, ''),
     parts,
     files: Object.fromEntries([...new Set(paths)].sort().map((p) => [p, read(p)])),

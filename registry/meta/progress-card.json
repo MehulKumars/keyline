@@ -11,5 +11,5 @@
     "Link the work that shows it. Leave out points, streaks and levels"
   ],
   "keywords": ["skills", "achievement", "progress", "learning", "milestone", "portfolio"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

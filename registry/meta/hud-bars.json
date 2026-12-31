@@ -12,6 +12,6 @@
   ],
   "keywords": ["health bar", "ammo", "stamina", "hud", "overlay"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

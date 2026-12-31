@@ -1,0 +1,166 @@
+{
+  "$description": "Paan. Deep petrol, wide banknote headlines and figures that cannot be misread.",
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.1875,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.2813,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 0.4688,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 0.6094,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 0.8438,
+        "unit": "rem"
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 1.875,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 2.1875,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "unit": {
+      "$value": {
+        "value": 0.2656,
+        "unit": "rem"
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "press": {
+      "$value": {
+        "value": 114,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 143,
+        "unit": "ms"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 190,
+        "unit": "ms"
+      }
+    },
+    "panel": {
+      "$value": {
+        "value": 247,
+        "unit": "ms"
+      }
+    },
+    "drawer": {
+      "$value": {
+        "value": 380,
+        "unit": "ms"
+      }
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.77,
+        0,
+        0.175,
+        1
+      ]
+    },
+    "drawer": {
+      "$value": [
+        0.32,
+        0.72,
+        0,
+        1
+      ]
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Atkinson Hyperlegible Next Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Besley Variable",
+        "ui-serif",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Atkinson Hyperlegible Mono Variable",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  }
+}

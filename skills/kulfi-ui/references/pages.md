@@ -2,14 +2,14 @@
 
 What to settle, what comes first and what goes wrong, for each kind of page. These are not layouts. The order says what matters most to the reader. The content decides the shape. `Look for` is what to search the parts index for.
 
-These are single pages. Whole projects have longer recipes, with parts in order and the states people forget: an open source site, a landing page for a developer tool, a web app, a dashboard, a portfolio, a game site, a course, docs, a phone app, a shop, a booking site, and restyling what exists. They are listed in https://raw.githubusercontent.com/MehulKumars/keyline/main/docs/recipes.md
+These are single pages. Whole projects have longer recipes, with parts in order and the states people forget: an open source site, a landing page for a developer tool, a web app, a dashboard, a portfolio, a game site, a course, docs, a phone app, a shop, a booking site, and restyling what exists. They are listed in https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/docs/recipes.md
 
 ## Portfolio
 Words: portfolio, personal site, personal website, resume, cv, about me, case study, freelancer
 Look for: portfolio page, case study page, resume page, person intro, project index, project grid, case section, experience list, contact panel, compare
 
 Settle first:
-- Is the work judged by words or by eye? For games, films and pictures use `GamePortfolioPage` with the theme Nightshift. For tools and web work use `PortfolioPage` with Primer.
+- Is the work judged by words or by eye? For games, films and pictures use `GamePortfolioPage` with the theme Jamun. For tools and web work use `PortfolioPage` with Pista.
 - Who should write to this person: someone hiring, a client, other makers?
 - Which three pieces of work are the best, and what did this person do in each?
 - What should the visitor do: write, book, download the CV?

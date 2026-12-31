@@ -13,6 +13,6 @@
   ],
   "keywords": ["pause", "main menu", "controller", "gamepad", "settings"],
   "looks": {
-    "*": "nightshift dark"
+    "*": "jamun dark"
   }
 }

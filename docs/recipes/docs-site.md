@@ -11,7 +11,7 @@ For people who look something up while they work, and copy it.
 
 ## Theme
 
-Primer. `docs-page` is drawn for it, and code reads well in it. Take Folio when it is mostly long text. When the product already has a theme, the docs use the same.
+Pista. `docs-page` is drawn for it, and code reads well in it. Take Fig when it is mostly long text. When the product already has a theme, the docs use the same.
 
 ## Parts, in page order
 
@@ -58,8 +58,8 @@ Then paste every command into an empty folder. That is the real test.
 ## Prompt
 
 ```text
-Build a docs site for my project with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/docs-site.md there. Theme: Primer, or the one my project already has.
+Build a docs site for my project with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/docs-site.md there. Theme: Pista, or the one my project already has.
 
 Project: [link or folder]
 What readers know already: [...]

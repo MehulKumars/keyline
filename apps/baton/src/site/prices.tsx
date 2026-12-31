@@ -52,7 +52,7 @@ export function Prices() {
           {
             question: 'Can I buy it?',
             answer:
-              'No. Baton is a sample product that shows what the Keyline design system can do. The app works and is free to use in your browser.',
+              'No. Baton is a sample product that shows what the Kulfi UI design system can do. The app works and is free to use in your browser.',
           },
           {
             question: 'Where does my work go?',
@@ -67,7 +67,7 @@ export function Prices() {
           {
             question: 'Can I use the parts it is made from?',
             answer:
-              'Yes. Every list, chart, menu and board comes from Keyline, which is open source under the MIT licence.',
+              'Yes. Every list, chart, menu and board comes from Kulfi UI, which is open source under the MIT licence.',
           },
         ]}
       />

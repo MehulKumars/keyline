@@ -12,12 +12,12 @@
     "Interface text such as labels and settings: use the text sizes directly",
     "Comparing records in an app: use Table",
     "Code people copy: put a Code block inside the prose",
-    "People write formatted text: Keyline has no editor. Use Tiptap or Lexical, with a Toolbar above it"
+    "People write formatted text: Kulfi UI has no editor. Use Tiptap or Lexical, with a Toolbar above it"
   ],
   "rules": [
     "Put the text straight inside, without wrapper elements: the styles reach direct children",
     "size lg for one long article, base for docs and lessons",
-    "face display only in Folio, where the headline face is a book face",
+    "face display only in Fig, where the headline face is a book face",
     "A quote inside a figure is a pull quote; a bare blockquote quotes a source"
   ],
   "keywords": ["typography", "article", "markdown", "mdx", "rich text", "blog", "content"]

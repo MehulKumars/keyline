@@ -39,7 +39,7 @@ describe('the pages as plain text', () => {
   it('only links to text that is there', () => {
     const missing = new Set<string>()
     for (const [file, text] of files)
-      for (const [, to = ''] of text.matchAll(/\((https:\/\/mehulkumars\.github\.io\/keyline\/[^)\s#]+)/g)) {
+      for (const [, to = ''] of text.matchAll(/\((https:\/\/mehulkumars\.github\.io\/kulfi\/[^)\s#]+)/g)) {
         const path = to.slice(SITE.length + 1)
         // Written by the build of the themes or of Baton, or a file that stands there as it is.
         if (/^(design|baton|r)\/|^plain\.html$/.test(path)) continue
@@ -61,7 +61,7 @@ describe('the pages as plain text', () => {
 
   it('tells an agent how to add a part, when not to, and how it is used', () => {
     const text = files.get('parts/button.md') ?? ''
-    expect(text).toContain('npx shadcn@latest add MehulKumars/keyline/button')
+    expect(text).toContain('npx shadcn@latest add MehulKumars/kulfi-ui/button')
     expect(text).toContain('## Use something else when')
     expect(text).toContain('<Button variant="secondary">')
     expect(text).toContain("variant?: 'primary'|'secondary'")

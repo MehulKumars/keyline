@@ -18,5 +18,5 @@
     "Append to the array, never cut it from the start while someone reads"
   ],
   "keywords": ["logs", "console", "output", "tail", "stream", "virtual list", "windowing"],
-  "looks": { "*": "primer dark", "Finished": "chalkline" }
+  "looks": { "*": "pista dark", "Finished": "blueberry" }
 }

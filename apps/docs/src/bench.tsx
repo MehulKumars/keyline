@@ -26,14 +26,14 @@ function Demos({ name, only }: { name: string; only: string | null }) {
 
 /**
  * A bare page for looking at one part while building it.
- * /bench/button?theme=lino&mode=dark&demo=Variants&full
+ * /bench/button?theme=rose&mode=dark&demo=Variants&full
  */
 export function Bench() {
   const { pathname, search } = useLocation()
   const params = new URLSearchParams(search)
   const name = pathname.split('/bench/')[1]?.replace(/\/$/, '') || 'button'
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.theme = params.get('theme') ?? 'primer'
+    document.documentElement.dataset.theme = params.get('theme') ?? 'pista'
     document.documentElement.classList.toggle('dark', params.get('mode') === 'dark')
   }
   return (

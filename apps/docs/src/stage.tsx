@@ -131,7 +131,7 @@ export function Frame({
 
 /**
  * Popups render at the end of <body>, outside the tile that opened them. This hands the
- * tile's theme to each new popup, so a menu opened in the Lino tile is a Lino menu.
+ * tile's theme to each new popup, so a menu opened in the Rose tile is a Rose menu.
  */
 function useThemedPopups(on: boolean) {
   const from = useRef<string>(null)

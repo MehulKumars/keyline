@@ -15,6 +15,6 @@
   ],
   "keywords": ["notch", "home indicator", "inset", "phone frame", "pwa"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

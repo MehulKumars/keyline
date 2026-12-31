@@ -11,7 +11,7 @@ For a screen people open to find out if they have to do something.
 
 ## Theme
 
-Chalkline. It is compact, has visible lines and is made for screens that stay open. Dark Chalkline for a wall. Take Assay for money or health, where a wrong digit hurts.
+Blueberry. It is compact, has visible lines and is made for screens that stay open. Dark Blueberry for a wall. Take Paan for money or health, where a wrong digit hurts.
 
 ## Parts, in page order
 
@@ -54,8 +54,8 @@ Start from `dashboard-page`. For readings seen from across a room, start from `m
 ## Prompt
 
 ```text
-Build a dashboard with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/dashboard.md there. Theme: Chalkline.
+Build a dashboard with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/dashboard.md there. Theme: Blueberry.
 
 Who opens it and when: [...]
 The question it must answer: [...]

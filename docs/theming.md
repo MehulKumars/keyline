@@ -34,9 +34,9 @@ You pick the hue and the strength. The lightness of every text colour is then mo
 
 ## Make your own
 
-The [theme editor](https://mehulkumars.github.io/keyline/editor) shows every change on real screens, in light and dark. Take the CSS from it and paste that into your project in place of the theme you installed. The address of the page holds the whole theme, so a link is enough to share it.
+The [theme editor](https://mehulkumars.github.io/kulfi-ui/editor) shows every change on real screens, in light and dark. Take the CSS from it and paste that into your project in place of the theme you installed. The address of the page holds the whole theme, so a link is enough to share it.
 
-To keep a theme in Keyline itself, copy it from the editor for `packages/tokens/src/themes.ts`, or write it there by hand.
+To keep a theme in Kulfi UI itself, copy it from the editor for `packages/tokens/src/themes.ts`, or write it there by hand.
 
 ```tsx
 {
@@ -64,7 +64,7 @@ Then run `pnpm generate`. It writes the CSS, the Tailwind names, the design toke
 A theme can sit on any element, not only on the page.
 
 ```tsx
-<section data-theme="nightshift" className="dark bg-background text-foreground">
+<section data-theme="jamun" className="dark bg-background text-foreground">
   …
 </section>
 ```

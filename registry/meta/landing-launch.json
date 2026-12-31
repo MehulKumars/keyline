@@ -3,7 +3,7 @@
   "title": "Landing page: launch",
   "kind": "page",
   "group": "Landing pages",
-  "summary": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Enamel.",
+  "summary": "A landing page for an event or an open source launch: one very large sentence on a full screen of brand colour, posters, a programme and the practical facts. Drawn for Mango.",
   "useWhen": [
     "Events, releases, campaigns: something with a date or a moment",
     "Projects with a loud voice and little money for pictures"
@@ -19,6 +19,6 @@
   ],
   "keywords": ["landing page", "event", "launch", "open source", "conference", "release", "campaign"],
   "looks": {
-    "*": "enamel"
+    "*": "mango"
   }
 }

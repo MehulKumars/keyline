@@ -11,7 +11,7 @@ For teaching something in order, with exercises and a way to go on where you sto
 
 ## Theme
 
-Folio, made for long reading, and `lesson-page` and `course-page` are drawn for it. Take Primer when most of the screen is code, and Decal for children, clubs and classrooms.
+Fig, made for long reading, and `lesson-page` and `course-page` are drawn for it. Take Pista when most of the screen is code, and Bubblegum for children, clubs and classrooms.
 
 ## Parts, screen by screen
 
@@ -55,8 +55,8 @@ Build the lesson first. If one lesson is not good, no other screen helps. `code-
 ## Prompt
 
 ```text
-Build my course platform with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/course-platform.md there. Theme: Folio.
+Build my course platform with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/course-platform.md there. Theme: Fig.
 
 It teaches: [...] to [who, and what they know already]
 Outline: [parts and lessons, or a link]

@@ -1,6 +1,6 @@
 /**
  * Turns each theme into a registry item, so a project gets one with
- * `npx shadcn@latest add MehulKumars/keyline/theme-primer`.
+ * `npx shadcn@latest add MehulKumars/kulfi-ui/theme-pista`.
  * Writes registry/items.gen.json, which build-registry.ts puts at the top of registry.json.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'

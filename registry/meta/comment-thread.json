@@ -12,6 +12,6 @@
   ],
   "keywords": ["comments", "replies", "review", "discussion", "resolve", "feedback"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

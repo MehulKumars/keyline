@@ -9,7 +9,7 @@ import { useTheme } from '@/hooks/use-theme'
 import { Mark } from '../mark'
 
 export const at = (path: string) => `${import.meta.env.BASE_URL}${path}`
-const KEYLINE = 'https://github.com/MehulKumars/keyline'
+const KULFI = 'https://github.com/MehulKumars/kulfi-ui'
 
 export const OpenApp = ({ children = 'Open the app', size }: { children?: ReactNode; size?: 'lg' }) => (
   <Button size={size} nativeButton={false} render={<a href={at('app/')}>{children}</a>} />
@@ -19,8 +19,8 @@ export function Frame({ page, children }: { page: 'home' | 'prices' | 'news'; ch
   const { dark, setMode } = useTheme()
   return (
     <TooltipProvider>
-      <AnnouncementBar link={{ label: 'See Keyline', href: KEYLINE }}>
-        A sample product made with Keyline. The app works, the company does not exist.
+      <AnnouncementBar link={{ label: 'See Kulfi UI', href: KULFI }}>
+        A sample product made with Kulfi UI. The app works, the company does not exist.
       </AnnouncementBar>
       <SiteHeader
         sticky
@@ -56,8 +56,8 @@ export function Frame({ page, children }: { page: 'home' | 'prices' | 'news'; ch
           { label: 'The app', href: at('app/') },
           { label: 'Prices', href: at('prices/') },
           { label: 'What is new', href: at('news/') },
-          { label: 'Source code', href: `${KEYLINE}/tree/main/apps/baton`, external: true },
-          { label: 'Keyline', href: 'https://mehulkumars.github.io/keyline/', external: true },
+          { label: 'Source code', href: `${KULFI}/tree/main/apps/baton`, external: true },
+          { label: 'Kulfi UI', href: 'https://mehulkumars.github.io/kulfi-ui/', external: true },
         ]}
         note="A sample product. Nothing here is for sale, and Skerry, its people and its ferries are made up."
       />

@@ -12,5 +12,5 @@
     "Name only people who really stand behind it"
   ],
   "keywords": ["diploma", "print", "award", "course", "completion", "learning"],
-  "looks": { "*": "folio" }
+  "looks": { "*": "fig" }
 }

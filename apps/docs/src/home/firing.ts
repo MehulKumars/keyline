@@ -4,7 +4,7 @@ export const PLACES = 8
 export const PROGRAMS = {
   bisque: { title: 'Bisque', top: 1000, heat: 9, about: 'The first firing. Clay becomes pottery.' },
   glaze: { title: 'Glaze', top: 1222, heat: 7.5, about: 'Cone 6. Melts the glaze to glass.' },
-  lustre: { title: 'Lustre', top: 760, heat: 4.5, about: 'A third firing, for gold and enamel.' },
+  lustre: { title: 'Lustre', top: 760, heat: 4.5, about: 'A third firing, for gold and mango.' },
 }
 export type ProgramId = keyof typeof PROGRAMS
 

@@ -19,6 +19,6 @@
   ],
   "keywords": ["mobile", "product", "booking", "listing", "sticky bar", "item page"],
   "looks": {
-    "*": "primer"
+    "*": "pista"
   }
 }

@@ -14,10 +14,10 @@ import { useTheme } from '@/hooks/use-theme'
 const BLIND = `
 :root[data-blind]::view-transition-old(root),
 :root[data-blind]::view-transition-new(root) { animation: none; mix-blend-mode: normal }
-:root[data-blind=down]::view-transition-new(root) { animation: keyline-blind-down .42s var(--ease-drawer) }
-:root[data-blind=up]::view-transition-old(root) { z-index: 1; animation: keyline-blind-up .42s var(--ease-drawer) both }
-@keyframes keyline-blind-down { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
-@keyframes keyline-blind-up { from { clip-path: inset(0) } to { clip-path: inset(0 0 100% 0) } }`
+:root[data-blind=down]::view-transition-new(root) { animation: kulfi-blind-down .42s var(--ease-drawer) }
+:root[data-blind=up]::view-transition-old(root) { z-index: 1; animation: kulfi-blind-up .42s var(--ease-drawer) both }
+@keyframes kulfi-blind-down { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+@keyframes kulfi-blind-up { from { clip-path: inset(0) } to { clip-path: inset(0 0 100% 0) } }`
 
 let latest: ViewTransition | null = null
 
@@ -40,7 +40,7 @@ export function ThemeToggle(props: Omit<ComponentProps<typeof Button>, 'children
   const { dark, setMode } = useTheme()
   return (
     <>
-      <style href="keyline-blind" precedence="default">
+      <style href="kulfi-blind" precedence="default">
         {BLIND}
       </style>
       <Button

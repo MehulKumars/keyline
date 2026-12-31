@@ -1,8 +1,8 @@
 [
   {
-    "name": "theme-primer",
+    "name": "theme-pista",
     "type": "registry:theme",
-    "title": "Primer theme",
+    "title": "Pista theme",
     "description": "White surfaces, ink buttons and a deep evergreen that only marks what is active. The safe start: product sites, web apps, developer tools and their docs, anything without a brand yet.",
     "categories": [
       "themes"
@@ -99,8 +99,8 @@
         "radius-xl": "0.8125rem",
         "radius-2xl": "1.125rem",
         "spacing": "0.25rem",
-        "font-sans": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
-        "font-display": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-sans": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-display": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
         "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
         "font-weight-display": "620",
         "text-xs": "0.75rem",
@@ -150,8 +150,8 @@
         "control-sm": "1.9375rem",
         "control-md": "2.25rem",
         "control-lg": "2.75rem",
-        "font-sans": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
-        "font-display": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-sans": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-display": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
         "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
         "font-weight-display": "620",
         "text-xs": "0.75rem",
@@ -352,7 +352,7 @@
       "@import \"@fontsource-variable/spline-sans-mono\"": {},
       "@import \"@fontsource-variable/schibsted-grotesk/wght-italic.css\"": {},
       "@font-face": {
-        "font-family": "\"Keyline Points\"",
+        "font-family": "\"Kulfi UI Points\"",
         "font-weight": "400 900",
         "font-display": "block",
         "src": "url(data:font/woff2;base64,d09GMgABAAAAAAPkABMAAAAAB8wAAAN4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKj9IVkFSNz9NVkFSPgZgP1NUQVSBDicmAEQvVBEICoEkgTIwgUABNgIkAxQLDAAEIAWDcgcgG4QGyC4GnLKJB+cS0WWvxNmOhuBU/tU+ukM8/P9aet+fmc1suuVtSgjHVzF6UkCujSofXyNCqmUVqANylQTrQ/u5d3+4pfExnZgi7jdMklsiEalWSWKN0Ek0MQTZ7XTVF/HBCuTAUvnv/FXB6P//vdP37P/GBKyLjXW8lObkgLNvtW2BBdzGaOHYAxNJNDLJ3CUfLzV5LIlL69SSPK0t0GwMLrLF6i6FnxwaAEswTTqmvJAzTbQfcQRWWYA64B1qAi2IYAM9FAjs6Mp2EFBKxhw6PACg2YwAYpefxH/wgkt5/ii2FBSL80fcB/Aw7QEAAgA27VKgyxyqfPn3TvVxkoOAfEVxigk4Qigl1PliCuZsRycl4ORt6iW+wgDjZJIyyleNgyRFK6kNAZHiKwIiSzsAAZHbUGQTgFvJrqpmQoqSTwsQmrp0gdqr6vXIkxav1GNJr4tFwnw99EBChjqOQJ2XBaBUSpgjl+prSLl0o6/R3XgmAAQGYYQ6H+W7vi2q4SqqEAGun4ivREbaAUROaiMKsgkQFf6SIRoMBAVoRsJEsBCMAXWA1MqEtWEHV/rIwuvA1V5c7KkqVz2/DjJ31mPxUm6svqJCX3eNs3WqMt9xSaGYN6ItL9EbKsq1yfYkfrGtvvOmxw1mGoImQbbCwGY0HQFwozEu8kL0PHpighCYwBtMAoykZlFQmA+UxkG1jEhFOv/98uF3/cLaKFFfSX5nmbChTZubKfMvuspaMGB+/t8SLhzeX1/AP16jCUta47BZmRGt0/yxVmYS5XCDg1ecNONYZwh6mPfXxn7+ueKAqyGX7ZiLxQ64n195yTFEXkWMvP/59kZfoepvZVaCN7fC3QDvpp/3/kv/R8e9VacAFQkEf+Ed2QbxU88gSOMiR1pnMcXrUZTyBgSFI3zt5ScAQEWg5rZM5FU8p0OY5E6YDPBFJKj5nRgrlJhRgcygiIBcGZOgMCQyoaI51kCTWmzD5fO3w2TAoAnDunToRLGE+IREWKU6tWGVaNGpS7MRVJtWOWyGDWTqiB6swoS7uS1ocwMPqtOAYSNY6c7NqEEjlHh4OnSZ3/ZolqvFgD48I2csGH9avSNdxn2a2O7F2nTw6NVkWIW2dx157HRdPPqUaNOni9GAXq0abTGOGtYEDqPLj2rRw4Fq0qtLi2ID+jTpxwEae0gAAAAA) format(\"woff2\")",
@@ -503,9 +503,9 @@
     "docs": "Fonts are imported from @fontsource-variable/schibsted-grotesk, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-chalkline",
+    "name": "theme-blueberry",
     "type": "registry:theme",
-    "title": "Chalkline theme",
+    "title": "Blueberry theme",
     "description": "Compact and blue, with tight corners and visible lines. Dense tools people keep open all day: dashboards, admin panels, monitors, editors.",
     "categories": [
       "themes"
@@ -999,9 +999,9 @@
     "docs": "Fonts are imported from @fontsource-variable/hanken-grotesk, @fontsource-variable/martian-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-folio",
+    "name": "theme-fig",
     "type": "registry:theme",
-    "title": "Folio theme",
+    "title": "Fig theme",
     "description": "Bright paper, book type and an oxblood accent. Generous lines, few boxes. Reading from start to end: courses, handbooks, blogs, case studies, long explanations.",
     "categories": [
       "themes"
@@ -1099,7 +1099,7 @@
         "radius-xl": "0.4063rem",
         "radius-2xl": "0.5625rem",
         "spacing": "0.2656rem",
-        "font-sans": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-sans": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
         "font-display": "\"Literata Variable\", ui-serif, Georgia, serif",
         "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
         "font-weight-display": "480",
@@ -1150,7 +1150,7 @@
         "control-sm": "2.0625rem",
         "control-md": "2.375rem",
         "control-lg": "2.875rem",
-        "font-sans": "\"Keyline Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-sans": "\"Kulfi UI Points\", \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif",
         "font-display": "\"Literata Variable\", ui-serif, Georgia, serif",
         "font-mono": "\"Spline Sans Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
         "font-weight-display": "480",
@@ -1354,7 +1354,7 @@
       "@import \"@fontsource-variable/schibsted-grotesk/wght-italic.css\"": {},
       "@import \"@fontsource-variable/literata/wght-italic.css\"": {},
       "@font-face": {
-        "font-family": "\"Keyline Points\"",
+        "font-family": "\"Kulfi UI Points\"",
         "font-weight": "400 900",
         "font-display": "block",
         "src": "url(data:font/woff2;base64,d09GMgABAAAAAAPkABMAAAAAB8wAAAN4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKj9IVkFSNz9NVkFSPgZgP1NUQVSBDicmAEQvVBEICoEkgTIwgUABNgIkAxQLDAAEIAWDcgcgG4QGyC4GnLKJB+cS0WWvxNmOhuBU/tU+ukM8/P9aet+fmc1suuVtSgjHVzF6UkCujSofXyNCqmUVqANylQTrQ/u5d3+4pfExnZgi7jdMklsiEalWSWKN0Ek0MQTZ7XTVF/HBCuTAUvnv/FXB6P//vdP37P/GBKyLjXW8lObkgLNvtW2BBdzGaOHYAxNJNDLJ3CUfLzV5LIlL69SSPK0t0GwMLrLF6i6FnxwaAEswTTqmvJAzTbQfcQRWWYA64B1qAi2IYAM9FAjs6Mp2EFBKxhw6PACg2YwAYpefxH/wgkt5/ii2FBSL80fcB/Aw7QEAAgA27VKgyxyqfPn3TvVxkoOAfEVxigk4Qigl1PliCuZsRycl4ORt6iW+wgDjZJIyyleNgyRFK6kNAZHiKwIiSzsAAZHbUGQTgFvJrqpmQoqSTwsQmrp0gdqr6vXIkxav1GNJr4tFwnw99EBChjqOQJ2XBaBUSpgjl+prSLl0o6/R3XgmAAQGYYQ6H+W7vi2q4SqqEAGun4ivREbaAUROaiMKsgkQFf6SIRoMBAVoRsJEsBCMAXWA1MqEtWEHV/rIwuvA1V5c7KkqVz2/DjJ31mPxUm6svqJCX3eNs3WqMt9xSaGYN6ItL9EbKsq1yfYkfrGtvvOmxw1mGoImQbbCwGY0HQFwozEu8kL0PHpighCYwBtMAoykZlFQmA+UxkG1jEhFOv/98uF3/cLaKFFfSX5nmbChTZubKfMvuspaMGB+/t8SLhzeX1/AP16jCUta47BZmRGt0/yxVmYS5XCDg1ecNONYZwh6mPfXxn7+ueKAqyGX7ZiLxQ64n195yTFEXkWMvP/59kZfoepvZVaCN7fC3QDvpp/3/kv/R8e9VacAFQkEf+Ed2QbxU88gSOMiR1pnMcXrUZTyBgSFI3zt5ScAQEWg5rZM5FU8p0OY5E6YDPBFJKj5nRgrlJhRgcygiIBcGZOgMCQyoaI51kCTWmzD5fO3w2TAoAnDunToRLGE+IREWKU6tWGVaNGpS7MRVJtWOWyGDWTqiB6swoS7uS1ocwMPqtOAYSNY6c7NqEEjlHh4OnSZ3/ZolqvFgD48I2csGH9avSNdxn2a2O7F2nTw6NVkWIW2dx157HRdPPqUaNOni9GAXq0abTGOGtYEDqPLj2rRw4Fq0qtLi2ID+jTpxwEae0gAAAAA) format(\"woff2\")",
@@ -1505,9 +1505,9 @@
     "docs": "Fonts are imported from @fontsource-variable/schibsted-grotesk, @fontsource-variable/literata, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-enamel",
+    "name": "theme-mango",
     "type": "registry:theme",
-    "title": "Enamel theme",
+    "title": "Mango theme",
     "description": "Pure white and black with a street-sign yellow and heavy, wide headlines. Launch pages, open source projects, events, anything that has to be noticed.",
     "categories": [
       "themes"
@@ -2003,9 +2003,9 @@
     "docs": "Fonts are imported from @fontsource-variable/hanken-grotesk, @fontsource-variable/bricolage-grotesque, @fontsource-variable/martian-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-lino",
+    "name": "theme-rose",
     "type": "registry:theme",
-    "title": "Lino theme",
+    "title": "Rose theme",
     "description": "Soft, round and berry coloured, with panels that float. Phone apps and friendly consumer products.",
     "categories": [
       "themes"
@@ -2498,9 +2498,9 @@
     "docs": "Fonts are imported from @fontsource-variable/onest, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-nightshift",
+    "name": "theme-jamun",
     "type": "registry:theme",
-    "title": "Nightshift theme",
+    "title": "Jamun theme",
     "description": "Cold slate in the dark with one pale ice light. Tall, narrow headlines. Games, films, music and media sites where pictures and video do the talking.",
     "categories": [
       "themes"
@@ -2996,9 +2996,9 @@
     "docs": "Fonts are imported from @fontsource-variable/hanken-grotesk, @fontsource-variable/big-shoulders, @fontsource-variable/martian-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-assay",
+    "name": "theme-paan",
     "type": "registry:theme",
-    "title": "Assay theme",
+    "title": "Paan theme",
     "description": "Deep petrol, wide banknote headlines and figures that cannot be misread. Serious products about money, health or law: banking, invoices, test results, insurance, anything where a wrong digit hurts.",
     "categories": [
       "themes"
@@ -3495,9 +3495,9 @@
     "docs": "Fonts are imported from @fontsource-variable/atkinson-hyperlegible-next, @fontsource-variable/besley, @fontsource-variable/atkinson-hyperlegible-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-awning",
+    "name": "theme-kesar",
     "type": "registry:theme",
-    "title": "Awning theme",
+    "title": "Kesar theme",
     "description": "A sun-bleached orange with dark lettering on it, sturdy as a painted shop sign, on clean white. Warm local places: bakeries, cafes, barbers, garden centres, markets, booking a table, small online shops.",
     "categories": [
       "themes"
@@ -3993,9 +3993,9 @@
     "docs": "Fonts are imported from @fontsource-variable/cabin, @fontsource-variable/signika, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-decal",
+    "name": "theme-bubblegum",
     "type": "registry:theme",
-    "title": "Decal theme",
+    "title": "Bubblegum theme",
     "description": "Swimming pool blue and fat knife-cut letters, on panels that sit up like stickers. Bright tools for young makers: learning to code, drawing, animation, music making, classrooms and clubs.",
     "categories": [
       "themes"
@@ -4492,9 +4492,9 @@
     "docs": "Fonts are imported from @fontsource-variable/nunito, @fontsource-variable/sour-gummy, @fontsource-variable/spline-sans-mono. Put class=\"dark\" on <html> for dark mode."
   },
   {
-    "name": "theme-plumb",
+    "name": "theme-malai",
     "type": "registry:theme",
-    "title": "Plumb theme",
+    "title": "Malai theme",
     "description": "Black, white and true grey with square corners, light headlines and a small touch of brass. Quiet studio sites: architects, furniture makers, photographers, galleries, a portfolio where the work speaks first.",
     "categories": [
       "themes"

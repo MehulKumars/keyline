@@ -17,6 +17,6 @@
   ],
   "keywords": ["about", "company", "story", "team", "mission", "values"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

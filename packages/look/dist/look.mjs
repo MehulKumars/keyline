@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Keyline page tool. Built from packages/look, so change it there. MIT, Mehul Kumar.
+// Kulfi UI page tool. Built from packages/look, so change it there. MIT, Mehul Kumar.
 
 // packages/look/src/index.ts
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -1071,13 +1071,7 @@ async function press(page, name) {
   return false;
 }
 async function look(browser2, address, options = {}) {
-  const {
-    widths: widths2 = [390, 820, 1440],
-    out: out2 = ".keyline/look",
-    expect: expect2 = [],
-    wait: wait2 = 300,
-    format = "png"
-  } = options;
+  const { widths: widths2 = [390, 820, 1440], out: out2 = ".kulfi/look", expect: expect2 = [], wait: wait2 = 300, format = "png" } = options;
   const { protocol, pathname, search, hash } = new URL(address);
   const spot = protocol === "file:" ? pathname.split("/").at(-1) : pathname + search + hash;
   const name = spot.replace(/\W+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "home";
@@ -1201,7 +1195,7 @@ var HELP = `Opens a page at phone, tablet and desktop width, in light and dark, 
   --press "a, b"      press these first, to look at a menu, a dialog or another tab
   --widths 390,1440   other widths. 700 and less is a phone. Default 390, 820, 1440
   --wait 1000         milliseconds to wait after loading, for a page that fetches late
-  --out folder        where the pictures go. Default .keyline/look
+  --out folder        where the pictures go. Default .kulfi/look
   --no-pictures       only measure
   --json              the same as data
   --rules             list what is measured

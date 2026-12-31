@@ -103,9 +103,9 @@ export function load(root: string): Kit {
             .join(', ')}`,
       )
       .join('\n'),
-    parts: `# Keyline parts
+    parts: `# Kulfi UI parts
 
-Written by the Keyline setup. Add one with \`npx shadcn@latest add MehulKumars/keyline/<name>\`.
+Written by the Kulfi UI setup. Add one with \`npx shadcn@latest add MehulKumars/kulfi-ui/<name>\`.
 Props leave out \`className\`, \`children\` and what the element or Base UI part takes.
 
 ${groups
@@ -121,7 +121,7 @@ ${groups
             `- Not when: ${p.avoidWhen.join('; ')}`,
             p.rules?.length ? `- Rules: ${p.rules.join('; ')}` : '',
             p.props ? `- Props: ${p.props.replaceAll('\n', '\n  ')}` : '',
-            p.demo ? `- Example: https://raw.githubusercontent.com/MehulKumars/keyline/main/${p.demo}` : '',
+            p.demo ? `- Example: https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/${p.demo}` : '',
           ]
             .filter(Boolean)
             .join('\n'),
@@ -130,7 +130,7 @@ ${groups
   )
   .join('\n\n')}
 `,
-    pages: read('skills/keyline/references/pages.md'),
+    pages: read('skills/kulfi-ui/references/pages.md'),
     design: read('DESIGN.md')
       .replace(/^---\n[\s\S]*?\n---\n+/, '')
       .replace(/^# .*\n+/, '')

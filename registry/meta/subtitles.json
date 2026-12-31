@@ -15,5 +15,5 @@
     "Give a side only when the source is off the screen"
   ],
   "keywords": ["captions", "accessibility", "closed captions", "deaf", "speech"],
-  "looks": { "*": "nightshift dark" }
+  "looks": { "*": "jamun dark" }
 }

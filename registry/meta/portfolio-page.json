@@ -16,12 +16,12 @@
   "rules": [
     "Replace the object at the top, developer for PortfolioPage or maker for GamePortfolioPage, and keep the layout. In maker, scene takes any element, such as a Loop video",
     "Three to six projects. Leave weak ones out",
-    "PortfolioPage is drawn for Primer, GamePortfolioPage for Nightshift in dark mode"
+    "PortfolioPage is drawn for Pista, GamePortfolioPage for Jamun in dark mode"
   ],
   "keywords": ["portfolio", "personal site", "about", "freelance", "developer", "game developer"],
   "files": ["components/pages/project-pictures.tsx", "components/pages/game-scenes.tsx"],
   "looks": {
-    "Developer": "primer",
-    "GameDeveloper": "nightshift dark"
+    "Developer": "pista",
+    "GameDeveloper": "jamun dark"
   }
 }

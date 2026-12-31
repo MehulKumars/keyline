@@ -11,7 +11,7 @@ For an app that runs in the browser of a phone and may be put on the home screen
 
 ## Theme
 
-Lino. It is soft, round and made for phone apps at home. Take Primer when it is a tool for work, and Decal when children draw, play or learn with it.
+Rose. It is soft, round and made for phone apps at home. Take Pista when it is a tool for work, and Bubblegum when children draw, play or learn with it.
 
 ## Parts, screen by screen
 
@@ -59,8 +59,8 @@ Whole screens to take: `phone-detail`, `phone-search`, `phone-profile`, `phone-c
 ## Prompt
 
 ```text
-Build my phone web app with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/phone-app.md there. Theme: Lino.
+Build my phone web app with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/phone-app.md there. Theme: Rose.
 
 The app: [what people do with it, and where they are at that moment]
 What they do most: [...]

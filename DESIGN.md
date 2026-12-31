@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: Keyline
+name: Kulfi UI
 description: Quiet parts, exact lines. A calm, precise interface kit where one thing per screen is allowed to be loud.
 colors:
   background: "var(--background)"
@@ -19,7 +19,7 @@ spacing:
   unit: "var(--spacing)"
 ---
 
-# Keyline design rules
+# Kulfi UI design rules
 
 These rules are for people and for AI agents. They are written to be checked, not admired. `pnpm check-design` finds the ones a machine can find.
 

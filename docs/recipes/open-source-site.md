@@ -11,7 +11,7 @@ For a library, a command line tool or any repository that needs a front page.
 
 ## Theme
 
-Enamel, because a free tool has a few seconds to be noticed and `open-source-page` is drawn for it. Take Primer for calm work, and Assay when the project is about money or health.
+Mango, because a free tool has a few seconds to be noticed and `open-source-page` is drawn for it. Take Pista for calm work, and Paan when the project is about money or health.
 
 ## Parts, in page order
 
@@ -53,8 +53,8 @@ Nothing there yet? The starter [`open-source`](../starters.md) has the front pag
 ## Prompt
 
 ```text
-Build the site for my open source project with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/open-source-site.md there. Theme: Enamel.
+Build the site for my open source project with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/open-source-site.md there. Theme: Mango.
 
 Project: [link to the repository]
 Read the README and the code before you write a word. Take every fact from them.

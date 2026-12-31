@@ -68,7 +68,7 @@ describe('the prompt for an AI agent', () => {
     for (const part of catalog.parts as unknown as Part[]) {
       const text = promptFor(part)
       expect(text).toContain(part.title)
-      expect(text).toContain(`npx shadcn@latest add MehulKumars/keyline/${part.name}`)
+      expect(text).toContain(`npx shadcn@latest add MehulKumars/kulfi-ui/${part.name}`)
       expect(text).not.toMatch(/undefined|\.\./)
     }
   })
@@ -96,7 +96,7 @@ describe('the front page', () => {
     // Shown at work, and once more in the list of all names.
     for (const link of here.getAllByRole('link', { name: 'Calendar' }))
       expect(link.getAttribute('href')).toBe('/parts/calendar')
-    // Before anything else: what Keyline is comes first, not how to install it.
+    // Before anything else: what Kulfi UI is comes first, not how to install it.
     const use = document.querySelector('#project')
     expect(use && components.compareDocumentPosition(use) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })

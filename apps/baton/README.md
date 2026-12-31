@@ -1,8 +1,8 @@
 # Baton
 
-An issue tracker, and the website that goes with it. It is made only from Keyline parts, to show that they carry a whole product. The company in it is made up.
+An issue tracker, and the website that goes with it. It is made only from Kulfi UI parts, to show that they carry a whole product. The company in it is made up.
 
-**[Open the app](https://mehulkumars.github.io/keyline/baton/app/)** or [see the website](https://mehulkumars.github.io/keyline/baton/).
+**[Open the app](https://mehulkumars.github.io/kulfi-ui/baton/app/)** or [see the website](https://mehulkumars.github.io/kulfi-ui/baton/).
 
 ## The idea
 

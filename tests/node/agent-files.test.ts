@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 const root = join(import.meta.dirname, '../..')
 const read = (p: string) => readFileSync(join(root, p), 'utf8')
-const skill = 'skills/keyline'
+const skill = 'skills/kulfi-ui'
 const index = /<!-- parts:start -->([\s\S]*)<!-- parts:end -->/
 const names = (JSON.parse(read('catalog.json')).parts as { name: string }[]).map((p) => p.name)
 
@@ -29,7 +29,7 @@ describe('skill', () => {
   const text = read(`${skill}/SKILL.md`)
   const [, front = '', body = ''] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text) ?? []
   it('has the front matter the format asks for', () => {
-    expect(/^name: (.*)$/m.exec(front)?.[1]).toBe('keyline')
+    expect(/^name: (.*)$/m.exec(front)?.[1]).toBe('kulfi')
     const about = /^description: (.*)$/m.exec(front)?.[1] ?? ''
     expect(about.length).toBeGreaterThan(100)
     expect(about.length).toBeLessThanOrEqual(1024)
@@ -52,11 +52,11 @@ describe('skill', () => {
 describe('plugin', () => {
   const plugin = JSON.parse(read('.claude-plugin/plugin.json'))
   const market = JSON.parse(read('.claude-plugin/marketplace.json'))
-  it('installs as keyline@keyline and starts a server that is in the repository', () => {
-    expect(plugin.name).toBe('keyline')
-    expect(market.name).toBe('keyline')
-    expect(market.plugins).toMatchObject([{ name: 'keyline', source: './' }])
-    const [arg] = plugin.mcpServers.keyline.args as string[]
+  it('installs as kulfi@kulfi and starts a server that is in the repository', () => {
+    expect(plugin.name).toBe('kulfi')
+    expect(market.name).toBe('kulfi')
+    expect(market.plugins).toMatchObject([{ name: 'kulfi', source: './' }])
+    const [arg] = plugin.mcpServers.kulfi.args as string[]
     expect(existsSync(join(root, arg?.split('}/')[1] ?? ''))).toBe(true)
   })
 })

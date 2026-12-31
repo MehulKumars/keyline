@@ -12,6 +12,6 @@
   ],
   "keywords": ["settings", "table view", "cells", "preferences", "ios"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

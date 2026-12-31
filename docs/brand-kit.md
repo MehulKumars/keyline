@@ -9,7 +9,7 @@ It runs on Node 22.18 or newer and needs no network. Text is turned into outline
 From the project's folder, with this repository cloned next to it and `pnpm install` done there once:
 
 ```sh
-node ../keyline/packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme chalkline --url https://earshot.app --out public
+node ../kulfi-ui/packages/brand/bin/brand.ts --mark logo.svg --name "Earshot" --theme blueberry --url https://earshot.app --out public
 ```
 
 Then paste `public/head.html` into the `<head>` of the page and delete it from `public`. With `--head head.html` it is written somewhere else from the start.
@@ -22,7 +22,7 @@ To run it again later without typing it all, keep a `brand.json` in the project.
 {
   "name": "Earshot",
   "mark": "logo.svg",
-  "theme": "chalkline",
+  "theme": "blueberry",
   "out": "public",
   "url": "https://earshot.app",
   "description": "Records calls and turns them into notes you can search.",
@@ -54,7 +54,7 @@ To run it again later without typing it all, keep a `brand.json` in the project.
 | `--og quote` | Someone said something good. Real words from real people only | `--title "The words" --by "Name, role"` |
 
 ```sh
-node ../keyline/packages/brand/bin/brand.ts --og quote --title "The transcript is there when I need it" --by "Asha Verma, history teacher"
+node ../kulfi-ui/packages/brand/bin/brand.ts --og quote --title "The transcript is there when I need it" --by "Asha Verma, history teacher"
 ```
 
 Text takes the largest size that fits. If it is cut, the tool says so.
@@ -73,7 +73,7 @@ Leave `--mark` out and it draws a monogram from the name. It is a stand-in, not 
 | `rise` | Letter standing in the ground | |
 
 ```sh
-node ../keyline/packages/brand/bin/brand.ts --name "Platform Zero" --theme nightshift --style pair --out monogram
+node ../kulfi-ui/packages/brand/bin/brand.ts --name "Platform Zero" --theme jamun --style pair --out monogram
 ```
 
 ## Your mark

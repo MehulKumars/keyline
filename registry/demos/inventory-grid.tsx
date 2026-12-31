@@ -131,7 +131,7 @@ export function TheShed() {
     null,
   ])
   return (
-    <div data-theme="enamel" className="light bg-background px-5 py-10 font-sans text-foreground">
+    <div data-theme="mango" className="light bg-background px-5 py-10 font-sans text-foreground">
       <div className="mx-auto max-w-sm">
         <h2 className="type-display mb-5 text-3xl">The shed</h2>
         <InventoryGrid

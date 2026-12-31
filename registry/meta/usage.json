@@ -16,6 +16,6 @@
   ],
   "keywords": ["quota", "limits", "metering", "plan", "consumption", "allowance"],
   "looks": {
-    "*": "chalkline"
+    "*": "blueberry"
   }
 }

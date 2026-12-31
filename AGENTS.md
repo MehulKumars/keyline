@@ -1,6 +1,6 @@
-# Keyline
+# Kulfi UI
 
-A design system and React parts library, made so that people and AI agents can build good interfaces quickly. This file is for agents that work in this repository. Projects that use Keyline get their own short section, written by `packages/setup`.
+A design system and React parts library, made so that people and AI agents can build good interfaces quickly. This file is for agents that work in this repository. Projects that use Kulfi UI get their own short section, written by `packages/setup`.
 
 ## Before you build interface
 
@@ -23,7 +23,7 @@ The first screen of a website shows the thing itself. Software people can try: `
 | `packages/check` | The design checker, also as one file: `packages/check/dist/check.mjs` |
 | `packages/look` | The page tool: opens a running page, measures it, takes pictures. As one file: `packages/look/dist/look.mjs` |
 | `packages/mcp` | The MCP server, also as one file: `packages/mcp/dist/server.mjs` |
-| `skills/keyline`, `.claude-plugin` | The skill and the plugin that carry all this into other projects |
+| `skills/kulfi-ui`, `.claude-plugin` | The skill and the plugin that carry all this into other projects |
 | `apps/docs` | The website. `/bench/<name>` shows one part on an empty page |
 | `apps/baton` | A whole product made from the parts: an issue tracker and its website, with a theme of its own. Look here for how parts work together in a real app |
 

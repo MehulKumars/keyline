@@ -15,6 +15,6 @@
   "rules": ["One lesson, one goal. Say it in the goal line", "Put an Exercise in aside, not a second text"],
   "keywords": ["course", "learning", "tutorial", "education", "progress", "curriculum"],
   "looks": {
-    "*": "folio"
+    "*": "fig"
   }
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mend Night: repair evenings in the old print hall</title>
-<meta name="description" content="A page made with Keyline's ready classes: plain HTML, no React, no Tailwind, no build step.">
+<meta name="description" content="A page made with Kulfi UI's ready classes: plain HTML, no React, no Tailwind, no build step.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
   // Before the first paint, so nothing flashes.
-  try { var saved = JSON.parse(localStorage.getItem('keyline-theme') || '{}').mode } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem('kulfi-theme') || '{}').mode } catch (e) {}
   document.documentElement.classList.toggle('dark', saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
 </script>
 <link rel="stylesheet" href="plain/fonts.css">
@@ -117,7 +117,7 @@
   <section class="split">
     <h2 class="k-display-3">How this page is made</h2>
     <div class="k-prose">
-      <p>Three stylesheets and no build step. <a href="https://github.com/MehulKumars/keyline/blob/main/docs/without-react.md">The guide</a> lists every class.</p>
+      <p>Three stylesheets and no build step. <a href="https://github.com/MehulKumars/kulfi-ui/blob/main/docs/without-react.md">The guide</a> lists every class.</p>
       <pre><code>&lt;button class="k-button" data-variant="secondary"&gt;
   Save draft
 &lt;/button&gt;</code></pre>
@@ -128,8 +128,8 @@
 
 <footer class="k-footer">
   <div class="k-container">
-    <p>An invented repair evening, to show Keyline without a framework.</p>
-    <nav aria-label="Footer"><a href="https://github.com/MehulKumars/keyline">Keyline on GitHub</a></nav>
+    <p>An invented repair evening, to show Kulfi UI without a framework.</p>
+    <nav aria-label="Footer"><a href="https://github.com/MehulKumars/kulfi-ui">Kulfi UI on GitHub</a></nav>
   </div>
 </footer>
 
@@ -152,7 +152,7 @@
   const label = () => { mode.textContent = root.classList.contains('dark') ? 'Light' : 'Dark' }
   mode.onclick = () => {
     const dark = root.classList.toggle('dark')
-    try { localStorage.setItem('keyline-theme', JSON.stringify({ mode: dark ? 'dark' : 'light' })) } catch {}
+    try { localStorage.setItem('kulfi-theme', JSON.stringify({ mode: dark ? 'dark' : 'light' })) } catch {}
     label()
   }
   label()

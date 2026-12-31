@@ -9,7 +9,7 @@ import { findPlaywright, look, openBrowser, report as reportLook } from '../../l
 import type { Data, Part, Project, Recipe } from './data.ts'
 import { findParts, rankRecipes, rankThemes, words } from './find.ts'
 
-const SOURCE = 'MehulKumars/keyline'
+const SOURCE = 'MehulKumars/kulfi-ui'
 /** The most a plan may say, in characters. About 1,500 tokens. */
 const PLAN = 6000
 const KINDS = ['ui', 'motion', 'background', 'illustration', 'block', 'page', 'hook', 'lib'] as const
@@ -24,9 +24,9 @@ const line = (p: Part) => `- ${p.name} (${p.kind}): ${p.summary}`
 export function createServer(data: Data): McpServer {
   const byName = new Map(data.parts.map((p) => [p.name, p]))
   const server = new McpServer(
-    { name: 'keyline', version: '0.1.0' },
+    { name: 'kulfi', version: '0.1.0' },
     {
-      instructions: `Keyline is a design system and React parts library (${data.parts.length} parts, ${data.themes.length} themes). When building interface: plan_page for a new project or page, find_parts before writing any component, get_part for how to use it, check_code when done, and fix what it reports. If nothing fits, build from Keyline's tokens and say so.`,
+      instructions: `Kulfi UI is a design system and React parts library (${data.parts.length} parts, ${data.themes.length} themes). When building interface: plan_page for a new project or page, find_parts before writing any component, get_part for how to use it, check_code when done, and fix what it reports. If nothing fits, build from Kulfi UI's tokens and say so.`,
     },
   )
   const annotations = { readOnlyHint: true, openWorldHint: false }
@@ -36,7 +36,7 @@ export function createServer(data: Data): McpServer {
     {
       title: 'Find parts',
       description:
-        'Search Keyline for a component, page section, animation or background by what it should do, in plain words ("pick one of a few options", "confirm before deleting"). Use before writing any interface element. Says so when nothing fits.',
+        'Search Kulfi UI for a component, page section, animation or background by what it should do, in plain words ("pick one of a few options", "confirm before deleting"). Use before writing any interface element. Says so when nothing fits.',
       inputSchema: {
         query: z.string().min(1).describe('What the thing should do, or its name'),
         kind: z.enum(KINDS).optional().describe('Only this kind. block = page section, page = whole screen'),
@@ -50,7 +50,7 @@ export function createServer(data: Data): McpServer {
         const near = matches.slice(0, 3)
         return say(
           [
-            `Nothing in Keyline fits "${query}"${kind ? ` among kind ${kind}` : ''}.`,
+            `Nothing in Kulfi UI fits "${query}"${kind ? ` among kind ${kind}` : ''}.`,
             near.length
               ? `The nearest, which are probably not it:\n${near.map((m) => line(m.part)).join('\n')}`
               : '',
@@ -141,7 +141,7 @@ export function createServer(data: Data): McpServer {
           `Examples:\n${fence(code)}`,
           parts.length ? `The examples also use: ${parts.join(', ')}. Add them too, or leave them out.` : '',
           samples.length
-            ? `Sample drawings of Keyline, used in the examples: ${samples.join(', ')}. Put your own pictures there.`
+            ? `Sample drawings of Kulfi UI, used in the examples: ${samples.join(', ')}. Put your own pictures there.`
             : '',
         )
       }
@@ -158,7 +158,7 @@ export function createServer(data: Data): McpServer {
     {
       title: 'List themes',
       description:
-        'The Keyline themes, with what each is good for and not for. Choose from where the product is used, not from taste. One theme per product.',
+        'The Kulfi UI themes, with what each is good for and not for. Choose from where the product is used, not from taste. One theme per product.',
       inputSchema: {
         product: z
           .string()
@@ -295,7 +295,7 @@ export function createServer(data: Data): McpServer {
           also ? `## It is also: ${also.title}\n\n${orderOf(also)}` : '',
           `${start}Parts to consider, with get_part before you use one. Take what serves the order above, not all of them:\n${list(found)}`,
           missing.length
-            ? `Keyline has nothing for: ${missing.join(', ')}. Build those from tokens if needed.`
+            ? `Kulfi UI has nothing for: ${missing.join(', ')}. Build those from tokens if needed.`
             : '',
           `Themes to consider:\n${(own.length ? own : themes)
             .map((t) => `- ${t.id}: ${t.goodFor} Not for: ${t.notFor}`)
@@ -359,7 +359,7 @@ export function createServer(data: Data): McpServer {
     'get_rules',
     {
       title: 'Get the design rules',
-      description: `The Keyline design rules. Read all of them once before the first page, or one section: ${titles}.`,
+      description: `The Kulfi UI design rules. Read all of them once before the first page, or one section: ${titles}.`,
       inputSchema: { section: z.string().optional().describe('Part of a section title, such as "colors"') },
       annotations,
     },
@@ -434,7 +434,7 @@ export function createServer(data: Data): McpServer {
       try {
         const browser = await openBrowser(chromium)
         try {
-          const out = pictures === 'none' ? false : mkdtempSync(join(tmpdir(), 'keyline-look-'))
+          const out = pictures === 'none' ? false : mkdtempSync(join(tmpdir(), 'kulfi-look-'))
           const seen = await look(browser, url, { widths: [390, 1440], expect, press, out, format: 'jpeg' })
           const shown = seen.pictures.filter(
             (p) => pictures === 'all' || (/-(light|dark)(-1)?\.jpg$/.test(p) && !p.includes('-marked')),

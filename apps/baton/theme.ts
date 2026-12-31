@@ -1,7 +1,7 @@
 import type { ThemeSpec } from '../../packages/tokens/src/index.ts'
 
 /**
- * Baton's own look, made by the same engine as the ten themes that come with Keyline.
+ * Baton's own look, made by the same engine as the ten themes that come with Kulfi UI.
  * Everything is black, white and grey, because colour has one job here: it says who has the work.
  */
 export const spec: ThemeSpec = {

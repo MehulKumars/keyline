@@ -5,10 +5,10 @@ import { files, type Project, pagesIn, parse } from './detect.ts'
 import type { Kit } from './kit.ts'
 import { next } from './next.ts'
 
-const SOURCE = 'MehulKumars/keyline'
+const SOURCE = 'MehulKumars/kulfi-ui'
 /** Paths inside the project always have forward slashes, also on Windows, because they are compared. */
 const { dirname, relative } = posix
-const REGISTRY = 'https://mehulkumars.github.io/keyline/r/{name}.json'
+const REGISTRY = 'https://mehulkumars.github.io/kulfi-ui/r/{name}.json'
 
 /** Words people use for parts that have another name here. They save a search in every session. */
 const ALIASES = `- Website: navbar or burger menu \`site-header\`, FAQ \`questions\`, testimonial \`quote\`, CTA section \`closing-action\`, logo cloud or tech stack \`logo-row\`, three feature cards \`feature-pair\`, long feature list \`feature-index\`, email signup \`newsletter\`, lightbox \`gallery\`, news bar \`announcement-bar\`
@@ -48,11 +48,11 @@ export function between(
 }
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12)
-const STAMP = /^(?:\/\*|<!--) From Keyline \(([\da-f]{12})\)\. .*(?:\*\/|-->)\n/
+const STAMP = /^(?:\/\*|<!--) From Kulfi UI \(([\da-f]{12})\)\. .*(?:\*\/|-->)\n/
 /** In a file that has to begin with its own head, the note stands at the end. */
-const LAST = /\n<!-- From Keyline \(([\da-f]{12})\)\. .* -->\n$/
+const LAST = /\n<!-- From Kulfi UI \(([\da-f]{12})\)\. .* -->\n$/
 const stamp = (body: string, open = '/*', close = '*/') =>
-  `${open} From Keyline (${hash(body)}). Change it as you like: setup keeps a file that was changed. ${close}\n${body}`
+  `${open} From Kulfi UI (${hash(body)}). Change it as you like: setup keeps a file that was changed. ${close}\n${body}`
 const stampLast = (body: string) => `${body}\n${stamp(body, '<!--', '-->').split('\n')[0]}\n`
 /** Git on Windows changes the line endings. That is not an edit. */
 const unix = (text: string) => text.replaceAll('\r\n', '\n')
@@ -73,7 +73,7 @@ const from = (file: string, to: string) => {
 export function themeInUse(dir: string): string | undefined {
   const file = join(dir, 'AGENTS.md')
   return existsSync(file)
-    ? /<!-- keyline:start -->[\s\S]*?theme `([\w-]+)`/.exec(readFileSync(file, 'utf8'))?.[1]
+    ? /<!-- kulfi:start -->[\s\S]*?theme `([\w-]+)`/.exec(readFileSync(file, 'utf8'))?.[1]
     : undefined
 }
 
@@ -120,9 +120,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
 
   // 1. The style files.
   const tailwind = p.css !== null
-  const plainHome =
-    p.kind === 'next' ? `${p.src ? 'src/' : ''}app/keyline` : p.src ? 'src/keyline' : 'keyline'
-  const home = tailwind ? posix.join(dirname(p.css as string), 'keyline') : plainHome
+  const plainHome = p.kind === 'next' ? `${p.src ? 'src/' : ''}app/kulfi` : p.src ? 'src/kulfi' : 'kulfi'
+  const home = tailwind ? posix.join(dirname(p.css as string), 'kulfi') : plainHome
   // Without a package manager the font files come along, so the page needs no other server.
   const faces = theme.fontFaces
   const ownFonts =
@@ -177,23 +176,17 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     for (const file of p.kind === 'astro' ? shells : pagesIn(p.dir, p.kind)) {
       const text = read(file)
       // Already there, by hand or from an earlier run that the person then changed.
-      if (text.includes('keyline-theme') && !text.includes('<!-- keyline-theme:start -->')) continue
+      if (text.includes('kulfi-theme') && !text.includes('<!-- kulfi-theme:start -->')) continue
       const script = `<script${p.kind === 'astro' ? ' is:inline' : ''}>${kit.themeScript}</script>`
-      const next = between(
-        text,
-        '<!-- keyline-theme:start -->',
-        '<!-- keyline-theme:end -->',
-        script,
-        (b) => {
-          const head = Math.max(0, text.search(/<head\b/i))
-          const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<script\b|<\/head>)/i.exec(
-            text.slice(head),
-          )
-          const at = head + (spot?.index ?? 0)
-          return spot ? `${text.slice(0, at)}${b}\n${text.slice(at)}` : text
-        },
-      )
-      if (!next.includes('keyline-theme'))
+      const next = between(text, '<!-- kulfi-theme:start -->', '<!-- kulfi-theme:end -->', script, (b) => {
+        const head = Math.max(0, text.search(/<head\b/i))
+        const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<script\b|<\/head>)/i.exec(
+          text.slice(head),
+        )
+        const at = head + (spot?.index ?? 0)
+        return spot ? `${text.slice(0, at)}${b}\n${text.slice(at)}` : text
+      })
+      if (!next.includes('kulfi-theme'))
         todo.push(
           `Paste this at the top of <head>, so light or dark is right from the start:\n     ${script}`,
         )
@@ -208,17 +201,17 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
       .join('\n')
     const text = read(file)
     // Before the project's own styles, so those win.
-    const next = between(text, '<!-- keyline:start -->', '<!-- keyline:end -->', links, (block) => {
+    const next = between(text, '<!-- kulfi:start -->', '<!-- kulfi:end -->', links, (block) => {
       const spot = /[ \t]*(?:<link[^>]*rel=["']?stylesheet|<style\b|<\/head>)/i.exec(text)
       return spot ? `${text.slice(0, spot.index)}${block}\n${text.slice(spot.index)}` : text
     })
-    if (next.includes('<!-- keyline:start -->')) write(file, next)
+    if (next.includes('<!-- kulfi:start -->')) write(file, next)
     else notes.push(`${file} has no <head>, so it was left alone.`)
   }
   const importIn = (file: string) => {
     const lines = styles.map(([n]) => `import '${from(file, `${home}/${n}`)}'`).join('\n')
     const text = read(file)
-    const next = between(text, '// keyline:start', '// keyline:end', lines, (block) => {
+    const next = between(text, '// kulfi:start', '// kulfi:end', lines, (block) => {
       if (!file.endsWith('.astro')) {
         const directive =
           /^(?:\s|\/\/.*|\/\*(?:(?!\*\/)[\s\S])*\*\/)*['"]use \w+['"];?\r?\n/.exec(text)?.[0] ?? ''
@@ -237,8 +230,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     for (const file of pages) {
       const text = read(file)
       const next = text
-        .replace(/<!-- keyline:start -->[\s\S]*?<!-- keyline:end -->\r?\n?/, '')
-        .replace(/\/\/ keyline:start\r?\n[\s\S]*?\/\/ keyline:end\r?\n?/, '')
+        .replace(/<!-- kulfi:start -->[\s\S]*?<!-- kulfi:end -->\r?\n?/, '')
+        .replace(/\/\/ kulfi:start\r?\n[\s\S]*?\/\/ kulfi:end\r?\n?/, '')
       if (next !== text) write(file, next)
     }
     const old = ['theme.css', 'base.css', 'classes.css', 'fonts.css'].map((n) => `${plainHome}/${n}`)
@@ -259,7 +252,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
       )
     const lines = [
       ...theme.fontImports.map((f) => `@import "${f}";`),
-      ...styles.map(([n]) => `@import "./keyline/${n}";`),
+      ...styles.map(([n]) => `@import "./kulfi/${n}";`),
     ].join('\n')
     const text = read(css)
     if (/:root\s*\{[^}]*--(?:background|primary)\s*:/.test(text))
@@ -268,7 +261,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
       )
     write(
       css,
-      between(text, '/* keyline:start */', '/* keyline:end */', lines, (block) =>
+      between(text, '/* kulfi:start */', '/* kulfi:end */', lines, (block) =>
         // After the last one, as Tailwind may be brought in piece by piece.
         text.replace(
           /^[\s\S]*@import\s+(?:url\()?["']tailwindcss(?:\/[\w.-]+)?["'].*$/m,
@@ -295,8 +288,8 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
     const pkg = parse(text)
     pkg.scripts = {
       ...pkg.scripts,
-      'check-design': pkg.scripts?.['check-design'] ?? 'node .keyline/check.mjs',
-      look: pkg.scripts?.look ?? 'node .keyline/look.mjs',
+      'check-design': pkg.scripts?.['check-design'] ?? 'node .kulfi/check.mjs',
+      look: pkg.scripts?.look ?? 'node .kulfi/look.mjs',
     }
     if (tailwind) {
       const missing = Object.entries(theme.fonts).filter(
@@ -329,7 +322,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
         : `Fonts: ${p.install.replace('install', p.install.startsWith('npm') ? 'install' : 'add')} ${fontNames.join(' ')}, then import each one next to theme.css. Until then the system font shows.`,
     )
 
-  // 4. So that `shadcn add` knows this project and Keyline.
+  // 4. So that `shadcn add` knows this project and Kulfi UI.
   if (p.react && tailwind) {
     const old = has('components.json') ? JSON.parse(read('components.json')) : null
     const config = old ?? {
@@ -348,7 +341,7 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
         hooks: '@/hooks',
       },
     }
-    config.registries = { ...config.registries, '@keyline': REGISTRY }
+    config.registries = { ...config.registries, '@kulfi': REGISTRY }
     write('components.json', `${JSON.stringify(config, null, 2)}\n`)
     const knows = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json'].some((f) => /"@\/\*"/.test(read(f)))
     const inVite = () =>
@@ -391,26 +384,26 @@ export function plan(p: Project, kit: Kit, themeId: string, replace = false, fon
   if (p.kind === 'next') next(p, kit, home, { has, read, write, notes, todo })
 
   // 5. What an agent reads and runs.
-  write('.keyline/check.mjs', kit.check)
-  write('.keyline/look.mjs', kit.look)
-  const rules = '.keyline/DESIGN.md'
+  write('.kulfi/check.mjs', kit.check)
+  write('.kulfi/look.mjs', kit.look)
+  const rules = '.kulfi/DESIGN.md'
   if (has(rules) && !replace && !untouched(read(rules)))
     notes.push(`Kept ${rules}, because it was changed by hand. Use --replace to overwrite it.`)
   else write(rules, stampLast(`${theme.design}\n${kit.design.trimEnd()}\n`))
-  write('.keyline/pages.md', kit.pages)
+  write('.kulfi/pages.md', kit.pages)
   const parts = p.react && tailwind
-  if (parts) write('.keyline/parts.md', kit.parts)
-  const check = p.pkg ? p.run : 'node .keyline/check.mjs'
-  const section = `## Interface: Keyline
+  if (parts) write('.kulfi/parts.md', kit.parts)
+  const check = p.pkg ? p.run : 'node .kulfi/check.mjs'
+  const section = `## Interface: Kulfi UI
 
-This project uses the Keyline design system with the theme \`${theme.id}\`. Follow it for everything a person sees.
+This project uses the Kulfi UI design system with the theme \`${theme.id}\`. Follow it for everything a person sees.
 
 - Settle first, in five lines: who is looking, what they came to do, what they must see first, the names of the controls they need for it, and the one loud thing. Everything else is quiet. The page has to keep what these lines promise.
 - ${
     parts
-      ? `Before writing any component, find it in the list below. Then read its entry, not the whole file: \`grep -A 10 '^### dialog$' .keyline/parts.md\`. It says when to use it, when not, its props, and where a working example is. Read the example before you first use a part made of several pieces, such as dialog, select or field. Add a part with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.
+      ? `Before writing any component, find it in the list below. Then read its entry, not the whole file: \`grep -A 10 '^### dialog$' .kulfi/parts.md\`. It says when to use it, when not, its props, and where a working example is. Read the example before you first use a part made of several pieces, such as dialog, select or field. Add a part with \`npx shadcn@latest add ${SOURCE}/<name>\`. If nothing fits, build it from the theme's variables and say so.
 - A whole page comes filled with an invented product. Open its file and replace all text, data, drawings and links. None of the sample may be left.`
-      : 'There are ready classes in `classes.css`: `k-button`, `k-panel`, `k-field`, `k-input`, `k-table`, `k-dialog` and more, listed with examples at https://raw.githubusercontent.com/MehulKumars/keyline/main/docs/without-react.md. Use them first. For the rest build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
+      : 'There are ready classes in `classes.css`: `k-button`, `k-panel`, `k-field`, `k-input`, `k-table`, `k-dialog` and more, listed with examples at https://raw.githubusercontent.com/MehulKumars/kulfi-ui/main/docs/without-react.md. Use them first. For the rest build from the variables in the theme file: `background: var(--card)`, `color: var(--muted-foreground)`.'
   }
 - Only named colours (${tailwind ? '`bg-card`, `text-muted-foreground`, `text-brand-text`' : '`var(--card)`, `var(--brand-text)`'}). No hex, no Tailwind palette, no sizes off the scale.
 - Real content only. No invented customers, numbers or reviews.${
@@ -418,9 +411,9 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
       ? '\n- The first screen of a website shows the thing itself. Software people can try: `hero-demo` with a small working piece. A game, film, place or food: `hero-media` or `game-hero` with real pictures. Only when there is nothing to show yet: `hero-statement`.'
       : '\n- The first screen of a website shows the thing itself: a small working piece of it, or a real picture.'
   }
-- The rules and the values of the theme: \`.keyline/DESIGN.md\`. Read it once before the first page.
-- What to settle and what comes first, for each kind of page: \`grep -n '^## ' .keyline/pages.md\` lists them. Read the one you are about to build.
-- When done, run \`${check}\` and fix what it says. Then start the project and run \`node .keyline/look.mjs <address> --expect "Name of a control, Another one"\` with the controls from your five lines. It opens the page on a phone and a desk, in light and dark, says what is cut off, covered, out of line, unreadable or missing, and takes pictures. Open every picture. Fix, and run it again until it finds nothing and the pictures are good.${
+- The rules and the values of the theme: \`.kulfi/DESIGN.md\`. Read it once before the first page.
+- What to settle and what comes first, for each kind of page: \`grep -n '^## ' .kulfi/pages.md\` lists them. Read the one you are about to build.
+- When done, run \`${check}\` and fix what it says. Then start the project and run \`node .kulfi/look.mjs <address> --expect "Name of a control, Another one"\` with the controls from your five lines. It opens the page on a phone and a desk, in light and dark, says what is cut off, covered, out of line, unreadable or missing, and takes pictures. Open every picture. Fix, and run it again until it finds nothing and the pictures are good.${
     parts
       ? `\n\nPeople say this, the part is called that:\n\n${ALIASES}\n\nParts, by group:\n\n${kit.index}`
       : ''
@@ -428,7 +421,7 @@ This project uses the Keyline design system with the theme \`${theme.id}\`. Foll
   const agents = read('AGENTS.md')
   write(
     'AGENTS.md',
-    between(agents, '<!-- keyline:start -->', '<!-- keyline:end -->', section, (block) =>
+    between(agents, '<!-- kulfi:start -->', '<!-- kulfi:end -->', section, (block) =>
       agents.trim()
         ? `${agents.trimEnd()}\n\n${block}\n`
         : `# ${p.pkg?.name ?? basename(p.dir)}\n\n${block}\n`,

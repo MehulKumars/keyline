@@ -14,5 +14,5 @@
     "Count real lines, both numbers can be zero for a file that only moved"
   ],
   "keywords": ["diff", "pull request", "review", "git", "commit", "patch", "changes"],
-  "looks": { "*": "primer dark", "SmallChange": "chalkline" }
+  "looks": { "*": "pista dark", "SmallChange": "blueberry" }
 }

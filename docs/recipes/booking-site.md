@@ -11,7 +11,7 @@ For a place or a person that is booked by the hour: a studio, a workshop, lesson
 
 ## Theme
 
-Awning, for warm places people walk into: a barber, a workshop, a table for four. When the place itself is dark, such as a darkroom, a stage or a recording studio, take Nightshift, which `booking-page` is drawn for. Assay suits a clinic or an adviser.
+Kesar, for warm places people walk into: a barber, a workshop, a table for four. When the place itself is dark, such as a darkroom, a stage or a recording studio, take Jamun, which `booking-page` is drawn for. Paan suits a clinic or an adviser.
 
 ## Parts, in page order
 
@@ -59,8 +59,8 @@ Then open it twice and book the same hour in both windows. One of them must be t
 ## Prompt
 
 ```text
-Build a booking site with Keyline (github.com/MehulKumars/keyline).
-Follow docs/recipes/booking-site.md there. Theme: [Awning, Nightshift or Assay].
+Build a booking site with Kulfi UI (github.com/MehulKumars/kulfi-ui).
+Follow docs/recipes/booking-site.md there. Theme: [Kesar, Jamun or Paan].
 
 What people book: [...]. Price: [...]. Shortest and longest time: [...]
 Open: [days and hours]. Can be moved or cancelled until: [...]

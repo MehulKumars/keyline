@@ -17,6 +17,6 @@
   ],
   "keywords": ["bottom navigation", "bottom bar", "mobile", "badge"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

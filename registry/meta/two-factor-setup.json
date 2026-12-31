@@ -13,6 +13,6 @@
   ],
   "keywords": ["2fa", "mfa", "totp", "authenticator", "security", "recovery codes", "otp"],
   "looks": {
-    "*": "assay"
+    "*": "paan"
   }
 }

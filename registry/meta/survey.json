@@ -20,6 +20,6 @@
   ],
   "keywords": ["questionnaire", "feedback", "poll", "nps", "form", "typeform"],
   "looks": {
-    "*": "lino"
+    "*": "rose"
   }
 }

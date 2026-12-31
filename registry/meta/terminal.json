@@ -18,5 +18,5 @@
     "Replay only once per page, where the session is the loud thing"
   ],
   "keywords": ["shell", "console", "bash", "cli", "session", "command line", "asciinema"],
-  "looks": { "*": "chalkline", "WhatWentWrong": "primer dark" }
+  "looks": { "*": "blueberry", "WhatWentWrong": "pista dark" }
 }
