@@ -45,7 +45,10 @@ export function Progress({
           )}
         </div>
       )}
-      <ProgressPrimitive.Track className="rtl:-scale-x-100 relative h-1.5 overflow-hidden rounded-full bg-secondary-hover">
+      <ProgressPrimitive.Track
+        data-slot="progress-track"
+        className="rtl:-scale-x-100 relative h-1.5 overflow-hidden rounded-full bg-secondary-hover"
+      >
         <style href="mw-progress" precedence="default">
           {'@keyframes mw-indeterminate{from{translate:-100% 0}to{translate:250% 0}}'}
         </style>

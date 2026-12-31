@@ -88,6 +88,77 @@
   }
 }
 
+/*
+ * Windows has a mode for people who need strong contrast. It removes every fill and shadow and keeps only the
+ * colours it knows, so whatever a fill or a shadow says has to be said once more in those colours.
+ */
+@media (forced-colors: active) {
+  :root,
+  .dark,
+  .light,
+  [data-theme] {
+    --background: Canvas !important;
+    --foreground: CanvasText !important;
+    --active: Highlight !important;
+    --active-foreground: HighlightText !important;
+    --primary: Highlight !important;
+    --primary-hover: Highlight !important;
+    --primary-foreground: HighlightText !important;
+    --brand: Highlight !important;
+    --brand-hover: Highlight !important;
+    --brand-foreground: HighlightText !important;
+    --destructive: Highlight !important;
+    --destructive-hover: Highlight !important;
+    --destructive-foreground: HighlightText !important;
+    --success: Highlight !important;
+    --warning: Highlight !important;
+    --info: Highlight !important;
+    --input: ButtonBorder !important;
+    --ring: Highlight !important;
+  }
+
+  @layer base {
+    /* Edges that are otherwise a shadow or a fill. */
+    .pressable:not(.underline),
+    [data-slot$="-track"],
+    [role="dialog"],
+    [role="alertdialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"] {
+      outline: 1px solid ButtonBorder;
+      outline-offset: -1px;
+    }
+
+    /* What is chosen, pressed or under the keyboard. */
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    [aria-current]:not([aria-current="false"]),
+    [data-highlighted] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    /*
+     * Fills that were given a colour above, and bars whose colour is their meaning. Without this the browser lays
+     * a plain plate behind the words, which hides them.
+     */
+    .bg-active,
+    .bg-brand,
+    .bg-destructive,
+    .bg-foreground,
+    .bg-primary,
+    [class*="bg-chart-"] {
+      forced-color-adjust: none;
+    }
+  }
+}
+
 /* Large headlines. Use with text-3xl and up. */
 @utility type-display {
   font-family: var(--font-display);
