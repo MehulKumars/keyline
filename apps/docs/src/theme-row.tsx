@@ -17,8 +17,10 @@ function Kulfi({ theme }: { theme: string }) {
   return (
     <svg viewBox="0 0 48 76" aria-hidden="true" className="h-16 w-auto overflow-visible sm:h-19">
       <mask id={`bite-${theme}`}>
+        {/* design-ok: in a mask white shows and black hides, whatever the theme */}
         <path d="M-9-9h70v100H-9z" fill="#fff" />
         <g
+          // design-ok: the same mask
           fill="#000"
           className="origin-[42px_10px] scale-0 transition-transform duration-quick ease-out group-data-pressed:scale-100"
         >
