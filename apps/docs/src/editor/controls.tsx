@@ -105,7 +105,7 @@ function ColourDial({
               getAriaLabel={() => name}
               getAriaValueText={() => show}
               style={{ background: toCss(at(value)) }}
-              className="hit-area size-5 cursor-grab rounded-full border-2 border-background shadow-[0_0_0_1px_var(--input)] active:cursor-grabbing has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2"
+              className="hit-area-small size-5 cursor-grab rounded-full border-2 border-background shadow-[0_0_0_1px_var(--input)] active:cursor-grabbing has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2"
             />
           </Base.Track>
         </Base.Control>
