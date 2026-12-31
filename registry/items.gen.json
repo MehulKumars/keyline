@@ -408,6 +408,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -447,7 +486,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -462,6 +519,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -904,6 +966,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -943,7 +1044,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -958,6 +1077,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -1410,6 +1534,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -1449,7 +1612,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -1464,6 +1645,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -1908,6 +2094,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -1947,7 +2172,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -1962,6 +2205,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -2403,6 +2651,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -2442,7 +2729,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -2457,6 +2762,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -2901,6 +3211,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -2940,7 +3289,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -2955,6 +3322,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -3400,6 +3772,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -3439,7 +3850,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -3454,6 +3883,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -3898,6 +4332,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -3937,7 +4410,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -3952,6 +4443,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -4397,6 +4893,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -4436,7 +4971,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -4451,6 +5004,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {
@@ -4893,6 +5451,45 @@
           }
         }
       },
+      "@media (forced-colors: active)": {
+        ":root, .dark, .light, [data-theme]": {
+          "--background": "Canvas !important",
+          "--foreground": "CanvasText !important",
+          "--active": "Highlight !important",
+          "--active-foreground": "HighlightText !important",
+          "--primary": "Highlight !important",
+          "--primary-hover": "Highlight !important",
+          "--primary-foreground": "HighlightText !important",
+          "--brand": "Highlight !important",
+          "--brand-hover": "Highlight !important",
+          "--brand-foreground": "HighlightText !important",
+          "--destructive": "Highlight !important",
+          "--destructive-hover": "Highlight !important",
+          "--destructive-foreground": "HighlightText !important",
+          "--success": "Highlight !important",
+          "--warning": "Highlight !important",
+          "--info": "Highlight !important",
+          "--input": "ButtonBorder !important",
+          "--ring": "Highlight !important"
+        },
+        "@layer base": {
+          ".pressable:not(.underline), [data-slot$=\"-track\"], [role=\"dialog\"], [role=\"alertdialog\"], [role=\"menu\"], [role=\"listbox\"], [role=\"tooltip\"]": {
+            "outline": "1px solid ButtonBorder",
+            "outline-offset": "-1px"
+          },
+          "[aria-pressed=\"true\"], [aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [data-highlighted]": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          },
+          ":focus-visible": {
+            "outline": "3px solid Highlight",
+            "outline-offset": "2px"
+          },
+          ".bg-active, .bg-brand, .bg-destructive, .bg-foreground, .bg-primary, [class*=\"bg-chart-\"]": {
+            "forced-color-adjust": "none"
+          }
+        }
+      },
       "@utility type-display": {
         "font-family": "var(--font-display)",
         "font-weight": "var(--font-weight-display)",
@@ -4932,7 +5529,25 @@
         }
       },
       "@utility hit-area": {
-        "--hit-min": "0px",
+        "--hit": "none",
+        "position": "relative",
+        "@media (pointer: coarse)": {
+          "--hit": "\"\""
+        },
+        "&::after": {
+          "content": "var(--hit)",
+          "position": "absolute",
+          "top": "50%",
+          "left": "50%",
+          "width": "100%",
+          "height": "100%",
+          "min-width": "44px",
+          "min-height": "44px",
+          "translate": "-50% -50%"
+        }
+      },
+      "@utility hit-area-small": {
+        "--hit-min": "24px",
         "position": "relative",
         "@media (pointer: coarse)": {
           "--hit-min": "44px"
@@ -4947,6 +5562,11 @@
           "min-width": "var(--hit-min)",
           "min-height": "var(--hit-min)",
           "translate": "-50% -50%"
+        }
+      },
+      "@utility fade-in-use": {
+        "&:not(:hover, :focus, label:hover *), &:not(:hover, :focus, label:hover *) > *": {
+          "transition-property": "none"
         }
       },
       "@utility image-edge": {

@@ -2595,8 +2595,7 @@
         "cn"
       ],
       "packages": [
-        "@base-ui/react",
-        "@phosphor-icons/react"
+        "@base-ui/react"
       ]
     },
     {
@@ -4773,7 +4772,7 @@
         "TooltipTrigger",
         "TooltipContent"
       ],
-      "props": "TooltipContent: side, align, sideOffset, shortcut?",
+      "props": "TooltipTrigger: ref?\nTooltipContent: side, align, sideOffset, shortcut?",
       "needs": [
         "cn"
       ],

@@ -236,6 +236,7 @@ Every part in Kulfi UI, by kind. This list is written by `pnpm generate`. Under 
 - `toast`: A short message in the corner after an action, with Undo. Goes away by itself, so never for errors in a form.
   - Toaster: limit?
 - `tooltip`: A short label that appears on hover or keyboard focus.
+  - TooltipTrigger: ref?
   - TooltipContent: side, align, sideOffset, shortcut?
 
 **Phone**
