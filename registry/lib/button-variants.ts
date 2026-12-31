@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 /** Apart from Button so that server files can call it: <a className={buttonVariants({ size: 'lg' })}>. */
-export const buttonVariants = cva(
+export const buttonVariants = /* @__PURE__ */ cva(
   [
     'pressable hit-area inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap font-medium',
     'disabled:opacity-45 data-disabled:opacity-45 aria-busy:cursor-progress',

@@ -54,6 +54,7 @@ const paint = {
   alpha: (hex: string) =>
     `linear-gradient(to right, transparent, ${hex}), repeating-conic-gradient(var(--border-strong) 0 25%, var(--background) 0 50%) 0 0 / 8px 8px`,
 }
+
 /** Two rings, so it shows on every colour. */
 const knob = 'rounded-full border-2 border-background shadow-[0_0_0_1px_var(--foreground)]'
 

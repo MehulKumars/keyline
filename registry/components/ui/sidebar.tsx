@@ -30,7 +30,7 @@ interface SidebarState {
   toggle: () => void
 }
 
-const SidebarContext = createContext<SidebarState | null>(null)
+const SidebarContext = /* @__PURE__ */ createContext<SidebarState | null>(null)
 
 export function useSidebar() {
   const state = use(SidebarContext)

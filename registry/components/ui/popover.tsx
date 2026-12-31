@@ -3,9 +3,17 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { cn } from '@/lib/cn'
 
-export const Popover = PopoverPrimitive.Root
-export const PopoverTrigger = PopoverPrimitive.Trigger
-export const PopoverClose = PopoverPrimitive.Close
+export function Popover<Payload>(props: PopoverPrimitive.Root.Props<Payload>) {
+  return <PopoverPrimitive.Root {...props} />
+}
+
+export function PopoverTrigger<Payload>(props: PopoverPrimitive.Trigger.Props<Payload>) {
+  return <PopoverPrimitive.Trigger {...props} />
+}
+
+export function PopoverClose(props: PopoverPrimitive.Close.Props) {
+  return <PopoverPrimitive.Close {...props} />
+}
 
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 

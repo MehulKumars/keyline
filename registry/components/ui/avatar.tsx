@@ -10,12 +10,13 @@ const SIZE = {
   md: 'size-10 text-sm',
   lg: 'size-14 text-lg',
 }
+
 export type AvatarSize = keyof typeof SIZE
 
 /* Series tints, not status colours, so nobody reads "red" into a person. */
 const TINT = ['bg-chart-1/22', 'bg-chart-2/22', 'bg-chart-3/22', 'bg-chart-4/22', 'bg-chart-5/22']
 
-const GroupSize = createContext<AvatarSize | undefined>(undefined)
+const GroupSize = /* @__PURE__ */ createContext<AvatarSize | undefined>(undefined)
 
 function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean)

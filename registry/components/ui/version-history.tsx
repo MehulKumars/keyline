@@ -83,7 +83,11 @@ export function diffText(before: string, after: string, around = 2): DiffHunk[] 
   return hunks
 }
 
-const TIME = new Intl.DateTimeFormat('en', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const TIME = /* @__PURE__ */ new Intl.DateTimeFormat('en', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
 /** Without `now` nobody knows the reader's zone yet, so it is the date in the one that is the same for all. */

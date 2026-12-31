@@ -18,6 +18,7 @@ const SIZE = {
   half: 'md:col-span-3',
   third: 'md:col-span-2',
 }
+
 /** All frames in a row are the same height, whatever their width. */
 const FRAME = {
   full: 'md:h-[min(36rem,56vw)]',

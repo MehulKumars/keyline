@@ -3,9 +3,14 @@
 import { PreviewCard as PreviewCardPrimitive } from '@base-ui/react/preview-card'
 import { cn } from '@/lib/cn'
 
-export const PreviewCard = PreviewCardPrimitive.Root
+export function PreviewCard<Payload>(props: PreviewCardPrimitive.Root.Props<Payload>) {
+  return <PreviewCardPrimitive.Root {...props} />
+}
+
 /** Renders a link. The card is extra: everything in it must also be on the page the link opens. */
-export const PreviewCardTrigger = PreviewCardPrimitive.Trigger
+export function PreviewCardTrigger<Payload>(props: PreviewCardPrimitive.Trigger.Props<Payload>) {
+  return <PreviewCardPrimitive.Trigger {...props} />
+}
 
 export function PreviewCardContent({
   className,

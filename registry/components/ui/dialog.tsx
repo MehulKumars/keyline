@@ -6,11 +6,22 @@ import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
-export const Dialog = DialogPrimitive.Root
-export const DialogTrigger = DialogPrimitive.Trigger
-export const DialogClose = DialogPrimitive.Close
+export function Dialog<Payload>(props: DialogPrimitive.Root.Props<Payload>) {
+  return <DialogPrimitive.Root {...props} />
+}
+
+export function DialogTrigger<Payload>(props: DialogPrimitive.Trigger.Props<Payload>) {
+  return <DialogPrimitive.Trigger {...props} />
+}
+
+export function DialogClose(props: DialogPrimitive.Close.Props) {
+  return <DialogPrimitive.Close {...props} />
+}
+
 /** Opens one dialog from many places, even outside its tree. */
-export const createDialogHandle = DialogPrimitive.createHandle
+export function createDialogHandle<Payload>() {
+  return DialogPrimitive.createHandle<Payload>()
+}
 
 export function DialogContent({
   className,

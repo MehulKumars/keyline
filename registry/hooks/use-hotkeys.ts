@@ -26,7 +26,7 @@ interface Entry {
 }
 
 const live: Entry[] = []
-const watchers = new Set<() => void>()
+const watchers = /* @__PURE__ */ new Set<() => void>()
 let version = 0
 let counted = 0
 let waiting: { key: string; until: number } | null = null

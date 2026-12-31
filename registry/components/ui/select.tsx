@@ -7,7 +7,11 @@ import { controlClass } from '@/components/ui/input'
 import { cn } from '@/lib/cn'
 
 /** Pass `items` (value and label pairs) so the trigger shows the label, not the raw value. */
-export const Select = SelectPrimitive.Root
+export function Select<Value, Multiple extends boolean | undefined = false>(
+  props: SelectPrimitive.Root.Props<Value, Multiple>,
+) {
+  return <SelectPrimitive.Root {...props} />
+}
 
 export function SelectTrigger({
   className,
@@ -104,7 +108,9 @@ export function SelectItem({
   )
 }
 
-export const SelectGroup = SelectPrimitive.Group
+export function SelectGroup(props: SelectPrimitive.Group.Props) {
+  return <SelectPrimitive.Group {...props} />
+}
 
 export function SelectGroupLabel({
   className,

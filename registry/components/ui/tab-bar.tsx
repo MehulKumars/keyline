@@ -5,7 +5,9 @@ import type { Icon } from '@phosphor-icons/react'
 import { type ComponentProps, createContext, type RefObject, use, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 
-const TabBarContext = createContext<{ value?: string; onSelect?: (value: string) => void }>({})
+const TabBarContext = /* @__PURE__ */ createContext<{ value?: string; onSelect?: (value: string) => void }>(
+  {},
+)
 
 /** True while the person scrolls down to read. Scrolling up, or reaching either end, brings things back. */
 export function useScrolledAway(scroller?: RefObject<HTMLElement | null>) {

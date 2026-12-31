@@ -5,7 +5,7 @@ import { createContext, use } from 'react'
 import { cn } from '@/lib/cn'
 
 type Look = 'underline' | 'pill'
-const LookContext = createContext<Look>('underline')
+const LookContext = /* @__PURE__ */ createContext<Look>('underline')
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 
 export function Tabs({ className, ...props }: Styled<TabsPrimitive.Root.Props>) {

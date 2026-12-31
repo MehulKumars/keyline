@@ -13,13 +13,13 @@ export interface HeatmapProps {
 }
 
 const DAY = 86_400_000
-const show = new Intl.DateTimeFormat('en-GB', {
+const show = /* @__PURE__ */ new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 })
-const number = new Intl.NumberFormat('en')
+const number = /* @__PURE__ */ new Intl.NumberFormat('en')
 /* One hue from faint to full: more means darker (lighter in dark mode). */
 const LEVEL = ['bg-secondary-hover', 'bg-chart-1/30', 'bg-chart-1/55', 'bg-chart-1/80', 'bg-chart-1']
 

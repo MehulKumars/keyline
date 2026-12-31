@@ -104,7 +104,7 @@ const TONE = {
 } as const
 
 export type Pattern = keyof typeof tiles
-export const patterns = Object.keys(tiles) as Pattern[]
+export const patterns = /* @__PURE__ */ Object.keys(tiles) as Pattern[]
 
 export interface PatternTilesProps extends Omit<ComponentProps<'svg'>, 'children'> {
   pattern?: Pattern

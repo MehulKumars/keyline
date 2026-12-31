@@ -131,7 +131,7 @@ export interface EditGridProps {
   className?: string
 }
 
-const number = new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
+const number = /* @__PURE__ */ new Intl.NumberFormat('en', { maximumFractionDigits: 2 })
 
 /** A table to type in. Arrow keys move, typing replaces, and ranges go to and from any spreadsheet. */
 export function EditGrid({

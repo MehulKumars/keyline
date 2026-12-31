@@ -14,7 +14,7 @@ const MAP: [index: number, name: PadButton][] = [
   [14, 'left'],
   [15, 'right'],
 ]
-const REPEATS = new Set<PadButton>(['up', 'down', 'left', 'right'])
+const REPEATS = /* @__PURE__ */ new Set<PadButton>(['up', 'down', 'left', 'right'])
 const FIRST = 380
 const NEXT = 110
 

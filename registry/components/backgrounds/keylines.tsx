@@ -64,7 +64,7 @@ function guidesFor(w: number, h: number, r: number): Drawing {
 }
 
 /** One line drawn by a pen. Every path has a length of 1, so all of them arrive together. */
-const pen = cn(
+const pen = /* @__PURE__ */ cn(
   '*:[stroke-dasharray:1_1] *:transition-[stroke-dashoffset] *:duration-900 *:ease-in-out',
   '*:starting:[stroke-dashoffset:1] *:motion-reduce:transition-none',
 )

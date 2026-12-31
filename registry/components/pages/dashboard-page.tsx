@@ -177,7 +177,7 @@ const STATE: Record<State, { word: string; variant: BadgeProps['variant'] }> = {
   ok: { word: 'On time', variant: 'success' },
   paused: { word: 'Paused', variant: 'neutral' },
 }
-const URGENCY = Object.keys(STATE)
+const URGENCY = /* @__PURE__ */ Object.keys(STATE)
 
 const took = (seconds: number) =>
   seconds < 90 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`

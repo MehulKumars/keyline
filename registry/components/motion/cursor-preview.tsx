@@ -29,7 +29,7 @@ interface Layer {
   hide: () => void
 }
 
-const Context = createContext<Layer | null>(null)
+const Context = /* @__PURE__ */ createContext<Layer | null>(null)
 const FOLLOW = { stiffness: 520, damping: 46, mass: 0.7 }
 const EDGE = 8
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -20,6 +20,7 @@ const CALM = {
     plain: false,
   },
 }
+
 /** On phones the plain colour belongs to the words: it fades in just above them, however tall the screen is. */
 const PLAIN =
   'max-md:relative max-md:w-full max-md:max-w-none max-md:before:absolute max-md:before:-inset-x-6 max-md:before:-top-24 max-md:before:-bottom-20 max-md:before:-z-10 max-md:before:[background:linear-gradient(transparent,var(--background)_5.5rem)]'

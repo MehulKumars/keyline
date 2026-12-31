@@ -50,7 +50,7 @@ export interface DataTableProps<T> {
 
 type Sort = { id: string; down: boolean } | null
 
-const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+const collator = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
 export function DataTable<T>({
   columns,

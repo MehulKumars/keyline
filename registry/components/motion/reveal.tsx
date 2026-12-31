@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
  * CSS only, through @starting-style. The words are in the page from the first byte: without JavaScript,
  * in an older browser or for a crawler the text is simply there.
  */
-const rising = cn(
+const rising = /* @__PURE__ */ cn(
   'transition-[opacity,translate] duration-600 ease-out delay-(--after)',
   'starting:translate-y-[0.45em] starting:opacity-0 motion-reduce:starting:translate-y-0',
 )

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 import { exit, spring } from '@/lib/motion'
 
-const Context = createContext<{ id: string; open: boolean } | null>(null)
+const Context = /* @__PURE__ */ createContext<{ id: string; open: boolean } | null>(null)
 
 function useCard(part: string) {
   const card = use(Context)
@@ -128,7 +128,9 @@ export function ExpandCardPicture({ ratio, className, radius = 0, children }: Ex
   )
 }
 
-export const ExpandCardTitle = Dialog.Title
+export function ExpandCardTitle(props: Dialog.Title.Props) {
+  return <Dialog.Title {...props} />
+}
 
 /** What only the detail view has. It fades in once the card is on its way, so it is never seen squeezed. */
 export function ExpandCardDetail({ className, ...props }: HTMLMotionProps<'div'>) {
