@@ -87,7 +87,7 @@ describe('the front page', () => {
       </BrowserRouter>,
     )
     await whole()
-    expect(title()).toMatch(new RegExp(`^${seen.length} finished`))
+    expect(title()).toMatch(new RegExp(`^${seen.length} React parts`))
     const components = screen.getByRole('region', { name: /^Components/ })
     const here = within(components)
     expect(here.getByRole('button', { name: 'Save changes' })).toBeTruthy()
