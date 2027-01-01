@@ -8,7 +8,7 @@ import { toggleClass } from '@/components/ui/toggle'
 import { cn } from '@/lib/cn'
 import { spring } from '@/lib/motion'
 
-const Segmented = createContext<{ value: readonly string[]; pill: string } | null>(null)
+const Segmented = /* @__PURE__ */ createContext<{ value: readonly string[]; pill: string } | null>(null)
 
 export type ToggleGroupProps = Omit<ToggleGroupPrimitive.Props<string>, 'className'> & {
   className?: string

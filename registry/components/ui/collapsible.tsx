@@ -3,9 +3,14 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import { cn } from '@/lib/cn'
 
-export const Collapsible = CollapsiblePrimitive.Root
+export function Collapsible(props: CollapsiblePrimitive.Root.Props) {
+  return <CollapsiblePrimitive.Root {...props} />
+}
+
 /** Unstyled on purpose: give it `render={<Button variant="ghost" />}`. */
-export const CollapsibleTrigger = CollapsiblePrimitive.Trigger
+export function CollapsibleTrigger(props: CollapsiblePrimitive.Trigger.Props) {
+  return <CollapsiblePrimitive.Trigger {...props} />
+}
 
 export function CollapsibleContent({
   className,

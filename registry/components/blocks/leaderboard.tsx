@@ -45,7 +45,7 @@ export interface LeaderboardProps {
   className?: string
 }
 
-const plain = new Intl.NumberFormat('en')
+const plain = /* @__PURE__ */ new Intl.NumberFormat('en')
 
 /** Places by score. Someone far down still sees their own place, and how far the next one is. */
 export function Leaderboard({

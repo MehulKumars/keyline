@@ -80,7 +80,7 @@ export function props(source: string, load: (path: string) => string = () => '')
   }
 
   const variants = new Map<string, string[]>()
-  for (const m of all.matchAll(/\bconst (\w+) = cva\(/g)) {
+  for (const m of all.matchAll(/\bconst (\w+) =\s+cva\(/g)) {
     const at = m.index + m[0].length - 1
     const call = all.slice(at, closing(all, at) + 1)
     const from = /\bvariants:\s*\{/.exec(call)

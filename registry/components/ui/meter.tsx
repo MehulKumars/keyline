@@ -18,7 +18,7 @@ export interface MeterProps extends Omit<MeterPrimitive.Root.Props, 'className' 
   dangerText?: string
 }
 
-const plain = new Intl.NumberFormat('en')
+const plain = /* @__PURE__ */ new Intl.NumberFormat('en')
 
 /** How much of a fixed amount is in use. It turns amber, then red, and says so in words. */
 export function Meter({
@@ -55,7 +55,10 @@ export function Meter({
           {text}
         </span>
       </div>
-      <MeterPrimitive.Track className="rtl:-scale-x-100 relative h-2 overflow-hidden rounded-full bg-secondary-hover">
+      <MeterPrimitive.Track
+        data-slot="meter-track"
+        className="rtl:-scale-x-100 relative h-2 overflow-hidden rounded-full bg-secondary-hover"
+      >
         <span
           className={cn(
             'absolute inset-0 rounded-full transition-transform duration-panel ease-out',

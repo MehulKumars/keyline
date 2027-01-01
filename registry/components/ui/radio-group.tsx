@@ -22,21 +22,22 @@ export function RadioGroup<Value>({
 export function RadioGroupItem<Value>({
   className,
   ...props
-}: Omit<Radio.Root.Props<Value>, 'className'> & { className?: string }) {
+}: Omit<Radio.Root.Props<Value>, 'className' | 'children'> & { className?: string }) {
   return (
     <Radio.Root
       data-slot="radio-group-item"
       className={cn(
-        'hit-area inline-grid size-4.5 shrink-0 place-items-center rounded-full border border-input bg-background',
+        'group/radio fade-in-use hit-area-small inline-grid size-4.5 shrink-0 place-items-center rounded-full border border-input bg-background',
         'transition-[border-color,scale] duration-quick hover:border-muted-foreground active:scale-95',
         'data-checked:border-active data-invalid:border-destructive data-disabled:opacity-45',
         className,
       )}
       {...props}
     >
-      <Radio.Indicator
+      {/* Faded by CSS alone, as in Checkbox. */}
+      <span
         data-slot="radio-group-indicator"
-        className="size-2.5 rounded-full bg-active transition-[opacity,scale] duration-quick ease-out data-ending-style:scale-50 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
+        className="size-2.5 rounded-full bg-active transition-[opacity,scale] duration-quick ease-out group-data-unchecked/radio:scale-50 group-data-unchecked/radio:opacity-0"
       />
     </Radio.Root>
   )

@@ -4,9 +4,17 @@ import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'
 
-export const AlertDialog = AlertDialogPrimitive.Root
-export const AlertDialogTrigger = AlertDialogPrimitive.Trigger
-export const AlertDialogClose = AlertDialogPrimitive.Close
+export function AlertDialog<Payload>(props: AlertDialogPrimitive.Root.Props<Payload>) {
+  return <AlertDialogPrimitive.Root {...props} />
+}
+
+export function AlertDialogTrigger<Payload>(props: AlertDialogPrimitive.Trigger.Props<Payload>) {
+  return <AlertDialogPrimitive.Trigger {...props} />
+}
+
+export function AlertDialogClose(props: AlertDialogPrimitive.Close.Props) {
+  return <AlertDialogPrimitive.Close {...props} />
+}
 
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 

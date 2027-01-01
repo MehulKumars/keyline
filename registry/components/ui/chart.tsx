@@ -27,8 +27,8 @@ export interface XyChartProps {
 
 export const chartColor = (index: number) => `var(--chart-${(index % 5) + 1})`
 
-const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
-const full = new Intl.NumberFormat('en')
+const compact = /* @__PURE__ */ new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+const full = /* @__PURE__ */ new Intl.NumberFormat('en')
 export const formatValue = (value: number) => full.format(value)
 
 /** Quiet axes and grid, to spread onto recharts parts. */
@@ -39,6 +39,7 @@ export const xAxisProps = {
   tickMargin: 8,
   minTickGap: 16,
 }
+
 export const yAxisProps = {
   tickLine: false,
   axisLine: false,
@@ -46,6 +47,7 @@ export const yAxisProps = {
   width: 44,
   tickFormatter: (v: number) => compact.format(v),
 }
+
 export const gridProps = { vertical: false, stroke: 'var(--border)' }
 
 interface Entry {

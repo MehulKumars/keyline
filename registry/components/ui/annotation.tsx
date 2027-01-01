@@ -20,7 +20,7 @@ export interface AnnotationNote {
   body: ReactNode
 }
 
-const Notes = createContext<{
+const Notes = /* @__PURE__ */ createContext<{
   prefix: string
   active: string | null
   setActive: (id: string | null) => void

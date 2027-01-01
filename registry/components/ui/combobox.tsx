@@ -37,7 +37,7 @@ export type ComboboxProps =
       onValueChange?: (value: ComboboxOption[]) => void
     })
 
-const groupClass = cn(
+const groupClass = /* @__PURE__ */ cn(
   controlClass,
   'flex min-h-control-md w-full min-w-0 items-center gap-1 pr-1',
   'has-[input:focus-visible]:border-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:-outline-offset-1',

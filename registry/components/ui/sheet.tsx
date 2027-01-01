@@ -6,9 +6,17 @@ import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
 
-export const Sheet = DialogPrimitive.Root
-export const SheetTrigger = DialogPrimitive.Trigger
-export const SheetClose = DialogPrimitive.Close
+export function Sheet<Payload>(props: DialogPrimitive.Root.Props<Payload>) {
+  return <DialogPrimitive.Root {...props} />
+}
+
+export function SheetTrigger<Payload>(props: DialogPrimitive.Trigger.Props<Payload>) {
+  return <DialogPrimitive.Trigger {...props} />
+}
+
+export function SheetClose(props: DialogPrimitive.Close.Props) {
+  return <DialogPrimitive.Close {...props} />
+}
 
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 

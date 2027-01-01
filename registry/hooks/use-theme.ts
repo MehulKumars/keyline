@@ -12,7 +12,7 @@ interface Choice {
 }
 
 const DEFAULT: Choice = { mode: 'system', theme: null }
-const listeners = new Set<() => void>()
+const listeners = /* @__PURE__ */ new Set<() => void>()
 let choice: Choice | null = null
 
 /** Storage can be missing or blocked: private windows, sandboxed frames, full disks. */

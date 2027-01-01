@@ -25,7 +25,7 @@ export interface QuizResultProps extends Omit<ComponentProps<'section'>, 'title'
   onRetry?: () => void
 }
 
-const and = new Intl.ListFormat('en')
+const and = /* @__PURE__ */ new Intl.ListFormat('en')
 
 /** The result of a quiz as advice: what to read again and why, then what already sits. */
 export function QuizResult({ quiz, topics, next, onRetry, className, ...props }: QuizResultProps) {

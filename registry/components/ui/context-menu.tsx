@@ -6,11 +6,25 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'
 import { menuStyles } from '@/lib/menu-styles'
 
-export const ContextMenu = MenuPrimitive.Root
-export const ContextMenuTrigger = MenuPrimitive.Trigger
-export const ContextMenuGroup = MenuPrimitive.Group
-export const ContextMenuRadioGroup = MenuPrimitive.RadioGroup
-export const ContextMenuSub = MenuPrimitive.SubmenuRoot
+export function ContextMenu(props: MenuPrimitive.Root.Props) {
+  return <MenuPrimitive.Root {...props} />
+}
+
+export function ContextMenuTrigger(props: MenuPrimitive.Trigger.Props) {
+  return <MenuPrimitive.Trigger {...props} />
+}
+
+export function ContextMenuGroup(props: MenuPrimitive.Group.Props) {
+  return <MenuPrimitive.Group {...props} />
+}
+
+export function ContextMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
+  return <MenuPrimitive.RadioGroup {...props} />
+}
+
+export function ContextMenuSub(props: MenuPrimitive.SubmenuRoot.Props) {
+  return <MenuPrimitive.SubmenuRoot {...props} />
+}
 
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 

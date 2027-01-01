@@ -8,9 +8,17 @@ import { cn } from '@/lib/cn'
  * A sheet from the bottom that can be dragged away. Pass `snapPoints` (for example `[0.45, 1]`)
  * to let it rest part way.
  */
-export const Drawer = DrawerPrimitive.Root
-export const DrawerTrigger = DrawerPrimitive.Trigger
-export const DrawerClose = DrawerPrimitive.Close
+export function Drawer<Payload>(props: DrawerPrimitive.Root.Props<Payload>) {
+  return <DrawerPrimitive.Root {...props} />
+}
+
+export function DrawerTrigger<Payload>(props: DrawerPrimitive.Trigger.Props<Payload>) {
+  return <DrawerPrimitive.Trigger {...props} />
+}
+
+export function DrawerClose(props: DrawerPrimitive.Close.Props) {
+  return <DrawerPrimitive.Close {...props} />
+}
 
 type Styled<T> = Omit<T, 'className'> & { className?: string }
 

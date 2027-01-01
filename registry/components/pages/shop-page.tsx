@@ -90,6 +90,7 @@ const content = {
 const products = [
   {
     id: 'rail',
+    href: '#rail',
     name: 'Peg rail, four pegs',
     line: 'Beech, 60 cm. The pegs unscrew.',
     price: 1250,
@@ -99,6 +100,7 @@ const products = [
   },
   {
     id: 'twine',
+    href: '#twine',
     name: 'Cotton twine',
     line: '100 m, does not melt',
     price: 180,
@@ -107,6 +109,7 @@ const products = [
   },
   {
     id: 'pegs',
+    href: '#pegs',
     name: 'Beech pegs',
     line: 'Twenty, steel spring',
     price: 220,
@@ -115,6 +118,7 @@ const products = [
   },
   {
     id: 'bracket',
+    href: '#bracket',
     name: 'Shelf bracket',
     line: 'One. You need two',
     price: 390,
@@ -123,15 +127,14 @@ const products = [
   },
   {
     id: 's-hooks',
+    href: '#s-hooks',
     name: 'S-hooks',
     line: 'Six, for a 20 mm bar',
     price: 260,
     media: <SHooks />,
     is: { for: 'bar', holds: 'heavy' },
   },
-].map((p) => ({ ...p, href: `#${p.id}` }))
-
-const hook = content.leading
+]
 
 export interface ShopPageProps {
   /** Opens the checkout with what is in the basket. */
@@ -144,7 +147,7 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
   const count = lines.reduce((sum, l) => sum + l.quantity, 0)
 
   const add = (choice: Record<string, string>, quantity: number) => {
-    const labels = hook.options.map((o) => o.values.find((v) => v.value === choice[o.id]))
+    const labels = content.leading.options.map((o) => o.values.find((v) => v.value === choice[o.id]))
     const id = labels.map((v) => v?.value).join('-')
     const extra = labels.reduce((sum, v) => sum + (v && 'extra' in v ? (v.extra ?? 0) : 0), 0)
     const old = lines.find((l) => l.id === id)
@@ -155,9 +158,9 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
             ...lines,
             {
               id,
-              name: hook.name,
+              name: content.leading.name,
               detail: labels.map((v) => v?.label).join(', '),
-              price: addUp([hook.price, extra]),
+              price: addUp([content.leading.price, extra]),
               quantity,
               media: <CoatHook finish={choice.finish === 'painted' ? 'painted' : 'raw'} />,
             },
@@ -182,12 +185,12 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
       <main>
         <div className="mx-auto max-w-[var(--page-width,72rem)] px-4 pt-4 pb-20 sm:px-6 md:pt-8 md:pb-28">
           <ProductDetail
-            name={hook.name}
-            line={hook.line}
-            price={hook.price}
-            priceNote={hook.priceNote}
-            delivery={hook.delivery}
-            options={hook.options}
+            name={content.leading.name}
+            line={content.leading.line}
+            price={content.leading.price}
+            priceNote={content.leading.priceNote}
+            delivery={content.leading.delivery}
+            options={content.leading.options}
             pictures={[
               { id: 'front', label: 'Raw iron, from the front', media: <CoatHook ground="brand" /> },
               { id: 'coat', label: 'With a raincoat on it', media: <CoatOnHook /> },
@@ -203,7 +206,7 @@ export function ShopPage({ onCheckout }: ShopPageProps) {
             }
           >
             <DescriptionList>
-              {hook.facts.map(([term, text]) => (
+              {content.leading.facts.map(([term, text]) => (
                 <DescriptionItem key={term} term={term}>
                   {text}
                 </DescriptionItem>

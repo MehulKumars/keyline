@@ -12,7 +12,7 @@ export interface SparklineProps extends Omit<ComponentProps<'span'>, 'children'>
   range?: [low: number, high: number]
 }
 
-const number = new Intl.NumberFormat('en')
+const number = /* @__PURE__ */ new Intl.NumberFormat('en')
 
 /** The shape of a series beside a figure. No axes: pair it with the number it explains. */
 export function Sparkline({

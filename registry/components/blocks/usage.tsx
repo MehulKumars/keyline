@@ -52,7 +52,7 @@ export function pace({
   return { through, full, runsOut: end && end < reset ? end : undefined }
 }
 
-const plain = new Intl.NumberFormat('en')
+const plain = /* @__PURE__ */ new Intl.NumberFormat('en')
 
 /** What is used of the plan, set against how much of the period has gone by. */
 export function Usage({

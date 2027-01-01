@@ -217,6 +217,7 @@ const MODE: Record<Mode, { word: string; line: string }> = {
   holding: { word: 'Holding', line: 'text-chart-1' },
   idle: { word: 'Empty', line: 'text-muted-foreground' },
 }
+
 /** Leaves room around the goal, so a steady tank draws a steady line. */
 const range = (t: Tank): [number, number] => {
   const around = t.mode === 'idle' ? t.history : [...t.history, t.target]

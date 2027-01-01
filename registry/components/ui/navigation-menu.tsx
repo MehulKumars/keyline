@@ -46,7 +46,9 @@ export function NavigationMenuList({ className, ...props }: Styled<NavigationMen
   return <NavigationMenuPrimitive.List className={cn('flex items-center gap-0.5', className)} {...props} />
 }
 
-export const NavigationMenuItem = NavigationMenuPrimitive.Item
+export function NavigationMenuItem(props: NavigationMenuPrimitive.Item.Props) {
+  return <NavigationMenuPrimitive.Item {...props} />
+}
 
 export function NavigationMenuTrigger({
   className,

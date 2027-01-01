@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 
 /* What the charts drawn without a library share: the frame, the reading position, axes and the readout. */
 
-const full = new Intl.NumberFormat('en')
+const full = /* @__PURE__ */ new Intl.NumberFormat('en')
 export const plainNumber = (value: number) => full.format(value)
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 

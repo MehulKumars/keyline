@@ -20,7 +20,7 @@ const NEAR = 68
 /** How many pixels away an item still notices the pointer. */
 const REACH = 130
 
-const Pointer = createContext<MotionValue<number> | null>(null)
+const Pointer = /* @__PURE__ */ createContext<MotionValue<number> | null>(null)
 
 export interface DockProps extends Omit<Toolbar.Root.Props, 'className'> {
   className?: string

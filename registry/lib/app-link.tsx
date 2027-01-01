@@ -8,7 +8,10 @@ interface Links {
   navigate: (href: string) => void
 }
 
-const LinkContext = createContext<Links>({ component: 'a', navigate: (href) => location.assign(href) })
+const LinkContext = /* @__PURE__ */ createContext<Links>({
+  component: 'a',
+  navigate: (href) => location.assign(href),
+})
 
 /** Put this once around the app, so that every part opens pages with the router and does not reload. */
 export function LinkProvider({

@@ -17,6 +17,7 @@ type Base = {
   help?: ReactNode
   required?: boolean
 }
+
 export type SurveyQuestion = Base &
   (
     | { type: 'one'; options: { value: string; label: string; description?: string }[] }

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/cn'
 
-const manager = ToastPrimitive.createToastManager()
+const manager = /* @__PURE__ */ ToastPrimitive.createToastManager()
 
 export interface ToastOptions {
   description?: ReactNode
@@ -41,7 +41,7 @@ function show(type: string | undefined, title: ReactNode, { action, ...options }
 }
 
 /** Says what just happened. Call it from anywhere; render one `<Toaster />` near the root. */
-export const toast = Object.assign(
+export const toast = /* @__PURE__ */ Object.assign(
   (title: ReactNode, options?: ToastOptions) => show(undefined, title, options),
   {
     success: (title: ReactNode, options?: ToastOptions) => show('success', title, options),

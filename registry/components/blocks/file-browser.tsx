@@ -59,7 +59,7 @@ export interface FileBrowserProps {
 }
 
 type SortBy = 'name' | 'changed' | 'size'
-const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+const collator = /* @__PURE__ */ new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
 /**
  * Files in a folder. Click chooses, double click or Enter opens, Ctrl and Shift choose several,
@@ -180,7 +180,7 @@ export function FileBrowser({
       data-mark
       aria-hidden
       className={cn(
-        'hit-area grid size-4.5 shrink-0 place-items-center rounded-full border',
+        'hit-area-small grid size-4.5 shrink-0 place-items-center rounded-full border',
         on
           ? 'border-brand bg-brand text-brand-foreground'
           : 'border-input bg-background opacity-0 group-hover/file:opacity-100 pointer-coarse:opacity-100',

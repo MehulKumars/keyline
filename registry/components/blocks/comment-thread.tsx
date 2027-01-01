@@ -49,7 +49,7 @@ export interface CommentThreadProps {
   className?: string
 }
 
-const FULL = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' })
+const FULL = /* @__PURE__ */ new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' })
 
 function ago(at: Date, now?: Date) {
   // Until the reader's zone is known it is the date in the one that is the same for all.

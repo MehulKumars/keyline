@@ -23,6 +23,8 @@ Read `DESIGN.md` first. Then copy the shape of `registry/components/ui/button.ts
 - Colours, sizes, radii, shadows and durations come from tokens. Control heights are `h-control-sm`, `h-control-md`, `h-control-lg`.
 - Comment only what surprises. Give a one-line JSDoc to props and variants whose use is not obvious.
 - What only the reader's browser knows has to wait for it: the time, the time zone, the size of the window. `useNow` and `useInBrowser` from `@/hooks/use-now` do that. A test draws every demo on a server, opens it in another country forty days later and fails when anything is different.
+- A part that a project imports and does not use must weigh nothing there. Write `export function Dialog(props) { return <DialogPrimitive.Root {...props} /> }` and not `export const Dialog = DialogPrimitive.Root`, which makes bundlers keep all of it, and put `/* @__PURE__ */` before a call that runs while the file loads. A test checks it.
+- Hundreds of the same part may change at once, in a table. Use `fade-in-use` on small controls, so that only the one somebody is on fades.
 - No new packages without a reason written in the pull request.
 
 ## It is done when

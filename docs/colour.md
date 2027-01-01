@@ -128,3 +128,9 @@ Mango is a good second theme to test with. Its pale brand shows every place wher
 ## Charts
 
 Use `chart-1` to `chart-5` in that order. The five are spaced so that neighbours stay apart for people who are colour blind. The first is the brand hue. A sixth series becomes "Other", because nobody can match six colours to a legend.
+
+## When Windows takes the colours away
+
+Windows has a mode for people who need strong contrast. It removes every fill and shadow, and with them whatever they said: that a switch is on, that a row is chosen, that a button is a button. `base.css` says it once more in the colours that mode knows. The fills that carry a meaning become its highlight colour. Buttons, menus and dialogs get an edge. Whatever is pressed, chosen or under the keyboard gets a frame.
+
+It works from `aria-pressed`, `aria-selected`, `aria-current` and `data-highlighted`, so your own parts get it too when they set those. To look at it, open the developer tools of Chrome, go to Rendering and choose "forced-colors: active".
