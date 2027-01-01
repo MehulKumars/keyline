@@ -1,0 +1,42 @@
+{
+  "kulfi": {
+    "mount": 596,
+    "update": 350,
+    "open": 112
+  },
+  "shadcn": {
+    "mount": 651,
+    "update": 937,
+    "open": 120
+  },
+  "radix": {
+    "mount": 572,
+    "update": 381,
+    "open": 160
+  },
+  "mantine": {
+    "mount": 1257,
+    "update": 997,
+    "open": 112
+  },
+  "chakra": {
+    "mount": 1494,
+    "update": 1004,
+    "open": 160
+  },
+  "heroui": {
+    "mount": 3026,
+    "update": 3759,
+    "open": 208
+  },
+  "mui": {
+    "mount": 1013,
+    "update": 754,
+    "open": 128
+  },
+  "antd": {
+    "mount": 1392,
+    "update": 1386,
+    "open": 112
+  }
+}

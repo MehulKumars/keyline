@@ -21,18 +21,37 @@
 | Code is the source, Figma is the mirror | Figma's free plan has no light and dark modes for variables and a small monthly MCP allowance |
 | Phosphor icons | One family, six weights, so icons can change character with the theme |
 
-## What is next, in this order
+## Where we stand
 
-The order follows one question: what stops most people, or most AI agents, from getting something good out of Kulfi UI today?
+On 1 January 2027 we built [the same screen in eight libraries](../compare/README.md) and measured it: Kulfi UI, shadcn/ui, MUI, Ant Design, Mantine, Chakra UI, HeroUI and Radix Themes.
 
-| | What | Why here | Done when |
+| | Kulfi UI | Best of the others | Place |
 |---|---|---|---|
-| 1 | **Pages that everybody can open** | Only a browser could read the site. A search engine, a chat and an AI agent got "not found" for every part | Every page is finished HTML with a text version, and a check fails when one cannot be written. *Done, 31 December 2026* |
-| 2 | **Proof that an AI builds better with it** | It is the promise of the project and nobody has measured it | The six jobs in `evals` are built with and without Kulfi UI by the same models, the scores are published, and what went wrong with Kulfi UI is fixed |
-| 3 | **One command to begin** | Today it takes a clone of 35 MB and a long path. Others take one line | `npx <name> init` does what the setup script does, on Mac, Linux and Windows |
-| 4 | **Be found** | Good parts that nobody knows of help nobody | Listed in the shadcn directory under a name of our own, a first release, topics and a website link on GitHub |
-| 5 | **Keep copied parts up to date** | Files are copied, so a fix here does not reach a project there | One command shows what changed in the parts a project has, and takes the fix without losing its own changes. Each release says which parts changed |
-| 6 | **More than one browser** | Everything was looked at in Chrome | The checks also run in the engines of Safari and Firefox, and the hard parts were used on a real iPhone, an Android phone and with a screen reader |
-| 7 | **Right to left** | Arabic, Hebrew and Urdu read the other way. 140 of the 351 files name left or right | Every part is mirrored correctly, and a picture check keeps it so |
-| 8 | **A second whole product** | Baton found more missing parts than any list. It is a tool for a desk | A product for a phone or a shop, built only from these parts, and what was missing added |
-| 9 | **Pictures that watch over changes** | A small change can spoil a part far away, and no test sees it | Every change shows which parts look different, before it is merged |
+| Usable by everybody, of 32 checks | 32 | 29, MUI | 1 |
+| Change 500 rows | 350 ms | 381 ms, Radix Themes | 1 |
+| Show 500 rows | 596 ms | 572 ms, Radix Themes | 1, shared |
+| Open a dialog | 112 ms | 112 ms, Ant Design and Mantine | 1, shared |
+| One button, with styles and React | 91 kB | 91 kB, shadcn/ui | 1, shared |
+| The whole screen, with styles and React | 175 kB | 161 kB, MUI | 3 |
+| Kinds of controls and data parts | 15 are missing that at least one of them has | Mantine and Ant Design have most of them | behind |
+| Reads from right to left | no | Most of them, shadcn/ui included | behind |
+| Tried with a screen reader, Safari, Firefox | no | HeroUI, through React Aria | behind |
+
+## Milestones
+
+Each has a number, so that nobody has to guess whether it is reached. What a library does best is named, because that is what we take.
+
+| | Milestone | Taken from | Reached when |
+|---|---|---|---|
+| 1 | **Everybody can use it, and it is quick** | Radix for speed, React Aria for care | 32 of 32 checks, and no library is clearly faster. *Done, 1 January 2027* |
+| 2 | **The lightest** | `cn` of shadcn/ui, which a project can cut to what it uses | The whole screen is lighter than with shadcn/ui, 171 kB, and one button is under 85 kB. The largest piece of our own choice is the class helper, 9 kB. Getting under MUI, 161 kB, would mean giving up Base UI, and its keyboard behaviour is worth more than 10 kB |
+| 3 | **Nothing is missing** | Ant Design and Mantine for data and forms | These exist, as good as the rest: date range field, time field, multi select, tree select, cascader, transfer list, list for ten thousand rows, masked and phone input, QR code, overflow list, spoiler, wizard, masonry, floating window, number formatter |
+| 4 | **Any language** | MUI, shadcn/ui and React Aria | All parts are mirrored for Arabic, Hebrew and Urdu, a picture check keeps it so, and every built-in word can be translated in one place |
+| 5 | **Any browser, and real people** | React Aria, which tests by hand | The checks also run in the engines of Safari and Firefox. The hard parts were used on an iPhone, an Android phone and with two screen readers |
+| 6 | **One command, and it stays up to date** | The command line of shadcn/ui | `npx kulfi-ui init` does what the setup script does, and `npx kulfi-ui update` takes a fix into copied files without losing your own changes |
+| 7 | **Proof that an AI builds better with it** | Nobody measures this | The six jobs in `evals` are built with and without Kulfi UI by the same models, and the scores are published |
+| 8 | **Be found** | | An address of our own, an entry in the shadcn directory, a first release |
+| 9 | **A second whole product** | | A product for a phone or a shop, built only from these parts, and what was missing added |
+| 10 | **Pictures that watch over changes** | Ant Design | Every change shows which parts look different before it is merged |
+
+Done before: every page of the website is finished HTML with a text version, 31 December 2026.

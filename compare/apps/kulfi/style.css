@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@import "../../../packages/tokens/dist/css/pista.css";
+@import "../../../packages/tokens/dist/css/tailwind.css";
+@import "../../../registry/styles/base.css";
+@source "./";
+@source "../../.used/kulfi";
