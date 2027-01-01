@@ -13777,13 +13777,9 @@
       "name": "cn",
       "type": "registry:lib",
       "title": "cn",
-      "description": "Joins class names, later ones win. Knows Kulfi UI's own utilities.",
+      "description": "Joins class names, later ones win. No packages, 5 kB.",
       "categories": [
         "helpers"
-      ],
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
       ],
       "files": [
         {

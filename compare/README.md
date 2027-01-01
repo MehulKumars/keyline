@@ -6,14 +6,14 @@ Measured on 1 January 2027 in Chrome. Lower is better everywhere except in the f
 
 | | Usable without a mouse or with other needs, of 32 | Show 500 rows | Change 500 rows | Open a dialog | Whole screen | One button |
 |---|---|---|---|---|---|---|
-| **Kulfi UI** | **32** | 596 ms | **350 ms** | **112 ms** | 175 kB | **91 kB** |
+| **Kulfi UI** | **32** | 570 ms | **339 ms** | **104 ms** | 170 kB | **86 kB** |
 | MUI 9.6 | 29 | 1013 ms | 754 ms | 128 ms | **161 kB** | 101 kB |
 | Chakra UI 3.38 | 28 | 1494 ms | 1004 ms | 160 ms | 197 kB | 126 kB |
 | HeroUI 3.2 | 28 | 3026 ms | 3759 ms | 208 ms | 244 kB | 137 kB |
-| shadcn/ui, Base UI, Nova | 26 | 651 ms | 937 ms | 120 ms | 171 kB | **91 kB** |
-| Radix Themes 3.3 | 26 | **572 ms** | 381 ms | 160 ms | 218 kB | 154 kB |
-| Ant Design 6.7 | 20 | 1392 ms | 1386 ms | **112 ms** | 307 kB | 117 kB |
-| Mantine 9.9 | 20 | 1257 ms | 997 ms | **112 ms** | 191 kB | 120 kB |
+| shadcn/ui, Base UI, Nova | 26 | 651 ms | 937 ms | 120 ms | 171 kB | 91 kB |
+| Radix Themes 3.3 | 26 | **551 ms** | 346 ms | 168 ms | 218 kB | 154 kB |
+| Ant Design 6.7 | 20 | 1392 ms | 1386 ms | 112 ms | 307 kB | 117 kB |
+| Mantine 9.9 | 20 | 1257 ms | 997 ms | 112 ms | 191 kB | 120 kB |
 
 Times move by about a tenth from run to run, so Kulfi UI and Radix Themes are equally fast here. Sizes are JavaScript and CSS after gzip, React included.
 

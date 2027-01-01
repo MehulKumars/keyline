@@ -829,7 +829,7 @@ Every part in Kulfi UI, by kind. This list is written by `pnpm generate`. Under 
   - ChartAxes: xTicks: {at, text}[], yTicks: {at, text}[], height
   - ChartReadout: x, y, title, rows: {name, value, color?}[], note?
   - ChartDot: x, y, color?
-- `cn`: Joins class names, later ones win. Knows Kulfi UI's own utilities.
+- `cn`: Joins class names, later ones win. No packages, 5 kB.
 - `illustration`: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
   - Illustration: title?, ground, plate
 - `money`: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.

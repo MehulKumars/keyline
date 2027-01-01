@@ -1,8 +1,8 @@
 {
   "kulfi": {
-    "mount": 596,
-    "update": 350,
-    "open": 112
+    "mount": 570,
+    "update": 339,
+    "open": 104
   },
   "shadcn": {
     "mount": 651,
@@ -10,9 +10,9 @@
     "open": 120
   },
   "radix": {
-    "mount": 572,
-    "update": 381,
-    "open": 160
+    "mount": 551,
+    "update": 346,
+    "open": 168
   },
   "mantine": {
     "mount": 1257,

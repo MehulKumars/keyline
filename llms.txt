@@ -385,7 +385,7 @@
 - app-link: Makes every part open pages with your router, so the page does not reload. Without a provider the links are normal links.
 - button-variants: The class names of Button, for links that look like buttons in server files and in Astro.
 - chart-base: What the hand-drawn charts share: figure with table and empty state, one tab stop with arrow keys, axes and readout.
-- cn: Joins class names, later ones win. Knows Kulfi UI's own utilities.
+- cn: Joins class names, later ones win. No packages, 5 kB.
 - illustration: The frame and the rules of the illustration set: line weight, one brand plate that slips by 4 units, and a pale ground.
 - money: Writes a price the way its country does, and adds amounts up in whole cents so that no sum is a cent off.
 - motion: Shared easings, springs, enter and exit timings, and a capped stagger for Motion.
