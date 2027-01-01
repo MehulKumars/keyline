@@ -92,7 +92,8 @@ const items = themes.map((spec) => {
     },
     css: {
       ...Object.fromEntries([...fonts, ...italics].map((f) => [`@import "${f}"`, {}])),
-      ...(needsPoints(spec) && { '@font-face': pointsFont }),
+      // The space makes the shadcn tool take it as a plain rule. Without it the tool stops at the quotes in the name.
+      ...(needsPoints(spec) && { ' @font-face': pointsFont }),
       ...base,
     },
     docs: `Fonts are imported from ${fonts.join(', ')}. Put class="dark" on <html> for dark mode.`,
