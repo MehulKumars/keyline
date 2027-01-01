@@ -1,0 +1,6 @@
+node_modules
+dist
+.used
+results/shots
+apps/shadcn/ui
+apps/shadcn/style.css
