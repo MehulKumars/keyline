@@ -44,7 +44,7 @@ Each has a number, so that nobody has to guess whether it is reached. What a lib
 | | Milestone | Taken from | Reached when |
 |---|---|---|---|
 | 1 | **Everybody can use it, and it is quick** | Radix for speed, React Aria for care | 32 of 32 checks, and no library is clearly faster. *Done, 1 January 2027* |
-| 2 | **The lightest** | `cn` of shadcn/ui, which a project can cut to what it uses | The whole screen is under 155 kB and one button under 84 kB. The largest piece is the class helper: 9 kB today, 3 kB is enough |
+| 2 | **The lightest** | `cn` of shadcn/ui, which a project can cut to what it uses | The whole screen is lighter than with shadcn/ui, 171 kB, and one button is under 85 kB. The largest piece of our own choice is the class helper, 9 kB. Getting under MUI, 161 kB, would mean giving up Base UI, and its keyboard behaviour is worth more than 10 kB |
 | 3 | **Nothing is missing** | Ant Design and Mantine for data and forms | These exist, as good as the rest: date range field, time field, multi select, tree select, cascader, transfer list, list for ten thousand rows, masked and phone input, QR code, overflow list, spoiler, wizard, masonry, floating window, number formatter |
 | 4 | **Any language** | MUI, shadcn/ui and React Aria | All parts are mirrored for Arabic, Hebrew and Urdu, a picture check keeps it so, and every built-in word can be translated in one place |
 | 5 | **Any browser, and real people** | React Aria, which tests by hand | The checks also run in the engines of Safari and Firefox. The hard parts were used on an iPhone, an Android phone and with two screen readers |
