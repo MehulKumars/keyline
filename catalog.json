@@ -16173,7 +16173,7 @@
       "title": "cn",
       "kind": "lib",
       "group": "Helpers",
-      "summary": "Joins class names, later ones win. Knows Kulfi UI's own utilities.",
+      "summary": "Joins class names, later ones win. No packages, 5 kB.",
       "useWhen": [
         "Every component that accepts className"
       ],
@@ -16182,6 +16182,7 @@
       ],
       "keywords": [
         "classnames",
+        "clsx",
         "tailwind-merge"
       ],
       "source": "registry/lib/cn.ts",
@@ -16192,10 +16193,7 @@
       ],
       "props": "",
       "needs": [],
-      "packages": [
-        "clsx",
-        "tailwind-merge"
-      ]
+      "packages": []
     },
     {
       "name": "illustration",

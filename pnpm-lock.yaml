@@ -68,9 +68,6 @@ importers:
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
-      clsx:
-        specifier: ^2.1.1
-        version: 2.1.1
       motion:
         specifier: ^15.0.3
         version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -86,9 +83,6 @@ importers:
       recharts:
         specifier: ^3.11.3
         version: 3.11.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
-      tailwind-merge:
-        specifier: ^3.7.3
-        version: 3.7.3
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.6.12
@@ -141,6 +135,9 @@ importers:
       shiki:
         specifier: ^4.8.2
         version: 4.8.2
+      tailwind-merge:
+        specifier: ^3.7.3
+        version: 3.7.3
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

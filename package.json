@@ -48,13 +48,11 @@
     "@fontsource-variable/spline-sans-mono": "^6.0.1",
     "@phosphor-icons/react": "^2.1.10",
     "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5",
-    "recharts": "^3.11.3",
-    "tailwind-merge": "^3.7.3"
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
@@ -74,6 +72,7 @@
     "postcss": "^8.5.35",
     "shadcn": "^4.24.1",
     "shiki": "^4.8.2",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
